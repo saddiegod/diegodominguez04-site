@@ -1,0 +1,1130 @@
+[
+  {
+    "id": "poema-introspeccion",
+    "slug": "poema-introspeccion",
+    "fecha": "01-01",
+    "titulo": "Introspección"
+  },
+  {
+    "id": "poema-destello-eterno",
+    "slug": "poema-destello-eterno",
+    "fecha": "01-02",
+    "titulo": "destello eterno"
+  },
+  {
+    "id": "poema-mal-augurio",
+    "slug": "poema-mal-augurio",
+    "fecha": "01-03",
+    "titulo": "mal augurio"
+  },
+  {
+    "id": "poema-perfecta-contradiccion",
+    "slug": "poema-perfecta-contradiccion",
+    "fecha": "01-04",
+    "titulo": "perfecta contradicción"
+  },
+  {
+    "id": "poema-eon",
+    "slug": "poema-eon",
+    "fecha": "01-05",
+    "titulo": "eón"
+  },
+  {
+    "id": "poema-romanticismo",
+    "slug": "poema-romanticismo",
+    "fecha": "01-06",
+    "titulo": "romanticismo"
+  },
+  {
+    "id": "poema-sabina",
+    "slug": "poema-sabina",
+    "fecha": "01-07",
+    "titulo": "Sabina"
+  },
+  {
+    "id": "poema-buscando-el-cenit",
+    "slug": "poema-buscando-el-cenit",
+    "fecha": "01-08",
+    "titulo": "buscando el cenit"
+  },
+  {
+    "id": "poema-pseudo-amor",
+    "slug": "poema-pseudo-amor",
+    "fecha": "01-09",
+    "titulo": "pseudo amor"
+  },
+  {
+    "id": "poema-extincion",
+    "slug": "poema-extincion",
+    "fecha": "01-10",
+    "titulo": "extinción"
+  },
+  {
+    "id": "poema-la-roma",
+    "slug": "poema-la-roma",
+    "fecha": "01-11",
+    "titulo": "La roma"
+  },
+  {
+    "id": "poema-mi-vida",
+    "slug": "poema-mi-vida",
+    "fecha": "01-12",
+    "titulo": "Mi vida"
+  },
+  {
+    "id": "poema-cancionero",
+    "slug": "poema-cancionero",
+    "fecha": "01-13",
+    "titulo": "cancionero"
+  },
+  {
+    "id": "poema-objetos",
+    "slug": "poema-objetos",
+    "fecha": "01-14",
+    "titulo": "objetos"
+  },
+  {
+    "id": "poema-a-dios",
+    "slug": "poema-a-dios",
+    "fecha": "01-15",
+    "titulo": "a dios"
+  },
+  {
+    "id": "poema-pasado",
+    "slug": "poema-pasado",
+    "fecha": "01-16",
+    "titulo": "pasado"
+  },
+  {
+    "id": "poema-renacimiento",
+    "slug": "poema-renacimiento",
+    "fecha": "01-17",
+    "titulo": "renacimiento"
+  },
+  {
+    "id": "poema-2074",
+    "slug": "poema-2074",
+    "fecha": "01-18",
+    "titulo": "2074"
+  },
+  {
+    "id": "poema-si-supieras",
+    "slug": "poema-si-supieras",
+    "fecha": "01-19",
+    "titulo": "sí supieras"
+  },
+  {
+    "id": "poema-almas-en-pena",
+    "slug": "poema-almas-en-pena",
+    "fecha": "01-20",
+    "titulo": "almas en pena"
+  },
+  {
+    "id": "poema-limerencia",
+    "slug": "poema-limerencia",
+    "fecha": "01-21",
+    "titulo": "limerencia"
+  },
+  {
+    "id": "poema-efimero-romantico-erratico",
+    "slug": "poema-efimero-romantico-erratico",
+    "fecha": "01-22",
+    "titulo": "efímero romántico errático"
+  },
+  {
+    "id": "poema-absoluto-amor-absurdo",
+    "slug": "poema-absoluto-amor-absurdo",
+    "fecha": "01-23",
+    "titulo": "absoluto amor absurdo"
+  },
+  {
+    "id": "poema-palabranse",
+    "slug": "poema-palabranse",
+    "fecha": "01-24",
+    "titulo": "palabranse"
+  },
+  {
+    "id": "poema-purgar",
+    "slug": "poema-purgar",
+    "fecha": "01-25",
+    "titulo": "purgar"
+  },
+  {
+    "id": "poema-extra-extra",
+    "slug": "poema-extra-extra",
+    "fecha": "01-26",
+    "titulo": "¡Extra! ¡Extra!"
+  },
+  {
+    "id": "poema-te-vi-sonriendo",
+    "slug": "poema-te-vi-sonriendo",
+    "fecha": "01-27",
+    "titulo": "te vi sonriendo"
+  },
+  {
+    "id": "poema-odio-el-caos-tu-mirarme",
+    "slug": "poema-odio-el-caos-tu-mirarme",
+    "fecha": "01-28",
+    "titulo": "odio el caos, tu mirarme"
+  },
+  {
+    "id": "poema-hogar",
+    "slug": "poema-hogar",
+    "fecha": "01-29",
+    "titulo": "hogar"
+  },
+  {
+    "id": "poema-suerte-y-sangre",
+    "slug": "poema-suerte-y-sangre",
+    "fecha": "01-30",
+    "titulo": "suerte y sangre"
+  },
+  {
+    "id": "poema-eterno-resplandor",
+    "slug": "poema-eterno-resplandor",
+    "fecha": "01-31",
+    "titulo": "eterno Resplandor"
+  },
+  {
+    "id": "poema-mi-huella",
+    "slug": "poema-mi-huella",
+    "fecha": "02-01",
+    "titulo": "mi huella"
+  },
+  {
+    "id": "poema-absurdo",
+    "slug": "poema-absurdo",
+    "fecha": "02-02",
+    "titulo": "absurdo"
+  },
+  {
+    "id": "poema-reina-de-mi-reino",
+    "slug": "poema-reina-de-mi-reino",
+    "fecha": "02-03",
+    "titulo": "reina de mi reino"
+  },
+  {
+    "id": "poema-piano",
+    "slug": "poema-piano",
+    "fecha": "02-04",
+    "titulo": "piano"
+  },
+  {
+    "id": "poema-laberinto",
+    "slug": "poema-laberinto",
+    "fecha": "02-05",
+    "titulo": "laberinto"
+  },
+  {
+    "id": "poema-freud",
+    "slug": "poema-freud",
+    "fecha": "02-06",
+    "titulo": "Freud"
+  },
+  {
+    "id": "poema-silencio",
+    "slug": "poema-silencio",
+    "fecha": "02-07",
+    "titulo": "silencio"
+  },
+  {
+    "id": "poema-malaventuranza",
+    "slug": "poema-malaventuranza",
+    "fecha": "02-08",
+    "titulo": "malaventuranza"
+  },
+  {
+    "id": "poema-amor-desde-la-razon",
+    "slug": "poema-amor-desde-la-razon",
+    "fecha": "02-09",
+    "titulo": "amor desde la razón"
+  },
+  {
+    "id": "poema-nada",
+    "slug": "poema-nada",
+    "fecha": "02-10",
+    "titulo": "nada"
+  },
+  {
+    "id": "poema-mirarte",
+    "slug": "poema-mirarte",
+    "fecha": "02-11",
+    "titulo": "mirarte"
+  },
+  {
+    "id": "poema-andromeda",
+    "slug": "poema-andromeda",
+    "fecha": "02-12",
+    "titulo": "andrómeda"
+  },
+  {
+    "id": "poema-ecos-de-pasion-y-nostalgia",
+    "slug": "poema-ecos-de-pasion-y-nostalgia",
+    "fecha": "02-13",
+    "titulo": "ecos de pasión y nostalgia"
+  },
+  {
+    "id": "poema-vanentine-s-day",
+    "slug": "poema-vanentine-s-day",
+    "fecha": "02-14",
+    "titulo": "Vanentine's Day"
+  },
+  {
+    "id": "poema-pulp",
+    "slug": "poema-pulp",
+    "fecha": "02-15",
+    "titulo": "pulp"
+  },
+  {
+    "id": "poema-del-mar-al-abismo",
+    "slug": "poema-del-mar-al-abismo",
+    "fecha": "02-16",
+    "titulo": "del mar al abismo"
+  },
+  {
+    "id": "poema-solo",
+    "slug": "poema-solo",
+    "fecha": "02-18",
+    "titulo": "solo"
+  },
+  {
+    "id": "poema-amour-fou",
+    "slug": "poema-amour-fou",
+    "fecha": "02-19",
+    "titulo": "amour fou"
+  },
+  {
+    "id": "poema-far",
+    "slug": "poema-far",
+    "fecha": "02-20",
+    "titulo": "far"
+  },
+  {
+    "id": "poema-estado-mental",
+    "slug": "poema-estado-mental",
+    "fecha": "02-21",
+    "titulo": "estado mental"
+  },
+  {
+    "id": "poema-tahur",
+    "slug": "poema-tahur",
+    "fecha": "02-22",
+    "titulo": "tahúr"
+  },
+  {
+    "id": "poema-esperanza",
+    "slug": "poema-esperanza",
+    "fecha": "02-23",
+    "titulo": "Esperanza"
+  },
+  {
+    "id": "poema-2055",
+    "slug": "poema-2055",
+    "fecha": "02-24",
+    "titulo": "2055"
+  },
+  {
+    "id": "poema-arte",
+    "slug": "poema-arte",
+    "fecha": "02-25",
+    "titulo": "arte"
+  },
+  {
+    "id": "poema-matrix",
+    "slug": "poema-matrix",
+    "fecha": "02-26",
+    "titulo": "matrix"
+  },
+  {
+    "id": "poema-miserables",
+    "slug": "poema-miserables",
+    "fecha": "02-27",
+    "titulo": "miserables"
+  },
+  {
+    "id": "poema-funcion-de-circo",
+    "slug": "poema-funcion-de-circo",
+    "fecha": "02-28",
+    "titulo": "función de circo"
+  },
+  {
+    "id": "poema-alienado",
+    "slug": "poema-alienado",
+    "fecha": "03-01",
+    "titulo": "alienado"
+  },
+  {
+    "id": "poema-corazon-hastiado",
+    "slug": "poema-corazon-hastiado",
+    "fecha": "03-02",
+    "titulo": "corazón hastiado"
+  },
+  {
+    "id": "poema-sociedad-de-los-poetas-muertos",
+    "slug": "poema-sociedad-de-los-poetas-muertos",
+    "fecha": "03-03",
+    "titulo": "sociedad de los poetas muertos"
+  },
+  {
+    "id": "poema-fragmentado",
+    "slug": "poema-fragmentado",
+    "fecha": "03-04",
+    "titulo": "fragmentado"
+  },
+  {
+    "id": "poema-camino-al-cielo",
+    "slug": "poema-camino-al-cielo",
+    "fecha": "03-05",
+    "titulo": "camino al cielo"
+  },
+  {
+    "id": "poema-ex-perimento",
+    "slug": "poema-ex-perimento",
+    "fecha": "03-06",
+    "titulo": "ex perimento"
+  },
+  {
+    "id": "poema-muerte-taina",
+    "slug": "poema-muerte-taina",
+    "fecha": "03-07",
+    "titulo": "muerte taína"
+  },
+  {
+    "id": "poema-no-son-6-son-7",
+    "slug": "poema-no-son-6-son-7",
+    "fecha": "03-08",
+    "titulo": "no son 6, son 7"
+  },
+  {
+    "id": "poema-signos-vitales",
+    "slug": "poema-signos-vitales",
+    "fecha": "03-09",
+    "titulo": "signos vitales"
+  },
+  {
+    "id": "poema-llorar-y-amar",
+    "slug": "poema-llorar-y-amar",
+    "fecha": "03-10",
+    "titulo": "llorar y amar"
+  },
+  {
+    "id": "poema-amores-perros",
+    "slug": "poema-amores-perros",
+    "fecha": "03-11",
+    "titulo": "amores perros"
+  },
+  {
+    "id": "poema-olvido-y-lamento",
+    "slug": "poema-olvido-y-lamento",
+    "fecha": "03-12",
+    "titulo": "olvido y lamento"
+  },
+  {
+    "id": "poema-reminisciencias",
+    "slug": "poema-reminisciencias",
+    "fecha": "03-13",
+    "titulo": "reminisciencias"
+  },
+  {
+    "id": "poema-amarillo",
+    "slug": "poema-amarillo",
+    "fecha": "03-14",
+    "titulo": "amarillo"
+  },
+  {
+    "id": "poema-belleza-inmarcesible",
+    "slug": "poema-belleza-inmarcesible",
+    "fecha": "03-15",
+    "titulo": "belleza inmarcesible"
+  },
+  {
+    "id": "poema-vesta",
+    "slug": "poema-vesta",
+    "fecha": "03-16",
+    "titulo": "Vesta"
+  },
+  {
+    "id": "poema-romantico-sedicente",
+    "slug": "poema-romantico-sedicente",
+    "fecha": "03-17",
+    "titulo": "romántico sedicente"
+  },
+  {
+    "id": "poema-mascaras-de-vitalidad",
+    "slug": "poema-mascaras-de-vitalidad",
+    "fecha": "03-18",
+    "titulo": "máscaras de vitalidad"
+  },
+  {
+    "id": "poema-sabios",
+    "slug": "poema-sabios",
+    "fecha": "03-19",
+    "titulo": "sabios"
+  },
+  {
+    "id": "poema-mierda",
+    "slug": "poema-mierda",
+    "fecha": "03-20",
+    "titulo": "mierda"
+  },
+  {
+    "id": "poema-verne",
+    "slug": "poema-verne",
+    "fecha": "03-21",
+    "titulo": "Verne"
+  },
+  {
+    "id": "poema-destino-no-real",
+    "slug": "poema-destino-no-real",
+    "fecha": "03-22",
+    "titulo": "destino no real"
+  },
+  {
+    "id": "poema-a-mi-yo-del-pasado",
+    "slug": "poema-a-mi-yo-del-pasado",
+    "fecha": "03-23",
+    "titulo": "a mi yo del pasado"
+  },
+  {
+    "id": "poema-factores",
+    "slug": "poema-factores",
+    "fecha": "03-24",
+    "titulo": "factores"
+  },
+  {
+    "id": "poema-aparentes-caballeros",
+    "slug": "poema-aparentes-caballeros",
+    "fecha": "03-25",
+    "titulo": "aparentes caballeros"
+  },
+  {
+    "id": "poema-luto",
+    "slug": "poema-luto",
+    "fecha": "03-26",
+    "titulo": "luto"
+  },
+  {
+    "id": "poema-desesperado",
+    "slug": "poema-desesperado",
+    "fecha": "03-27",
+    "titulo": "desesperado"
+  },
+  {
+    "id": "poema-fondo",
+    "slug": "poema-fondo",
+    "fecha": "03-28",
+    "titulo": "fondo"
+  },
+  {
+    "id": "poema-malvangloriosa",
+    "slug": "poema-malvangloriosa",
+    "fecha": "03-29",
+    "titulo": "malvangloriosa"
+  },
+  {
+    "id": "poema-eter",
+    "slug": "poema-eter",
+    "fecha": "03-30",
+    "titulo": "éter"
+  },
+  {
+    "id": "poema-bye",
+    "slug": "poema-bye",
+    "fecha": "03-31",
+    "titulo": "bye"
+  },
+  {
+    "id": "poema-sobrevalorado",
+    "slug": "poema-sobrevalorado",
+    "fecha": "04-01",
+    "titulo": "sobrevalorado"
+  },
+  {
+    "id": "poema-dos",
+    "slug": "poema-dos",
+    "fecha": "04-02",
+    "titulo": "dos"
+  },
+  {
+    "id": "poema-sonrisa",
+    "slug": "poema-sonrisa",
+    "fecha": "04-03",
+    "titulo": ":)"
+  },
+  {
+    "id": "poema-tristeza",
+    "slug": "poema-tristeza",
+    "fecha": "04-04",
+    "titulo": ":("
+  },
+  {
+    "id": "poema-meliflua",
+    "slug": "poema-meliflua",
+    "fecha": "04-05",
+    "titulo": "meliflua"
+  },
+  {
+    "id": "poema-manto-entero",
+    "slug": "poema-manto-entero",
+    "fecha": "04-06",
+    "titulo": "manto entero"
+  },
+  {
+    "id": "poema-gato-egipcio",
+    "slug": "poema-gato-egipcio",
+    "fecha": "04-07",
+    "titulo": "gato egipcio"
+  },
+  {
+    "id": "poema-meliflua-melopea-musitando",
+    "slug": "poema-meliflua-melopea-musitando",
+    "fecha": "04-08",
+    "titulo": "meliflua melopea musitando"
+  },
+  {
+    "id": "poema-tragicomedia-griega",
+    "slug": "poema-tragicomedia-griega",
+    "fecha": "04-09",
+    "titulo": "Tragicomedia griega"
+  },
+  {
+    "id": "poema-loco-enjaulado",
+    "slug": "poema-loco-enjaulado",
+    "fecha": "04-10",
+    "titulo": "loco enjaulado"
+  },
+  {
+    "id": "poema-round-1",
+    "slug": "poema-round-1",
+    "fecha": "04-11",
+    "titulo": "Round 1"
+  },
+  {
+    "id": "poema-round-2",
+    "slug": "poema-round-2",
+    "fecha": "04-12",
+    "titulo": "Round 2"
+  },
+  {
+    "id": "poema-round-3",
+    "slug": "poema-round-3",
+    "fecha": "04-13",
+    "titulo": "Round 3"
+  },
+  {
+    "id": "poema-artimanas-liricales",
+    "slug": "poema-artimanas-liricales",
+    "fecha": "04-14",
+    "titulo": "Artimañas liricales"
+  },
+  {
+    "id": "poema-viaje-al-centro",
+    "slug": "poema-viaje-al-centro",
+    "fecha": "04-15",
+    "titulo": "Viaje al centro"
+  },
+  {
+    "id": "poema-bacios",
+    "slug": "poema-bacios",
+    "fecha": "04-16",
+    "titulo": "Bacios"
+  },
+  {
+    "id": "poema-defensores-mal",
+    "slug": "poema-defensores-mal",
+    "fecha": "04-18",
+    "titulo": "Defensores mal"
+  },
+  {
+    "id": "poema-el-salvador-del-mundo-que-no-quiere-ser-salvado",
+    "slug": "poema-el-salvador-del-mundo-que-no-quiere-ser-salvado",
+    "fecha": "04-19",
+    "titulo": "El salvador del mundo que no quiere ser salvado"
+  },
+  {
+    "id": "poema-familia",
+    "slug": "poema-familia",
+    "fecha": "04-20",
+    "titulo": "Familia"
+  },
+  {
+    "id": "poema-111xpantia",
+    "slug": "poema-111xpantia",
+    "fecha": "04-21",
+    "titulo": "111xpantia"
+  },
+  {
+    "id": "poema-eternas-bellas-artes",
+    "slug": "poema-eternas-bellas-artes",
+    "fecha": "04-22",
+    "titulo": "eternas bellas artes"
+  },
+  {
+    "id": "poema-guia-a-la-nada",
+    "slug": "poema-guia-a-la-nada",
+    "fecha": "04-23",
+    "titulo": "Guía a la nada"
+  },
+  {
+    "id": "poema-humanos-que-mueren-sonriendo",
+    "slug": "poema-humanos-que-mueren-sonriendo",
+    "fecha": "04-24",
+    "titulo": "Humanos que mueren sonriendo"
+  },
+  {
+    "id": "poema-sudario-de-turin",
+    "slug": "poema-sudario-de-turin",
+    "fecha": "04-25",
+    "titulo": "Sudario de Turín"
+  },
+  {
+    "id": "poema-labios-de-prision",
+    "slug": "poema-labios-de-prision",
+    "fecha": "04-26",
+    "titulo": "Labios de prisión"
+  },
+  {
+    "id": "poema-ignorantes",
+    "slug": "poema-ignorantes",
+    "fecha": "04-27",
+    "titulo": "Ignorantes"
+  },
+  {
+    "id": "poema-jueces-vacios",
+    "slug": "poema-jueces-vacios",
+    "fecha": "04-28",
+    "titulo": "Jueces vacíos"
+  },
+  {
+    "id": "poema-kilometraje",
+    "slug": "poema-kilometraje",
+    "fecha": "04-29",
+    "titulo": "Kilometraje"
+  },
+  {
+    "id": "poema-innecesaria-decencia",
+    "slug": "poema-innecesaria-decencia",
+    "fecha": "04-30",
+    "titulo": "innecesaria decencia"
+  },
+  {
+    "id": "poema-libertad-a-medias",
+    "slug": "poema-libertad-a-medias",
+    "fecha": "05-01",
+    "titulo": "Libertad a medias"
+  },
+  {
+    "id": "poema-muivo",
+    "slug": "poema-muivo",
+    "fecha": "05-02",
+    "titulo": "Muivo"
+  },
+  {
+    "id": "poema-maldecir-el-porvenir",
+    "slug": "poema-maldecir-el-porvenir",
+    "fecha": "05-03",
+    "titulo": "Maldecir el porvenir"
+  },
+  {
+    "id": "poema-nadie-sabe",
+    "slug": "poema-nadie-sabe",
+    "fecha": "05-04",
+    "titulo": "Nadie sabe"
+  },
+  {
+    "id": "poema-volver-volver-volver",
+    "slug": "poema-volver-volver-volver",
+    "fecha": "05-05",
+    "titulo": "Volver, volver, volver"
+  },
+  {
+    "id": "poema-olvidados-muertos-vivos",
+    "slug": "poema-olvidados-muertos-vivos",
+    "fecha": "05-06",
+    "titulo": "Olvidados muertos vivos"
+  },
+  {
+    "id": "poema-politicos-ambizurdos",
+    "slug": "poema-politicos-ambizurdos",
+    "fecha": "05-07",
+    "titulo": "Políticos ambizurdos"
+  },
+  {
+    "id": "poema-construccion-intersubjetiva-de-valor-intrinseco",
+    "slug": "poema-construccion-intersubjetiva-de-valor-intrinseco",
+    "fecha": "05-08",
+    "titulo": "construcción intersubjetiva de valor intrínseco"
+  },
+  {
+    "id": "poema-quien-a-la-muerte-teme",
+    "slug": "poema-quien-a-la-muerte-teme",
+    "fecha": "05-09",
+    "titulo": "Quien a la muerte teme"
+  },
+  {
+    "id": "poema-mama",
+    "slug": "poema-mama",
+    "fecha": "05-10",
+    "titulo": "Mamá"
+  },
+  {
+    "id": "poema-respeto",
+    "slug": "poema-respeto",
+    "fecha": "05-21",
+    "titulo": "Respeto"
+  },
+  {
+    "id": "poema-trabajos-forzados",
+    "slug": "poema-trabajos-forzados",
+    "fecha": "05-22",
+    "titulo": "Trabajos forzados"
+  },
+  {
+    "id": "poema-volatiles-vecinos",
+    "slug": "poema-volatiles-vecinos",
+    "fecha": "05-24",
+    "titulo": "Volátiles vecinos"
+  },
+  {
+    "id": "poema-web",
+    "slug": "poema-web",
+    "fecha": "05-25",
+    "titulo": "Web"
+  },
+  {
+    "id": "poema-xenofobia",
+    "slug": "poema-xenofobia",
+    "fecha": "05-26",
+    "titulo": "Xenofobia"
+  },
+  {
+    "id": "poema-ya-no",
+    "slug": "poema-ya-no",
+    "fecha": "05-27",
+    "titulo": "Ya no"
+  },
+  {
+    "id": "poema-zona-de-paz",
+    "slug": "poema-zona-de-paz",
+    "fecha": "05-28",
+    "titulo": "Zona de paz"
+  },
+  {
+    "id": "poema-filosofando-1",
+    "slug": "poema-filosofando-1",
+    "fecha": "05-29",
+    "titulo": "Filosofando 1"
+  },
+  {
+    "id": "poema-filosofando-2",
+    "slug": "poema-filosofando-2",
+    "fecha": "05-30",
+    "titulo": "Filosofando 2"
+  },
+  {
+    "id": "poema-filosofando-3",
+    "slug": "poema-filosofando-3",
+    "fecha": "05-31",
+    "titulo": "Filosofando 3"
+  },
+  {
+    "id": "poema-filosofando-4",
+    "slug": "poema-filosofando-4",
+    "fecha": "06-01",
+    "titulo": "Filosofando 4"
+  },
+  {
+    "id": "poema-batallas-ganadas-fracasadas",
+    "slug": "poema-batallas-ganadas-fracasadas",
+    "fecha": "06-02",
+    "titulo": "Batallas ganadas fracasadas"
+  },
+  {
+    "id": "poema-tutankamon",
+    "slug": "poema-tutankamon",
+    "fecha": "06-03",
+    "titulo": "Tutankamon"
+  },
+  {
+    "id": "poema-originales-oraciones",
+    "slug": "poema-originales-oraciones",
+    "fecha": "06-04",
+    "titulo": "Originales oraciones"
+  },
+  {
+    "id": "poema-introduccion-al-poker",
+    "slug": "poema-introduccion-al-poker",
+    "fecha": "06-05",
+    "titulo": "Introducción al poker"
+  },
+  {
+    "id": "poema-prohibido",
+    "slug": "poema-prohibido",
+    "fecha": "06-06",
+    "titulo": "Prohibido"
+  },
+  {
+    "id": "poema-tu",
+    "slug": "poema-tu",
+    "fecha": "06-07",
+    "titulo": "Tú"
+  },
+  {
+    "id": "poema-abogado-de-casos-perdidos",
+    "slug": "poema-abogado-de-casos-perdidos",
+    "fecha": "06-08",
+    "titulo": "Abogado de casos perdidos"
+  },
+  {
+    "id": "poema-21",
+    "slug": "poema-21",
+    "fecha": "06-09",
+    "titulo": "21"
+  },
+  {
+    "id": "poema-antesala-de-mi-muerte",
+    "slug": "poema-antesala-de-mi-muerte",
+    "fecha": "06-10",
+    "titulo": "Antesala de mi muerte"
+  },
+  {
+    "id": "poema-tenampa",
+    "slug": "poema-tenampa",
+    "fecha": "06-11",
+    "titulo": "Tenampa"
+  },
+  {
+    "id": "poema-psicopata-americano",
+    "slug": "poema-psicopata-americano",
+    "fecha": "06-12",
+    "titulo": "Psicópata americano"
+  },
+  {
+    "id": "poema-2032",
+    "slug": "poema-2032",
+    "fecha": "06-13",
+    "titulo": "2032"
+  },
+  {
+    "id": "poema-perfido-lucido-ludico",
+    "slug": "poema-perfido-lucido-ludico",
+    "fecha": "06-14",
+    "titulo": "Pérfido, lucido, lúdico"
+  },
+  {
+    "id": "poema-mandamientos-de-mi-arte",
+    "slug": "poema-mandamientos-de-mi-arte",
+    "fecha": "06-15",
+    "titulo": "Mandamientos de mi arte"
+  },
+  {
+    "id": "poema-soliloquio",
+    "slug": "poema-soliloquio",
+    "fecha": "06-16",
+    "titulo": "Soliloquio"
+  },
+  {
+    "id": "poema-el-superhombre-jugando-a-ser-dios",
+    "slug": "poema-el-superhombre-jugando-a-ser-dios",
+    "fecha": "06-17",
+    "titulo": "El superhombre/Jugando a ser dios"
+  },
+  {
+    "id": "poema-dios-ha-muerto-parte-1",
+    "slug": "poema-dios-ha-muerto-parte-1",
+    "fecha": "06-18",
+    "titulo": "Dios ha muerto. Parte 1"
+  },
+  {
+    "id": "poema-dios-ha-muerto-parte-2",
+    "slug": "poema-dios-ha-muerto-parte-2",
+    "fecha": "06-19",
+    "titulo": "Dios ha muerto. Parte 2"
+  },
+  {
+    "id": "poema-dios-ha-muerto-parte-3",
+    "slug": "poema-dios-ha-muerto-parte-3",
+    "fecha": "06-20",
+    "titulo": "Dios ha muerto. Parte 3"
+  },
+  {
+    "id": "poema-dia-de-pago",
+    "slug": "poema-dia-de-pago",
+    "fecha": "06-21",
+    "titulo": "Día de pago"
+  },
+  {
+    "id": "poema-lenguaje-del-amor",
+    "slug": "poema-lenguaje-del-amor",
+    "fecha": "06-22",
+    "titulo": "Lenguaje del amor"
+  },
+  {
+    "id": "poema-sobre-crecer",
+    "slug": "poema-sobre-crecer",
+    "fecha": "06-23",
+    "titulo": "Sobre crecer"
+  },
+  {
+    "id": "poema-sobre-ser-o-no-ser",
+    "slug": "poema-sobre-ser-o-no-ser",
+    "fecha": "06-24",
+    "titulo": "Sobre ser o no ser"
+  },
+  {
+    "id": "poema-pretemazcal",
+    "slug": "poema-pretemazcal",
+    "fecha": "08-02",
+    "titulo": "Pretemazcal"
+  },
+  {
+    "id": "poema-temazcal",
+    "slug": "poema-temazcal",
+    "fecha": "08-03",
+    "titulo": "Temazcal"
+  },
+  {
+    "id": "poema-futuro-superhombre",
+    "slug": "poema-futuro-superhombre",
+    "fecha": "10-15",
+    "titulo": "Futuro superhombre"
+  },
+  {
+    "id": "poema-dos-mil-x-siempre",
+    "slug": "poema-dos-mil-x-siempre",
+    "fecha": "10-16",
+    "titulo": "Dos mil X siempre"
+  },
+  {
+    "id": "poema-x-siempre",
+    "slug": "poema-x-siempre",
+    "fecha": "10-17",
+    "titulo": "X siempre"
+  },
+  {
+    "id": "poema-simulacion-easy-mode",
+    "slug": "poema-simulacion-easy-mode",
+    "fecha": "10-18",
+    "titulo": "Simulación easy mode"
+  },
+  {
+    "id": "poema-altar-al-amar",
+    "slug": "poema-altar-al-amar",
+    "fecha": "11-03",
+    "titulo": "Altar al amar"
+  },
+  {
+    "id": "poema-esencias",
+    "slug": "poema-esencias",
+    "fecha": "11-04",
+    "titulo": "Esencias"
+  },
+  {
+    "id": "poema-resignado-hastiado",
+    "slug": "poema-resignado-hastiado",
+    "fecha": "11-05",
+    "titulo": "Resignado hastiado"
+  },
+  {
+    "id": "poema-almas-bi-partitas",
+    "slug": "poema-almas-bi-partitas",
+    "fecha": "11-06",
+    "titulo": "Almas Bi Partitas"
+  },
+  {
+    "id": "poema-demonios-internos",
+    "slug": "poema-demonios-internos",
+    "fecha": "11-07",
+    "titulo": "Demonios internos"
+  },
+  {
+    "id": "poema-interno-al-demonio",
+    "slug": "poema-interno-al-demonio",
+    "fecha": "11-08",
+    "titulo": "Interno al demonio"
+  },
+  {
+    "id": "poema-lattice",
+    "slug": "poema-lattice",
+    "fecha": "12-01",
+    "titulo": "Lattice"
+  },
+  {
+    "id": "poema-dias",
+    "slug": "poema-dias",
+    "fecha": "12-03",
+    "titulo": "Días"
+  },
+  {
+    "id": "poema-anoxia-mas-normal-de-lo-normal",
+    "slug": "poema-anoxia-mas-normal-de-lo-normal",
+    "fecha": "12-16",
+    "titulo": "Anoxia/ más normal de lo normal"
+  },
+  {
+    "id": "poema-depresion-el-tiempo-locura-todo",
+    "slug": "poema-depresion-el-tiempo-locura-todo",
+    "fecha": "12-17",
+    "titulo": "Depresión/El tiempo locura todo."
+  },
+  {
+    "id": "poema-entropia-el-futuro-no-existe",
+    "slug": "poema-entropia-el-futuro-no-existe",
+    "fecha": "12-18",
+    "titulo": "entropía/el futuro no existe"
+  },
+  {
+    "id": "poema-13-minutos-hablame-de-tu",
+    "slug": "poema-13-minutos-hablame-de-tu",
+    "fecha": "12-19",
+    "titulo": "13 minutos/Háblame de tu."
+  },
+  {
+    "id": "poema-negacion-hablate-de-mi",
+    "slug": "poema-negacion-hablate-de-mi",
+    "fecha": "12-20",
+    "titulo": "Negación/ Háblate de mí."
+  },
+  {
+    "id": "poema-javier",
+    "slug": "poema-javier",
+    "fecha": "12-21",
+    "titulo": "Javier"
+  },
+  {
+    "id": "poema-alexa",
+    "slug": "poema-alexa",
+    "fecha": "12-22",
+    "titulo": "Alexa"
+  },
+  {
+    "id": "poema-dylan",
+    "slug": "poema-dylan",
+    "fecha": "12-23",
+    "titulo": "Dylan"
+  },
+  {
+    "id": "poema-carlos",
+    "slug": "poema-carlos",
+    "fecha": "12-24",
+    "titulo": "Carlos"
+  },
+  {
+    "id": "poema-significado-de-la-obra",
+    "slug": "poema-significado-de-la-obra",
+    "fecha": "12-25",
+    "titulo": "Significado de la obra."
+  },
+  {
+    "id": "poema-el-mito-de-sisifo",
+    "slug": "poema-el-mito-de-sisifo",
+    "fecha": "12-26",
+    "titulo": "El mito de Sísifo"
+  },
+  {
+    "id": "poema-manifiesto-del-absurdo",
+    "slug": "poema-manifiesto-del-absurdo",
+    "fecha": "12-27",
+    "titulo": "Manifiesto del absurdo."
+  }
+]

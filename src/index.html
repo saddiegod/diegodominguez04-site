@@ -93,7 +93,7 @@
         <div class="reader-cover-copy">
           <p class="reader-label">Diego Domínguez Salazar</p>
           <h1>365 días,<br><em>365 poemas.</em></h1>
-          <p class="reader-intro">Un poema por cada día.<br>Una vida intentando entenderse.</p>
+          
           <div class="reader-cover-actions">
             <a class="reader-open" href="#poemas" data-open-book>Abrir el libro</a>
             <button class="reader-cover-random" type="button" data-random hidden>Al azar</button> <a href="#poemas" data-explore>Índice</a>
@@ -307,10 +307,22 @@
         <div class="reader-running-head"><span>Diego Domínguez</span><span>365 poemas</span></div>
         <nav class="reader-controls" aria-label="Navegación de poemas" hidden data-controls>
           <button type="button" data-previous>Anterior</button>
-          <span data-position></span>
+          <span data-position aria-live="polite"></span>
           <button type="button" data-next>Siguiente</button>
         </nav>
-        <div data-poems>
+<div class="reading-settings" hidden>
+<button type="button" data-exit>Salir</button>
+<button type="button" data-size="-1" aria-label="Reducir letra">A−</button>
+<button type="button" data-size="1" aria-label="Aumentar letra">A+</button>
+<label>Tema <select data-palette><option value="claro">Claro</option><option value="oscuro">Oscuro</option><option value="sepia">Sepia</option></select></label>
+<button type="button" data-fullscreen>Pantalla completa</button>
+</div>
+        <section hidden id="epigrafe" class="reader-epigraph"><h2 tabindex="-1">Absurdo</h2><p class="lemma-dd">Contrario y opuesto a la lógica o a la razón, que no tiene sentido.</p>
+          <p class="lemma-dd">Filosofía de Albert Camus, que cuestiona el sentido de la vida.</p>
+          <p class="lemma-dd">Género de ficción que explora lo ilógico, lo irracional y lo surrealista con fines críticos o humorísticos.</p>
+          <p class="lemma-sign">365 días, 365 poemas.</p>
+          <p class="cite">Diccionario de la lengua española. Por Diego Domínguez Salazar. · Glosario · dd. m.</p>
+        <button type="button" data-start>Empezar a leer</button></section><div data-poems>
           <article class="reader-poem" id="poema-introspeccion" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-01">1 de enero</time>

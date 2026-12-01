@@ -15,6 +15,48 @@
   const bookmark = "365-ultimo-poema";
   let active = 0;
 
+  const book = controls.closest(".reader-book");
+  const settings = document.querySelector(".reading-settings");
+  const epigraph = document.querySelector("#epigrafe");
+  let reading = false;
+  let size = 0;
+  function enterReading() {
+    reading = true;
+    document.body.classList.add("reading-mode");
+    settings.hidden = false;
+    book.scrollTop = 0;
+  }
+  function exitReading() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    reading = false;
+    document.body.classList.remove("reading-mode");
+    settings.hidden = true;
+    epigraph.hidden = true;
+    showPoem(active);
+    history.replaceState(null,"","#poemas");
+    openBook.focus();
+  }
+  settings.querySelector("[data-exit]").onclick = exitReading;
+  settings.querySelector("[data-fullscreen]").onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else if (book.requestFullscreen) await book.requestFullscreen();
+    } catch { /* CSS reading mode remains active. */ }
+  };
+  settings.querySelector("[data-palette]").onchange = event => book.dataset.palette = event.target.value;
+  settings.querySelectorAll("[data-size]").forEach(button => button.onclick = () => {
+    size = Math.max(-2,Math.min(5,size + Number(button.dataset.size)));
+    book.style.setProperty("--reading-size", (1.15 + size * .12) + "rem");
+  });
+  let touch;
+  book.addEventListener("touchstart", event => { touch = event.changedTouches[0]; },{passive:true});
+  book.addEventListener("touchend", event => {
+    if (!reading || !touch || event.target.closest("button,select,a,input,textarea")) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - touch.clientX;
+    if (Math.abs(dx)>65 && Math.abs(end.clientY-touch.clientY)<40) turn(dx<0?1:-1);
+  },{passive:true});
+
   function savedPoem() {
     try {
       return indexByHash.get(localStorage.getItem(bookmark));
@@ -26,6 +68,8 @@
   function showPoem(index, { navigate = false, focus = false, remember = false } = {}) {
     poems[active].querySelectorAll("audio").forEach(player => player.pause());
     active = index;
+    epigraph.hidden = true;
+    if (focus) enterReading();
     poems.forEach((poem, i) => { poem.hidden = i !== index; });
     links.forEach((link, i) => {
       if (i === index) {
@@ -37,7 +81,7 @@
     });
     previous.disabled = index === 0;
     next.disabled = index === poems.length - 1;
-    position.textContent = (index + 1) + " de " + poems.length;
+    position.textContent = (index + 1) + "/365";
     const anchor = "#" + poems[index].id;
     if (navigate && location.hash !== anchor) history.pushState(null, "", anchor);
     if (remember) {
@@ -54,7 +98,7 @@
   }
 
   controls.hidden = search.hidden = random.hidden = false;
-  const requested = indexByHash.get(location.hash);
+  const requested = indexByHash.get(location.hash) ?? (/^#poema-[1-9]\d*$/.test(location.hash) && poems[Number(location.hash.slice(7))-1] ? Number(location.hash.slice(7))-1 : undefined);
   const saved = savedPoem();
   if (saved !== undefined) openBook.textContent = "Continuar leyendo";
   showPoem(requested ?? saved ?? 0, { focus: requested !== undefined, remember: requested !== undefined });
@@ -62,8 +106,14 @@
   const select = (index) => showPoem(index, { navigate: true, focus: true, remember: true });
   openBook.addEventListener("click", (event) => {
     event.preventDefault();
-    select(active);
+    if (savedPoem() !== undefined) { select(active); return; }
+    enterReading();
+    epigraph.hidden = false;
+    poems[active].hidden = true;
+    position.textContent = "179/365";
+    epigraph.querySelector("h2").focus();
   });
+  epigraph.querySelector("[data-start]").onclick = () => select(0);
   function turn(direction) {
     const target = active + direction;
     if (!poems[target]) return;
@@ -78,7 +128,8 @@
   previous.addEventListener("click", () => turn(-1));
   next.addEventListener("click", () => turn(1));
   document.addEventListener("keydown", event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,audio,[contenteditable],#index-panel")) return;
+    if (event.key === "Escape" && reading) { exitReading(); return; }
+    if (!reading || event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,audio,[contenteditable],#index-panel")) return;
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       turn(event.key === "ArrowRight" ? 1 : -1);
