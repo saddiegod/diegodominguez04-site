@@ -1,6 +1,8 @@
 import {clean,database,env,input,ipHash,json,limit,poems,safe,validSubmission} from '../lib/api.mjs';
 export const config={path:'/api/comment',method:'POST'};
 export default safe(async (request,context)=>{
+  const origin=request.headers.get('origin');
+  if(origin && origin!==new URL(request.url).origin)return json({error:'Solicitud inválida.'},403);
   const data=await input(request);
   if(!validSubmission(data) || !poems.has(data.poem_id)) return json({error:'Revisa el comentario.'},400);
   const body=clean(data.body), name=clean(data.name), contact=clean(data.contact);
