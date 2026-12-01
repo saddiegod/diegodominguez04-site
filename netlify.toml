@@ -2,6 +2,8 @@
   command = "node scripts/build.mjs"
   publish = "dist"
   functions = "netlify/functions"
+  [functions]
+    included_files = ["data/poemas.json"]
 
 [[redirects]]
   from = "/bitacora"

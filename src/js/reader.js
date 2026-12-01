@@ -68,6 +68,7 @@
   function showPoem(index, { navigate = false, focus = false, remember = false } = {}) {
     poems[active].querySelectorAll("audio").forEach(player => player.pause());
     active = index;
+    document.dispatchEvent(new CustomEvent("poem:changed",{detail:poems[index]}));
     epigraph.hidden = true;
     if (focus) enterReading();
     poems.forEach((poem, i) => { poem.hidden = i !== index; });

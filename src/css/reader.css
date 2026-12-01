@@ -207,3 +207,10 @@
 .reader-book[data-palette=oscuro] a {color:#ffe3a6}
 .reader-book[data-palette=oscuro] .reader-poem-heading time,.reader-book[data-palette=oscuro] .reader-running-head {color:#ead9b5}
 .reading-mode .reader-book[data-palette=sepia] {color:#30261c;background:#f1e4ca}
+.reader-feedback {margin-top:2.75rem;padding-top:1rem;border-top:1px solid currentColor}
+.reader-feedback form,.reader-feedback label {display:block}
+.reader-feedback textarea,.reader-feedback input:not([type=radio]) {width:100%;max-width:30rem;display:block}
+.reader-feedback .rating-options {display:flex;gap:.5rem;flex-wrap:wrap}
+.rating-options label {cursor:pointer}
+.rating-options input:checked + span {color:#a66b15}
+.reader-feedback summary {cursor:pointer}
