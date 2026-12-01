@@ -70,6 +70,16 @@
   status = 301
 
 [[redirects]]
+  from = "/la-huida.html"
+  to = "/la-huida/"
+  status = 301
+
+[[redirects]]
+  from = "/glosario.html"
+  to = "/glosario/"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404
