@@ -1,5 +1,9 @@
 [build]
-  publish = "."
+  command = "node scripts/build.mjs"
+  publish = "dist"
+  functions = "netlify/functions"
+  [functions]
+    included_files = ["data/poemas.json"]
 
 [[redirects]]
   from = "/bitacora"
@@ -55,8 +59,8 @@
   status = 301
 
 [[redirects]]
-  from = "/365"
-  to = "/365/"
+  from = "/365/"
+  to = "/"
   status = 301
 
 [[redirects]]
@@ -70,6 +74,45 @@
   status = 301
 
 [[redirects]]
+  from = "/la-huida.html"
+  to = "/la-huida/"
+  status = 301
+
+[[redirects]]
+  from = "/glosario.html"
+  to = "/glosario/"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self' https://es.wikipedia.org https://formspree.io; form-action 'self' https://formspree.io; media-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, must-revalidate"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, must-revalidate"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, must-revalidate"
+
+[[headers]]
+  for = "/punto/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/punto
+Allow: /
+
+Sitemap: https://diegodominguez04.com/sitemap.xml

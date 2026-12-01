@@ -1,0 +1,11 @@
+
+.local/
+server.log
+libro-fuente/
+REVISION-EDITORIAL.md
+notas-internas*
+.env*
+!.env.example
+node_modules/
+.netlify/
+dist/
