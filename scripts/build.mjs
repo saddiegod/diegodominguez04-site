@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -16,9 +17,13 @@ function build(dir = '') {
     mkdirSync(dirname(join('dist',name)),{recursive:true});
     if(!name.endsWith('.html')){cpSync(join('src',name),join('dist',name));continue;}
     const url = '/' + name.replace(/index\.html$/,'');
-    const page = read(join('src',name)).replace(/<!-- (head|header|footer) -->/g,(_, key)=>{
+    let page = read(join('src',name)).replace(/<!-- (head|header|footer) -->/g,(_, key)=>{
       if(key !== 'header') return parts[key];
       return parts.header.replaceAll('href="'+url+'">','href="'+url+'" aria-current="page">');
+    });
+    page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,url) => {
+      const version = createHash('sha256').update(read('src'+url)).digest('hex').slice(0,12);
+      return attr+'="'+url+'?v='+version+'"';
     });
     writeFileSync(join('dist',name),page);
     if (!name.endsWith('index.html') || /^\/(punto|reporte|archivo)\//.test(url)) continue;

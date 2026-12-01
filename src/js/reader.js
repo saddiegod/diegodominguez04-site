@@ -99,7 +99,13 @@
   }
 
   controls.hidden = search.hidden = random.hidden = false;
-  const requested = indexByHash.get(location.hash) ?? (/^#poema-[1-9]\d*$/.test(location.hash) && poems[Number(location.hash.slice(7))-1] ? Number(location.hash.slice(7))-1 : undefined);
+  function resolveHash(hash) {
+    if (indexByHash.has(hash)) return indexByHash.get(hash);
+    if (!/^#poema-[1-9]\d*$/.test(hash)) return undefined;
+    const index = Number(hash.slice(7)) - 1;
+    return poems[index] ? index : undefined;
+  }
+  const requested = resolveHash(location.hash);
   const saved = savedPoem();
   if (saved !== undefined) openBook.textContent = "Continuar leyendo";
   showPoem(requested ?? saved ?? 0, { focus: requested !== undefined, remember: requested !== undefined });
@@ -148,7 +154,7 @@
   }));
 
   window.addEventListener("hashchange", () => {
-    const index = indexByHash.get(location.hash);
+    const index = resolveHash(location.hash);
     if (index !== undefined) showPoem(index, { focus: true, remember: true });
   });
 

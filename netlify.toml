@@ -59,7 +59,7 @@
   status = 301
 
 [[redirects]]
-  from = "/365/" 
+  from = "/365/"
   to = "/"
   status = 301
 
@@ -110,3 +110,9 @@
   for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, must-revalidate"
+
+[[headers]]
+  for = "/punto/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
