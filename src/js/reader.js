@@ -139,7 +139,7 @@
   next.addEventListener("click", () => turn(1));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && reading) { exitReading(); return; }
-    if (!reading || event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,audio,[contenteditable],#index-panel")) return;
+    if (!reading || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,audio,[contenteditable],#index-panel")) return;
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       turn(event.key === "ArrowRight" ? 1 : -1);
