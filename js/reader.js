@@ -196,7 +196,7 @@
     }
     for (let d=1; d<=new Date(2025,month,0).getDate(); d++) {
       const key = [month,d].map(v=>String(v).padStart(2,"0")).join("-");
-      const b = button(String(d), () => { chosenDay = key; renderIndex(); catalog.querySelector('[aria-pressed="true"]').focus(); });
+      const b = button(String(d), () => { const i = dates.indexOf(key); if (i < 0) return; chosenDay = key; renderIndex(); setPanel(false); select(i); });
       b.disabled = !dates.includes(key);
       b.setAttribute("aria-label", d + " de " + monthNames[month-1]);
       b.setAttribute("aria-pressed", String(key === chosenDay));
