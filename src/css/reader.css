@@ -226,3 +226,15 @@
 .reader-feedback [role=status] {font-size:.95rem; min-height:1.4em; margin:.25rem 0 .7rem}
 .reader-feedback summary,.reader-feedback > a {font-size:.95rem; text-decoration:underline; text-underline-offset:.2em; cursor:pointer}
 .reader-feedback details {margin:.7rem 0}
+
+.reading-mode .reader-book { scrollbar-gutter:stable; }
+.reading-settings {position:sticky; top:3.2rem; z-index:2; display:flex; flex-wrap:wrap; gap:.2rem; padding:.5rem 0; background:inherit; color:inherit; font: .82rem/1.3 var(--font-ui); opacity:.76; transition:opacity .2s ease}
+.reading-settings:hover,.reading-settings:focus-within {opacity:1}
+.reading-settings button {min-height:44px; min-width:44px; border:0; border-radius:.3rem; padding:.45rem .6rem; color:inherit; background:transparent; cursor:pointer}
+.reading-settings button:hover,.reading-settings button[aria-pressed=true] {background:#80796330}
+.reading-settings button:focus-visible {outline:2px solid currentColor;outline-offset:-3px}
+.palette-options {display:flex; align-items:center; background:#80796318; border-radius:.3rem}
+.palette-options button {min-width:0}
+.reading-settings[hidden] {display:none}
+@media(max-width:460px){.reading-settings {font-size:.75rem;top:3.35rem}.reading-settings button {padding:.35rem .4rem}.palette-options button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.reading-settings {transition:none}}

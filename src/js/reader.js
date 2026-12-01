@@ -43,7 +43,10 @@
       else if (book.requestFullscreen) await book.requestFullscreen();
     } catch { /* CSS reading mode remains active. */ }
   };
-  settings.querySelector("[data-palette]").onchange = event => book.dataset.palette = event.target.value;
+  settings.querySelectorAll("[data-palette]").forEach(button => button.onclick = () => {
+    book.dataset.palette = button.dataset.palette;
+    settings.querySelectorAll("[data-palette]").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
+  });
   settings.querySelectorAll("[data-size]").forEach(button => button.onclick = () => {
     size = Math.max(-2,Math.min(5,size + Number(button.dataset.size)));
     book.style.setProperty("--reading-size", (1.15 + size * .12) + "rem");
