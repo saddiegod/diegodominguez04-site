@@ -985,3 +985,6 @@ html, body {
 .journal-photo {width:100%;aspect-ratio:16/9;object-fit:cover}
 .site-header {border-bottom:1px solid var(--rule)}
 .huge-text,.marginalia {display:none}
+
+.footer-point { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; font-size:1.6rem; line-height:1; text-decoration:none; }
+.footer-point:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
