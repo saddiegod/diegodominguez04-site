@@ -1,6 +1,6 @@
-/blog /bitacora 301
-/blog/ /bitacora/ 301
-/blog.html /bitacora 301
+/bitacora /blog/ 301
+/bitacora/* /blog/:splat 301
+/blog.html /blog/ 301!
 /compra-365.html /compra-365 301
 /libro.html /libro 301
 /tienda.html /tienda 301

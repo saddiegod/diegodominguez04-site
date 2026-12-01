@@ -976,3 +976,12 @@ html, body {
 .empty-space-large {
     height: 20vh;
 }
+.fieldnotes {max-width:48rem;padding-block:clamp(3rem,8vw,7rem)}
+.fieldnotes h1 {font:400 clamp(3rem,8vw,5rem)/1.04 var(--font-display);letter-spacing:-.045em}
+.fieldnotes h2 {margin-top:3.5rem}
+.fieldnotes article {padding:1.4rem 0;border-top:1px solid var(--rule)}
+.fieldnotes article h3 {margin:.25rem 0;font:400 2rem/1.1 var(--font-display)}
+.fieldnotes small,figcaption {font:.9rem/1.6 var(--font-ui);color:#605b4f}
+.journal-photo {width:100%;aspect-ratio:16/9;object-fit:cover}
+.site-header {border-bottom:1px solid var(--rule)}
+.huge-text,.marginalia {display:none}

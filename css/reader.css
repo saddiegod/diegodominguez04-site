@@ -166,3 +166,30 @@
 @media (min-width: 761px) {
   .reader-months { max-height: 29rem; overflow: auto; scrollbar-gutter: stable; }
 }
+.reader-cover {background:#18271f}
+.reader-cover-inner {max-width:64rem}
+.reader-jacket {transform:rotate(2deg);box-shadow:8px 13px 32px #0d160e88}
+.reader-poem-heading h3 {font-size:clamp(2.1rem,5vw,3.6rem);font-weight:400}
+.reader-verses {max-width:42rem;line-height:1.66}
+.reader-column p {margin-bottom:1.15rem}
+.index-modes {display:flex;gap:.3rem;margin:.8rem 0}
+.index-modes button,.mobile-index,#catalog button,#catalog select {font:inherit;color:inherit;background:transparent;border:1px solid #cabfa9;padding:.38rem;cursor:pointer}
+.index-modes button,.mobile-index,#catalog select {font: .94rem var(--font-ui);padding:.6rem}
+.index-modes button[aria-pressed=true],#catalog button[aria-pressed=true] {background:#283c30;color:white}
+#catalog select {width:100%}
+.days-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin:.8rem 0}
+.days-grid small {text-align:center}
+#catalog button:disabled {color:#827e75;background:transparent;border-color:transparent;cursor:default}
+#catalog a {display:block;padding:.3rem .15rem;text-underline-offset:3px}
+#catalog details {border-top:1px solid var(--rule);padding:.55rem 0}
+#catalog summary {cursor:pointer}
+.poem-resource {display:block;margin-top:2rem;padding-top:.8rem;border-top:1px solid var(--rule);font:.95rem/1.6 var(--font-ui)}
+[data-detail=marea] .reader-verses {border-inline-start:2px solid #99b7b4;padding-left:1rem}
+[data-detail=campana] .reader-verses::after {content:"";display:block;width:.95rem;height:.9rem;border:1px solid #8b7655;border-radius:70% 70% 10% 10%;margin:1.5rem auto .4rem;box-shadow:0 4px 0 -2px #8b7655}
+[data-detail=puertas] .door {border-top:1px solid #a38967;padding-top:1rem;margin-top:1.8rem}
+[data-detail=puertas] .door::first-line {font-style:italic;color:#705735}
+@media(max-width:760px) {
+  .mobile-index {position:fixed;z-index:1002;bottom:1rem;right:1rem;border-radius:2rem;background:#29372d;color:#fff9ec;padding:.75rem 1.1rem;box-shadow:0 2px 14px #171a1626}
+  .reader-index h2 {margin-bottom:0}
+  #index-panel:not([hidden]) {position:fixed;z-index:1001;inset:auto .7rem 4.4rem;background:#fffbf2;border:1px solid #b5aa95;box-shadow:0 10px 48px #27251d40;padding:1rem;max-height:min(65vh,32rem);overflow:auto}
+}

@@ -101,12 +101,12 @@
         <span class="wm-family">Domínguez</span>
       </a>
             <nav class="nav-desktop" aria-label="Principal">
-        <a href="#poemas">Poemas</a>
-        <a href="/la-huida/">La huida</a>
-        <a href="/tienda/">Tienda</a>
-        <a href="/bitacora/">Bitácora</a>
-        <a href="/conoceme/">Diego</a>
-      </nav>
+<a href="/" aria-current="page">Inicio</a>
+<a href="/#poemas">365 poemas</a>
+<a href="/la-huida/">La huida</a>
+<a href="/blog/">Blog</a>
+<a href="/conoceme/">Diego</a>
+</nav>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-overlay" aria-label="Abrir menú">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -123,12 +123,12 @@
       </button>
     </div>
         <nav aria-label="Menú">
-      <a href="#poemas">Poemas</a>
-      <a href="/la-huida/">La huida</a>
-      <a href="/tienda/">Tienda</a>
-      <a href="/bitacora/">Bitácora</a>
-      <a href="/conoceme/">Diego</a>
-    </nav>
+<a href="/" aria-current="page">Inicio</a>
+<a href="/#poemas">365 poemas</a>
+<a href="/la-huida/">La huida</a>
+<a href="/blog/">Blog</a>
+<a href="/conoceme/">Diego</a>
+</nav>
     <p class="nav-overlay-foot" data-overlay-quotes>
       <span class="q" data-q>Las preguntas están ahí, formuladas. Pero no hay respuestas.</span>
       Ciudad de México
@@ -143,7 +143,7 @@
           <p class="reader-intro">Un poema por cada día.<br>Una vida intentando entenderse.</p>
           <div class="reader-cover-actions">
             <a class="reader-open" href="#poemas" data-open-book>Abrir el libro</a>
-            <button class="reader-cover-random" type="button" data-random hidden>Al azar</button>
+            <button class="reader-cover-random" type="button" data-random hidden>Al azar</button> <a href="#poemas" data-explore>Índice</a>
           </div>
           <p class="reader-cover-edition">Lectura gratuita<span aria-hidden="true"> · </span> 188 entradas del manuscrito</p>
         </div>
@@ -153,7 +153,8 @@
     <section class="reader-library wrap" id="poemas" aria-labelledby="reader-index-title">
       <aside class="reader-index">
         <h2 id="reader-index-title">Índice</h2>
-        <div class="reader-search" data-search hidden>
+        <button type="button" class="mobile-index" hidden aria-expanded="false" aria-controls="index-panel">Abrir índice</button>
+<div id="index-panel"><div class="index-modes" hidden><button data-mode="day">Por día</button><button data-mode="theme">Por tema</button><button data-mode="all">Todos</button></div><div id="catalog"></div><div class="reader-search" data-search hidden>
           <label for="poem-search" class="sr-only">Buscar por título o fecha</label>
           <input type="search" id="poem-search" placeholder="Buscar título o fecha" autocomplete="off">
           <p class="reader-results" role="status" data-results hidden></p>
@@ -348,7 +349,7 @@
 <li><a href="#poema-el-mito-de-sisifo" data-poem-link><span class="reader-day">26</span><span>El mito de Sísifo</span></a></li>
 <li><a href="#poema-manifiesto-del-absurdo" data-poem-link><span class="reader-day">27</span><span>Manifiesto del absurdo.</span></a></li></ol></details>
         </div>
-      </aside>
+      </div></aside>
       <div class="reader-book">
         <div class="reader-running-head"><span>Diego Domínguez</span><span>365 poemas</span></div>
         <nav class="reader-controls" aria-label="Navegación de poemas" hidden data-controls>
@@ -357,7 +358,7 @@
           <button type="button" data-next>Siguiente</button>
         </nav>
         <div data-poems>
-          <article class="reader-poem" id="poema-introspeccion" data-poem>
+          <article class="reader-poem" id="poema-introspeccion" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-01">1 de enero</time>
   <h3 tabindex="-1">Introspección</h3>
@@ -381,7 +382,7 @@ interna creíbles deseos que lo atormentan.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-destello-eterno" data-poem>
+<article class="reader-poem" id="poema-destello-eterno" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-02">2 de enero</time>
   <h3 tabindex="-1">destello eterno</h3>
@@ -406,7 +407,7 @@ por un día no solo voy a contemplarle.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-mal-augurio" data-poem>
+<article class="reader-poem" id="poema-mal-augurio" data-themes="Tristeza" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-03">3 de enero</time>
   <h3 tabindex="-1">mal augurio</h3>
@@ -429,7 +430,7 @@ vidente me dice: &quot;provienes de Marte.&quot;</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-perfecta-contradiccion" data-poem>
+<article class="reader-poem" id="poema-perfecta-contradiccion" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-04">4 de enero</time>
   <h3 tabindex="-1">perfecta contradicción</h3>
@@ -458,7 +459,7 @@ Un prestidigitador de argucias que no brillará.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-eon" data-poem>
+<article class="reader-poem" id="poema-eon" data-themes="Amor familiar y amistad" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-05">5 de enero</time>
   <h3 tabindex="-1">eón</h3>
@@ -480,7 +481,7 @@ triunfo, pues se avanza.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-romanticismo" data-poem>
+<article class="reader-poem" id="poema-romanticismo" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-06">6 de enero</time>
   <h3 tabindex="-1">romanticismo</h3>
@@ -509,7 +510,7 @@ Causando estragos y culpa me traes,<br>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-sabina" data-poem>
+<article class="reader-poem" id="poema-sabina" data-themes="Honor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-07">7 de enero</time>
   <h3 tabindex="-1">Sabina</h3>
@@ -528,7 +529,7 @@ Y no planeo olvidarte ni en 500 noches.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-buscando-el-cenit" data-poem>
+<article class="reader-poem" id="poema-buscando-el-cenit" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-08">8 de enero</time>
   <h3 tabindex="-1">buscando el cenit</h3>
@@ -553,7 +554,7 @@ absoluta entidad no pierde su tiempo con el mundo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-pseudo-amor" data-poem>
+<article class="reader-poem" id="poema-pseudo-amor" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-09">9 de enero</time>
   <h3 tabindex="-1">pseudo amor</h3>
@@ -572,7 +573,7 @@ abstente demente sedicente.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-extincion" data-poem>
+<article class="reader-poem" id="poema-extincion" data-themes="Críticas sociales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-10">10 de enero</time>
   <h3 tabindex="-1">extinción</h3>
@@ -595,7 +596,7 @@ hombres domesticados por perrunos.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-la-roma" data-poem>
+<article class="reader-poem" id="poema-la-roma" data-themes="Honor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-11">11 de enero</time>
   <h3 tabindex="-1">La roma</h3>
@@ -617,7 +618,7 @@ debí quedarme siempre, no solo en la Roma.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-mi-vida" data-poem>
+<article class="reader-poem" id="poema-mi-vida" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-12">12 de enero</time>
   <h3 tabindex="-1">Mi vida</h3>
@@ -638,7 +639,7 @@ y tal vez resucite para cuidar de quienes tanto amo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-cancionero" data-poem>
+<article class="reader-poem" id="poema-cancionero" data-themes="Honor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-13">13 de enero</time>
   <h3 tabindex="-1">cancionero</h3>
@@ -660,7 +661,7 @@ te extraño en cama y abrazo mi almohada.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-objetos" data-poem>
+<article class="reader-poem" id="poema-objetos" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-14">14 de enero</time>
   <h3 tabindex="-1">objetos</h3>
@@ -687,7 +688,7 @@ Inteligencia y estética te define.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-a-dios" data-poem>
+<article class="reader-poem" id="poema-a-dios" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-15">15 de enero</time>
   <h3 tabindex="-1">a dios</h3>
@@ -713,7 +714,7 @@ Adiós.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-pasado" data-poem>
+<article class="reader-poem" id="poema-pasado" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-16">16 de enero</time>
   <h3 tabindex="-1">pasado</h3>
@@ -740,7 +741,7 @@ no hay otro intento ni seremos.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-renacimiento" data-poem>
+<article class="reader-poem" id="poema-renacimiento" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-17">17 de enero</time>
   <h3 tabindex="-1">renacimiento</h3>
@@ -766,7 +767,7 @@ sangre y suerte, conforman mi alma.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-2074" data-poem>
+<article class="reader-poem" id="poema-2074" data-themes="Multiversos de Diego" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-18">18 de enero</time>
   <h3 tabindex="-1">2074</h3>
@@ -844,7 +845,7 @@ sí saldrás en una sección de 2 píxeles.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-si-supieras" data-poem>
+<article class="reader-poem" id="poema-si-supieras" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-19">19 de enero</time>
   <h3 tabindex="-1">sí supieras</h3>
@@ -871,7 +872,7 @@ Sí supieras de mí, sabrías a quién tantas noches lloré.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-almas-en-pena" data-poem>
+<article class="reader-poem" id="poema-almas-en-pena" data-themes="Tristeza" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-20">20 de enero</time>
   <h3 tabindex="-1">almas en pena</h3>
@@ -889,7 +890,7 @@ morir no suena tan mal.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-limerencia" data-poem>
+<article class="reader-poem" id="poema-limerencia" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-21">21 de enero</time>
   <h3 tabindex="-1">limerencia</h3>
@@ -913,7 +914,7 @@ efecto mariposa se hace realidad.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-efimero-romantico-erratico" data-poem>
+<article class="reader-poem" id="poema-efimero-romantico-erratico" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-22">22 de enero</time>
   <h3 tabindex="-1">efímero romántico errático</h3>
@@ -935,7 +936,7 @@ no.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-absoluto-amor-absurdo" data-poem>
+<article class="reader-poem" id="poema-absoluto-amor-absurdo" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-23">23 de enero</time>
   <h3 tabindex="-1">absoluto amor absurdo</h3>
@@ -952,7 +953,7 @@ y cascada infinita que muestran edades.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-palabranse" data-poem>
+<article class="reader-poem" id="poema-palabranse" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-24">24 de enero</time>
   <h3 tabindex="-1">palabranse</h3>
@@ -976,7 +977,7 @@ Pensé en palabras, palabranse.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-purgar" data-poem>
+<article class="reader-poem" id="poema-purgar" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-25">25 de enero</time>
   <h3 tabindex="-1">purgar</h3>
@@ -996,7 +997,7 @@ y finalmente podremos amarnos.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-extra-extra" data-poem>
+<article class="reader-poem" id="poema-extra-extra" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-26">26 de enero</time>
   <h3 tabindex="-1">¡Extra! ¡Extra!</h3>
@@ -1034,7 +1035,7 @@ Excusas… te extraño.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-te-vi-sonriendo" data-poem>
+<article class="reader-poem" id="poema-te-vi-sonriendo" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-27">27 de enero</time>
   <h3 tabindex="-1">te vi sonriendo</h3>
@@ -1051,7 +1052,7 @@ que ahora con él estás viviendo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-odio-el-caos-tu-mirarme" data-poem>
+<article class="reader-poem" id="poema-odio-el-caos-tu-mirarme" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-28">28 de enero</time>
   <h3 tabindex="-1">odio el caos, tu mirarme</h3>
@@ -1074,7 +1075,7 @@ Para, no duermo más: he vuelto a soñarte.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-hogar" data-poem>
+<article class="reader-poem" id="poema-hogar" data-themes="Amor familiar y amistad" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-29">29 de enero</time>
   <h3 tabindex="-1">hogar</h3>
@@ -1097,7 +1098,7 @@ no olvido jamás dónde es mi hogar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-suerte-y-sangre" data-poem>
+<article class="reader-poem" id="poema-suerte-y-sangre" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-30">30 de enero</time>
   <h3 tabindex="-1">suerte y sangre</h3>
@@ -1116,7 +1117,7 @@ decido el destino, camino al exilio.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-eterno-resplandor" data-poem>
+<article class="reader-poem" id="poema-eterno-resplandor" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="01-31">31 de enero</time>
   <h3 tabindex="-1">eterno Resplandor</h3>
@@ -1137,7 +1138,7 @@ respuestas no busco, prefiero bailar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-mi-huella" data-poem>
+<article class="reader-poem" id="poema-mi-huella" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-01">1 de febrero</time>
   <h3 tabindex="-1">mi huella</h3>
@@ -1161,7 +1162,7 @@ Disfruta los versos, y vive el momento.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-absurdo" data-poem>
+<article class="reader-poem" id="poema-absurdo" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-02">2 de febrero</time>
   <h3 tabindex="-1">absurdo</h3>
@@ -1265,7 +1266,7 @@ huevo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-reina-de-mi-reino" data-poem>
+<article class="reader-poem" id="poema-reina-de-mi-reino" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-03">3 de febrero</time>
   <h3 tabindex="-1">reina de mi reino</h3>
@@ -1285,7 +1286,7 @@ precioso vestido y joyas.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-piano" data-poem>
+<article class="reader-poem" id="poema-piano" data-themes="Honor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-04">4 de febrero</time>
   <h3 tabindex="-1">piano</h3>
@@ -1310,7 +1311,7 @@ larga vida a lo arcaico.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-laberinto" data-poem>
+<article class="reader-poem" id="poema-laberinto" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-05">5 de febrero</time>
   <h3 tabindex="-1">laberinto</h3>
@@ -1331,7 +1332,7 @@ moralmente correcto en una sociedad fatal.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-freud" data-poem>
+<article class="reader-poem" id="poema-freud" data-themes="Honor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-06">6 de febrero</time>
   <h3 tabindex="-1">Freud</h3>
@@ -1346,7 +1347,7 @@ nos vemos en otro momento.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-silencio" data-poem>
+<article class="reader-poem" id="poema-silencio" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-07">7 de febrero</time>
   <h3 tabindex="-1">silencio</h3>
@@ -1362,7 +1363,7 @@ buscar el progreso, siempre en silencio.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-malaventuranza" data-poem>
+<article class="reader-poem" id="poema-malaventuranza" data-themes="Tristeza" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-08">8 de febrero</time>
   <h3 tabindex="-1">malaventuranza</h3>
@@ -1378,7 +1379,7 @@ querer ser algo, mi malaventuranza.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-amor-desde-la-razon" data-poem>
+<article class="reader-poem" id="poema-amor-desde-la-razon" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-09">9 de febrero</time>
   <h3 tabindex="-1">amor desde la razón</h3>
@@ -1400,7 +1401,7 @@ asistiendo al mar que invita a querer.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-nada" data-poem>
+<article class="reader-poem" id="poema-nada" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-10">10 de febrero</time>
   <h3 tabindex="-1">nada</h3>
@@ -1426,7 +1427,7 @@ olvido.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-mirarte" data-poem>
+<article class="reader-poem" id="poema-mirarte" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-11">11 de febrero</time>
   <h3 tabindex="-1">mirarte</h3>
@@ -1447,7 +1448,7 @@ venenosos besos que valen la muerte.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-andromeda" data-poem>
+<article class="reader-poem" id="poema-andromeda" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-12">12 de febrero</time>
   <h3 tabindex="-1">andrómeda</h3>
@@ -1467,7 +1468,7 @@ estación espacial vacía de emociones.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-ecos-de-pasion-y-nostalgia" data-poem>
+<article class="reader-poem" id="poema-ecos-de-pasion-y-nostalgia" data-themes="Amor familiar y amistad" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-13">13 de febrero</time>
   <h3 tabindex="-1">ecos de pasión y nostalgia</h3>
@@ -1490,7 +1491,7 @@ mercantilismo nos obliga a recordar que debemos amar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-vanentine-s-day" data-poem>
+<article class="reader-poem" id="poema-vanentine-s-day" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-14">14 de febrero</time>
   <h3 tabindex="-1">Vanentine&#x27;s Day</h3>
@@ -1512,7 +1513,7 @@ decido amarte.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-pulp" data-poem>
+<article class="reader-poem" id="poema-pulp" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-15">15 de febrero</time>
   <h3 tabindex="-1">pulp</h3>
@@ -1534,7 +1535,7 @@ de nuevo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-del-mar-al-abismo" data-poem>
+<article class="reader-poem" id="poema-del-mar-al-abismo" data-themes="Experimentales" data-detail="marea" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-16">16 de febrero</time>
   <h3 tabindex="-1">del mar al abismo</h3>
@@ -1556,7 +1557,7 @@ re mostrar el ciclo de vida eterno.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-solo" data-poem>
+<article class="reader-poem" id="poema-solo" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-18">18 de febrero</time>
   <h3 tabindex="-1">solo</h3>
@@ -1580,7 +1581,7 @@ todo solo buscaba de ti un perdón.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-amour-fou" data-poem>
+<article class="reader-poem" id="poema-amour-fou" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-19">19 de febrero</time>
   <h3 tabindex="-1">amour fou</h3>
@@ -1600,7 +1601,7 @@ extraños fetiches sobre mis constantes descalabros,</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-far" data-poem>
+<article class="reader-poem" id="poema-far" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-20">20 de febrero</time>
   <h3 tabindex="-1">far</h3>
@@ -1634,7 +1635,7 @@ si vuelves, mis huesos y cabello, aun te pertenecerán.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-estado-mental" data-poem>
+<article class="reader-poem" id="poema-estado-mental" data-themes="Tristeza" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-21">21 de febrero</time>
   <h3 tabindex="-1">estado mental</h3>
@@ -1647,7 +1648,7 @@ ningún mal me aqueja, pero no tengo felicidad.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-tahur" data-poem>
+<article class="reader-poem" id="poema-tahur" data-themes="Críticas sociales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-22">22 de febrero</time>
   <h3 tabindex="-1">tahúr</h3>
@@ -1669,7 +1670,7 @@ el joker se ríe del irónico final de su adicción.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-esperanza" data-poem>
+<article class="reader-poem" id="poema-esperanza" data-themes="Honor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-23">23 de febrero</time>
   <h3 tabindex="-1">Esperanza</h3>
@@ -1702,7 +1703,7 @@ vida, y que yo le daré alegrías en vida por ser mi superheroína.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-2055" data-poem>
+<article class="reader-poem" id="poema-2055" data-themes="Multiversos de Diego" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-24">24 de febrero</time>
   <h3 tabindex="-1">2055</h3>
@@ -1738,7 +1739,7 @@ JAJAJAJAJAJAJAJ</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-arte" data-poem>
+<article class="reader-poem" id="poema-arte" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-25">25 de febrero</time>
   <h3 tabindex="-1">arte</h3>
@@ -1751,7 +1752,7 @@ arte de beso, besarte,</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-matrix" data-poem>
+<article class="reader-poem" id="poema-matrix" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-26">26 de febrero</time>
   <h3 tabindex="-1">matrix</h3>
@@ -1775,7 +1776,7 @@ y de los mortales, mejor ni hablar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-miserables" data-poem>
+<article class="reader-poem" id="poema-miserables" data-themes="Críticas sociales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-27">27 de febrero</time>
   <h3 tabindex="-1">miserables</h3>
@@ -1794,7 +1795,7 @@ el mundo perdido producto de mentes perdidas.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-funcion-de-circo" data-poem>
+<article class="reader-poem" id="poema-funcion-de-circo" data-themes="Tristeza" data-poem>
 <header class="reader-poem-heading">
   <time datetime="02-28">28 de febrero</time>
   <h3 tabindex="-1">función de circo</h3>
@@ -1811,7 +1812,7 @@ vacía morada interna mendigando la estima.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-alienado" data-poem>
+<article class="reader-poem" id="poema-alienado" data-themes="Críticas sociales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-01">1 de marzo</time>
   <h3 tabindex="-1">alienado</h3>
@@ -1832,7 +1833,7 @@ una moral donde los pobres arrastran al universo en hombros.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-corazon-hastiado" data-poem>
+<article class="reader-poem" id="poema-corazon-hastiado" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-02">2 de marzo</time>
   <h3 tabindex="-1">corazón hastiado</h3>
@@ -1847,7 +1848,7 @@ eternamente, dedicado a perderte,</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-sociedad-de-los-poetas-muertos" data-poem>
+<article class="reader-poem" id="poema-sociedad-de-los-poetas-muertos" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-03">3 de marzo</time>
   <h3 tabindex="-1">sociedad de los poetas muertos</h3>
@@ -1871,7 +1872,7 @@ eternamente escribiendo poemas por resistencia.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-fragmentado" data-poem>
+<article class="reader-poem" id="poema-fragmentado" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-04">4 de marzo</time>
   <h3 tabindex="-1">fragmentado</h3>
@@ -1903,7 +1904,7 @@ presencia.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-camino-al-cielo" data-poem>
+<article class="reader-poem" id="poema-camino-al-cielo" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-05">5 de marzo</time>
   <h3 tabindex="-1">camino al cielo</h3>
@@ -1924,7 +1925,7 @@ he vuelto a nacer, al cielo acceder.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-ex-perimento" data-poem>
+<article class="reader-poem" id="poema-ex-perimento" data-themes="Críticas sociales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-06">6 de marzo</time>
   <h3 tabindex="-1">ex perimento</h3>
@@ -1946,7 +1947,7 @@ transmitiendo lo profundo del corazón.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-muerte-taina" data-poem>
+<article class="reader-poem" id="poema-muerte-taina" data-themes="Críticas sociales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-07">7 de marzo</time>
   <h3 tabindex="-1">muerte taína</h3>
@@ -1971,7 +1972,7 @@ y ver la muerte como taína.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-no-son-6-son-7" data-poem>
+<article class="reader-poem" id="poema-no-son-6-son-7" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-08">8 de marzo</time>
   <h3 tabindex="-1">no son 6, son 7</h3>
@@ -1994,7 +1995,7 @@ no creo puedas después ya verme.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-signos-vitales" data-poem>
+<article class="reader-poem" id="poema-signos-vitales" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-09">9 de marzo</time>
   <h3 tabindex="-1">signos vitales</h3>
@@ -2035,7 +2036,7 @@ amo verte,</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-llorar-y-amar" data-poem>
+<article class="reader-poem" id="poema-llorar-y-amar" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-10">10 de marzo</time>
   <h3 tabindex="-1">llorar y amar</h3>
@@ -2055,7 +2056,7 @@ te perdí por amar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-amores-perros" data-poem>
+<article class="reader-poem" id="poema-amores-perros" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-11">11 de marzo</time>
   <h3 tabindex="-1">amores perros</h3>
@@ -2074,7 +2075,7 @@ distintas razas sociales, amores perros.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-olvido-y-lamento" data-poem>
+<article class="reader-poem" id="poema-olvido-y-lamento" data-themes="Tristeza" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-12">12 de marzo</time>
   <h3 tabindex="-1">olvido y lamento</h3>
@@ -2099,7 +2100,7 @@ El amor no me sana, sigo en picada.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-reminisciencias" data-poem>
+<article class="reader-poem" id="poema-reminisciencias" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-13">13 de marzo</time>
   <h3 tabindex="-1">reminisciencias</h3>
@@ -2124,7 +2125,7 @@ esta noche, este amor ejecuto.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-amarillo" data-poem>
+<article class="reader-poem" id="poema-amarillo" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-14">14 de marzo</time>
   <h3 tabindex="-1">amarillo</h3>
@@ -2157,7 +2158,7 @@ deseo eterno de que florezca tal cual nuestro amor.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-belleza-inmarcesible" data-poem>
+<article class="reader-poem" id="poema-belleza-inmarcesible" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-15">15 de marzo</time>
   <h3 tabindex="-1">belleza inmarcesible</h3>
@@ -2184,7 +2185,7 @@ Certeza de siempre haberte querido.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-vesta" data-poem>
+<article class="reader-poem" id="poema-vesta" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-16">16 de marzo</time>
   <h3 tabindex="-1">Vesta</h3>
@@ -2230,7 +2231,7 @@ antes dolía.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-romantico-sedicente" data-poem>
+<article class="reader-poem" id="poema-romantico-sedicente" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-17">17 de marzo</time>
   <h3 tabindex="-1">romántico sedicente</h3>
@@ -2255,7 +2256,7 @@ Para siempre yo habré de partir.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-mascaras-de-vitalidad" data-poem>
+<article class="reader-poem" id="poema-mascaras-de-vitalidad" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-18">18 de marzo</time>
   <h3 tabindex="-1">máscaras de vitalidad</h3>
@@ -2278,7 +2279,7 @@ Deísmo y el absurdo justifican su actuar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-sabios" data-poem>
+<article class="reader-poem" id="poema-sabios" data-themes="Honor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-19">19 de marzo</time>
   <h3 tabindex="-1">sabios</h3>
@@ -2303,7 +2304,7 @@ Repugna tecnología: imposible detenerlos.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-mierda" data-poem>
+<article class="reader-poem" id="poema-mierda" data-themes="Desamor" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-20">20 de marzo</time>
   <h3 tabindex="-1">mierda</h3>
@@ -2324,7 +2325,7 @@ mueres por hijos que odias,<br>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-verne" data-poem>
+<article class="reader-poem" id="poema-verne" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-21">21 de marzo</time>
   <h3 tabindex="-1">Verne</h3>
@@ -2351,7 +2352,7 @@ es lo que yo esperaba.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-destino-no-real" data-poem>
+<article class="reader-poem" id="poema-destino-no-real" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-22">22 de marzo</time>
   <h3 tabindex="-1">destino no real</h3>
@@ -2378,7 +2379,7 @@ la debo matar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-a-mi-yo-del-pasado" data-poem>
+<article class="reader-poem" id="poema-a-mi-yo-del-pasado" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-23">23 de marzo</time>
   <h3 tabindex="-1">a mi yo del pasado</h3>
@@ -2408,7 +2409,7 @@ duerme ahora y olvida el desastre.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-factores" data-poem>
+<article class="reader-poem" id="poema-factores" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-24">24 de marzo</time>
   <h3 tabindex="-1">factores</h3>
@@ -2431,7 +2432,7 @@ o guárdalo buscando sea suficiente para papá.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-aparentes-caballeros" data-poem>
+<article class="reader-poem" id="poema-aparentes-caballeros" data-themes="Críticas sociales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-25">25 de marzo</time>
   <h3 tabindex="-1">aparentes caballeros</h3>
@@ -2445,7 +2446,7 @@ más que suficiente.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-luto" data-poem>
+<article class="reader-poem" id="poema-luto" data-themes="Desamor" data-detail="campana" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-26">26 de marzo</time>
   <h3 tabindex="-1">luto</h3>
@@ -2467,7 +2468,7 @@ recordando que solo tú me puedes salvar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-desesperado" data-poem>
+<article class="reader-poem" id="poema-desesperado" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-27">27 de marzo</time>
   <h3 tabindex="-1">desesperado</h3>
@@ -2495,7 +2496,7 @@ quererte es lo que me hace estar vivo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-fondo" data-poem>
+<article class="reader-poem" id="poema-fondo" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-28">28 de marzo</time>
   <h3 tabindex="-1">fondo</h3>
@@ -2518,7 +2519,7 @@ y con un fondo… te olvidaba.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-malvangloriosa" data-poem>
+<article class="reader-poem" id="poema-malvangloriosa" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-29">29 de marzo</time>
   <h3 tabindex="-1">malvangloriosa</h3>
@@ -2536,7 +2537,7 @@ voto a dios glorioso, él me vengue por lo mala que fuiste.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-eter" data-poem>
+<article class="reader-poem" id="poema-eter" data-themes="Romanticismo clásico|Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-30">30 de marzo</time>
   <h3 tabindex="-1">éter</h3>
@@ -2560,7 +2561,7 @@ dos almas uniéndose de forma perpetua.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-bye" data-poem>
+<article class="reader-poem" id="poema-bye" data-themes="Desamor" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="03-31">31 de marzo</time>
   <h3 tabindex="-1">bye</h3>
@@ -2579,7 +2580,7 @@ En otras palabras, me voy por ahí, de preferencia un lugar nice.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-sobrevalorado" data-poem>
+<article class="reader-poem" id="poema-sobrevalorado" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-01">1 de abril</time>
   <h3 tabindex="-1">sobrevalorado</h3>
@@ -2592,7 +2593,7 @@ sobre con par de hojas d2.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-dos" data-poem>
+<article class="reader-poem" id="poema-dos" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-02">2 de abril</time>
   <h3 tabindex="-1">dos</h3>
@@ -2617,7 +2618,7 @@ despierto con miedo por si tú te vas.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-sonrisa" data-poem>
+<article class="reader-poem" id="poema-sonrisa" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-03">3 de abril</time>
   <h3 tabindex="-1">:)</h3>
@@ -2642,7 +2643,7 @@ ilustra mi poesía.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-tristeza" data-poem>
+<article class="reader-poem" id="poema-tristeza" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-04">4 de abril</time>
   <h3 tabindex="-1">:(</h3>
@@ -2666,7 +2667,7 @@ Calmar la tensión ayudará?<br>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-meliflua" data-poem>
+<article class="reader-poem" id="poema-meliflua" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-05">5 de abril</time>
   <h3 tabindex="-1">meliflua</h3>
@@ -2695,7 +2696,7 @@ mural te pinto por ser arte.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-manto-entero" data-poem>
+<article class="reader-poem" id="poema-manto-entero" data-themes="Desamor" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-06">6 de abril</time>
   <h3 tabindex="-1">manto entero</h3>
@@ -2720,7 +2721,7 @@ escribirte suena a costumbre.<br>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-gato-egipcio" data-poem>
+<article class="reader-poem" id="poema-gato-egipcio" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-07">7 de abril</time>
   <h3 tabindex="-1">gato egipcio</h3>
@@ -2748,7 +2749,7 @@ a poca altura se observan los jinetes.<br>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-meliflua-melopea-musitando" data-poem>
+<article class="reader-poem" id="poema-meliflua-melopea-musitando" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-08">8 de abril</time>
   <h3 tabindex="-1">meliflua melopea musitando</h3>
@@ -2796,7 +2797,7 @@ miedo me das.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-tragicomedia-griega" data-poem>
+<article class="reader-poem" id="poema-tragicomedia-griega" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-09">9 de abril</time>
   <h3 tabindex="-1">Tragicomedia griega</h3>
@@ -2822,7 +2823,7 @@ No nos pertenece nada más adyacente que la mente.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-loco-enjaulado" data-poem>
+<article class="reader-poem" id="poema-loco-enjaulado" data-themes="Romanticismo clásico" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-10">10 de abril</time>
   <h3 tabindex="-1">loco enjaulado</h3>
@@ -2842,7 +2843,7 @@ instintos de vivencia completan las carencias.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-round-1" data-poem>
+<article class="reader-poem" id="poema-round-1" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-11">11 de abril</time>
   <h3 tabindex="-1">Round 1</h3>
@@ -2900,7 +2901,7 @@ veo, ya que de momento está mudo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-round-2" data-poem>
+<article class="reader-poem" id="poema-round-2" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-12">12 de abril</time>
   <h3 tabindex="-1">Round 2</h3>
@@ -2973,7 +2974,7 @@ voz, me voy.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-round-3" data-poem>
+<article class="reader-poem" id="poema-round-3" data-themes="Experimentales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-13">13 de abril</time>
   <h3 tabindex="-1">Round 3</h3>
@@ -3051,7 +3052,7 @@ mi lírica menos sólida está puntuada en 10.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-artimanas-liricales" data-poem>
+<article class="reader-poem" id="poema-artimanas-liricales" data-themes="Experimentales" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-14">14 de abril</time>
   <h3 tabindex="-1">Artimañas liricales</h3>
@@ -3076,7 +3077,7 @@ placer es crear nuevos momentos endebles.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-viaje-al-centro" data-poem>
+<article class="reader-poem" id="poema-viaje-al-centro" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-15">15 de abril</time>
   <h3 tabindex="-1">Viaje al centro</h3>
@@ -3091,7 +3092,7 @@ nos demuestran quiénes han estado.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-bacios" data-poem>
+<article class="reader-poem" id="poema-bacios" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-16">16 de abril</time>
   <h3 tabindex="-1">Bacios</h3>
@@ -3102,7 +3103,7 @@ iglesias y guerras sin mente.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-defensores-mal" data-poem>
+<article class="reader-poem" id="poema-defensores-mal" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-18">18 de abril</time>
   <h3 tabindex="-1">Defensores mal</h3>
@@ -3115,7 +3116,7 @@ que arrancan de su naturaleza</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-el-salvador-del-mundo-que-no-quiere-ser-salvado" data-poem>
+<article class="reader-poem" id="poema-el-salvador-del-mundo-que-no-quiere-ser-salvado" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-19">19 de abril</time>
   <h3 tabindex="-1">El salvador del mundo que no quiere ser salvado</h3>
@@ -3128,7 +3129,7 @@ que no quiere ser cambiado.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-familia" data-poem>
+<article class="reader-poem" id="poema-familia" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-20">20 de abril</time>
   <h3 tabindex="-1">Familia</h3>
@@ -3140,7 +3141,7 @@ en donde nunca habrá última cena.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-111xpantia" data-poem>
+<article class="reader-poem" id="poema-111xpantia" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-21">21 de abril</time>
   <h3 tabindex="-1">111xpantia</h3>
@@ -3171,7 +3172,7 @@ La competencia que tengo son mis excesos, y nada más.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-eternas-bellas-artes" data-poem>
+<article class="reader-poem" id="poema-eternas-bellas-artes" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-22">22 de abril</time>
   <h3 tabindex="-1">eternas bellas artes</h3>
@@ -3187,7 +3188,7 @@ su amor eterno.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-guia-a-la-nada" data-poem>
+<article class="reader-poem" id="poema-guia-a-la-nada" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-23">23 de abril</time>
   <h3 tabindex="-1">Guía a la nada</h3>
@@ -3200,7 +3201,7 @@ satanizando lo terrena</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-humanos-que-mueren-sonriendo" data-poem>
+<article class="reader-poem" id="poema-humanos-que-mueren-sonriendo" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-24">24 de abril</time>
   <h3 tabindex="-1">Humanos que mueren sonriendo</h3>
@@ -3215,7 +3216,7 @@ al escuchar la trompeta del cielo</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-sudario-de-turin" data-poem>
+<article class="reader-poem" id="poema-sudario-de-turin" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-25">25 de abril</time>
   <h3 tabindex="-1">Sudario de Turín</h3>
@@ -3241,7 +3242,7 @@ superiores a los espirituales.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-labios-de-prision" data-poem>
+<article class="reader-poem" id="poema-labios-de-prision" data-themes="Romanticismo clásico" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-26">26 de abril</time>
   <h3 tabindex="-1">Labios de prisión</h3>
@@ -3266,7 +3267,7 @@ te amo, y sé que pasaremos esta etapa difícil tras el enamorarnos.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-ignorantes" data-poem>
+<article class="reader-poem" id="poema-ignorantes" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-27">27 de abril</time>
   <h3 tabindex="-1">Ignorantes</h3>
@@ -3278,7 +3279,7 @@ el futuro que les pertenece.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-jueces-vacios" data-poem>
+<article class="reader-poem" id="poema-jueces-vacios" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-28">28 de abril</time>
   <h3 tabindex="-1">Jueces vacíos</h3>
@@ -3291,7 +3292,7 @@ pero temen gozar sus verdaderos gustos.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-kilometraje" data-poem>
+<article class="reader-poem" id="poema-kilometraje" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-29">29 de abril</time>
   <h3 tabindex="-1">Kilometraje</h3>
@@ -3302,7 +3303,7 @@ y no hablo del volante.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-innecesaria-decencia" data-poem>
+<article class="reader-poem" id="poema-innecesaria-decencia" data-themes="Aforismos" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="04-30">30 de abril</time>
   <h3 tabindex="-1">innecesaria decencia</h3>
@@ -3317,7 +3318,7 @@ con quienes merecen entender nuestra mente.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-libertad-a-medias" data-poem>
+<article class="reader-poem" id="poema-libertad-a-medias" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-01">1 de mayo</time>
   <h3 tabindex="-1">Libertad a medias</h3>
@@ -3330,7 +3331,7 @@ que se cuentan como noticias</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-muivo" data-poem>
+<article class="reader-poem" id="poema-muivo" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-02">2 de mayo</time>
   <h3 tabindex="-1">Muivo</h3>
@@ -3363,7 +3364,7 @@ e instaurar un mundo futuro por lo que eternamente luchar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-maldecir-el-porvenir" data-poem>
+<article class="reader-poem" id="poema-maldecir-el-porvenir" data-themes="Aforismos" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-03">3 de mayo</time>
   <h3 tabindex="-1">Maldecir el porvenir</h3>
@@ -3374,7 +3375,7 @@ aproxima su porvenir.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-nadie-sabe" data-poem>
+<article class="reader-poem" id="poema-nadie-sabe" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-04">4 de mayo</time>
   <h3 tabindex="-1">Nadie sabe</h3>
@@ -3390,7 +3391,7 @@ por qué creemos querer.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-volver-volver-volver" data-poem>
+<article class="reader-poem" id="poema-volver-volver-volver" data-themes="Desamor" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-05">5 de mayo</time>
   <h3 tabindex="-1">Volver, volver, volver</h3>
@@ -3414,7 +3415,7 @@ visiblemente vulnerable.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-olvidados-muertos-vivos" data-poem>
+<article class="reader-poem" id="poema-olvidados-muertos-vivos" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-06">6 de mayo</time>
   <h3 tabindex="-1">Olvidados muertos vivos</h3>
@@ -3428,7 +3429,7 @@ dejan muertos vivos</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-politicos-ambizurdos" data-poem>
+<article class="reader-poem" id="poema-politicos-ambizurdos" data-themes="Críticas sociales" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-07">7 de mayo</time>
   <h3 tabindex="-1">Políticos ambizurdos</h3>
@@ -3441,7 +3442,7 @@ con izquierda o derecha.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-construccion-intersubjetiva-de-valor-intrinseco" data-poem>
+<article class="reader-poem" id="poema-construccion-intersubjetiva-de-valor-intrinseco" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-08">8 de mayo</time>
   <h3 tabindex="-1">construcción intersubjetiva de valor intrínseco</h3>
@@ -3469,7 +3470,7 @@ AD <span class="reader-dialogue-space"></span><strong>S</strong>í.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-quien-a-la-muerte-teme" data-poem>
+<article class="reader-poem" id="poema-quien-a-la-muerte-teme" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-09">9 de mayo</time>
   <h3 tabindex="-1">Quien a la muerte teme</h3>
@@ -3482,7 +3483,7 @@ que nunca fue vivida.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-mama" data-poem>
+<article class="reader-poem" id="poema-mama" data-themes="Amor familiar y amistad" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-10">10 de mayo</time>
   <h3 tabindex="-1">Mamá</h3>
@@ -3524,7 +3525,7 @@ es que camines a mi lado por siempre.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-respeto" data-poem>
+<article class="reader-poem" id="poema-respeto" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-21">21 de mayo</time>
   <h3 tabindex="-1">Respeto</h3>
@@ -3537,7 +3538,7 @@ y por amor atacan sin frenos.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-trabajos-forzados" data-poem>
+<article class="reader-poem" id="poema-trabajos-forzados" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-22">22 de mayo</time>
   <h3 tabindex="-1">Trabajos forzados</h3>
@@ -3550,7 +3551,7 @@ empleados innecesarios.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-volatiles-vecinos" data-poem>
+<article class="reader-poem" id="poema-volatiles-vecinos" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-24">24 de mayo</time>
   <h3 tabindex="-1">Volátiles vecinos</h3>
@@ -3563,7 +3564,7 @@ es contratar asistentes pagados.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-web" data-poem>
+<article class="reader-poem" id="poema-web" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-25">25 de mayo</time>
   <h3 tabindex="-1">Web</h3>
@@ -3577,7 +3578,7 @@ realidad virtual, máscara vital.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-xenofobia" data-poem>
+<article class="reader-poem" id="poema-xenofobia" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-26">26 de mayo</time>
   <h3 tabindex="-1">Xenofobia</h3>
@@ -3591,7 +3592,7 @@ sin tutela, más que escudo</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-ya-no" data-poem>
+<article class="reader-poem" id="poema-ya-no" data-themes="Desamor|Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-27">27 de mayo</time>
   <h3 tabindex="-1">Ya no</h3>
@@ -3605,7 +3606,7 @@ ni tampoco ese yo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-zona-de-paz" data-poem>
+<article class="reader-poem" id="poema-zona-de-paz" data-themes="Aforismos" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-28">28 de mayo</time>
   <h3 tabindex="-1">Zona de paz</h3>
@@ -3620,7 +3621,7 @@ cardúmenes estafados por redes.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-filosofando-1" data-poem>
+<article class="reader-poem" id="poema-filosofando-1" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-29">29 de mayo</time>
   <h3 tabindex="-1">Filosofando 1</h3>
@@ -3652,7 +3653,7 @@ hago lo que quiero dentro de lo limitado que estoy, no puedo</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-filosofando-2" data-poem>
+<article class="reader-poem" id="poema-filosofando-2" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-30">30 de mayo</time>
   <h3 tabindex="-1">Filosofando 2</h3>
@@ -3673,7 +3674,7 @@ nacimos para morir, un ciclo natural.<br>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-filosofando-3" data-poem>
+<article class="reader-poem" id="poema-filosofando-3" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="05-31">31 de mayo</time>
   <h3 tabindex="-1">Filosofando 3</h3>
@@ -3703,7 +3704,7 @@ cuarto.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-filosofando-4" data-poem>
+<article class="reader-poem" id="poema-filosofando-4" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-01">1 de junio</time>
   <h3 tabindex="-1">Filosofando 4</h3>
@@ -3730,7 +3731,7 @@ razones de amarme.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-batallas-ganadas-fracasadas" data-poem>
+<article class="reader-poem" id="poema-batallas-ganadas-fracasadas" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-02">2 de junio</time>
   <h3 tabindex="-1">Batallas ganadas fracasadas</h3>
@@ -3748,7 +3749,7 @@ un mundo de azar, donde triunfante es al que la suerte abraza.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-tutankamon" data-poem>
+<article class="reader-poem" id="poema-tutankamon" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-03">3 de junio</time>
   <h3 tabindex="-1">Tutankamon</h3>
@@ -3769,7 +3770,7 @@ sacrificio por mal, real y dad.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-originales-oraciones" data-poem>
+<article class="reader-poem" id="poema-originales-oraciones" data-themes="Experimentales" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-04">4 de junio</time>
   <h3 tabindex="-1">Originales oraciones</h3>
@@ -3787,7 +3788,7 @@ en fin, finales inconclusos que nunca comenzaron.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-introduccion-al-poker" data-poem>
+<article class="reader-poem" id="poema-introduccion-al-poker" data-themes="Críticas sociales" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-05">5 de junio</time>
   <h3 tabindex="-1">Introducción al poker</h3>
@@ -3807,7 +3808,7 @@ de azar no tiene nada, gana el que no juega.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-prohibido" data-poem>
+<article class="reader-poem" id="poema-prohibido" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-06">6 de junio</time>
   <h3 tabindex="-1">Prohibido</h3>
@@ -3836,7 +3837,7 @@ sin saber que todo fue sacado del akasha.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-tu" data-poem>
+<article class="reader-poem" id="poema-tu" data-themes="Romanticismo clásico" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-07">7 de junio</time>
   <h3 tabindex="-1">Tú</h3>
@@ -3856,7 +3857,7 @@ la vida con sentido significas tu.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-abogado-de-casos-perdidos" data-poem>
+<article class="reader-poem" id="poema-abogado-de-casos-perdidos" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-08">8 de junio</time>
   <h3 tabindex="-1">Abogado de casos perdidos</h3>
@@ -3873,7 +3874,7 @@ un caso perdido, pésimo abogado.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-21" data-poem>
+<article class="reader-poem" id="poema-21" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-09">9 de junio</time>
   <h3 tabindex="-1">21</h3>
@@ -3945,7 +3946,7 @@ Perdon.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-antesala-de-mi-muerte" data-poem>
+<article class="reader-poem" id="poema-antesala-de-mi-muerte" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-10">10 de junio</time>
   <h3 tabindex="-1">Antesala de mi muerte</h3>
@@ -3997,7 +3998,7 @@ no trajo flores, solo su sonrisa que la calma de la paz me devolvió.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-tenampa" data-poem>
+<article class="reader-poem" id="poema-tenampa" data-themes="Desamor" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-11">11 de junio</time>
   <h3 tabindex="-1">Tenampa</h3>
@@ -4025,7 +4026,7 @@ a mi muerte.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-psicopata-americano" data-poem>
+<article class="reader-poem" id="poema-psicopata-americano" data-themes="Voces y personajes" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-12">12 de junio</time>
   <h3 tabindex="-1">Psicópata americano</h3>
@@ -4063,7 +4064,7 @@ que mañana volverá a ser no saciado.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-2032" data-poem>
+<article class="reader-poem" id="poema-2032" data-themes="Multiversos de Diego" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-13">13 de junio</time>
   <h3 tabindex="-1">2032</h3>
@@ -4088,7 +4089,7 @@ por humanos del espacio.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-perfido-lucido-ludico" data-poem>
+<article class="reader-poem" id="poema-perfido-lucido-ludico" data-themes="Experimentales" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-14">14 de junio</time>
   <h3 tabindex="-1">Pérfido, lucido, lúdico</h3>
@@ -4119,7 +4120,7 @@ superhombre, subnormal, lo real.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-mandamientos-de-mi-arte" data-poem>
+<article class="reader-poem" id="poema-mandamientos-de-mi-arte" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-15">15 de junio</time>
   <h3 tabindex="-1">Mandamientos de mi arte</h3>
@@ -4159,7 +4160,7 @@ en tu vida eres dios si tú te permites serlo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-soliloquio" data-poem>
+<article class="reader-poem" id="poema-soliloquio" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-16">16 de junio</time>
   <h3 tabindex="-1">Soliloquio</h3>
@@ -4180,7 +4181,7 @@ y yo intacto, le amo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-el-superhombre-jugando-a-ser-dios" data-poem>
+<article class="reader-poem" id="poema-el-superhombre-jugando-a-ser-dios" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-17">17 de junio</time>
   <h3 tabindex="-1">El superhombre/Jugando a ser dios</h3>
@@ -4202,7 +4203,7 @@ absoluto abismo absurdo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-dios-ha-muerto-parte-1" data-poem>
+<article class="reader-poem" id="poema-dios-ha-muerto-parte-1" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-18">18 de junio</time>
   <h3 tabindex="-1">Dios ha muerto. Parte 1</h3>
@@ -4220,7 +4221,7 @@ recibirá.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-dios-ha-muerto-parte-2" data-poem>
+<article class="reader-poem" id="poema-dios-ha-muerto-parte-2" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-19">19 de junio</time>
   <h3 tabindex="-1">Dios ha muerto. Parte 2</h3>
@@ -4233,7 +4234,7 @@ y Él me recibirá. Besaré su mano, le traicionaré, pero es más su bondad. ¡
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-dios-ha-muerto-parte-3" data-poem>
+<article class="reader-poem" id="poema-dios-ha-muerto-parte-3" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-20">20 de junio</time>
   <h3 tabindex="-1">Dios ha muerto. Parte 3</h3>
@@ -4248,7 +4249,7 @@ Dios con vida preservará al humano que ha muerto.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-dia-de-pago" data-poem>
+<article class="reader-poem" id="poema-dia-de-pago" data-themes="Críticas sociales" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-21">21 de junio</time>
   <h3 tabindex="-1">Día de pago</h3>
@@ -4272,7 +4273,7 @@ después de todo, gracias.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-lenguaje-del-amor" data-poem>
+<article class="reader-poem" id="poema-lenguaje-del-amor" data-themes="Romanticismo clásico" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-22">22 de junio</time>
   <h3 tabindex="-1">Lenguaje del amor</h3>
@@ -4285,7 +4286,7 @@ es amar, como la otra persona espera.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-sobre-crecer" data-poem>
+<article class="reader-poem" id="poema-sobre-crecer" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-23">23 de junio</time>
   <h3 tabindex="-1">Sobre crecer</h3>
@@ -4297,7 +4298,7 @@ hoy puedo estar seguro de lo que creía.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-sobre-ser-o-no-ser" data-poem>
+<article class="reader-poem" id="poema-sobre-ser-o-no-ser" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="06-24">24 de junio</time>
   <h3 tabindex="-1">Sobre ser o no ser</h3>
@@ -4312,7 +4313,7 @@ aprendí a entenderme.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-pretemazcal" data-poem>
+<article class="reader-poem" id="poema-pretemazcal" data-themes="El bosque y el cuerpo" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="08-02">2 de agosto</time>
   <h3 tabindex="-1">Pretemazcal</h3>
@@ -4335,7 +4336,7 @@ temazcal, que más da, mi maldad permanecerá si no logro escuchar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-temazcal" data-poem>
+<article class="reader-poem" id="poema-temazcal" data-themes="El bosque y el cuerpo" data-theme-review="propuesta" data-detail="puertas" data-poem>
 <header class="reader-poem-heading">
   <time datetime="08-03">3 de agosto</time>
   <h3 tabindex="-1">Temazcal</h3>
@@ -4438,7 +4439,7 @@ no quiero volver, pero agendamos cita para el próximo mes.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-futuro-superhombre" data-poem>
+<article class="reader-poem" id="poema-futuro-superhombre" data-themes="El bosque y el cuerpo" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="10-15">15 de octubre</time>
   <h3 tabindex="-1">Futuro superhombre</h3>
@@ -4455,7 +4456,7 @@ decir, es Diego.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-dos-mil-x-siempre" data-poem>
+<article class="reader-poem" id="poema-dos-mil-x-siempre" data-themes="Multiversos de Diego" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="10-16">16 de octubre</time>
   <h3 tabindex="-1">Dos mil X siempre</h3>
@@ -4474,7 +4475,7 @@ bodas de robots con humanos, real ya es, suicidios por apuestas publicitadas sin
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-x-siempre" data-poem>
+<article class="reader-poem" id="poema-x-siempre" data-themes="Multiversos de Diego" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="10-17">17 de octubre</time>
   <h3 tabindex="-1">X siempre</h3>
@@ -4493,7 +4494,7 @@ la muerte no importa, la mente en videojuego continuará.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-simulacion-easy-mode" data-poem>
+<article class="reader-poem" id="poema-simulacion-easy-mode" data-themes="Críticas sociales" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="10-18">18 de octubre</time>
   <h3 tabindex="-1">Simulación easy mode</h3>
@@ -4511,7 +4512,7 @@ y su estilista y cirujano. privilegiado dinero amado.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-altar-al-amar" data-poem>
+<article class="reader-poem" id="poema-altar-al-amar" data-themes="Desamor" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="11-03">3 de noviembre</time>
   <h3 tabindex="-1">Altar al amar</h3>
@@ -4523,7 +4524,7 @@ ni mucho menos, morir por amar, llorar ya no puedo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-esencias" data-poem>
+<article class="reader-poem" id="poema-esencias" data-themes="Romanticismo clásico" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="11-04">4 de noviembre</time>
   <h3 tabindex="-1">Esencias</h3>
@@ -4537,7 +4538,7 @@ mandrágora y a volar,</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-resignado-hastiado" data-poem>
+<article class="reader-poem" id="poema-resignado-hastiado" data-themes="Desamor" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="11-05">5 de noviembre</time>
   <h3 tabindex="-1">Resignado hastiado</h3>
@@ -4553,7 +4554,7 @@ no te veo conmigo ni perros en casa. Perdón.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-almas-bi-partitas" data-poem>
+<article class="reader-poem" id="poema-almas-bi-partitas" data-themes="Desamor" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="11-06">6 de noviembre</time>
   <h3 tabindex="-1">Almas Bi Partitas</h3>
@@ -4566,7 +4567,7 @@ almas bipartitas por fin sanando</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-demonios-internos" data-poem>
+<article class="reader-poem" id="poema-demonios-internos" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="11-07">7 de noviembre</time>
   <h3 tabindex="-1">Demonios internos</h3>
@@ -4594,7 +4595,7 @@ mundano.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-interno-al-demonio" data-poem>
+<article class="reader-poem" id="poema-interno-al-demonio" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="11-08">8 de noviembre</time>
   <h3 tabindex="-1">Interno al demonio</h3>
@@ -4618,7 +4619,7 @@ no estas listo, me esperas?</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-lattice" data-poem>
+<article class="reader-poem" id="poema-lattice" data-themes="Introspección y Filosofía" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-01">1 de diciembre</time>
   <h3 tabindex="-1">Lattice</h3>
@@ -4638,7 +4639,7 @@ y de los mortales, mejor ni hablar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-dias" data-poem>
+<article class="reader-poem" id="poema-dias" data-themes="Experimentales" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-03">3 de diciembre</time>
   <h3 tabindex="-1">Días</h3>
@@ -4663,7 +4664,7 @@ descanso eterno infernal.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-anoxia-mas-normal-de-lo-normal" data-poem>
+<article class="reader-poem" id="poema-anoxia-mas-normal-de-lo-normal" data-themes="Desamor" data-theme-review="propuesta" data-album="Más Normal de lo Normal" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-16">16 de diciembre</time>
   <h3 tabindex="-1">Anoxia/ más normal de lo normal</h3>
@@ -4687,7 +4688,7 @@ creyendo que puedo, tenerte de nuevo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-depresion-el-tiempo-locura-todo" data-poem>
+<article class="reader-poem" id="poema-depresion-el-tiempo-locura-todo" data-themes="Desamor" data-theme-review="propuesta" data-album="El Tiempo Locura Todo" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-17">17 de diciembre</time>
   <h3 tabindex="-1">Depresión/El tiempo locura todo.</h3>
@@ -4722,7 +4723,7 @@ pasajera.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-entropia-el-futuro-no-existe" data-poem>
+<article class="reader-poem" id="poema-entropia-el-futuro-no-existe" data-themes="Desamor" data-theme-review="propuesta" data-album="El Futuro No Existe" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-18">18 de diciembre</time>
   <h3 tabindex="-1">entropía/el futuro no existe</h3>
@@ -4762,7 +4763,7 @@ por favor.<br>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-13-minutos-hablame-de-tu" data-poem>
+<article class="reader-poem" id="poema-13-minutos-hablame-de-tu" data-themes="Desamor" data-theme-review="propuesta" data-album="Háblame de Tú" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-18">18 de diciembre</time>
   <h3 tabindex="-1">13 minutos/Háblame de tu.</h3>
@@ -4777,7 +4778,7 @@ tú en cuba, obstinada a mí.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-negacion-hablate-de-mi" data-poem>
+<article class="reader-poem" id="poema-negacion-hablate-de-mi" data-themes="Desamor" data-theme-review="propuesta" data-album="Háblate de Mí" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-20">20 de diciembre</time>
   <h3 tabindex="-1">Negación/ Háblate de mí.</h3>
@@ -4804,7 +4805,7 @@ no importa el reparo</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-javier" data-poem>
+<article class="reader-poem" id="poema-javier" data-themes="Voces y personajes" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-21">21 de diciembre</time>
   <h3 tabindex="-1">Javier</h3>
@@ -4857,7 +4858,7 @@ que todo va más que bien.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-alexa" data-poem>
+<article class="reader-poem" id="poema-alexa" data-themes="Voces y personajes" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-22">22 de diciembre</time>
   <h3 tabindex="-1">Alexa</h3>
@@ -4883,7 +4884,7 @@ que, por favor, el hoy ya no vuelva.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-dylan" data-poem>
+<article class="reader-poem" id="poema-dylan" data-themes="Voces y personajes" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-23">23 de diciembre</time>
   <h3 tabindex="-1">Dylan</h3>
@@ -4908,7 +4909,7 @@ no merezco esto, tendré que trabajar de nuevo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-carlos" data-poem>
+<article class="reader-poem" id="poema-carlos" data-themes="Voces y personajes" data-theme-review="propuesta" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-24">24 de diciembre</time>
   <h3 tabindex="-1">Carlos</h3>
@@ -4938,7 +4939,7 @@ el humano quiere viajar, pero no podrá nunca pisar.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-significado-de-la-obra" data-poem>
+<article class="reader-poem" id="poema-significado-de-la-obra" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-25">25 de diciembre</time>
   <h3 tabindex="-1">Significado de la obra.</h3>
@@ -4973,7 +4974,7 @@ explicaré a fondo.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-el-mito-de-sisifo" data-poem>
+<article class="reader-poem" id="poema-el-mito-de-sisifo" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-26">26 de diciembre</time>
   <h3 tabindex="-1">El mito de Sísifo</h3>
@@ -5033,7 +5034,7 @@ abrazaba su vida, como a su roca.</p>
 </div></div>
 </div>
 </article>
-<article class="reader-poem" id="poema-manifiesto-del-absurdo" data-poem>
+<article class="reader-poem" id="poema-manifiesto-del-absurdo" data-themes="Introspección y Filosofía" data-poem>
 <header class="reader-poem-heading">
   <time datetime="12-27">27 de diciembre</time>
   <h3 tabindex="-1">Manifiesto del absurdo.</h3>
@@ -5093,7 +5094,7 @@ amables y buenos.</p>
             <li><a href="/#poemas">365 Días, 365 Poemas</a></li>
             <li><a href="/la-huida/">La huida</a></li>
             <li><a href="/tienda/">Tienda</a></li>
-            <li><a href="/bitacora/">Bitácora</a></li>
+            <li><a href="/blog/">Blog</a></li>
             <li><a href="/conoceme/">Diego</a></li>
           </ul>
         </div>
@@ -5116,7 +5117,7 @@ amables y buenos.</p>
         <p>© 2026 Diego Domínguez Salazar. ¡Gracias totales por leerme!</p>
       </div>
     </div>
-  </footer>
+  <div class="wrap"><a href="/glosario/">Glosario</a> · <a href="/tienda/">Tienda</a></div></footer>
   <script src="/js/site.js" defer></script>
 </body>
 </html>

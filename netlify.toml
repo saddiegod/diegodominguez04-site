@@ -2,19 +2,22 @@
   publish = "."
 
 [[redirects]]
-  from = "/blog"
-  to = "/bitacora"
+  from = "/bitacora"
+  to = "/blog/"
   status = 301
+  force = true
 
 [[redirects]]
-  from = "/blog/"
-  to = "/bitacora/"
+  from = "/bitacora/*"
+  to = "/blog/:splat"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/blog.html"
-  to = "/bitacora/"
+  to = "/blog/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/libro.html"
