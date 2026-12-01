@@ -21,3 +21,6 @@ Ejecuta `node scripts/build.mjs` y sirve `dist/` con Python. Para probar las fun
 - Envía un comentario con y sin nombre y contacto. `POST /api/comment` recibe ID, texto y los mismos campos antiabuso. Revisa el correo y marca un comentario público de prueba en Supabase.
 - Abre `/reporte/` o consulta `GET /api/report`. Comprueba conteo, estrellas y visibilidad de comentarios tras el minuto de caché.
 - En `/punto/`, prueba una contraseña incorrecta y después la correcta en un navegador nuevo. `POST /api/unlock` recibe `{"password":"…"}`. `GET /api/punto` responde 401 sin cookie. Prueba el atributo Secure en HTTPS y verifica el cierre tras 12 horas.
+
+- Configura `NOTIFY_FROM` como remitente verificado en Resend, por ejemplo `Diego <correo@tudominio.com>`. Se usa junto con `NOTIFY_EMAIL` para enviar las notificaciones.
+- Además del límite general, cada dirección de red puede emitir hasta 20 votos por poema en una ventana de 24 horas. Solo se conserva su hash con sal.
