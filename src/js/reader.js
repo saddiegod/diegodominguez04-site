@@ -31,17 +31,42 @@
     reading = false;
     document.body.classList.remove("reading-mode");
     settings.hidden = true;
+    setFullScreenState(false);
     epigraph.hidden = true;
     showPoem(active);
     history.replaceState(null,"","#poemas");
     openBook.focus();
   }
   settings.querySelector("[data-exit]").onclick = exitReading;
-  settings.querySelector("[data-fullscreen]").onclick = async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (book.requestFullscreen) await book.requestFullscreen();
-    } catch { /* CSS reading mode remains active. */ }
+  const fullScreen = settings.querySelector("[data-fullscreen]");
+  function setFullScreenState(active) {
+    fullScreen.textContent = active ? "Salir de pantalla completa" : "Pantalla completa";
+    fullScreen.setAttribute("aria-pressed", String(active));
+  }
+  setFullScreenState(false);
+  document.addEventListener("fullscreenchange", () => {
+    setFullScreenState(document.fullscreenElement === book);
+  });
+  fullScreen.onclick = async () => {
+    if (fullScreen.getAttribute("aria-pressed") === "true") {
+      if (document.fullscreenElement === book) {
+        try { await document.exitFullscreen(); } catch { return; }
+      } else {
+        exitReading();
+      }
+      setFullScreenState(false);
+      return;
+    }
+    if (book.requestFullscreen && document.fullscreenEnabled) {
+      try {
+        await book.requestFullscreen();
+        setFullScreenState(true);
+        return;
+      } catch { /* Continue in the viewport-sized reader. */ }
+    }
+    setFullScreenState(true);
+    enterReading();
+    fullScreen.focus({ preventScroll: true });
   };
   settings.querySelectorAll("[data-palette]").forEach(button => button.onclick = () => {
     book.dataset.palette = button.dataset.palette;

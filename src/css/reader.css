@@ -238,3 +238,12 @@
 .reading-settings[hidden] {display:none}
 @media(max-width:460px){.reading-settings {font-size:.75rem;top:3.35rem}.reading-settings button {padding:.35rem .4rem}.palette-options button{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.reading-settings {transition:none}}
+
+.reader-book:fullscreen {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.reader-book::backdrop { background: #1b211d; }
+.reading-mode .reader-book { overscroll-behavior: contain; }
+.reading-mode .reading-settings { border-block-end: 1px solid #80796330; }

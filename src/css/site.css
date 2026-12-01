@@ -988,3 +988,16 @@ html, body {
 
 .footer-point { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; font-size:1.6rem; line-height:1; text-decoration:none; }
 .footer-point:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+
+.site-footer .foot-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.site-footer .footer-point {
+  flex: 0 0 44px;
+  border-radius: 50%;
+  background: #f5e8d2;
+  color: #262820;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  padding-bottom: .48rem;
+}
+.site-footer .footer-point:hover { background: #fff8eb; color: #262820; }
+.site-footer .footer-point:focus-visible { outline-color: #f5e8d2; }
