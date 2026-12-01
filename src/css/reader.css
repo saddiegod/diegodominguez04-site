@@ -214,3 +214,15 @@
 .rating-options label {cursor:pointer}
 .rating-options input:checked + span {color:#a66b15}
 .reader-feedback summary {cursor:pointer}
+
+/* Calificaciones y comentarios */
+.reader-feedback {font-family:var(--font-body); color:inherit}
+.reader-feedback .rating-block p:first-child {font-family:var(--font-display); margin:0 0 .3rem}
+.reader-feedback .rating-options {display:flex; gap:.15rem}
+.reader-feedback .rating-options button {border:0; background:transparent; color:inherit; opacity:.38; cursor:pointer; font-size:1.65rem; line-height:1; padding:.45rem .25rem; min-width:44px; min-height:44px}
+.reader-feedback .rating-options button.filled {opacity:1; color:#805718}
+.reader-book[data-palette=oscuro] .reader-feedback .rating-options button.filled {color:#f3d28c}
+.reader-feedback .rating-options button:focus-visible {outline:2px solid currentColor; outline-offset:2px; border-radius:3px}
+.reader-feedback [role=status] {font-size:.95rem; min-height:1.4em; margin:.25rem 0 .7rem}
+.reader-feedback summary,.reader-feedback > a {font-size:.95rem; text-decoration:underline; text-underline-offset:.2em; cursor:pointer}
+.reader-feedback details {margin:.7rem 0}
