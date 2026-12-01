@@ -24,6 +24,7 @@
   }
 
   function showPoem(index, { navigate = false, focus = false, remember = false } = {}) {
+    poems[active].querySelectorAll("audio").forEach(player => player.pause());
     active = index;
     poems.forEach((poem, i) => { poem.hidden = i !== index; });
     links.forEach((link, i) => {
@@ -63,8 +64,26 @@
     event.preventDefault();
     select(active);
   });
-  previous.addEventListener("click", () => select(active - 1));
-  next.addEventListener("click", () => select(active + 1));
+  function turn(direction) {
+    const target = active + direction;
+    if (!poems[target]) return;
+    select(target);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      poems[target].animate([
+        { transformOrigin: direction > 0 ? "left" : "right", transform: "perspective(900px) rotateY(" + (-direction * 12) + "deg)", opacity: 0.72 },
+        { transform: "perspective(900px) rotateY(0)", opacity: 1 }
+      ], { duration: 230, easing: "ease-out" });
+    }
+  }
+  previous.addEventListener("click", () => turn(-1));
+  next.addEventListener("click", () => turn(1));
+  document.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,audio,[contenteditable],#index-panel")) return;
+    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      event.preventDefault();
+      turn(event.key === "ArrowRight" ? 1 : -1);
+    }
+  });
   random.addEventListener("click", () => {
     const offset = 1 + Math.floor(Math.random() * (poems.length - 1));
     select((active + offset) % poems.length);
@@ -98,4 +117,133 @@
     results.hidden = words.length === 0;
     results.textContent = count === 1 ? "1 poema encontrado" : count + " poemas encontrados";
   });
+  const panel = document.querySelector("#index-panel");
+  const toggle = document.querySelector(".mobile-index");
+  const mobile = matchMedia("(max-width: 760px)");
+  const menu = panel.querySelector(".index-modes");
+  const catalog = panel.querySelector("#catalog");
+  const all = panel.querySelector("[data-months]");
+  let mode = "day";
+  let month = Number(poems[active].querySelector("time").dateTime.slice(0, 2));
+  let chosenDay = poems[active].querySelector("time").dateTime;
+  const monthNames = "Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre".split(" ");
+  function button(label, action) {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.textContent = label;
+    el.addEventListener("click", action);
+    return el;
+  }
+  function setPanel(open) {
+    panel.hidden = mobile.matches && !open;
+    toggle.hidden = !mobile.matches;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    toggle.textContent = panel.hidden ? "Abrir índice" : "Cerrar índice";
+  }
+  toggle.addEventListener("click", () => setPanel(panel.hidden));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && mobile.matches && !panel.hidden) { setPanel(false); toggle.focus(); }
+  });
+  mobile.addEventListener("change", () => setPanel(false));
+  document.querySelector("[data-explore]").addEventListener("click", () => setPanel(true));
+  document.querySelectorAll('a[href="#poemas"]:not([data-open-book])').forEach(a => a.addEventListener("click", () => setPanel(true)));
+  all.addEventListener("click", event => { if (event.target.closest("a")) setPanel(false); });
+  function poemLink(i) {
+    const a = document.createElement("a");
+    a.href = "#" + poems[i].id;
+    a.textContent = poems[i].querySelector("h3").textContent;
+    a.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      setPanel(false);
+      select(i);
+    });
+    return a;
+  }
+  function renderIndex() {
+    catalog.replaceChildren();
+    search.hidden = all.hidden = mode !== "all";
+    for (const b of menu.children) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+    if (mode === "all") {
+      months.forEach(group => group.open = true);
+      return;
+    }
+    if (mode === "theme") {
+      const groups = new Map();
+      poems.forEach((p,i) => p.dataset.themes.split("|").forEach(name => {
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(i);
+      }));
+      for (const [name, indices] of groups) {
+        const group = document.createElement("details");
+        const heading = document.createElement("summary");
+        heading.textContent = name + " · " + indices.length;
+        group.append(heading, ...indices.map(poemLink));
+        catalog.append(group);
+      }
+      return;
+    }
+    const picker = document.createElement("select");
+    picker.setAttribute("aria-label", "Mes del calendario");
+    monthNames.forEach((name,i) => picker.add(new Option(name, i+1)));
+    picker.value = month;
+    picker.onchange = () => { month = Number(picker.value); chosenDay = ""; renderIndex(); catalog.querySelector("select").focus(); };
+    const grid = document.createElement("div");
+    grid.className = "days-grid";
+    const dates = poems.map(p => p.querySelector("time").dateTime);
+    for (const day of ["Lu","Ma","Mi","Ju","Vi","Sá","Do"]) {
+      const label = document.createElement("small"); label.textContent = day; grid.append(label);
+    }
+    for (let d=1; d<=new Date(2025,month,0).getDate(); d++) {
+      const key = [month,d].map(v=>String(v).padStart(2,"0")).join("-");
+      const b = button(String(d), () => { chosenDay = key; renderIndex(); catalog.querySelector('[aria-pressed="true"]').focus(); });
+      b.disabled = !dates.includes(key);
+      b.setAttribute("aria-label", d + " de " + monthNames[month-1]);
+      b.setAttribute("aria-pressed", String(key === chosenDay));
+      if (d === 1) b.style.gridColumnStart = (new Date(2025,month-1,1).getDay()+6)%7+1;
+      grid.append(b);
+    }
+    catalog.append(picker, grid);
+    dates.forEach((key,i) => { if (key === chosenDay) catalog.append(poemLink(i)); });
+  }
+  menu.hidden = false;
+  menu.querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.mode; renderIndex(); });
+  setPanel(false);
+  renderIndex();
+
+  const recordings = {
+    "Más Normal de lo Normal": "https://music.apple.com/mx/album/1720511880",
+    "El Tiempo Locura Todo": "https://music.apple.com/mx/album/1524341155",
+    "El Futuro No Existe": "https://music.apple.com/mx/album/1458157277",
+    "Háblame de Tú": "https://music.apple.com/mx/album/1331013492",
+    "Háblate de Mí": "https://joseanlog.com/home"
+  };
+  for (const poem of poems) {
+    if (poem.dataset.detail === "puertas") {
+      for (const stanza of poem.querySelectorAll(".reader-column p")) {
+        if (/^puerta [1-4]\b/i.test(stanza.textContent)) stanza.classList.add("door");
+      }
+    }
+    if (poem.dataset.album) {
+      const link = document.createElement("a");
+      link.className = "poem-resource";
+      link.href = recordings[poem.dataset.album];
+      link.textContent = "Música referenciada · Jósean Log · " + poem.dataset.album;
+      poem.append(link);
+    }
+    if (poem.dataset.authorAudio) {
+      const note = document.createElement("section");
+      note.className = "poem-resource";
+      const title = document.createElement("h4"); title.textContent = "Nota del autor en audio";
+      const audio = document.createElement("audio"); audio.controls = true; audio.preload = "none";
+      audio.src = poem.dataset.authorAudio;
+      note.append(title, audio);
+      if (poem.dataset.transcript) {
+        const transcript = document.createElement("details");
+        const summary = document.createElement("summary"); summary.textContent = "Transcripción";
+        transcript.append(summary, document.createTextNode(poem.dataset.transcript)); note.append(transcript);
+      }
+      poem.append(note);
+    }
+  }
 })();
