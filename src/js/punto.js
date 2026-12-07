@@ -12,10 +12,13 @@
     locked.hidden=true; point.hidden=false;
     return true;
   }
-  showPoint().then(open=>{locked.hidden=open;}).catch(()=>{locked.hidden=false;});
+  const password = locked.elements.password;
+  const button = locked.querySelector('button');
+  password.disabled = button.disabled = false;
+  showPoint().catch(() => {});
+
   locked.addEventListener('submit',async event=>{
     event.preventDefault();
-    const button=locked.querySelector('button');
     button.disabled=true;
     try {
       const response=await fetch('/api/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:locked.elements.password.value})});

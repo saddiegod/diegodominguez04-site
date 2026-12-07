@@ -13,13 +13,18 @@
   const random = document.querySelector("[data-random]");
   const openBook = document.querySelector("[data-open-book]");
   const bookmark = "365-ultimo-poema";
+  const dates = poems.map(poem => poem.querySelector("time").dateTime);
+  const notes = window.readingNotes;
+  const preferences = notes.preferences;
+  let captureSelection;
   let active = 0;
+  document.addEventListener("selectionchange", () => captureSelection?.());
 
   const book = controls.closest(".reader-book");
   const settings = document.querySelector(".reading-settings");
   const epigraph = document.querySelector("#epigrafe");
   let reading = false;
-  let size = 0;
+  let size = Number.isInteger(preferences.size) ? preferences.size : 0;
   function enterReading() {
     reading = true;
     document.body.classList.add("reading-mode");
@@ -33,6 +38,7 @@
     settings.hidden = true;
     setFullScreenState(false);
     epigraph.hidden = true;
+    if (!search.hidden) filter();
     showPoem(active);
     history.replaceState(null,"","#poemas");
     openBook.focus();
@@ -69,13 +75,18 @@
     fullScreen.focus({ preventScroll: true });
   };
   settings.querySelectorAll("[data-palette]").forEach(button => button.onclick = () => {
-    book.dataset.palette = button.dataset.palette;
+    book.dataset.palette = preferences.palette = button.dataset.palette;
+    notes.savePreferences();
     settings.querySelectorAll("[data-palette]").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
   });
   settings.querySelectorAll("[data-size]").forEach(button => button.onclick = () => {
     size = Math.max(-2,Math.min(5,size + Number(button.dataset.size)));
     book.style.setProperty("--reading-size", (1.15 + size * .12) + "rem");
+    preferences.size = size;
+    notes.savePreferences();
   });
+  book.style.setProperty("--reading-size", (1.15 + size * .12) + "rem");
+  [...settings.querySelectorAll("[data-palette]")].find(button => button.dataset.palette === preferences.palette)?.click();
   let touch;
   book.addEventListener("touchstart", event => { touch = event.changedTouches[0]; },{passive:true});
   book.addEventListener("touchend", event => {
@@ -110,10 +121,12 @@
     });
     previous.disabled = index === 0;
     next.disabled = index === poems.length - 1;
-    position.textContent = (index + 1) + "/365";
+    position.textContent = (index + 1) + " / " + poems.length;
+    captureSelection = notes.attach(poems[index], updateReadingCount);
     const anchor = "#" + poems[index].id;
     if (navigate && location.hash !== anchor) history.pushState(null, "", anchor);
     if (remember) {
+      openBook.textContent = "Continuar leyendo";
       try {
         localStorage.setItem(bookmark, anchor);
       } catch {
@@ -133,6 +146,25 @@
     const index = Number(hash.slice(7)) - 1;
     return poems[index] ? index : undefined;
   }
+  const readingCount = document.createElement("p");
+  readingCount.className = "reader-cover-edition";
+  document.querySelector(".reader-cover-copy").append(readingCount);
+  function updateReadingCount() {
+    const count = poems.filter(poem => notes.entry(poem.id).status === "read").length;
+    readingCount.textContent = count ? count + " de " + poems.length + " leídos" : "";
+    readingCount.hidden = !count;
+  }
+  function refreshToday() {
+    const now = new Date();
+    const date = [now.getMonth() + 1, now.getDate()].map(value => String(value).padStart(2, "0")).join("-");
+    const today = document.querySelector("[data-today]");
+    const i = dates.indexOf(date);
+    today.hidden = i < 0;
+    if (i >= 0) today.href = "#" + poems[i].id;
+  }
+  updateReadingCount();
+  refreshToday();
+  window.addEventListener("focus", refreshToday);
   const requested = resolveHash(location.hash);
   const saved = savedPoem();
   if (saved !== undefined) openBook.textContent = "Continuar leyendo";
@@ -141,11 +173,12 @@
   const select = (index) => showPoem(index, { navigate: true, focus: true, remember: true });
   openBook.addEventListener("click", (event) => {
     event.preventDefault();
-    if (savedPoem() !== undefined) { select(active); return; }
+    const last = savedPoem();
+    if (last !== undefined) { select(last); return; }
     enterReading();
     epigraph.hidden = false;
     poems[active].hidden = true;
-    position.textContent = "179/365";
+    position.textContent = "";
     epigraph.querySelector("h2").focus();
   });
   epigraph.querySelector("[data-start]").onclick = () => select(0);
@@ -188,11 +221,20 @@
 
   const fold = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
   const searchable = poems.map((poem) => fold(poem.querySelector("h3").textContent + " " + poem.querySelector("time").textContent));
-  query.addEventListener("input", () => {
+  const state = document.createElement("select");
+  state.setAttribute("aria-label", "Estado de lectura");
+  for (const [value, label] of [["", "Todos"], ["read", "Leídos"], ["pending", "Pendientes"], ["favorite", "Favoritos"], ["unread", "Sin leer"]]) {
+    state.add(new Option(label, value));
+  }
+  query.after(state);
+  function filter() {
     const words = fold(query.value).split(/\s+/).filter(Boolean);
     let count = 0;
     links.forEach((link, index) => {
-      const match = words.every((word) => searchable[index].includes(word));
+      const record = notes.entry(poems[index].id);
+      const matchesState = !state.value || (state.value === "favorite" && record.favorite) ||
+        (state.value === "unread" && record.status !== "read") || record.status === state.value;
+      const match = matchesState && words.every(word => searchable[index].includes(word));
       link.closest("li").hidden = !match;
       if (match) count++;
     });
@@ -200,9 +242,11 @@
       month.hidden = !month.querySelector("li:not([hidden])");
       month.open = words.length > 0 ? !month.hidden : month.contains(links[active]);
     });
-    results.hidden = words.length === 0;
+    results.hidden = words.length === 0 && !state.value;
     results.textContent = count === 1 ? "1 poema encontrado" : count + " poemas encontrados";
-  });
+  }
+  query.addEventListener("input", filter);
+  state.addEventListener("change", filter);
   const panel = document.querySelector("#index-panel");
   const toggle = document.querySelector(".mobile-index");
   const mobile = matchMedia("(max-width: 760px)");
@@ -251,7 +295,8 @@
     search.hidden = all.hidden = mode !== "all";
     for (const b of menu.children) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
     if (mode === "all") {
-      months.forEach(group => group.open = true);
+      filter();
+      months.forEach(group => { group.open = !group.hidden; });
       return;
     }
     if (mode === "theme") {
@@ -276,7 +321,6 @@
     picker.onchange = () => { month = Number(picker.value); chosenDay = ""; renderIndex(); catalog.querySelector("select").focus(); };
     const grid = document.createElement("div");
     grid.className = "days-grid";
-    const dates = poems.map(p => p.querySelector("time").dateTime);
     for (const day of ["Lu","Ma","Mi","Ju","Vi","Sá","Do"]) {
       const label = document.createElement("small"); label.textContent = day; grid.append(label);
     }

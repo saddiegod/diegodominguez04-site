@@ -6,6 +6,22 @@ import { execFileSync } from 'node:child_process';
 const read = file => readFileSync(file, 'utf8');
 const parts = Object.fromEntries(['head','header','footer'].map(name => [name, read('src/_partials/'+name+'.html')]));
 const urls = [];
+const appendices = JSON.parse(read('editorial/apendices.json'));
+const escape = value => String(value).replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+const publicLink = value => typeof value === 'string' && /^\/(?![\/\\])[^\s]*$/.test(value);
+function appendix(url) {
+  const items = (appendices[url]?.entradas ?? [])
+    .filter(item => item.estado === 'confirmada' && publicLink(item.href) && item.titulo);
+  if (!items.length) return '';
+  const heading = url === '/justicia-justa/' ? 'Documentos disponibles' : 'Notas al margen';
+  const list = items.map(item => '<li><a href="' + escape(item.href) + '">' +
+    escape(item.titulo) + '</a></li>').join('');
+  const visibility = appendices[url].discreto === true ? ' class="editorial-appendix editorial-appendix-discrete wrap"' : ' class="editorial-appendix wrap"';
+  return '<aside' + visibility + '><details><summary>' + heading + '</summary><ul>' + list + '</ul></details></aside>';
+}
+const poemCount = JSON.parse(read('data/poemas.json')).length;
 const origin = 'https://diegodominguez04.com';
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist');
@@ -21,6 +37,8 @@ function build(dir = '') {
       if(key !== 'header') return parts[key];
       return parts.header.replaceAll('href="'+url+'">','href="'+url+'" aria-current="page">');
     });
+    page = page.replace('<!-- editorial-appendix -->', () => appendix(url));
+    page = page.replaceAll('{{poem-count}}', String(poemCount));
     page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,url) => {
       const version = createHash('sha256').update(read('src'+url)).digest('hex').slice(0,12);
       return attr+'="'+url+'?v='+version+'"';
@@ -34,3 +52,12 @@ function build(dir = '') {
 build();
 cpSync("data","dist/data",{recursive:true});
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join('\n')+'</urlset>\n');
+
+const glossary = [...read('src/glosario/index.html').matchAll(/<article class="entry-glos" id="([^"]+)">\s*<h2>([^<]+)<\/h2>/g)]
+  .map(([, id, term]) => [term, id]);
+writeFileSync('dist/data/glosario.json', JSON.stringify(glossary));
+const publishedPoems = new Set(JSON.parse(read('data/poemas.json')).map(poem => poem.id));
+const associations = JSON.parse(read('editorial/constelaciones.json'))
+  .filter(entry => entry.estado === 'confirmada' && publishedPoems.has(entry.poema) && typeof entry.tema === 'string' && entry.tema.trim())
+  .map(({ poema, tema }) => ({ poema, tema }));
+writeFileSync('dist/data/constelaciones.json', JSON.stringify(associations));

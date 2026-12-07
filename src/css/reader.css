@@ -247,3 +247,36 @@
 .reader-book::backdrop { background: #1b211d; }
 .reading-mode .reader-book { overscroll-behavior: contain; }
 .reading-mode .reading-settings { border-block-end: 1px solid #80796330; }
+
+.reader-cover { background:var(--night); }
+.reader-cover h1 em { color:var(--bone); }
+.reader-cover .reader-jacket { filter:grayscale(1); box-shadow:none; }
+.reader-works { padding-block:2rem 0; max-width:64rem; }
+.reader-works h2 { font-size:clamp(1.45rem,3vw,2rem); }
+.reading-mode .reader-works { display:none; }
+.reading-mode .reader-book, .reader-book:fullscreen {
+  padding-inline:max(1rem,env(safe-area-inset-left)) max(1rem,env(safe-area-inset-right));
+  padding-block-end:max(1.5rem,env(safe-area-inset-bottom));
+}
+.reading-mode .reader-book[data-palette=oscuro] { background:#111110; }
+.reading-mode .reader-book[data-palette=sepia] { background:#e6dac4; }
+.reading-notes { margin-block:2rem; border-block-start:1px solid var(--rule); padding-block:.7rem; font:.88rem/1.6 var(--font-ui); }
+.reading-notes button { background:transparent; color:inherit; border:1px solid currentColor; padding:.25rem .5rem; min-height:44px; margin:.2rem; }
+.reading-notes button[aria-pressed=true] { background:#88878144; }
+.reading-notes :focus-visible { outline-color:currentColor; }
+.reading-notes blockquote { margin:.35rem 0; white-space:pre-line; font-family:var(--font-body); }
+.reader-column ::highlight(saved-verses) { background:#bd975e75; color:inherit; }
+.constellations { margin-block:1rem; }
+.constellations svg { width:100%; height:auto; color:inherit; }
+.constellations svg line { stroke:currentColor; opacity:.35; }
+.constellations svg circle { fill:currentColor; }
+.constellations ul { padding-inline-start:1.2rem; }
+.reading-mode .reader-book, .reader-book:fullscreen {
+  padding-inline: max(1rem, calc((100vw - 45rem) / 2), env(safe-area-inset-left)) max(1rem, calc((100vw - 45rem) / 2), env(safe-area-inset-right));
+}
+.reading-mode .reader-controls { padding-block-start:env(safe-area-inset-top); }
+.constellations svg circle { cursor:pointer; }
+.constellations svg circle:hover, .constellations svg circle.selected { fill:var(--iron); }
+.literary-notes { margin-block:1.25rem; font:.88rem/1.55 var(--font-ui); }
+.literary-notes a { display:block; padding-block:.3rem; }
+@media (max-width:600px) { .constellations svg { display:none; } }
