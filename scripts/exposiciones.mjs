@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
+import { estilosFilosofando, isFilosofando, readerFilosofando } from './filosofando.mjs';
 
 const read = file => readFileSync(file, 'utf8');
 const template = read('src/_views/exposicion.html');
@@ -46,7 +47,11 @@ function loadCollections() {
       };
     });
     const assets = [collection.portada, collection.archivo, collection.constelacion?.cielo,
-      ...pieces.flatMap(piece => ['mini', 'cielo', 'objeto', 'grabado'].map(part => piece.art(part))),
+      ...pieces.flatMap(piece => {
+        if (!isFilosofando(collection)) return ['mini', 'cielo', 'objeto', 'grabado'].map(part => piece.art(part));
+        const scenes = piece.escenas?.map(scene => asset(collection, scene.archivo));
+        return [piece.art('grabado'), ...(scenes ?? [piece.art('cielo')])];
+      }),
       ...pieces.filter(piece => piece.detalle).map(piece => asset(collection, piece.detalle.archivo))];
     for (const file of assets.filter(Boolean)) {
       if (!existsSync('src' + file)) throw new Error(`Falta el recurso ${file}`);
@@ -58,7 +63,7 @@ function loadCollections() {
 export function exhibitionPages(escape) {
   const collections = loadCollections();
   const featured = collections.filter(collection => collection.destacada);
-  if (featured.length !== 1) throw new Error('Debe haber exactamente una exposición destacada.');
+  if (featured.length !== 1 || !featured[0].portada) throw new Error('Debe haber exactamente una exposición destacada con portada.');
   const pages = new Map();
   const e = escape;
   const picture = (src, alt = '', extra = '') => `<img src="${e(src)}" alt="${e(alt)}" ${extra}>`;
@@ -106,35 +111,61 @@ export function exhibitionPages(escape) {
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>
         <h1>Colecciones.</h1><p>Pequeños universos dentro de una misma obra.</p></header>
-      <div class="fases-archive">${collections.map(collection => `<article class="fases-archive-entry">
-        ${picture(collection.archivo || collection.portada)}
+      <div class="fases-archive">${collections.map(collection => `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
+        ${collection.archivo || collection.portada ? picture(collection.archivo || collection.portada, isFilosofando(collection) ? collection.portadaAlt : '') : ''}
         <div><p class="fases-kicker">${e(collection.label)}</p><h2>${e(collection.titulo)}</h2>
           <p>${collection.pieces.length} poemas${collection.ficha ? ' · ' + e(collection.ficha) : ''}</p>
           ${link(collection.url, 'Explorar colección')}</div>
       </article>`).join('')}</div>
-    </main>`);
+    </main>`, { head: estilosFilosofando });
 
   for (const collection of collections) {
-    page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`, cover(collection, false));
+    const terrestrial = isFilosofando(collection);
+    if (terrestrial) {
+      page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`,
+        `<main id="contenido" class="fases-shell filo-index">
+          <p class="filo-back">${link(archive, 'Obra / Colecciones')}</p>
+          <section class="filo-collection-hero" aria-labelledby="exposicion-titulo">
+            <p class="fases-kicker">${e(collection.label)}</p>
+            <h1 id="exposicion-titulo">${e(collection.titulo)}</h1>
+            ${picture(collection.portada, collection.portadaAlt, 'class="filo-room-cover" width="590" height="312" fetchpriority="high"')}
+            ${link(collection.pieces[0].url, 'Empezar a leer', 'class="fases-entry"')}
+          </section>
+          <section class="filo-poem-section" aria-labelledby="filo-poemas">
+            <h2 id="filo-poemas">Poemas</h2>
+            <ol class="filo-poem-grid">${collection.pieces.map(piece => `<li>
+              <a href="${e(piece.url)}" aria-label="${e(piece.name + ' · ' + piece.escena)}">
+                ${picture(piece.art('grabado'), '', 'width="400" height="530" loading="lazy"')}
+                <span>${e(piece.escena)}</span>
+              </a>
+            </li>`).join('')}</ol>
+          </section>
+          <p class="fases-collection-links">${link(atlas + '#exposicion-' + collection.numero, 'Láminas en el Atlas')}</p>
+        </main>`, { head: estilosFilosofando });
+    } else {
+      page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`, cover(collection, false));
+    }
     collection.pieces.forEach((piece, index) => {
       const previous = collection.pieces[index - 1];
       const next = collection.pieces[index + 1];
       const pager = `<nav class="fases-pager" aria-label="Navegación entre poemas">
-        ${previous ? link(previous.url, '← Anterior', 'rel="prev"') : link(collection.url, 'Índice')}
+        ${previous ? link(previous.url, terrestrial ? '← Poema anterior' : '← Anterior', 'rel="prev"') : link(collection.url, 'Índice')}
         <ol>${collection.pieces.map(item => `<li>${link(item.url, item.name,
           `aria-label="${e(item.name)}"${item === piece ? ' aria-current="page"' : ''}`)}</li>`).join('')}</ol>
-        ${next ? link(next.url, 'Siguiente →', 'rel="next"') : link(collection.pieces[0].url, 'Volver al inicio', 'data-restart')}
+        ${next ? link(next.url, terrestrial ? 'Poema siguiente →' : 'Siguiente →', 'rel="next"') : link(collection.pieces[0].url, 'Volver al inicio', 'data-restart')}
       </nav>`;
-      const article = piece.article.replace(/<h3([^>]*)>([^<]+)<\/h3>/, (_, attributes, title) =>
+      const filo = terrestrial ? readerFilosofando(piece, piece.article, { picture, e, link, next }) : null;
+      const article = (filo?.text ?? piece.article).replace(/<h3([^>]*)>([^<]+)<\/h3>/, (_, attributes, title) =>
         `<h1${attributes}>${title.replace('/', '/<wbr>')}</h1>`)
         .replace(/<article([^>]*)>/, '$&<div class="fases-paper">')
-        .replace('</article>', `<div class="fases-objects">
+        .replace('<div class="reader-verses">', (filo?.mode ?? '') + '<div class="reader-verses">')
+        .replace('</article>', filo ? filo.controls + `</div>${pager}</article>` : `<div class="fases-objects">
           ${piece.detalle ? picture(asset(collection, piece.detalle.archivo), piece.detalle.descripcion, 'class="fases-object-secondary"') : ''}
           ${picture(piece.art('objeto'), piece.objetos, 'class="fases-object"')}
         </div></div>${pager}</article>`);
       page(piece.url, piece.poem.titulo, `${collection.titulo} · ${collection.label}`,
         `fases-night fases-reading estilo-${collection.estilo} fases-${piece.arte}`,
-        `<main class="fases-reader" id="contenido" data-exhibition-reader>
+        `<main class="fases-reader${filo ? ' filo-reader' : ''}" id="contenido" data-exhibition-reader${filo ? ' ' + filo.data : ''}>
           <div class="fases-toolbar">
             ${link(collection.url,'Índice de la colección')}
             <span>${position.format(index + 1)} / ${position.format(collection.pieces.length)}</span>
@@ -149,12 +180,12 @@ export function exhibitionPages(escape) {
             </label>
             <button type="button" data-expand aria-pressed="false">Pantalla completa</button>
           </div>
-          ${picture(piece.art('cielo'), piece.descripcion, 'class="fases-reader-art" fetchpriority="high"')}
+          ${filo?.stage ?? picture(piece.art('cielo'), piece.descripcion, 'class="fases-reader-art" fetchpriority="high"')}
           ${article}
         </main>`,
         {
-          head: '<link rel="stylesheet" href="/css/reader.css">',
-          scripts: '<script src="/js/reading-notes.js" defer></script>\n<script src="/js/feedback.js" defer></script>\n<script src="/js/exposicion.js" defer></script>',
+          head: '<link rel="stylesheet" href="/css/reader.css">' + (filo?.style ?? ''),
+          scripts: '<script src="/js/reading-notes.js" defer></script>\n<script src="/js/feedback.js" defer></script>\n<script src="/js/exposicion.js" defer></script>' + (filo?.script ?? ''),
         });
     });
   }
@@ -168,23 +199,32 @@ export function exhibitionPages(escape) {
     </header>`;
   };
   const allPieces = collections.flatMap(collection => collection.pieces.map(piece => ({ ...piece, collection })));
-  const frame = (piece) => `<figure class="atlas-figure">
+  const frame = (piece) => piece.lamina ? `<figure class="atlas-figure filo-lamina">
+    ${picture(piece.art('grabado'), piece.descripcionLamina, 'width="400" height="530" loading="lazy"')}
+  </figure>` : `<figure class="atlas-figure">
     ${picture(piece.art('grabado'), piece.descripcion, 'width="280" height="250"')}
     <figcaption>Fig. ${e(piece.figura)}</figcaption></figure>`;
 
+  const gallery = pieces => `<ul class="atlas-grid">${pieces.map(piece => `<li><a href="${piece.figureUrl}">${frame(piece)}
+        <span>${e(piece.lamina ?? piece.name)}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>`).join('')}</ul>`;
+
   page(atlas, 'Atlas · Grabados', 'Una cartografía de lo invisible.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">${atlasHeader('Grabados')}
-      <ul class="atlas-grid">${allPieces.map(piece => `<li><a href="${piece.figureUrl}">${frame(piece)}
-        <span>${e(piece.name)}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>`).join('')}</ul>
-    </main>`);
+      ${gallery(allPieces.filter(piece => piece.collection === current))}
+      ${collections.filter(collection => collection !== current).map(collection => `<section class="filo-atlas-section" id="exposicion-${e(collection.numero)}">
+        <p class="fases-kicker">${e(collection.label)}</p>
+        <h2>${link(collection.url, collection.titulo)}</h2>
+        ${gallery(allPieces.filter(piece => piece.collection === collection))}
+      </section>`).join('')}
+    </main>`, { head: estilosFilosofando });
   for (const piece of allPieces) {
-    page(piece.figureUrl, piece.name + ' · Grabado', piece.descripcion, 'fases-ivory',
+    page(piece.figureUrl, (piece.lamina ?? piece.name) + ' · Grabado', piece.descripcionLamina ?? piece.descripcion, 'fases-ivory',
       `<main class="fases-shell atlas-shell" id="contenido">
         <p class="atlas-return">${link(atlas, 'Atlas / Grabados')}</p>
-        <header class="atlas-heading"><h1>${e(piece.name)}</h1></header>
+        <header class="atlas-heading"><h1>${e(piece.lamina ?? piece.name)}</h1></header>
         <div class="atlas-enlarged">${frame(piece)}</div>
         <p class="atlas-figure-links">${link(piece.url, 'Leer el poema')} · ${link(piece.collection.url, piece.collection.titulo)}</p>
-      </main>`);
+      </main>`, { head: piece.lamina ? estilosFilosofando : '' });
   }
 
   page(atlas + 'constelaciones/', 'Atlas · Constelaciones', 'Poemas conectados en el Atlas.', 'fases-ivory',

@@ -25,3 +25,9 @@ Para añadir una exposición, registra una entrada en `editorial/colecciones.jso
 Al destacar otra exposición, marca la anterior como `destacada: false`. Sus rutas y sus grabados siguen disponibles. Registra asociaciones a símbolos únicamente cuando estén verificadas en los versos o en las ilustraciones aprobadas. Si añades un mapa de constelación, incluye una coordenada porcentual por pieza, en el mismo orden de lectura.
 
 Ejecuta `node scripts/build.mjs` antes de solicitar el despliegue de prueba. Mientras la rama siga sin integrar, Netlify puede generar una vista previa sin cambiar producción.
+
+Filosofando es la Exposición 002 y se presenta en Colecciones y Atlas. Su índice muestra el cuarto original y las cuatro láminas aprobadas, que enlazan a sus poemas. Para incorporar otra colección sin promocionarla en Inicio, conserva `destacada: false` y no cambies el valor de la colección ya destacada.
+
+En Filosofando, `fragmentos` indica el índice, desde cero, de las líneas donde empiezan los fragmentos posteriores al primero. Los versos, saltos y estrofas siguen procediendo de `src/365/index.html`. Los SVG de las escenas y de las láminas son archivos separados. El personaje de la última escena vive en un elemento hermano de la ilustración. La lectura completa también funciona sin JavaScript.
+
+Antes de integrar un cambio, revisa su Deploy Preview de Netlify. Para retirar esta versión mientras siga en revisión, cierra su pull request. Si se ha integrado y el despliegue necesita revertirse, restaura el despliegue anterior en Netlify y revierte el commit de integración en la rama de producción para que el repositorio y lo publicado vuelvan a coincidir.

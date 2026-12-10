@@ -40,7 +40,7 @@
     const existing = poem.querySelector(".reading-notes");
     if (existing) existing.remove();
     const record = entry(poem.id);
-    const column = poem.querySelector(".reader-column");
+    const columns = [...poem.querySelectorAll(".reader-column")];
     const notes = document.createElement("section");
     notes.className = "reading-notes";
     notes.setAttribute("aria-label", "Cuaderno de lectura");
@@ -91,7 +91,7 @@
     });
     action("Guardar y subrayar", () => {
       if (!selection) { status.textContent = "Selecciona primero un fragmento del poema."; return; }
-      if (!record.verses.some(verse => verse.start === selection.start && verse.text === selection.text)) {
+      if (!record.verses.some(verse => (verse.column ?? 0) === (selection.column ?? 0) && verse.start === selection.start && verse.text === selection.text)) {
         record.verses.push(selection);
         persist();
       }
@@ -112,7 +112,8 @@
           persist();
           controls.querySelector("button").focus();
         }, saved);
-        const range = verseRange(column, verse.start, verse.text.length);
+        const column = columns[verse.column ?? 0];
+        const range = column && verseRange(column, verse.start, verse.text.length);
         if (range?.toString() === verse.text) ranges.push(range);
       });
       if (window.Highlight && window.CSS?.highlights) CSS.highlights.set("saved-verses", new Highlight(...ranges));
@@ -124,11 +125,14 @@
       const current = getSelection();
       if (!current || current.isCollapsed || !current.rangeCount) return;
       const range = current.getRangeAt(0);
-      if (!column?.contains(range.commonAncestorContainer)) { selection = undefined; return; }
+      const index = columns.findIndex(column => column.contains(range.commonAncestorContainer));
+      if (index < 0) { selection = undefined; return; }
+      const column = columns[index];
       const before = new Range();
       before.selectNodeContents(column);
       before.setEnd(range.startContainer, range.startOffset);
       selection = { start: before.toString().length, text: range.toString() };
+      if (index) selection.column = index;
     };
   }
   window.readingNotes = { entry, attach, preferences, savePreferences: () => save(preferenceKey, preferences) };
