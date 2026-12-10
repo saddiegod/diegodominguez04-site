@@ -26,7 +26,7 @@ Al destacar otra exposición, marca la anterior como `destacada: false`. Sus rut
 
 Ejecuta `node scripts/build.mjs` antes de solicitar el despliegue de prueba. Mientras la rama siga sin integrar, Netlify puede generar una vista previa sin cambiar producción.
 
-Filosofando es la Exposición 002 y se presenta en Colecciones y Atlas. Su entrada de índice es de texto mientras no tenga una portada general aprobada. Para incorporar otra colección sin promocionarla en Inicio, conserva `destacada: false` y no cambies el valor de la colección ya destacada. Puedes omitir `portada` para una entrada de índice de texto.
+Filosofando es la Exposición 002 y se presenta en Colecciones y Atlas. Su índice muestra el cuarto original y las cuatro láminas aprobadas, que enlazan a sus poemas. Para incorporar otra colección sin promocionarla en Inicio, conserva `destacada: false` y no cambies el valor de la colección ya destacada.
 
 En Filosofando, `fragmentos` indica el índice, desde cero, de las líneas donde empiezan los fragmentos posteriores al primero. Los versos, saltos y estrofas siguen procediendo de `src/365/index.html`. Los SVG de las escenas y de las láminas son archivos separados. El personaje de la última escena vive en un elemento hermano de la ilustración. La lectura completa también funciona sin JavaScript.
 

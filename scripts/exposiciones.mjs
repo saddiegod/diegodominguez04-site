@@ -111,8 +111,8 @@ export function exhibitionPages(escape) {
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>
         <h1>Colecciones.</h1><p>Pequeños universos dentro de una misma obra.</p></header>
-      <div class="fases-archive">${collections.map(collection => `<article class="fases-archive-entry${collection.portada ? '' : ' filo-archive-entry'}">
-        ${collection.archivo || collection.portada ? picture(collection.archivo || collection.portada) : ''}
+      <div class="fases-archive">${collections.map(collection => `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
+        ${collection.archivo || collection.portada ? picture(collection.archivo || collection.portada, isFilosofando(collection) ? collection.portadaAlt : '') : ''}
         <div><p class="fases-kicker">${e(collection.label)}</p><h2>${e(collection.titulo)}</h2>
           <p>${collection.pieces.length} poemas${collection.ficha ? ' · ' + e(collection.ficha) : ''}</p>
           ${link(collection.url, 'Explorar colección')}</div>
@@ -121,19 +121,29 @@ export function exhibitionPages(escape) {
 
   for (const collection of collections) {
     const terrestrial = isFilosofando(collection);
-    if (collection.portada) {
-      page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`, cover(collection, false));
-    } else {
-      page(collection.url, collection.titulo, collection.descripcion, 'fases-ivory',
-        `<main id="contenido" class="fases-shell atlas-shell filo-index">
-          <p class="atlas-return">${link(archive, 'Obra / Colecciones')}</p>
-          <header class="atlas-heading archive-heading">
-            <p class="fases-kicker">${e(collection.label)}</p><h1>${e(collection.titulo)}</h1>
-          </header>
-          <ol class="filo-indice">${collection.pieces.map(piece => `<li>${link(piece.url, piece.name)}
-            <span>${e(piece.escena)}</span></li>`).join('')}</ol>
-          <p>${link(atlas + '#exposicion-' + collection.numero, 'Láminas en el Atlas')}</p>
+    if (terrestrial) {
+      page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`,
+        `<main id="contenido" class="fases-shell filo-index">
+          <p class="filo-back">${link(archive, 'Obra / Colecciones')}</p>
+          <section class="filo-collection-hero" aria-labelledby="exposicion-titulo">
+            <p class="fases-kicker">${e(collection.label)}</p>
+            <h1 id="exposicion-titulo">${e(collection.titulo)}</h1>
+            ${picture(collection.portada, collection.portadaAlt, 'class="filo-room-cover" width="590" height="312" fetchpriority="high"')}
+            ${link(collection.pieces[0].url, 'Empezar a leer', 'class="fases-entry"')}
+          </section>
+          <section class="filo-poem-section" aria-labelledby="filo-poemas">
+            <h2 id="filo-poemas">Poemas</h2>
+            <ol class="filo-poem-grid">${collection.pieces.map(piece => `<li>
+              <a href="${e(piece.url)}" aria-label="${e(piece.name + ' · ' + piece.escena)}">
+                ${picture(piece.art('grabado'), '', 'width="400" height="530" loading="lazy"')}
+                <span>${e(piece.escena)}</span>
+              </a>
+            </li>`).join('')}</ol>
+          </section>
+          <p class="fases-collection-links">${link(atlas + '#exposicion-' + collection.numero, 'Láminas en el Atlas')}</p>
         </main>`, { head: estilosFilosofando });
+    } else {
+      page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`, cover(collection, false));
     }
     collection.pieces.forEach((piece, index) => {
       const previous = collection.pieces[index - 1];

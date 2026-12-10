@@ -73,6 +73,8 @@
     "destacada": false,
     "fecha": "05-29",
     "estilo": "terrestre",
+    "portada": "/img/filosofando/techo-cielo.svg",
+    "portadaAlt": "El cuarto nocturno de Filosofando, con el personaje acostado entre la ventana y la planta.",
     "piezas": [
       {
         "poema": "poema-filosofando-1",
