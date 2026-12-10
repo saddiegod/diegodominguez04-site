@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="463 607 81 91">
+  <g transform="translate(502 635) rotate(-7)">
+    <path d="M-23 -32 L-17 38 Q0 43 17 38 L23 -32Z" fill="#F1E5D0" stroke="#8E7965" stroke-width="1.1" fill-opacity=".4"/>
+    <path d="M-20 -6 Q0 -1 20 -6 L16 35 Q0 40 -16 35Z" fill="#A66A40" stroke="none" stroke-width="1" opacity=".8"/>
+    <rect x="-17" y="-15" width="14" height="14" rx="2" fill="#E6D8C2" transform="rotate(15 -10 -8)" fill-opacity=".3" stroke="#E6D8C2" stroke-width=".65"/>
+    <rect x="1" y="0" width="14" height="14" rx="2" fill="#E6D8C2" transform="rotate(-20 8 7)" fill-opacity=".3" stroke="#E6D8C2" stroke-width=".65"/>
+    <rect x="-7" y="-25" width="14" height="14" rx="2" fill="#E6D8C2" transform="rotate(23 0 -18)" fill-opacity=".3" stroke="#E6D8C2" stroke-width=".65"/>
+    <ellipse cy="-32" rx="23" ry="5.5" fill="none" stroke="#8E7965" stroke-width=".8"/>
+    <path d="M-17 -26 L-12 32 M16 -24 L12 14" fill="none" stroke="#F7EDDB" stroke-width="1.7" opacity=".6"/>
+    <path d="M4 -32 A13 13 0 0 1 30 -32Z" fill="#9A9B76" stroke="#7A7E5E" stroke-width="0.6"/>
+    <path d="M17 -32 V-44 M17 -32 L10 -40 M17 -32 L24 -40" fill="none" stroke="#DDD8AB" stroke-width="0.8"/>
+  </g>
+</svg>

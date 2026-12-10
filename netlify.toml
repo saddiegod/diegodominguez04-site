@@ -59,11 +59,6 @@
   status = 301
 
 [[redirects]]
-  from = "/365/"
-  to = "/"
-  status = 301
-
-[[redirects]]
   from = "/la-huida"
   to = "/la-huida/"
   status = 301

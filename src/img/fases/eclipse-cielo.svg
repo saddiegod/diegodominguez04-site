@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 42 660 315">
+  <defs>
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F0E6D3"/>
+      <stop offset="1" stop-color="#BFB5A7"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".6" stop-color="#C9B38D" stop-opacity="0"/>
+      <stop offset=".73" stop-color="#C9B38D" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#C9B38D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="330" cy="211" rx="273" ry="74" transform="rotate(-15 330 211)" stroke="#A7A3A0" stroke-width=".7" opacity=".55" fill="none"/>
+  <circle cx="330" cy="135" r="92.95" fill="url(#halo)"/>
+  <circle cx="330" cy="135" r="65" fill="#C9BDA7"/>
+  <circle cx="327" cy="132" r="63" fill="#12151F"/>
+  <circle cx="309.85" cy="114.2" r="14.950000000000001" fill="#30333E" opacity=".6"/>
+  <circle cx="346.25" cy="149.95" r="11.7" fill="#30333E" opacity=".6"/>
+  <circle cx="296.2" cy="159.7" r="7.8" fill="#30333E" opacity=".6"/>
+  <circle cx="348.85" cy="99.25" r="4.875" fill="#30333E" opacity=".6"/>
+  <path d="M372.25 86.25 l-7 11 2 8 -9 10 1 10" fill="none" stroke="#777783" stroke-width="1" opacity=".65"/>
+  <path d="M459 110 Q462.06 123.94 476 127 Q462.06 130.06 459 144 Q455.94 130.06 442 127 Q455.94 123.94 459 110Z" fill="#8C8375" stroke="none" stroke-width="1"/>
+  <path d="M126 90 Q127.8 98.2 136 100 Q127.8 101.8 126 110 Q124.2 101.8 116 100 Q124.2 98.2 126 90Z" fill="#888B96" stroke="none" stroke-width="1"/>
+  <path d="M173 143 Q174.08 147.92 179 149 Q174.08 150.08 173 155 Q171.92 150.08 167 149 Q171.92 147.92 173 143Z" fill="#888B96" stroke="none" stroke-width="1"/>
+  <path d="M76 183 Q76.9 187.1 81 188 Q76.9 188.9 76 193 Q75.1 188.9 71 188 Q75.1 187.1 76 183Z" fill="#888B96" stroke="none" stroke-width="1"/>
+  <path d="M536 98 Q537.08 102.92 542 104 Q537.08 105.08 536 110 Q534.92 105.08 530 104 Q534.92 102.92 536 98Z" fill="#888B96" stroke="none" stroke-width="1"/>
+  <path d="M570 203 Q571.8 211.2 580 213 Q571.8 214.8 570 223 Q568.2 214.8 560 213 Q568.2 211.2 570 203Z" fill="#888B96" stroke="none" stroke-width="1"/>
+  <path d="M94 347 Q95.44 353.56 102 355 Q95.44 356.44 94 363 Q92.56 356.44 86 355 Q92.56 353.56 94 347Z" fill="#888B96" stroke="none" stroke-width="1"/>
+  <path d="M591 301 Q591.72 304.28 595 305 Q591.72 305.72 591 309 Q590.28 305.72 587 305 Q590.28 304.28 591 301Z" fill="#888B96" stroke="none" stroke-width="1"/>
+</svg>

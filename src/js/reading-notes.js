@@ -71,9 +71,9 @@
     const read = action("Leído", () => toggleState("read"));
     const pending = action("Pendiente", () => toggleState("pending"));
     action("Compartir", async () => {
-      const url = new URL("/#" + poem.id, location.origin).href;
+      const url = new URL("/365/#" + poem.id, location.origin).href;
       try {
-        if (navigator.share) await navigator.share({ title: poem.querySelector("h3").textContent, url });
+        if (navigator.share) await navigator.share({ title: poem.querySelector("h1, h3").textContent, url });
         else {
           await navigator.clipboard.writeText(url);
           status.textContent = "Enlace copiado.";

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 37 660 277">
+  <defs>
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F0E6D3"/>
+      <stop offset="1" stop-color="#BFB5A7"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".6" stop-color="#C9B38D" stop-opacity="0"/>
+      <stop offset=".73" stop-color="#C9B38D" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#C9B38D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- luna -->
+  <ellipse cx="330" cy="180" rx="259" ry="71" transform="rotate(-15 330 180)" stroke="#B8A58C" stroke-width=".7" opacity=".55" fill="none"/>
+  <use href="#luna" x="330" y="138"/>
+  <path transform="translate(24 -18)" d="M438 94 Q442.68 115.32 464 120 Q442.68 124.68 438 146 Q433.32 124.68 412 120 Q433.32 115.32 438 94Z" fill="#F0CE95" stroke="none" stroke-width="1"/>
+</svg>

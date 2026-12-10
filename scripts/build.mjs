@@ -2,6 +2,7 @@ import { readdirSync, readFileSync, mkdirSync, writeFileSync, cpSync, rmSync } f
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { exhibitionPages } from './exposiciones.mjs';
 
 const read = file => readFileSync(file, 'utf8');
 const parts = Object.fromEntries(['head','header','footer'].map(name => [name, read('src/_partials/'+name+'.html')]));
@@ -30,26 +31,46 @@ function build(dir = '') {
     if (item.name.startsWith('_')) continue;
     const name = join(dir,item.name);
     if(item.isDirectory()){build(name);continue;}
-    mkdirSync(dirname(join('dist',name)),{recursive:true});
-    if(!name.endsWith('.html')){cpSync(join('src',name),join('dist',name));continue;}
-    const url = '/' + name.replace(/index\.html$/,'');
-    let page = read(join('src',name)).replace(/<!-- (head|header|footer) -->/g,(_, key)=>{
-      if(key !== 'header') return parts[key];
-      return parts.header.replaceAll('href="'+url+'">','href="'+url+'" aria-current="page">');
-    });
-    page = page.replace('<!-- editorial-appendix -->', () => appendix(url));
-    page = page.replaceAll('{{poem-count}}', String(poemCount));
-    page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,url) => {
-      const version = createHash('sha256').update(read('src'+url)).digest('hex').slice(0,12);
-      return attr+'="'+url+'?v='+version+'"';
-    });
-    writeFileSync(join('dist',name),page);
-    if (!name.endsWith('index.html') || /^\/(punto|reporte|archivo)\//.test(url)) continue;
-    const date = execFileSync('git',['log','-1','--format=%cs','--','src/'+name],{encoding:'utf8'}).trim();
-    urls.push('<url><loc>'+origin+url+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+'</url>');
+    const source = join('src',name);
+    const destination = join('dist',name);
+    if (name.endsWith('.html')) {
+      const url = '/' + name.replace(/index\.html$/,'');
+      let page = read(source);
+      if (url === '/365/') {
+        page = page.replaceAll('https://diegodominguez04.com/"', 'https://diegodominguez04.com/365/"');
+      }
+      writePage(url, destination, page, source);
+    } else {
+      mkdirSync(dirname(destination),{recursive:true});
+      if (name === 'img/fases/anoxia-cielo.svg' || name === 'img/fases/orbita-cielo.svg') {
+        writeFileSync(destination, read(source).replace('<!-- luna -->', () => read('editorial/luna.svg')));
+      } else {
+        cpSync(source,destination);
+      }
+    }
   }
 }
+function writePage(url, destination, html, source) {
+  let page = html.replace(/<!-- (head|header|footer) -->/g,(_, key)=>{
+    if(key !== 'header') return parts[key];
+    return parts.header.replaceAll('href="'+url+'">','href="'+url+'" aria-current="page">');
+  });
+  page = page.replace('<!-- editorial-appendix -->', () => appendix(url));
+  page = page.replaceAll('{{poem-count}}', String(poemCount));
+  page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
+    const version = createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12);
+    return attr+'="'+path+'?v='+version+'"';
+  });
+  mkdirSync(dirname(destination),{recursive:true});
+  writeFileSync(destination,page);
+  if (!url.endsWith('/') || /^\/(punto|reporte|archivo)\//.test(url)) return;
+  const date = source && execFileSync('git',['log','-1','--format=%cs','--',source],{encoding:'utf8'}).trim();
+  urls.push('<url><loc>'+origin+url+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+'</url>');
+}
 build();
+for (const [url, page] of exhibitionPages(escape)) {
+  writePage(url, join('dist', url.slice(1), 'index.html'), page);
+}
 cpSync("data","dist/data",{recursive:true});
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join('\n')+'</urlset>\n');
 

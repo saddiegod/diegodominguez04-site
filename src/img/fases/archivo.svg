@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 223 580 281">
+  <ellipse cx="330" cy="365" rx="237" ry="58" transform="rotate(-15 330 365)" stroke="#A7A3A0" stroke-width=".7" opacity=".55" fill="none"/>
+  <circle cx="305" cy="350" r="84" fill="#DFD5BF"/>
+  <circle cx="278.96" cy="327.32" r="21.0" fill="#B5AD9D" opacity=".7"/>
+  <circle cx="327.68" cy="369.32" r="15.96" fill="#B5AD9D" opacity=".7"/>
+  <circle cx="265.52" cy="382.76" r="10.08" fill="#B5AD9D" opacity=".7"/>
+  <circle cx="335.24" cy="299.6" r="7.56" fill="#B5AD9D" opacity=".7"/>
+  <path d="M363.8 291.2 l-9.24 12.6 4.2 9.24 -11.760000000000002 14.280000000000001 1.68 8.4" fill="none" stroke="#81796E" stroke-width="1.5119999999999998"/>
+  <path d="M451 279 Q455.32 298.68 475 303 Q455.32 307.32 451 327 Q446.68 307.32 427 303 Q446.68 298.68 451 279Z" fill="#E5C48E" stroke="none" stroke-width="1"/>
+  <path d="M130 310 Q130.9 314.1 135 315 Q130.9 315.9 130 320 Q129.1 315.9 125 315 Q129.1 314.1 130 310Z" fill="#D9D4CC" stroke="none" stroke-width="1"/>
+  <path d="M540 391 Q540.9 395.1 545 396 Q540.9 396.9 540 401 Q539.1 396.9 535 396 Q539.1 395.1 540 391Z" fill="#D9D4CC" stroke="none" stroke-width="1"/>
+  <path d="M190 438 Q190.72 441.28 194 442 Q190.72 442.72 190 446 Q189.28 442.72 186 442 Q189.28 441.28 190 438Z" fill="#D9D4CC" stroke="none" stroke-width="1"/>
+</svg>

@@ -31,7 +31,7 @@
     settings.hidden = false;
     book.scrollTop = 0;
   }
-  function exitReading() {
+  function exitReading({ preserveHash = false } = {}) {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     reading = false;
     document.body.classList.remove("reading-mode");
@@ -40,10 +40,12 @@
     epigraph.hidden = true;
     if (!search.hidden) filter();
     showPoem(active);
-    history.replaceState(null,"","#poemas");
-    openBook.focus();
+    if (!preserveHash) {
+      history.replaceState(null, "", "#poemas");
+      openBook.focus();
+    }
   }
-  settings.querySelector("[data-exit]").onclick = exitReading;
+  settings.querySelector("[data-exit]").onclick = () => exitReading();
   const fullScreen = settings.querySelector("[data-fullscreen]");
   function setFullScreenState(active) {
     fullScreen.textContent = active ? "Salir de pantalla completa" : "Pantalla completa";
@@ -208,6 +210,11 @@
     select((active + offset) % poems.length);
   });
 
+  if (new URLSearchParams(location.search).has("azar") && requested === undefined) {
+    history.replaceState(null, "", location.pathname);
+    random.click();
+  }
+
   links.forEach((link, index) => link.addEventListener("click", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
@@ -216,7 +223,12 @@
 
   window.addEventListener("hashchange", () => {
     const index = resolveHash(location.hash);
-    if (index !== undefined) showPoem(index, { focus: true, remember: true });
+    if (index !== undefined) {
+      showPoem(index, { focus: true, remember: true });
+    } else if (location.hash === "#constelaciones" || location.hash === "#poemas") {
+      if (reading) exitReading({ preserveHash: true });
+      openIndexFromLink();
+    }
   });
 
   const fold = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
@@ -338,7 +350,12 @@
   }
   menu.hidden = false;
   menu.querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.mode; renderIndex(); });
-  setPanel(false);
+  function openIndexFromLink() {
+    const matching = location.hash === "#constelaciones" || location.hash === "#poemas";
+    setPanel(matching);
+    if (matching) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "nearest" });
+  }
+  openIndexFromLink();
   renderIndex();
 
   const recordings = {
