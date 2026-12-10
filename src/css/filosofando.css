@@ -1,0 +1,160 @@
+/* Exposición 002 */
+.estilo-terrestre {
+  --fases-night: #171a18;
+  --fases-sky: #262c26;
+  --fases-ink: #e9e5d8;
+  --fases-muted: #c3c8b7;
+  --fases-gold: #d3bb89;
+  --fases-line: #a5ae9566;
+}
+.estilo-terrestre:has([data-filo-escaped]) { --fases-sky: #353529; }
+.estilo-terrestre .filo-reader {
+  --paper-width: 49rem;
+  --paper-light: #e9e5d8;
+  --paper-shade: #e9e5d8;
+  --paper-ink: #283029;
+  --paper-muted: #50604d;
+  --paper-border: #b4b8a5;
+  width: min(53rem, 100%);
+  padding-inline: min(3vw, 1.5rem);
+}
+.estilo-terrestre .filo-reader:is(:fullscreen,[data-expanded]) {
+  width: 100%;
+  padding-inline: max(1rem, calc((100% - 53rem) / 2));
+}
+.filo-reader [hidden] { display: none !important; }
+.filo-reader .filo-figure {
+  margin: .75rem auto 1.1rem;
+  aspect-ratio: auto;
+  width: min(var(--paper-width), calc(100% - 1.2rem));
+  position: relative;
+  text-align: center;
+}
+.filo-frame { position: relative; background: #191e1a; }
+.filo-frame img { display: block; width: 100%; height: auto; }
+.filo-figure figcaption {
+  margin-top: .62rem;
+  color: var(--fases-muted);
+  font: 400 .84rem/1.5 var(--font-ui);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.filo-reader .fases-paper {
+  padding: clamp(1.35rem, 5.5vw, 3rem) clamp(1rem, 5.5vw, 4.3rem);
+  border-radius: 3px;
+  background: var(--paper-light);
+}
+.filo-reader .reader-poem-heading { align-items: flex-start; text-align: left; margin-bottom: 1.35rem; }
+.filo-reader .reader-poem-heading h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-weight: 400; }
+.filo-reader .reader-poem-heading time { font-size: .98rem; }
+.filo-reader .reader-poem-heading time::before, .filo-reader .reader-poem-heading time::after { display: none; }
+.fases-reading .filo-reader .reader-verses { line-height: 1.65; overflow-wrap: anywhere; }
+.fases-reading .filo-reader .reader-poem-heading { margin-inline: 0; }
+.filo-reader .reader-column p { margin-block: 0 1.1rem; }
+.filo-reader .reader-column p:last-child { margin-bottom: 0; }
+.filo-reader .reader-verses { padding-bottom: 1.5rem; }
+.fases-npc .filo-reader .reader-verses { padding-bottom: clamp(3.4rem, 9vw, 6rem); }
+.filo-modo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .65rem;
+  margin-bottom: 1.2rem;
+  border-top: 1px solid #8e9a7f;
+  padding-top: .85rem;
+}
+.filo-progreso { width: 100%; color: var(--paper-muted); }
+.filo-progreso p, .filo-indicacion { margin: 0; }
+.filo-progreso progress {
+  display: block;
+  width: 100%;
+  height: .38rem;
+  border: 0;
+  margin-top: .45rem;
+  appearance: none;
+  background: #8e9a7f55;
+  accent-color: #526448;
+}
+.filo-progreso progress::-webkit-progress-bar { background: #8e9a7f55; }
+.filo-progreso progress::-webkit-progress-value { background: #526448; }
+.filo-progreso progress::-moz-progress-bar { background: #526448; }
+.filo-indicacion { color: var(--paper-muted); }
+.filo-acciones { display: flex; flex-wrap: wrap; gap: .5rem .8rem; margin-top: 1rem; }
+.filo-reader :is(.filo-acciones, .filo-modo, .filo-figure) button {
+  min-height: 44px;
+  padding: .57rem .85rem;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  font: 400 .89rem/1.25 var(--font-ui);
+}
+.filo-reader .filo-acciones :is([data-filo-next], [data-filo-restart]) { background: #343e31; color: #f3efe4; }
+.filo-reader :is(.filo-acciones, .filo-modo) button:disabled { opacity: .52; cursor: default; }
+.filo-reader :is(.filo-acciones, .filo-modo, .filo-figure) button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px currentColor; }
+.filo-reader [data-filo-return] a { text-underline-offset: .2em; }
+.filo-reader[data-simple-mode] .filo-figure, .filo-reader[data-simple-mode] .filo-exterior { display: none; }
+
+.filo-portal {
+  pointer-events: none;
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #e0cf9f;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2px;
+}
+.filo-portal path { stroke-dasharray: 3 5; }
+.filo-figure[data-portal-visible] .filo-portal { display: block; animation: filo-portal .55s ease-out both; }
+.filo-figure .filo-portal-control { margin-top: .55rem; color: var(--fases-muted); }
+.filo-portal-control[aria-pressed="true"] { background: #a49a8324 !important; }
+.filo-pantalla summary {
+  width: fit-content;
+  margin: .45rem auto 0;
+  padding: .6rem .25rem;
+  cursor: pointer;
+  color: var(--fases-muted);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  font: 400 .89rem/1.45 var(--font-ui);
+}
+.filo-pantalla img { width: min(10rem, 46%); height: auto; margin: .5rem auto 0; }
+
+.filo-exterior {
+  width: min(var(--paper-width), calc(100% - 1.2rem));
+  margin: -.15rem auto .95rem;
+  min-height: 7.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .25rem clamp(.45rem, 3.25vw, 1.45rem) .4rem;
+  color: #e0d6b9;
+  gap: 1rem;
+}
+.filo-personaje { width: clamp(3.8rem, 7vw, 4.85rem); flex: none; transform-origin: center bottom; }
+.filo-personaje svg { display: block; width: 100%; }
+.filo-exterior p { margin: 0; text-align: right; font-style: italic; line-height: 1.42; }
+.filo-saliendo .filo-rostro { animation: filo-mirada .94s linear both; }
+@keyframes filo-mirada { 0%, 74% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes filo-portal { from { opacity: 0; } to { opacity: .94; } }
+@media (prefers-reduced-motion: reduce) {
+  .filo-reader *, .filo-reader *::before, .filo-reader *::after { animation-duration: 0s !important; }
+}
+
+.filo-archive-entry { background: #242c25; }
+.filo-archive-entry > div { padding-top: clamp(1.25rem, 4vw, 2.2rem); }
+.filo-indice { padding: 0; margin: 0; list-style-position: inside; }
+.filo-indice li { border-top: 1px solid #a49a83; padding: .85rem 0; }
+.filo-indice li:last-child { border-bottom: 1px solid #a49a83; }
+.filo-indice a, .filo-index a { text-underline-offset: .21em; }
+.filo-indice span { display: block; color: #4f5b4d; padding-left: 1.25rem; font-style: italic; }
+.filo-atlas-section { margin-top: 2rem; padding-top: 1.45rem; border-top: 1px solid #a49a83; scroll-margin-top: 6rem; }
+.filo-atlas-section h2 { margin: .2rem 0 .95rem; font: 400 clamp(1.75rem, 4vw, 2.55rem)/1.2 var(--font-display); }
+.filo-atlas-section h2 a { text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.atlas-figure.filo-lamina { border-radius: 0; background: #e9e5d8; }
+.atlas-figure.filo-lamina img { height: auto; }

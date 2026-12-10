@@ -64,5 +64,120 @@
         "simbolos": ["Luna", "Estrellas", "Fuego", "Órbitas"]
       }
     ]
+  },
+  {
+    "slug": "filosofando",
+    "numero": "002",
+    "titulo": "Filosofando",
+    "descripcion": "Cuatro poemas de Diego Domínguez.",
+    "destacada": false,
+    "fecha": "05-29",
+    "estilo": "terrestre",
+    "piezas": [
+      {
+        "poema": "poema-filosofando-1",
+        "fecha": "05-29",
+        "arte": "techo",
+        "figura": "006",
+        "escena": "El techo",
+        "lamina": "La mente habitable",
+        "descripcion": "Una habitación lateral en penumbra. Un personaje está acostado bajo el techo, junto a la ventana, los libros, la lámpara y la planta.",
+        "descripcionLamina": "El perfil de una cabeza contiene el cuarto nocturno y al personaje acostado.",
+        "fragmentos": [
+          4,
+          10,
+          17
+        ],
+        "simbolos": [
+          "Habitación",
+          "Planta",
+          "Conciencia"
+        ]
+      },
+      {
+        "poema": "poema-filosofando-2",
+        "fecha": "05-30",
+        "arte": "npc",
+        "figura": "007",
+        "escena": "El NPC que despertó",
+        "lamina": "Dentro de otro mundo",
+        "descripcion": "Una ciudad tropical al anochecer con peatones repetidos, palmeras, un cartel VI y una cuadrícula. Un personaje se detiene. Un recuadro muestra la cama y la planta del cuarto.",
+        "descripcionLamina": "Una ciudad cabe en el perfil de una cabeza. Un personaje observa desde fuera.",
+        "portal": true,
+        "simbolos": [
+          "Habitación",
+          "Planta",
+          "Simulación"
+        ]
+      },
+      {
+        "poema": "poema-filosofando-3",
+        "fecha": "05-31",
+        "arte": "museo",
+        "figura": "008",
+        "escena": "El museo del futuro",
+        "lamina": "El museo del futuro",
+        "descripcion": "En un museo oliva, una figura con implante contempla un cuadro con una tumba. Sobre ella hay líneas neuronales. A la derecha se ve el cuarto original.",
+        "descripcionLamina": "Un museo con un cuadro, una tumba y una figura de perfil está contenido en una silueta humana.",
+        "fragmentos": [
+          5,
+          15
+        ],
+        "simbolos": [
+          "Habitación",
+          "Conciencia",
+          "Tumba",
+          "Marco"
+        ]
+      },
+      {
+        "poema": "poema-filosofando-4",
+        "fecha": "06-01",
+        "arte": "marco",
+        "figura": "009",
+        "escena": "Fuera del marco",
+        "lamina": "Fuera del marco",
+        "descripcion": "La habitación original al amanecer.",
+        "descripcionLamina": "En una silueta humana se ve un cuarto al amanecer, con la cama vacía y un libro abierto. El personaje está fuera de la silueta.",
+        "fragmentos": [
+          4,
+          7,
+          11
+        ],
+        "simbolos": [
+          "Habitación",
+          "Planta",
+          "Simulación",
+          "Libro",
+          "Marco"
+        ],
+        "escenas": [
+          {
+            "titulo": "El regreso",
+            "archivo": "marco-1.svg",
+            "alt": "Habitación al amanecer. El personaje sigue acostado.",
+            "alto": 395
+          },
+          {
+            "titulo": "La rebelión",
+            "archivo": "marco-2.svg",
+            "alt": "El personaje se sienta y escribe en un libro pequeño.",
+            "alto": 395
+          },
+          {
+            "titulo": "La revelación",
+            "archivo": "marco-3.svg",
+            "alt": "El personaje mira un celular. En la pantalla ampliada aparece Filosofando 1, con él acostado en el cuarto original.",
+            "alto": 395
+          },
+          {
+            "titulo": "Fuera del marco",
+            "archivo": "marco-4.svg",
+            "alt": "La habitación vacía al amanecer. El borde inferior del marco está abierto.",
+            "alto": 345
+          }
+        ]
+      }
+    ]
   }
 ]
