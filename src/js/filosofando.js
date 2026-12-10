@@ -2,6 +2,28 @@
   const reader = document.querySelector("[data-filo-reader]");
   const find = selector => reader.querySelector(selector);
   const art = find("[data-filo-art]");
+  const compact = matchMedia("(max-width: 620px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
+  const settings = find("[data-settings]");
+  const pager = find(".fases-pager");
+  const modePanel = find("[data-filo-mode]");
+  const toggle = find("[data-filo-full]");
+
+  function placeControls() {
+    const active = document.activeElement;
+    if (compact.matches) {
+      pager.before(settings);
+      if (toggle) settings.prepend(toggle);
+    } else {
+      art.before(settings);
+      if (toggle) modePanel.prepend(toggle);
+    }
+    if (active instanceof HTMLElement && active !== document.activeElement && reader.contains(active)) {
+      active.focus({ preventScroll: true });
+    }
+  }
+
+  if (compact.matches) placeControls();
+  compact.addEventListener("change", placeControls);
   const portal = find("[data-filo-portal]");
   if (portal) {
     portal.hidden = false;
@@ -21,7 +43,6 @@
   const caption = find("[data-filo-caption]");
   const band = find("[data-filo-exterior]");
   const phone = find("[data-filo-phone]");
-  const modePanel = find("[data-filo-mode]");
   const controls = find("[data-filo-controls]");
   const status = find("[data-filo-status]");
   const progress = find("[data-filo-progress]");
@@ -30,7 +51,6 @@
   const next = find("[data-filo-next]");
   const restart = find("[data-filo-restart]");
   const returnToRoom = find("[data-filo-return]");
-  const toggle = find("[data-filo-full]");
   const param = frames.length ? "escena" : "fragmento";
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let animation;
@@ -75,6 +95,7 @@
     for (const sheet of sheets) sheet.hidden = !sheet.querySelector("p:not([hidden])");
 
     modePanel.hidden = simple;
+    toggle.hidden = simple;
     controls.hidden = simple || (full && !frames.length);
     status.textContent = full
       ? (frames.length ? `Poema completo · Escena ${index + 1} de ${count}` : "Poema completo")
@@ -109,7 +130,9 @@
     if (focus) {
       const target = entering ? caption : status;
       target.focus({ preventScroll: true });
-      (entering ? band : target).scrollIntoView({ block: "nearest", behavior: "instant" });
+      const showArt = compact.matches && !simple;
+      const destination = showArt ? art : entering ? band : target;
+      destination.scrollIntoView({ block: showArt ? "start" : "nearest", behavior: "instant" });
     }
     if (entering && animate) escapeFrame();
   }
@@ -128,7 +151,7 @@
   previous.onclick = () => setState(state.index - 1, state.full, { focus: true });
   next.onclick = () => setState(state.index + 1, state.full, { focus: true, animate: true });
   restart.onclick = () => setState(0, state.full, { focus: true });
-  toggle.onclick = () => setState(state.index, !state.full);
+  toggle.onclick = () => setState(state.index, !state.full, { focus: compact.matches });
   // The illustrated reader switches simple mode independently of this story.
   new MutationObserver(() => render()).observe(reader, { attributes: true, attributeFilter: ["data-simple-mode"] });
   window.addEventListener("popstate", () => {
