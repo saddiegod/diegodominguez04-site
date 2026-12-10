@@ -15,7 +15,17 @@
     return link;
   };
   const target = panel.querySelector("[data-constellations]");
+  panel.id = "constelaciones";
   panel.hidden = !groups.size;
+  const exhibition = document.createElement("a");
+  exhibition.href = "/atlas/constelaciones/";
+  exhibition.textContent = "Las fases de la luna en el Atlas";
+  panel.insertBefore(exhibition, target);
+  function openFromLink() {
+    if (location.hash === "#constelaciones") panel.open = true;
+  }
+  window.addEventListener("hashchange", openFromLink);
+  openFromLink();
   panel.addEventListener("toggle", async () => {
     if (!panel.open || target.childElementCount) return;
     target.textContent = "Cargando conceptos…";

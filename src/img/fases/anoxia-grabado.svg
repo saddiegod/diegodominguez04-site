@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 225 280 250">
+  <defs>
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F0E6D3"/>
+      <stop offset="1" stop-color="#BFB5A7"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".6" stop-color="#C9B38D" stop-opacity="0"/>
+      <stop offset=".73" stop-color="#C9B38D" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#C9B38D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="40" y="225" width="280" height="250" rx="4" fill="#131A2B"/>
+  <ellipse cx="180" cy="339" rx="116" ry="37" transform="rotate(-15 180 339)" stroke="#A7A3A0" stroke-width=".7" opacity=".55" fill="none"/>
+  <circle cx="165" cy="322" r="56" fill="#DFD5BF"/>
+  <circle cx="147.64" cy="306.88" r="14.0" fill="#B5AD9D" opacity=".7"/>
+  <circle cx="180.12" cy="334.88" r="10.64" fill="#B5AD9D" opacity=".7"/>
+  <circle cx="138.68" cy="343.84" r="6.72" fill="#B5AD9D" opacity=".7"/>
+  <circle cx="185.16" cy="288.4" r="5.04" fill="#B5AD9D" opacity=".7"/>
+  <path d="M204.2 282.8 l-6.16 8.4 2.8000000000000003 6.16 -7.840000000000001 9.520000000000001 1.12 5.6000000000000005" fill="none" stroke="#81796E" stroke-width="1.008"/>
+  <path d="M246 263 Q249.42 278.58 265 282 Q249.42 285.42 246 301 Q242.58 285.42 227 282 Q242.58 278.58 246 263Z" fill="#E5C48E" stroke="none" stroke-width="1"/>
+  <path d="M75 261 Q75.72 264.28 79 265 Q75.72 265.72 75 269 Q74.28 265.72 71 265 Q74.28 264.28 75 261Z" fill="#D9D4CC" stroke="none" stroke-width="1"/>
+  <path d="M287 379 Q287.72 382.28 291 383 Q287.72 383.72 287 387 Q286.28 383.72 283 383 Q286.28 382.28 287 379Z" fill="#D9D4CC" stroke="none" stroke-width="1"/>
+  <path d="M96 389 Q96.72 392.28 100 393 Q96.72 393.72 96 397 Q95.28 393.72 92 393 Q95.28 392.28 96 389Z" fill="#D9D4CC" stroke="none" stroke-width="1"/>
+  <path d="M215 237 Q215.72 240.28 219 241 Q215.72 241.72 215 245 Q214.28 241.72 211 241 Q214.28 240.28 215 237Z" fill="#D9D4CC" stroke="none" stroke-width="1"/>
+</svg>

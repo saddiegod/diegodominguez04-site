@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "las-fases-de-la-luna",
+    "numero": "001",
+    "titulo": "Las fases de la luna.",
+    "subtitulo": "Cinco poemas. Cinco discos. Una despedida.",
+    "descripcion": "Cinco poemas inspirados en las fases del duelo amoroso y en cinco discos de Jósean Log.",
+    "destacada": true,
+    "fecha": "12-16",
+    "estilo": "lunar",
+    "ficha": "Música, duelo y astronomía.",
+    "portadaAlt": "Luna marfil agrietada y estrella dorada sobre una órbita.",
+    "portada": "/img/fases/portada.svg",
+    "archivo": "/img/fases/archivo.svg",
+    "constelacion": {
+      "cielo": "/img/fases/constelacion.svg",
+      "nodos": [[11.72, 66.12], [30.52, 25.31], [48.62, 62.45], [68.45, 9.8], [87.93, 44.9]]
+    },
+    "piezas": [
+      {
+        "poema": "poema-anoxia-mas-normal-de-lo-normal",
+        "fecha": "12-16",
+        "arte": "anoxia",
+        "figura": "001",
+        "descripcion": "Una luna marfil agrietada, una estrella dorada y un cielo con varias estrellas.",
+        "objetos": "Un libro cerrado junto a flores secas.",
+        "simbolos": ["Luna", "Estrellas", "Órbitas", "Flores", "Vesta"]
+      },
+      {
+        "poema": "poema-depresion-el-tiempo-locura-todo",
+        "fecha": "12-17",
+        "arte": "eclipse",
+        "figura": "002",
+        "descripcion": "Un disco oscuro oculta casi todo el brillo de la corona solar.",
+        "objetos": "Una casa oscura con una sola ventana iluminada.",
+        "simbolos": ["Luna", "Tiempo", "Órbitas"]
+      },
+      {
+        "poema": "poema-entropia-el-futuro-no-existe",
+        "fecha": "12-18",
+        "arte": "entropia",
+        "figura": "003",
+        "descripcion": "Un contrato partido en dos con una firma y un espacio vacío. Fragmentos y humo se dispersan junto a una luna distante.",
+        "objetos": "Flores secas y pétalos desprendidos.",
+        "detalle": {"archivo": "entropia-nota.svg", "descripcion": "Una nota musical tachada."},
+        "simbolos": ["Luna", "Flores", "Humo"]
+      },
+      {
+        "poema": "poema-13-minutos-hablame-de-tu",
+        "fecha": "12-19",
+        "arte": "alquimia",
+        "figura": "004",
+        "descripcion": "Dos círculos se cruzan dentro de un triángulo, con una llama en el centro. Trece marcas, cuatro símbolos elementales y una luna pequeña rodean el diagrama.",
+        "objetos": "Un vaso de cuba con hielo y limón.",
+        "simbolos": ["Luna", "Fuego", "Tiempo"]
+      },
+      {
+        "poema": "poema-negacion-hablate-de-mi",
+        "fecha": "12-20",
+        "arte": "orbita",
+        "figura": "005",
+        "descripcion": "Una luna intacta y una única estrella dorada dentro de una órbita continua.",
+        "objetos": "Un árbol de ramas finas y una llama naciente.",
+        "simbolos": ["Luna", "Estrellas", "Fuego", "Órbitas"]
+      }
+    ]
+  }
+]

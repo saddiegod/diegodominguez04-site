@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 45 660 322">
+  <!-- luna -->
+  <defs>
+    <radialGradient id="resplandor">
+      <stop offset=".64" stop-color="#fff0cb" stop-opacity=".15"/>
+      <stop offset="1" stop-color="#fff0cb" stop-opacity="0"/>
+    </radialGradient>
+    <path id="estrella" d="M0-12Q2.2-2.2 12 0Q2.2 2.2 0 12Q-2.2 2.2-12 0Q-2.2-2.2 0-12Z"/>
+  </defs>
+  <ellipse cx="330" cy="226" rx="303" ry="70" transform="rotate(-13 330 226)" fill="none" stroke="#a99b8f" stroke-opacity=".68" stroke-width=".75"/>
+  <circle cx="330" cy="138" r="99" fill="url(#resplandor)"/>
+  <use href="#luna" x="330" y="138"/>
+  <path d="M373 91l-5 11 2 8-7 7 1 9-5 5" fill="none" stroke="#918475" stroke-opacity=".75" stroke-width=".85"/>
+  <path d="M462 79l5.1 17.8 17 5.2-17 4.5-5.1 20.5-5.3-20.5-17.3-4.5 17.3-5.2z" fill="#ebc990" stroke="#f0d6aa" stroke-width=".7"/>
+  <g fill="#f3dfbc">
+    <use href="#estrella" transform="translate(117 104) scale(.68)"/>
+    <use href="#estrella" transform="translate(168 167) scale(.68)"/>
+    <use href="#estrella" transform="translate(192 142) scale(.37)"/>
+    <use href="#estrella" transform="translate(58 196) scale(.36)"/>
+    <use href="#estrella" transform="translate(549 108) scale(.45)"/>
+    <use href="#estrella" transform="translate(520 182) scale(.41)"/>
+    <use href="#estrella" transform="translate(598 271) scale(.56)"/>
+    <use href="#estrella" transform="translate(578 303) scale(.29)"/>
+    <use href="#estrella" transform="translate(77 354) scale(.65)"/>
+    <use href="#estrella" transform="translate(50 331) scale(.34)"/>
+    <circle cx="74" cy="240" r="2.8" fill="#e9c58e"/>
+  </g>
+</svg>

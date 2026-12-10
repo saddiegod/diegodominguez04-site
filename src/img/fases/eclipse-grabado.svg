@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="340 225 280 250">
+  <defs>
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#F0E6D3"/>
+      <stop offset="1" stop-color="#BFB5A7"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop offset=".6" stop-color="#C9B38D" stop-opacity="0"/>
+      <stop offset=".73" stop-color="#C9B38D" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#C9B38D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="340" y="225" width="280" height="250" rx="4" fill="#111522"/>
+  <circle cx="480" cy="330" r="85.8" fill="url(#halo)"/>
+  <circle cx="480" cy="330" r="60" fill="#C9BDA7"/>
+  <circle cx="477" cy="327" r="58" fill="#12151F"/>
+  <circle cx="461.4" cy="310.8" r="13.8" fill="#30333E" opacity=".6"/>
+  <circle cx="495.0" cy="343.8" r="10.799999999999999" fill="#30333E" opacity=".6"/>
+  <circle cx="448.8" cy="352.8" r="7.199999999999999" fill="#30333E" opacity=".6"/>
+  <circle cx="497.4" cy="297.0" r="4.5" fill="#30333E" opacity=".6"/>
+  <path d="M519.0 285.0 l-7 11 2 8 -9 10 1 10" fill="none" stroke="#777783" stroke-width="1" opacity=".65"/>
+  <g transform="translate(480 430)">
+    <path d="M-16 -2 L0 -17 16 -2 M-11 -6 V15 H11 V-6 M-3 15 V4 H3 V15" fill="none" stroke="#77736F" stroke-width="1"/>
+    <rect x="4" y="-2" width="4" height="5" rx="0" fill="#B8AB96" opacity=".7"/>
+    <path d="M-21 16 H20" fill="none" stroke="#77736F" stroke-width="1" opacity=".3"/>
+  </g>
+</svg>
