@@ -8,22 +8,7 @@
   const modePanel = find("[data-filo-mode]");
   const toggle = find("[data-filo-full]");
 
-  function placeControls() {
-    const active = document.activeElement;
-    if (compact.matches) {
-      pager.before(settings);
-      if (toggle) settings.prepend(toggle);
-    } else {
-      art.before(settings);
-      if (toggle) modePanel.prepend(toggle);
-    }
-    if (active instanceof HTMLElement && active !== document.activeElement && reader.contains(active)) {
-      active.focus({ preventScroll: true });
-    }
-  }
-
-  if (compact.matches) placeControls();
-  compact.addEventListener("change", placeControls);
+  if (toggle) settings.prepend(toggle);
   const portal = find("[data-filo-portal]");
   if (portal) {
     portal.hidden = false;
@@ -148,6 +133,13 @@
     render(options);
   }
 
+  reader.addEventListener('story-turn', event => {
+    if (reader.hasAttribute('data-simple-mode') || (state.full && !frames.length)) return;
+    const target = state.index + event.detail;
+    if (target < 0 || target >= count) return;
+    event.preventDefault();
+    setState(target, state.full, { focus:true, animate:true });
+  });
   previous.onclick = () => setState(state.index - 1, state.full, { focus: true });
   next.onclick = () => setState(state.index + 1, state.full, { focus: true, animate: true });
   restart.onclick = () => setState(0, state.full, { focus: true });

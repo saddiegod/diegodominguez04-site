@@ -19,22 +19,15 @@
   if (!folio) return;
   const find = selector => folio.querySelector(selector);
   const index = find('dialog');
+  index.querySelector('[href="#original"]').onclick = () => index.close();
   const links = [...index.querySelectorAll('ol a')];
   const image = find('figure img');
   const verse = find('figcaption');
   const next = find('[data-next]');
   const prev = find('[data-prev]');
-  const theme = find('select');
   const key = 'museo:'+folio.dataset.folio;
   function read(k) { try { return localStorage.getItem(k); } catch { return null; } }
   function save(k,v) { try { localStorage.setItem(k,v); } catch {} }
-  theme.value = read('museo:tema') || 'jade';
-  theme.onchange = () => {
-    document.body.dataset.tone = theme.value;
-    save('museo:tema',theme.value);
-  };
-  theme.onchange();
-
   let page;
   function show(i, update = true) {
     if (i < 0) return;
@@ -79,8 +72,8 @@
     }
   }
   function restore() {
-    const hash = location.hash || read(key);
-    show(Math.max(0,links.findIndex(a=>a.hash===hash)),false);
+    const hash = (location.hash === '#original' ? '' : location.hash) || read(key);
+    if(hash!=='#original') show(Math.max(0,links.findIndex(a=>a.hash===hash)),false);
   }
   restore();
   window.addEventListener('hashchange',restore);
@@ -97,7 +90,7 @@
     show(i);
   });
   document.addEventListener('keydown',event=>{
-    if (document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest('input,textarea,select,[role=radio]') || folio.getBoundingClientRect().bottom < innerHeight/2 || document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (['ArrowLeft','ArrowRight'].includes(event.key)) {
       event.preventDefault();
       show(page+(event.key==='ArrowRight'?1:-1));
