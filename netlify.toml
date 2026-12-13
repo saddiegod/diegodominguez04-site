@@ -6,6 +6,18 @@
     included_files = ["data/poemas.json"]
 
 [[redirects]]
+  from = "/atlas"
+  to = "/museo/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/atlas/*"
+  to = "/museo/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/bitacora"
   to = "/blog/"
   status = 301

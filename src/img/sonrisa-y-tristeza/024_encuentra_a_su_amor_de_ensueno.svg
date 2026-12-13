@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="Encuentra a su amor de ensueño: tres composiciones vectoriales">
+<defs>
+<linearGradient id="r24sky" x2="0%" y2="100%"><stop stop-color="#557d80"/><stop offset=".65" stop-color="#b6c8b4"/><stop offset="1" stop-color="#e5c89a"/></linearGradient>
+<linearGradient id="r24water" x2="0%" y2="100%"><stop stop-color="#a9beb0"/><stop offset="1" stop-color="#315d60"/></linearGradient>
+<linearGradient id="r24coat" x2="100%" y2="30%"><stop stop-color="#254b48"/><stop offset="1" stop-color="#51776a"/></linearGradient>
+<linearGradient id="r24dress" x2="100%" y2="30%"><stop stop-color="#a66f58"/><stop offset="1" stop-color="#ceaa8c"/></linearGradient>
+<linearGradient id="r24bridge" x2="0%" y2="100%"><stop stop-color="#aaa68d"/><stop offset="1" stop-color="#576f65"/></linearGradient>
+<g id="r24tree" fill="currentColor"><path d="M-19 0L-8 -79 -13 -176 -8 -260 -20 -365H11L7 -259 15 -170 10 -79 22 0Z"/><path d="M-4 -155Q-36 -204 -100 -242L-107 -253Q-41 -221 0 -184Z M5 -218Q47 -267 106 -286L112 -280Q49 -251 10 -194Z M-9 -260L-52 -323 -48 -337 -1 -282Z"/></g>
+<g id="r24meeting">
+<ellipse cy="3" rx="56" ry="5.5" fill="#213d38" opacity=".25"/>
+<!-- Writer, turned towards her -->
+<path d="M-41 -50L-43 -4H-34L-28 -39 -20 -3H-11L-15 -50Z" fill="#303e3b"/><path d="M-43 -4H-34L-28 1H-45ZM-20 -4H-11L-4 1H-21Z" fill="#24312f"/>
+<path d="M-39 -96Q-49 -91 -49 -76L-44 -48Q-31 -43 -16 -49L-18 -77 -19 -91 -29 -97Z" fill="url(#r24coat)"/><path d="M-44 -88L-50 -58 -45 -46 -40 -48 -42 -63 -35 -82" fill="#315650"/>
+<path d="M-35 -94L-34 -104 -26 -104 -25 -94Z" fill="#b39c87"/><ellipse cx="-30" cy="-112" rx="10.8" ry="12.8" fill="#b39c87" transform="rotate(15 -30 -112)"/><path d="M-41 -111Q-47 -126 -33 -127Q-20 -129 -18 -117L-22 -111 -25 -117 -32 -110 -33 -101 -40 -106Z" fill="#35413b"/>
+<path d="M-24 -87Q-17 -71 -8 -69L0 -67" stroke="#52796e" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M-5 -68L0 -67" stroke="#b39c87" stroke-width="5" stroke-linecap="round"/>
+<path d="M-36 -90L-30 -84 -28 -51" stroke="#92aa94" opacity=".45" stroke-width=".75" fill="none"/>
+<!-- Woman, reaching for his hand -->
+<path d="M20 -35L21 -3H27L29 -31 34 -3H40L38 -35Z" fill="#b39c87"/><path d="M20 -4H28V1H16ZM34 -4H41L46 1H34Z" fill="#393e37"/>
+<path d="M26 -86Q16 -82 17 -70L23 -55Q18 -42 6 -30Q27 -17 52 -29L37 -55 39 -72Q42 -83 33 -87Z" fill="url(#r24dress)"/>
+<path d="M23 -54Q30 -50 37 -55M24 -50L17 -30M33 -49L40 -30" fill="none" stroke="#eed2ab" stroke-width=".7" opacity=".65"/>
+<path d="M25 -94L25 -85 33 -85 34 -95Z" fill="#b39c87"/><ellipse cx="29" cy="-102" rx="10.5" ry="12" transform="rotate(-13 29 -102)" fill="#b39c87"/><path d="M18 -104Q15 -117 28 -116Q42 -118 41 -101L45 -82Q36 -75 28 -82L31 -99 25 -108 19 -98Z" fill="#4b4138"/><path d="M36 -110Q39 -95 39 -83" fill="none" stroke="#ae947a" stroke-width=".7" opacity=".5"/>
+<path d="M20 -81Q13 -73 6 -70L1 -67" stroke="#bc947b" stroke-width="6.5" fill="none" stroke-linecap="round"/><path d="M6 -69L1 -67" stroke="#c4a68e" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M37 -79Q43 -61 40 -45" fill="none" stroke="#a77e69" stroke-width="5.5" stroke-linecap="round"/>
+</g>
+<clipPath id="r24arch"><path d="M126 392V172A234 234 0 0 1 594 172V392Z"/></clipPath>
+</defs>
+<g id="r24scene3">
+<rect width="720" height="392" fill="#24423f"/>
+<rect x="20" y="20" width="680" height="352" fill="none" stroke="#a6b6a0" stroke-width=".6" opacity=".5"/>
+<g clip-path="url(#r24arch)">
+<rect x="126" width="468" height="392" fill="url(#r24sky)"/>
+<circle cx="360" cy="129" r="57" fill="#f3dfb3"/>
+<path d="M126 220L194 141 257 188 315 156 360 213 412 183 475 208 544 179 594 216V392H126Z" fill="#91a896"/>
+<g color="#52776a"><use href="#r24tree" transform="translate(164 263) scale(.52 .86)"/><use href="#r24tree" transform="translate(239 250) scale(.37 .7)"/><use href="#r24tree" transform="translate(291 245) scale(.23 .55)"/></g>
+<g fill="#76998b"><path d="M400 248V193H426V248ZM438 248V170H471V248ZM479 248V190H506V248ZM517 248V143H550V248ZM561 248V177H594V248Z"/></g>
+<g fill="#d9c99f"><path d="M445 180H451V186H445ZM458 180H464V186H458ZM445 195H451V201H445ZM524 154H530V160H524ZM537 154H543V160H537ZM524 169H530V175H524ZM537 169H543V175H537ZM568 188H574V194H568Z"/></g>
+<rect x="126" y="250" width="468" height="142" fill="url(#r24water)"/>
+<path d="M126 275Q360 175 594 275V292Q360 219 126 292Z" fill="url(#r24bridge)"/>
+<path d="M126 275Q360 175 594 275M126 292Q360 219 594 292" fill="none" stroke="#d5c6a7" stroke-width="1.5"/>
+<path d="M126 258Q360 158 594 258" stroke="#6b8272" stroke-width="2" fill="none"/>
+<g stroke="#738677" stroke-width="1.3"><path d="M166 243V260M215 224V243M264 209V227M312 202V219M408 202V219M456 209V227M505 224V243M554 243V260"/></g>
+<use href="#r24meeting" transform="translate(360 224) scale(.82)"/>
+<path d="M207 322H288M323 310H397M430 322H513M290 352H430M248 378H472" fill="none" stroke="#d2d7bb" stroke-width=".9" opacity=".55"/>
+</g>
+<path d="M126 392V172A234 234 0 0 1 594 172V392" fill="none" stroke="#b7bca0" stroke-width="1"/>
+<path d="M65 196H93M627 196H655" stroke="#a6b6a0" stroke-width=".65"/>
+</g>
+</svg>

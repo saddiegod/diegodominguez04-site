@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="le llora a su yo de pequeño. — La sombra de la infancia"><defs><linearGradient id="y25wall" x2="100%" y2="100%"><stop stop-color="#162e31"/><stop offset="1" stop-color="#45635a"/></linearGradient>
+<linearGradient id="y25floor" x2="0%" y2="100%"><stop stop-color="#676f5e"/><stop offset="1" stop-color="#293d38"/></linearGradient>
+<linearGradient id="y25coat" x2="100%" y2="30%"><stop stop-color="#294c45"/><stop offset="1" stop-color="#628376"/></linearGradient>
+<linearGradient id="y25amber" x2="15%" y2="100%"><stop stop-color="#ead7ac"/><stop offset="1" stop-color="#b49a77"/></linearGradient>
+<linearGradient id="y25glass" x2="100%" y2="100%"><stop stop-color="#b0c1ad"/><stop offset=".6" stop-color="#77948b"/><stop offset="1" stop-color="#436760"/></linearGradient>
+<radialGradient id="y25light"><stop stop-color="#eedcb0" stop-opacity=".62"/><stop offset="1" stop-color="#eedcb0" stop-opacity="0"/></radialGradient>
+<linearGradient id="y25shadow" x2="100%" y2="0%"><stop stop-color="#183431" stop-opacity=".92"/><stop offset="1" stop-color="#183431" stop-opacity=".56"/></linearGradient>
+<g id="y25boy">
+<ellipse cy="2" rx="19" ry="4" fill="#263c36" opacity=".28"/>
+<path d="M-10 -33L-9 -3H-3L0 -25 4 -3H10L11 -33Z" fill="#3f5046"/>
+<path d="M-9 -4H-3L1 1H-13ZM4 -4H10L14 1H3Z" fill="#283b36"/>
+<path d="M-5 -70Q-16 -68 -17 -57L-13 -31Q0 -27 13 -32L12 -55Q15 -67 5 -70Z" fill="#809283"/>
+<path d="M-6 -67L0 -61 6 -67M0 -61V-32" stroke="#b5c0a3" stroke-width=".8" fill="none"/>
+<path d="M-13 -62L-19 -43 -14 -40 -9 -56M11 -61L15 -46 21 -45" stroke="#708b7c" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M-17 -42L-14 -38M20 -45L24 -44" stroke="#c3a58a" stroke-width="4" stroke-linecap="round"/>
+<path d="M-4 -77H4L5 -68H-5Z" fill="#c3a58a"/>
+<ellipse cy="-85" rx="10.3" ry="11.8" fill="#c3a58a"/>
+<path d="M-10 -83Q-16 -97 -2 -99Q12 -101 12 -86L6 -81 3 -91 -3 -85 -10 -83Z" fill="#34423b"/>
+<path d="M-7 -95Q1 -99 7 -94" stroke="#839181" opacity=".55" stroke-width=".65" fill="none"/>
+</g>
+<g id="y25kneel">
+<ellipse cy="2" rx="62" ry="7" fill="#203631" opacity=".36"/>
+<path d="M-19 -40L-40 -23 -54 -7 -25 -2 12 -18 31 -7 45 -10 16 -42Z" fill="#374a43"/>
+<path d="M-54 -7L-61 -1 -32 3 -25 -2ZM30 -8H45L53 -1H29Z" fill="#243833"/>
+<path d="M-7 -99Q-24 -103 -34 -85L-31 -53 -14 -33 15 -42 20 -69 10 -87Z" fill="url(#y25coat)"/>
+<path d="M-20 -96L-12 -85 -14 -49" stroke="#93a594" stroke-width=".8" fill="none" opacity=".6"/>
+<path d="M-15 -106L-12 -96 -1 -96 1 -107Z" fill="#c3a58a"/>
+<ellipse cx="-13" cy="-113" rx="12" ry="14" transform="rotate(-32 -13 -113)" fill="#c3a58a"/>
+<path d="M-27 -115Q-33 -129 -17 -130Q-4 -136 0 -120L-4 -112 -10 -122 -18 -111 -27 -110Z" fill="#34423b"/>
+<path d="M-30 -83Q-34 -65 -47 -64L-74 -67" stroke="#426d60" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M-72 -67L-81 -70" stroke="#c3a58a" stroke-width="5" stroke-linecap="round"/>
+<path d="M4 -87L12 -61 1 -39" stroke="#365e52" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M1 -39L-7 -35" stroke="#c3a58a" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="y25adult">
+<ellipse cy="2" rx="28" ry="5" fill="#20342e" opacity=".3"/>
+<path d="M-13 -55L-14 -3H-5L0 -43 7 -3H16L13 -55Z" fill="#34453f"/>
+<path d="M-14 -4H-4L2 1H-18ZM7 -4H17L22 1H6Z" fill="#23342f"/>
+<path d="M-8 -99Q-21 -98 -21 -82L-14 -50Q0 -44 15 -50L20 -82Q21 -95 8 -99Z" fill="url(#y25coat)"/>
+<path d="M-13 -95L-5 -85 -3 -52" stroke="#94a996" stroke-width=".8" opacity=".6" fill="none"/>
+<path d="M-20 -86L-27 -60 -17 -44M17 -86L21 -61 9 -48" stroke="#42685c" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M-17 -44L-12 -41M9 -48L5 -43" stroke="#c3a58a" stroke-width="5" stroke-linecap="round"/>
+<path d="M-6 -107H5V-97H-6Z" fill="#c3a58a"/>
+<ellipse cx="-5" cy="-115" rx="11.2" ry="13.6" transform="rotate(-28 -5 -115)" fill="#c3a58a"/>
+<path d="M-17 -116Q-22 -132 -7 -132Q7 -135 8 -119L2 -111 -3 -123 -11 -113 -17 -111Z" fill="#34423b"/>
+</g>
+<clipPath id="y25mirror"><path d="M123 310V139A103 103 0 0 1 329 139V310Z"/></clipPath></defs><g id="y25s3">
+<rect width="720" height="392" fill="#1d3535"/>
+<path d="M34 28H686V364H34Z" stroke="#a4b4a0" stroke-width=".7" fill="none" opacity=".42"/>
+<path d="M0 277H720V392H0Z" fill="#3f5347"/>
+<path d="M102 48H249V277H102Z" fill="#0f2829"/>
+<path d="M112 48H239V277H112Z" fill="url(#y25amber)"/>
+<path d="M112 48L186 69V277H112Z" fill="#f1dcb0" opacity=".52"/>
+<path d="M112 277H239L686 364H256Z" fill="#c5b28c"/>
+<path d="M239 277L686 364H621L218 277Z" fill="#ecd1a2" opacity=".37"/>
+<g transform="translate(246 286) rotate(104) scale(.72 3.45)" fill="#25433d" opacity=".83">
+<path d="M-10 -32L-8 1H-2L0 -24 4 1H11L11 -32Z"/>
+<path d="M-6 -70Q-17 -67 -17 -55L-14 -32Q0 -26 14 -32L13 -56Q16 -67 6 -70Z"/>
+<path d="M-13 -61L-22 -43 -15 -39 -8 -55M10 -61L19 -46 15 -41 7 -54Z"/>
+<ellipse cy="-84" rx="11.5" ry="13"/>
+<path d="M-10 -85Q-14 -98 0 -99Q14 -100 12 -85Z"/>
+</g>
+<use href="#y25adult" transform="translate(246 286) scale(1.63)"/>
+<path d="M0 277H102M249 277H720" stroke="#9caa91" stroke-width=".65" opacity=".4"/>
+<path d="M112 48H239V277" stroke="#f2ddb7" stroke-width=".9" fill="none"/>
+</g></svg>

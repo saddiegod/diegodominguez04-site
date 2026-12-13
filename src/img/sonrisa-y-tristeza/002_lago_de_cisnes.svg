@@ -1,0 +1,31 @@
+<svg viewBox="0 0 720 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="El reflejo — lago de cisnes">
+<defs>
+<linearGradient id="lksky" x1="0%" y1="0%" x2="35%" y2="100%"><stop stop-color="#7faaa6"/><stop offset=".64" stop-color="#b9cebc"/><stop offset="1" stop-color="#e4d9b6"/></linearGradient>
+<linearGradient id="lkwater" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#b5c7ae"/><stop offset=".24" stop-color="#8bafa5"/><stop offset=".7" stop-color="#638e87"/><stop offset="1" stop-color="#416e69"/></linearGradient>
+<radialGradient id="lkhalo"><stop stop-color="#f0dfb0" stop-opacity=".73"/><stop offset=".45" stop-color="#f0dfb0" stop-opacity=".24"/><stop offset="1" stop-color="#f0dfb0" stop-opacity="0"/></radialGradient>
+<linearGradient id="lkswan" x1="0%" y1="0%" x2="20%" y2="100%"><stop stop-color="#f3efe1"/><stop offset="1" stop-color="#ccd6cc"/></linearGradient>
+<linearGradient id="lkreflect" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#ebdfb6" stop-opacity=".46"/><stop offset="1" stop-color="#ebdfb6" stop-opacity="0"/></linearGradient>
+<g id="lkbird"><path d="M-40 -12Q-30 -10 -19 -14C-7 -19 10 -18 20 -8Q31 -6 26 1C18 10 -12 11 -30 3Z" fill="url(#lkswan)"/><path d="M18 -5C31 -12 34 -24 26 -37C20 -48 23 -59 31 -62Q40 -66 46 -58L43 -52Q33 -56 32 -49C31 -40 46 -28 41 -15Q36 0 25 3Z" fill="url(#lkswan)"/><path d="M43 -58L52 -55 43 -51Z" fill="#be8d65"/><path d="M43 -58L46 -57 44 -54Z" fill="#334a45"/><path d="M-31 -9Q-10 -22 11 -13Q5 -3 -13 -1Q-24 -1 -31 -9Z" fill="#e7e8db"/><path d="M-24 -8Q-5 -15 7 -11" stroke="#9db4ad" stroke-width=".8" fill="none" opacity=".65"/></g>
+<g id="lkripple" fill="none" stroke="#d5ddd0" stroke-width="1" stroke-linecap="round"><path d="M-40 4Q0 14 40 4" opacity=".46"/><path d="M-56 11Q0 22 56 11" opacity=".24"/></g>
+<g id="lkpine" fill="currentColor"><path d="M-1.5 0L-1 -69H1L1.5 0Z"/><path d="M0 -93L-14 -57H-8L-22 -31H-13L-29 -8H29L13 -31H22L8 -57H14Z"/><path d="M0 -93V-8H29L13 -31H22L8 -57H14Z" fill="#172f2d" opacity=".13"/></g>
+<g id="lkreed" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M0 0Q-3 -23 -13 -44M0 0Q6 -24 3 -58M0 0Q19 -21 23 -39" stroke-width="1.6"/><path d="M-13 -44L-16 -51M3 -58L2 -65M23 -39L26 -47" stroke-width="4"/></g>
+<g id="lkpair"><use href="#lkbird" transform="translate(-54 0) scale(.95)"/><use href="#lkbird" transform="translate(54 0) scale(-.95 .95)"/><use href="#lkripple" transform="translate(-54 0)"/><use href="#lkripple" transform="translate(54 0)"/></g>
+</defs>
+<g id="lks3">
+<rect width="720" height="392" fill="url(#lksky)"/>
+<ellipse cx="470" cy="90" rx="200" ry="152" fill="url(#lkhalo)"/>
+<circle cx="470" cy="90" r="36" fill="#f0dfb0" opacity=".92"/>
+<path d="M0 194L90 139 178 162 297 53 386 145 440 114 514 172 611 99 720 175V220H0Z" fill="#98b3a6"/>
+<path d="M178 162L297 53 324 111 386 145 349 154 295 122 239 176Z" fill="#c4d2bd"/>
+<path d="M0 200L114 155 211 186 301 153 387 179 487 153 593 181 720 151V225H0Z" fill="#77988b"/>
+<path d="M0 215L102 184 211 201 306 212 410 205 547 178 720 207V230H0Z" fill="#557b6f"/>
+<g style="color:#3b6458"><use href="#lkpine" transform="translate(26 221) scale(1.05)"/><use href="#lkpine" transform="translate(66 221) scale(.76)"/><use href="#lkpine" transform="translate(103 222) scale(.64)"/><use href="#lkpine" transform="translate(144 224) scale(.42)"/><use href="#lkpine" transform="translate(177 221) scale(.26)"/><use href="#lkpine" transform="translate(560 221) scale(.35)"/><use href="#lkpine" transform="translate(591 221) scale(.51)"/><use href="#lkpine" transform="translate(633 222) scale(.65)"/><use href="#lkpine" transform="translate(683 222) scale(.95)"/></g>
+<rect y="223" width="720" height="169" fill="url(#lkwater)"/>
+<path d="M0 223L90 250 178 239 297 309 386 251 440 271 514 242 611 285 720 240V223Z" fill="#607f78" opacity=".27"/>
+<path d="M454 223H490L588 392H343Z" fill="url(#lkreflect)" opacity=".85"/>
+<g stroke="#dce0cf" stroke-linecap="round" fill="none"><path d="M231 232h116M437 236h91M96 256h99M275 260h71M518 270h111M89 304h107M244 347h91M473 350h139M193 378h204" opacity=".32"/><path d="M452 246h41M440 274h71M461 330h59M403 367h107" stroke="#f0dfb0" opacity=".6" stroke-width="1.4"/></g>
+<g transform="translate(360 311) scale(1.12)"><g opacity=".22" transform="translate(0 12) scale(1 -.63)"><use href="#lkbird" transform="translate(-54 0) scale(.95)"/><use href="#lkbird" transform="translate(54 0) scale(-.95 .95)"/></g><use href="#lkpair"/><g fill="none" stroke="#a2b8aa" stroke-width="1"><path d="M-97 24H-23M23 24H97M-74 35H-31M31 35H74" opacity=".6"/></g></g>
+<g fill="#284d43"><path d="M0 335L54 352 108 392H0Z"/><path d="M720 335L665 354 613 392H720Z"/></g>
+<g style="color:#63876a"><use href="#lkreed" transform="translate(35 378) scale(.75)"/><use href="#lkreed" transform="translate(685 378) scale(-.75 .75)"/></g>
+<path d="M0 386L57 380 95 392H0ZM720 383L663 381 632 392H720Z" fill="#172f2d"/>
+</g></svg>

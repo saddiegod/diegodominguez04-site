@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="Inspira mi epifanía — La revelación">
+  <defs><linearGradient id="w8wall" x1="0%" y1="0%" x2="100%" y2="80%"><stop stop-color="#35463e"/><stop offset=".5" stop-color="#626352"/><stop offset="1" stop-color="#3b4d45"/></linearGradient>
+<linearGradient id="w8floor" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#596054"/><stop offset="1" stop-color="#263c35"/></linearGradient>
+<linearGradient id="w8desk" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#a48a6c"/><stop offset="1" stop-color="#655c49"/></linearGradient>
+<radialGradient id="w8glow"><stop stop-color="#f3d7a0" stop-opacity=".65"/><stop offset=".45" stop-color="#d6ad73" stop-opacity=".24"/><stop offset="1" stop-color="#d6ad73" stop-opacity="0"/></radialGradient>
+<linearGradient id="w8coat"><stop stop-color="#304d48"/><stop offset="1" stop-color="#46675f"/></linearGradient>
+<g id="w8room">
+<rect width="720" height="392" fill="#374b43"/>
+<path d="M80 57H640V289H80Z" fill="url(#w8wall)"/>
+<path d="M0 0L80 57V289L0 392Z" fill="#293e36"/>
+<path d="M720 0L640 57V289L720 392Z" fill="#2b4038"/>
+<path d="M0 0H720L640 57H80Z" fill="#263b33"/>
+<path d="M0 392L80 289H640L720 392Z" fill="url(#w8floor)"/>
+<g stroke="#22382f" stroke-width=".8" opacity=".45"><path d="M80 83H640M80 110H640M80 137H640M80 164H640M80 191H640M80 218H640M80 245H640M80 272H640"/></g>
+<g stroke="#97a18c" opacity=".17" fill="none" stroke-width=".75"><path d="M0 392L80 289H640L720 392M180 392L220 289M360 392V289M540 392L500 289M0 347H720M44 317H676"/></g>
+<rect x="112" y="95" width="122" height="122" fill="#283e36"/>
+<rect x="118" y="101" width="110" height="110" fill="#566f64"/>
+<circle cx="201" cy="124" r="12" fill="#bfcbb8"/>
+<path d="M118 160L139 143 159 161 184 140 210 157 228 144V211H118Z" fill="#435e52"/>
+<g fill="#213c31"><path d="M130 101H137L140 211H129ZM161 101H165L170 211H162ZM218 101H225V211H214Z"/><path d="M134 164L151 139 154 141 137 177ZM164 151L150 129 148 132 165 161Z"/></g>
+<path d="M173 101V211M118 156H228" stroke="#786f5b" stroke-width="4"/>
+<path d="M107 217H239V222H107Z" fill="#8a8067"/>
+<rect x="554" y="118" width="65" height="171" fill="#263b32"/>
+<rect x="560" y="124" width="53" height="165" fill="#49574a"/>
+<g stroke="#293f35" stroke-width=".8"><path d="M573 126V286M587 126V286M600 126V286"/></g>
+<circle cx="603" cy="205" r="2.1" fill="#c1a87e"/>
+<path d="M80 57H640M80 289H640" stroke="#243a31" stroke-width="3"/>
+<path d="M0 0L80 57M720 0L640 57" stroke="#536555" opacity=".45" stroke-width="2"/>
+</g>
+<g id="w8deskgroup">
+<path d="M-128 31L-92 14 115 16 134 31 101 44 -103 45Z" fill="#142d27" opacity=".27"/>
+<path d="M-109 -8H-99V52H-109ZM102 -8H112V52H102Z" fill="#4d5042"/>
+<path d="M-92 -8H-87V39H-92ZM85 -8H91V39H85Z" fill="#3e4c3f"/>
+<path d="M-119 -25H103L123 -8H-99Z" fill="url(#w8desk)"/>
+<path d="M-119 -25L-99 -8V1L-119 -16Z" fill="#6e624e"/>
+<path d="M-99 -8H123V1H-99Z" fill="#877456"/>
+<path d="M-119 -25H103L123 -8H-99Z" fill="none" stroke="#c0a47d" stroke-width=".65"/>
+<path d="M-19 -22L38 -21 54 -11 -5 -11Z" fill="#e7dfc7"/>
+<path d="M-5 -11L54 -11" stroke="#b9ad92" stroke-width=".65"/>
+<path d="M36 -22L48 -11" stroke="#b9ad92" stroke-width=".5"/>
+<path d="M-108 -29L-65 -29 -57 -24H-100Z" fill="#9f9d85"/>
+<path d="M-100 -24H-57V-20H-100Z" fill="#c4bca1"/>
+<path d="M-100 -20H-57" stroke="#455d50" stroke-width="2"/>
+<path d="M-103 -35H-67L-59 -30H-95Z" fill="#5b796b"/>
+<path d="M-95 -30H-59V-26H-95Z" fill="#c4bca1"/>
+<ellipse cx="82" cy="-23" rx="74" ry="39" fill="url(#w8glow)"/>
+<path d="M70 -23H93L97 -20H66Z" fill="#8f8265"/>
+<path d="M81 -23V-76" stroke="#ae9871" stroke-width="2"/>
+<path d="M69 -87H93L105 -64H57Z" fill="#d7bf8e"/>
+<path d="M57 -64H105" stroke="#f0d6a3" stroke-width="1"/>
+<ellipse cx="81" cy="-67" rx="68" ry="69" fill="url(#w8glow)"/>
+</g>
+<g id="e12writerAwake">
+<ellipse cx="-12" cy="10" rx="52" ry="12" fill="#192f29" opacity=".45"/>
+<path d="M-37 -61H-29V-4H-37ZM-35 -20H2V-12H-35ZM-32 -14H-27V30H-32ZM-5 -14H0V30H-5Z" fill="#7b725a"/>
+<path d="M-15 -31L12 -24 31 -8 26 25 16 25 16 -3 -9 -12Z" fill="#303e3b"/>
+<path d="M-21 -26L1 -15 13 1 5 28 -5 28 -2 5 -26 -13Z" fill="#273b37"/>
+<path d="M15 23L27 23 34 29H14ZM-6 25L6 25 12 30H-7Z" fill="#24312f"/>
+<path d="M-22 -96Q-34 -89 -33 -73L-27 -28 -2 -22 9 -45 -7 -89Z" fill="url(#w8coat)"/>
+<path d="M-22 -92L-19 -60 -12 -28" stroke="#739087" stroke-width=".75" fill="none" opacity=".45"/>
+<path d="M-11 -85L10 -64 34 -69 37 -61 6 -52 -20 -74Z" fill="#46675f"/>
+<path d="M34 -69L43 -73 48 -69 47 -64 37 -61Z" fill="#b39c87"/>
+<path d="M44 -69L52 -83" stroke="#343d35" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M-29 -80L-15 -55 17 -48 17 -41 -22 -44 -35 -69Z" fill="#304d48"/>
+<path d="M16 -48L25 -48 28 -44 24 -40 16 -41Z" fill="#b39c87"/>
+<path d="M-18 -103L-17 -94 -8 -92 -7 -105Z" fill="#b39c87"/>
+<ellipse cx="-11" cy="-112" rx="10.9" ry="13" fill="#b39c87" transform="rotate(-4 -11 -112)"/>
+<path d="M-22 -111Q-26 -127 -12 -126Q3 -127 0 -112L-5 -107 -7 -113 -18 -116Z" fill="#35413b"/>
+</g>
+<radialGradient id="e12radiance"><stop stop-color="#fff2c7" stop-opacity=".86"/><stop offset=".34" stop-color="#eac98b" stop-opacity=".35"/><stop offset="1" stop-color="#d8b47d" stop-opacity="0"/></radialGradient>
+<radialGradient id="e12shade"><stop offset=".32" stop-color="#132c27" stop-opacity="0"/><stop offset="1" stop-color="#132c27" stop-opacity=".58"/></radialGradient>
+<linearGradient id="e12ray" x1="0%" y1="100%" x2="0%" y2="0%"><stop stop-color="#f3d7a0" stop-opacity=".36"/><stop offset="1" stop-color="#f3d7a0" stop-opacity="0"/></linearGradient>
+<linearGradient id="e12paper" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#f8f0d9"/><stop offset="1" stop-color="#ded1b3"/></linearGradient>
+<linearGradient id="e12wood" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#aa9471"/><stop offset="1" stop-color="#655c49"/></linearGradient>
+<g id="e12manuscript"><rect x="5" y="6" width="220" height="176" fill="#263b32" opacity=".28"/><rect width="220" height="176" fill="url(#e12paper)"/><rect x="7" y="7" width="206" height="162" fill="none" stroke="#c7bda3" stroke-width=".6"/><text x="110" y="66" font-family="Georgia,serif" text-anchor="middle" font-size="39" fill="#33473c">Tú</text><text x="110" y="92" font-family="Georgia,serif" text-anchor="middle" font-size="14" font-style="italic" fill="#716b5b">7 de junio</text><path d="M204 0L220 16H204Z" fill="#d1c1a2"/></g>
+<g id="e12pen"><path d="M0 0H92L101 2.5 92 5H0Z" fill="#324a43"/><path d="M82 0H89V5H82Z" fill="#bba378"/><path d="M92 0L101 2.5 92 5Z" fill="#d4c39d"/></g></defs>
+  <g id="e12scene1">
+    <use href="#w8room"/>
+    <rect width="720" height="392" fill="url(#e12shade)" opacity=".5"/>
+    <ellipse cx="352" cy="225" rx="277" ry="192" fill="url(#e12radiance)"/>
+    <path d="M309 261L194 0H550L390 261Z" fill="url(#e12ray)" opacity=".66"/>
+    <path d="M334 261L279 0H361L357 261Z" fill="url(#e12ray)" opacity=".35"/>
+    <use href="#w8deskgroup" transform="translate(302 286) scale(1.1)"/>
+    <use href="#e12writerAwake" transform="translate(259 316) scale(1.1)"/>
+    <path d="M367 320L720 249V392H343Z" fill="url(#e12wood)"/>
+    <path d="M367 320L720 249V256L367 327Z" fill="#b8a07a"/>
+    <g stroke="#dcc49a" stroke-width=".7" opacity=".22">
+      <path d="M350 360L720 286M447 392L720 335"/>
+    </g>
+    <ellipse cx="549" cy="323" rx="167" ry="85" fill="url(#e12radiance)" opacity=".7"/>
+    <use href="#e12manuscript" transform="translate(440 222) rotate(-5 110 88) scale(.88)"/>
+    <use href="#e12pen" transform="translate(656 360) rotate(-80) scale(.82)"/>
+    <path d="M0 385H343L350 392H0Z" fill="#1c342c"/>
+  </g>
+</svg>

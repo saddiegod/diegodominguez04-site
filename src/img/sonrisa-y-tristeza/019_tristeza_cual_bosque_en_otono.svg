@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="Tristeza cual bosque en otoño">
+<defs>
+<linearGradient id="g3mist" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#6c7774"/><stop offset=".55" stop-color="#c1b8a0"/><stop offset="1" stop-color="#9b9984"/></linearGradient>
+<linearGradient id="g3water" x1="0%" y1="0%" x2="20%" y2="100%"><stop stop-color="#b9c4b9"/><stop offset=".38" stop-color="#809b95"/><stop offset="1" stop-color="#456b6d"/></linearGradient>
+<radialGradient id="g3sun"><stop stop-color="#e4c79b" stop-opacity=".86"/><stop offset=".4" stop-color="#d5b78f" stop-opacity=".32"/><stop offset="1" stop-color="#bca98b" stop-opacity="0"/></radialGradient>
+<linearGradient id="g3beam" x1="0%" y1="0%" x2="30%" y2="100%"><stop stop-color="#e4c79b" stop-opacity=".4"/><stop offset="1" stop-color="#e0c9a5" stop-opacity=".025"/></linearGradient>
+<g id="g3trunk" fill="currentColor"><path d="M-13 0L-5 -90 -8 -178 -14 -310 9 -310 8 -175 11 -79 20 0 4 -7 -8 -3Z"/><path d="M-5 -127L-59 -204 -55 -216 2 -155Z"/><path d="M6 -171L51 -244 57 -239 10 -140Z"/><path d="M-3 -216L-36 -265 -30 -271 5 -235Z"/></g>
+<g id="g3slender" fill="currentColor"><path d="M-5 0L-2 -100 -7 -240 3 -240 5 -100 8 0Z"/><path d="M0 -119L-27 -158 -25 -164 1 -137ZM3 -150L28 -198 31 -194 4 -135Z"/></g>
+<g id="a19leaf"><path d="M0 0Q-10 -3 -8 -13Q0 -14 9 -9Q10 -2 0 0Z" fill="currentColor"/><path d="M-2 -12L1 2" stroke="#574e3c" stroke-width=".6" opacity=".6" fill="none"/></g>
+<g id="a19crown" fill="currentColor"><path d="M0 0Q-23 -15 -17 -31Q-44 -42 -19 -59Q-22 -77 7 -74Q28 -91 44 -70Q75 -74 75 -48Q99 -37 78 -20Q77 0 49 -5Q32 9 0 0Z"/><path d="M-17 -31Q5 -43 24 -29Q43 -39 63 -20Q54 -7 49 -5Q32 9 0 0Z" fill="#594a3e" opacity=".19"/></g>
+<g id="a19forest">
+<rect width="720" height="392" fill="#929584"/>
+<rect width="720" height="392" fill="url(#g3mist)"/>
+<ellipse cx="462" cy="98" rx="220" ry="185" fill="url(#g3sun)"/>
+<path d="M0 200L122 143 212 184 316 139 409 176 528 129 720 194V392H0Z" fill="#ada997"/>
+<path d="M0 232L156 194 260 218 350 184 460 214 582 179 720 205V392H0Z" fill="#8c9687"/>
+<g style="color:#8b8170" opacity=".7"><use href="#g3slender" transform="translate(204 255) scale(.78 1.2)"/><use href="#g3slender" transform="translate(249 245) scale(.65 1.1)"/><use href="#g3slender" transform="translate(295 241) scale(.55 1.2)"/><use href="#g3slender" transform="translate(330 237) scale(.45 1.1)"/><use href="#g3slender" transform="translate(449 238) scale(.55 1.15)"/><use href="#g3slender" transform="translate(490 249) scale(.75 1.25)"/><use href="#g3slender" transform="translate(531 255) scale(.8 1.2)"/></g>
+<path d="M0 260L152 220 259 244 359 233 447 239 588 208 720 231V392H0Z" fill="#8a8971"/>
+<path d="M0 294Q126 240 250 263L352 241Q302 278 241 305L101 392H0Z" fill="#756e57"/>
+<path d="M720 265Q572 223 421 250L378 239Q418 275 479 304L628 392H720Z" fill="#87765d"/>
+<path d="M360 234C317 250 347 266 380 278C417 291 334 310 271 328C229 340 198 364 188 392H581C553 362 511 333 450 315C397 299 452 284 415 265C392 253 384 244 386 234Z" fill="url(#g3water)"/>
+<path d="M360 234C317 250 347 266 380 278C417 291 334 310 271 328C229 340 198 364 188 392" stroke="#c3c6ac" stroke-width="1" opacity=".7" fill="none"/>
+<path d="M386 234C384 244 392 253 415 265C452 284 397 299 450 315C511 333 553 362 581 392" stroke="#c4c3ab" opacity=".55" stroke-width="1" fill="none"/>
+<g stroke="#d7d4b9" stroke-linecap="round" fill="none"><path d="M357 248H378M368 264H398M382 282H414M329 309H379M294 334H354M386 346H465M248 370H339M405 378H529" opacity=".48" stroke-width="1.2"/><path d="M376 257H389M391 292H405M345 323H365M357 360H417" stroke="#cbb488" opacity=".75" stroke-width="1.7"/></g>
+<g style="color:#665b4d"><use href="#g3trunk" transform="translate(142 322) scale(.84 1.17)"/><use href="#g3trunk" transform="translate(592 316) scale(-.84 1.18)"/></g>
+<path d="M432 0H463L313 294 239 325Z" fill="url(#g3beam)"/><path d="M469 0H492L444 295 407 272Z" fill="url(#g3beam)" opacity=".68"/>
+<g style="color:#443f37"><use href="#g3trunk" transform="translate(64 370) scale(1.43 1.42)"/><use href="#g3trunk" transform="translate(664 376) scale(-1.5 1.49)"/></g>
+<path d="M0 337L78 319 156 336 197 361 188 392H0Z" fill="#4c4b3c"/><path d="M720 339L641 320 568 343 553 359 581 392H720Z" fill="#4c4b3c"/>
+<g fill="#a8a597" opacity=".62"><path d="M162 349L178 344 196 350 200 355 178 359 156 354Z"/><path d="M536 333L550 327 566 334 561 339 540 339Z"/></g>
+<path d="M0 392L76 367 148 379 188 392ZM581 392L627 372 720 378V392Z" fill="#343e36"/>
+</g>
+<g id="a19carpet"><g color="#b67d50"><use href="#a19leaf" transform="translate(89 349) rotate(64) scale(.8)"/><use href="#a19leaf" transform="translate(139 331) rotate(85) scale(.62)"/><use href="#a19leaf" transform="translate(165 374) rotate(110)"/><use href="#a19leaf" transform="translate(227 353) rotate(72) scale(.7)"/><use href="#a19leaf" transform="translate(604 348) rotate(78)"/><use href="#a19leaf" transform="translate(665 365) rotate(-78) scale(.82)"/><use href="#a19leaf" transform="translate(544 314) rotate(-59) scale(.55)"/></g><g color="#c6a36c"><use href="#a19leaf" transform="translate(106 382) rotate(65) scale(.78)"/><use href="#a19leaf" transform="translate(189 345) rotate(-68) scale(.65)"/><use href="#a19leaf" transform="translate(251 329) rotate(95) scale(.55)"/><use href="#a19leaf" transform="translate(573 365) rotate(-72) scale(.8)"/><use href="#a19leaf" transform="translate(624 382) rotate(65)"/><use href="#a19leaf" transform="translate(689 329) rotate(-90) scale(.7)"/></g></g>
+<radialGradient id="a19haze"><stop stop-color="#d4d0bb" stop-opacity=".48"/><stop offset="1" stop-color="#d4d0bb" stop-opacity="0"/></radialGradient>
+<radialGradient id="a19edge"><stop offset=".48" stop-color="#283b3b" stop-opacity="0"/><stop offset="1" stop-color="#283b3b" stop-opacity=".55"/></radialGradient>
+</defs>
+<use href="#a19forest"/>
+<rect width="720" height="392" fill="#536c72" opacity=".17"/>
+<ellipse cx="370" cy="200" rx="290" ry="140" fill="url(#a19haze)"/>
+<g color="#655c50" opacity=".8"><use href="#g3slender" transform="translate(98 300) scale(.84 1.45)"/><use href="#g3trunk" transform="translate(539 294) scale(.65 1.25)"/></g>
+<g color="#524a40"><use href="#g3trunk" transform="translate(55 370) scale(1.4 1.42)"/><use href="#g3trunk" transform="translate(664 376) scale(-1.5 1.49)"/></g>
+<g color="#9f805d"><use href="#a19leaf" transform="translate(142 80) rotate(25) scale(.65)"/><use href="#a19leaf" transform="translate(522 130) rotate(-30) scale(.65)"/><use href="#a19leaf" transform="translate(390 196) rotate(80) scale(.9)"/></g>
+<use href="#a19carpet" opacity=".75"/>
+<rect width="720" height="392" fill="url(#a19edge)"/>
+</svg>

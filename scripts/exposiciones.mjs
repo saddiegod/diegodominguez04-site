@@ -1,3 +1,4 @@
+import { preparePages, entrance, diptych, reader, correspondence, rooms, museumStyle, museumScript } from './museo.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { estilosFilosofando, isFilosofando, readerFilosofando } from './filosofando.mjs';
 
@@ -11,7 +12,7 @@ const definitions = JSON.parse(read('editorial/colecciones.json'));
 const asset = (collection, file) => `/img/${collection.estilo === 'lunar' ? 'fases' : collection.slug}/${file}`;
 const book = '/365/';
 const archive = '/obra/colecciones/';
-const atlas = '/atlas/';
+const atlas = '/museo/';
 const origin = 'https://diegodominguez04.com';
 const position = new Intl.NumberFormat('es-MX', { minimumIntegerDigits: 2 });
 const monthName = new Intl.DateTimeFormat('es-MX', { month: 'long', timeZone: 'UTC' });
@@ -41,13 +42,14 @@ function loadCollections() {
       figures.add(piece.figura);
       const slug = poem.id.slice(6);
       return {
-        ...piece, poem, article, name: poem.titulo.split('/')[0].trim(),
+        ...piece, poem, article, pages: piece.paginas && preparePages(piece,article,collection.slug), name: poem.titulo.split('/')[0].trim(),
         url: url + slug + '/', figureUrl: atlas + 'grabados/' + piece.figura + '/',
         art: (part) => asset(collection, `${piece.arte}-${part}.svg`),
       };
     });
     const assets = [collection.portada, collection.archivo, collection.constelacion?.cielo,
       ...pieces.flatMap(piece => {
+        if (piece.pages) return [];
         if (!isFilosofando(collection)) return ['mini', 'cielo', 'objeto', 'grabado'].map(part => piece.art(part));
         const scenes = piece.escenas?.map(scene => asset(collection, scene.archivo));
         return [piece.art('grabado'), ...(scenes ?? [piece.art('cielo')])];
@@ -71,7 +73,7 @@ export function exhibitionPages(escape) {
   function page(url, title, description, bodyClass, content, { head = '', scripts = '' } = {}) {
     const values = {
       title: e(title + ' | Diego Domínguez'), description: e(description), canonical: e(origin + url),
-      'body-class': bodyClass, content, 'head-extra': head, scripts,
+      'body-class': bodyClass, content, 'head-extra': head + museumStyle, scripts: scripts + museumScript,
     };
     pages.set(url, template.replace(/{{([a-z-]+)}}/g, (_, key) => values[key]));
   }
@@ -101,17 +103,17 @@ export function exhibitionPages(escape) {
         <div class="fases-book-links">${link(book, 'Abrir el libro')} ${link(book + '?azar', 'Dejarlo al azar')}</div>
       </div>
       ${picture('/img/portada-sisifo-240.webp','Portada del libro con Sísifo empujando una roca','width="240" height="360" loading="lazy"')}
-    </section>` : `<p class="fases-collection-links">${link(atlas,'Atlas')} · ${link(archive,'Todas las colecciones')}</p>`}
+    </section>` : `<p class="fases-collection-links">${link(atlas+'#exposicion-001','Museo')} · ${link(archive,'Todas las colecciones')}</p>`}
   </main>`;
 
   const current = featured[0];
   page('/', current.titulo, current.descripcion, `fases-night fases-home estilo-${current.estilo}`,
-    cover(current, true), { head: '<script src="/js/lectura-anterior.js"></script>' });
+    current.estilo === 'jade' ? entrance(current,e,true) : cover(current,true), { head: '<script src="/js/lectura-anterior.js"></script>' });
   page(archive, 'Colecciones', 'Archivo editorial de colecciones ilustradas.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>
-        <h1>Colecciones.</h1><p>Pequeños universos dentro de una misma obra.</p></header>
-      <div class="fases-archive">${collections.map(collection => `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
+        <h1>Colecciones.</h1><p>Del libro al <a href="/museo/">Museo</a>.</p></header>
+      <div class="fases-archive">${[...collections].reverse().map(collection => collection.estilo === "jade" ? `<article class="fases-archive-entry jade-entry"><div><p class="fases-kicker">Exposición 003</p><h2>:) y :(</h2></div>${diptych(collection,e)}<div>${link(collection.url,"Explorar colección")}</div></article>` : `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
         ${collection.archivo || collection.portada ? picture(collection.archivo || collection.portada, isFilosofando(collection) ? collection.portadaAlt : '') : ''}
         <div><p class="fases-kicker">${e(collection.label)}</p><h2>${e(collection.titulo)}</h2>
           <p>${collection.pieces.length} poemas${collection.ficha ? ' · ' + e(collection.ficha) : ''}</p>
@@ -121,6 +123,12 @@ export function exhibitionPages(escape) {
 
   for (const collection of collections) {
     const terrestrial = isFilosofando(collection);
+    if (collection.estilo === 'jade') {
+      page(collection.url,collection.titulo,collection.descripcion,'fases-night estilo-jade',entrance(collection,e,false));
+      collection.pieces.forEach((piece,i)=>page(piece.url,piece.name,collection.descripcion,
+        'fases-night estilo-jade reading-jade',reader(collection,piece,i,e)));
+      continue;
+    }
     if (terrestrial) {
       page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`,
         `<main id="contenido" class="fases-shell filo-index">
@@ -140,7 +148,7 @@ export function exhibitionPages(escape) {
               </a>
             </li>`).join('')}</ol>
           </section>
-          <p class="fases-collection-links">${link(atlas + '#exposicion-' + collection.numero, 'Láminas en el Atlas')}</p>
+          <p class="fases-collection-links">${link(atlas + '#exposicion-' + collection.numero, 'Láminas en el Museo')}</p>
         </main>`, { head: estilosFilosofando });
     } else {
       page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`, cover(collection, false));
@@ -191,10 +199,10 @@ export function exhibitionPages(escape) {
   }
 
   const atlasHeader = (section) => {
-    const menu = [['Grabados', atlas], ['Constelaciones', atlas + 'constelaciones/'], ['Símbolos', atlas + 'simbolos/']];
-    return `<header class="atlas-heading"><p class="fases-kicker">Archivo visual</p>
-      <h1>Atlas.</h1><p class="fases-subtitle">Una cartografía de lo invisible.</p>
-      <nav class="atlas-nav" aria-label="Vistas del Atlas">${menu.map(([name, url]) => link(url, name,
+    const menu = [['Salas', atlas], ['Constelaciones', atlas + 'constelaciones/'], ['Símbolos', atlas + 'simbolos/']];
+    return `<header class="atlas-heading"><p class="fases-kicker">Diego Domínguez</p>
+      <h1>Museo.</h1><p class="fases-subtitle">Tres salas de arte y poesía.</p>
+      <nav class="atlas-nav" aria-label="Vistas del Museo">${menu.map(([name, url]) => link(url, name,
         name === section ? 'aria-current="page"' : '')).join('')}</nav>
     </header>`;
   };
@@ -208,26 +216,31 @@ export function exhibitionPages(escape) {
   const gallery = pieces => `<ul class="atlas-grid">${pieces.map(piece => `<li><a href="${piece.figureUrl}">${frame(piece)}
         <span>${e(piece.lamina ?? piece.name)}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>`).join('')}</ul>`;
 
-  page(atlas, 'Atlas · Grabados', 'Una cartografía de lo invisible.', 'fases-ivory',
-    `<main class="fases-shell atlas-shell" id="contenido">${atlasHeader('Grabados')}
-      ${gallery(allPieces.filter(piece => piece.collection === current))}
-      ${collections.filter(collection => collection !== current).map(collection => `<section class="filo-atlas-section" id="exposicion-${e(collection.numero)}">
-        <p class="fases-kicker">${e(collection.label)}</p>
-        <h2>${link(collection.url, collection.titulo)}</h2>
-        ${gallery(allPieces.filter(piece => piece.collection === collection))}
+  page(atlas, 'Museo · Salas', 'Tres salas de arte y poesía.', 'fases-ivory',
+    `<main class="museum" id="contenido">${atlasHeader('Salas')}
+      <nav class="room-list" aria-label="Salas">${collections.map(c=>link('#exposicion-'+c.numero,c.numero+' · '+c.titulo)).join('')}</nav>
+      ${[...collections].reverse().map(c=>`<section class="room estilo-${c.estilo}" id="exposicion-${c.numero}">
+        <p class="plate">${c.label}</p><h2>${link(c.url,c.titulo)}</h2>
+        ${c.estilo==='jade' ? diptych(c,e)+correspondence(c,e) :
+          (isFilosofando(c) ? rooms(c,e) : `<a href="/museo/constelaciones/" class="orbit">${picture(c.portada,c.portadaAlt)}Recorrer la constelación →</a>`) +
+          gallery(allPieces.filter(p=>p.collection===c))}
+        <p>${link(c.url,'Abrir colección →')}</p>
       </section>`).join('')}
+      <p class="atlas-figure-links">${link(archive,'Colecciones')} · ${link('/obra/','Obra')}</p>
     </main>`, { head: estilosFilosofando });
-  for (const piece of allPieces) {
+  for (const piece of allPieces.filter(p=>!p.pages)) {
+    const siblings = piece.collection.pieces;
+    const after = siblings[(siblings.findIndex(p=>p.figura===piece.figura)+1)%siblings.length];
     page(piece.figureUrl, (piece.lamina ?? piece.name) + ' · Grabado', piece.descripcionLamina ?? piece.descripcion, 'fases-ivory',
       `<main class="fases-shell atlas-shell" id="contenido">
-        <p class="atlas-return">${link(atlas, 'Atlas / Grabados')}</p>
+        <p class="atlas-return">${link(atlas+'#exposicion-'+piece.collection.numero, 'Museo / Sala '+piece.collection.numero)}</p>
         <header class="atlas-heading"><h1>${e(piece.lamina ?? piece.name)}</h1></header>
-        <div class="atlas-enlarged">${frame(piece)}</div>
-        <p class="atlas-figure-links">${link(piece.url, 'Leer el poema')} · ${link(piece.collection.url, piece.collection.titulo)}</p>
+        <div class="atlas-enlarged">${frame(piece)}<button data-zoom>Ampliar cuadro</button></div>
+        <p class="atlas-figure-links">${link(piece.url, 'Leer el poema')} · ${link(piece.collection.url, piece.collection.titulo)} · ${link(after.figureUrl,'Siguiente grabado →')}</p>
       </main>`, { head: piece.lamina ? estilosFilosofando : '' });
   }
 
-  page(atlas + 'constelaciones/', 'Atlas · Constelaciones', 'Poemas conectados en el Atlas.', 'fases-ivory',
+  page(atlas + 'constelaciones/', 'Museo · Constelaciones', 'Poemas conectados en el Museo.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">${atlasHeader('Constelaciones')}
       ${collections.filter(collection => collection.constelacion).map(collection => `<section class="atlas-constellation">
         <p class="fases-kicker">Constelación · ${e(collection.numero)}</p>
@@ -246,7 +259,7 @@ export function exhibitionPages(escape) {
     </main>`);
 
   const symbols = [...new Set(allPieces.flatMap(piece => piece.simbolos))];
-  page(atlas + 'simbolos/', 'Atlas · Símbolos', 'Símbolos recurrentes de los poemas ilustrados.', 'fases-ivory',
+  page(atlas + 'simbolos/', 'Museo · Símbolos', 'Símbolos recurrentes de los poemas ilustrados.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">${atlasHeader('Símbolos')}
       <div class="atlas-symbols">${symbols.map(symbol => `<details><summary>${e(symbol)}</summary><ul>
         ${allPieces.filter(piece => piece.simbolos.includes(symbol)).map(piece => `<li>${link(piece.url, piece.name)}</li>`).join('')}

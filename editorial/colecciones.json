@@ -5,7 +5,7 @@
     "titulo": "Las fases de la luna.",
     "subtitulo": "Cinco poemas. Cinco discos. Una despedida.",
     "descripcion": "Cinco poemas inspirados en las fases del duelo amoroso y en cinco discos de Jósean Log.",
-    "destacada": true,
+    "destacada": false,
     "fecha": "12-16",
     "estilo": "lunar",
     "ficha": "Música, duelo y astronomía.",
@@ -177,6 +177,331 @@
             "archivo": "marco-4.svg",
             "alt": "La habitación vacía al amanecer. El borde inferior del marco está abierto.",
             "alto": 345
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sonrisa-y-tristeza",
+    "numero": "003",
+    "titulo": ":) y :(",
+    "descripcion": "Dos poemas, veintiocho cuadros. Del bosque a la ciudad, del 3 al 4 de abril.",
+    "destacada": true,
+    "fecha": "04-03",
+    "estilo": "jade",
+    "portada": "/img/sonrisa-y-tristeza/013_anhelo_un_conticinio.svg",
+    "portadaAlt": "Dos figuras contemplan la ciudad bajo la luna desde un mirador.",
+    "piezas": [
+      {
+        "poema": "poema-sonrisa",
+        "fecha": "04-03",
+        "arte": "sonrisa",
+        "figura": "010",
+        "descripcion": "Dos figuras contemplan la ciudad bajo la luna desde un mirador.",
+        "portada": 13,
+        "simbolos": [
+          "Cisnes",
+          "Bosque",
+          "Carta",
+          "Luna"
+        ],
+        "paginas": [
+          {
+            "file": "aprobadas/001_bosque_virgen.svg",
+            "verse": "Bosque virgen,",
+            "number": 1,
+            "page": 1,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Un arroyo se abre paso entre los troncos bajo la luz dorada.",
+            "sha256": "353f7035f50373c3fb80595688e90c20f5215136bfbede9953205dccbf7a7f65"
+          },
+          {
+            "file": "aprobadas/002_lago_de_cisnes.svg",
+            "verse": "lago de cisnes,",
+            "number": 2,
+            "page": 2,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Dos cisnes se reflejan en un lago entre montañas.",
+            "sha256": "f9a5f20ffb96ab588a6396912f6448a9b8b129e4eaa01e9a07e2497001f37afe"
+          },
+          {
+            "file": "aprobadas/003_arido_desierto.svg",
+            "verse": "árido desierto,",
+            "number": 3,
+            "page": 3,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Un árbol seco se alza entre dunas de cobre.",
+            "sha256": "76e9c010e397124312019872fc7f63c72c39b0807a052654a46ac634e9c1319b"
+          },
+          {
+            "file": "aprobadas/004_vivido_recuerdo.svg",
+            "verse": "vivido recuerdo.",
+            "number": 4,
+            "page": 4,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Una pareja contempla tres obras en una galería.",
+            "sha256": "0d81dddbb8c9747bae45360a7da6f6472b9d59abeb621789efe5d5114e5ac948"
+          },
+          {
+            "file": "aprobadas/005_taciturno_y_frio.svg",
+            "verse": "Taciturno y frío,",
+            "number": 5,
+            "page": 5,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "El escritor se sienta junto a su cabaña iluminada en el bosque.",
+            "sha256": "e7c7a80921bce243291b65a9240142294b001d401c6e02f221423dfb1d681fb1"
+          },
+          {
+            "file": "aprobadas/006_bailarina_y_lirismo.svg",
+            "verse": "bailarina y lirismo,",
+            "number": 6,
+            "page": 6,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Una bailarina levanta los brazos ante el lago de los cisnes.",
+            "sha256": "705e13e30828d06ee299b7dfb2e2f8b168c75f090391db4d9c8c98fa940182e7"
+          },
+          {
+            "file": "aprobadas/007_inerme_y_perdido.svg",
+            "verse": "inerme y perdido,",
+            "number": 7,
+            "page": 7,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "El escritor se pierde entre árboles enormes, lejos de la cabaña.",
+            "sha256": "829f47de54eadd55a1e64d31fa2aacb5488b2fa751012da07b52fb99db2c4815"
+          },
+          {
+            "file": "aprobadas/008_vividor_con_sentido.svg",
+            "verse": "vividor con sentido.",
+            "number": 8,
+            "page": 8,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Sobre su escritorio aparece la bailarina en el escenario.",
+            "sha256": "98a3431c7a15f2f08f2bd736f03b93309ebb9358e77c768115c00f35e1826d2f"
+          },
+          {
+            "file": "aprobadas/009_distintos_lugares_y_paisajes.svg",
+            "verse": "Distintos lugares y paisajes,",
+            "number": 9,
+            "page": 9,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "El arroyo del bosque y la calle de la ciudad avanzan en paralelo.",
+            "sha256": "af7426d7cb175a526d91aecd3c00db20a25e7de78096a5ac599e1e4798c86dd8"
+          },
+          {
+            "file": "aprobadas/010_instintos_animales_liricales.svg",
+            "verse": "instintos animales liricales,",
+            "number": 10,
+            "page": 10,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Él escribe el poema y ella empieza una carta.",
+            "sha256": "c56810c500113dc28a1c65198e984f138742f3d71f693940726b8e0648e9bbbf"
+          },
+          {
+            "file": "aprobadas/011_describe_y_percibe.svg",
+            "verse": "describe personas y actitudes,\npercibe defectos y virtudes.",
+            "number": 11,
+            "page": 11,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Ella escribe y relee su carta junto a la ventana.",
+            "sha256": "e3f7b902583af587047ab53f9225cfcb1359de523ec75bd481a589e45b8a7e4d"
+          },
+          {
+            "file": "aprobadas/012_inspira_mi_epifania.svg",
+            "verse": "Inspira mi epifanía,",
+            "number": 12,
+            "page": 12,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "La lámpara ilumina el manuscrito de Tú, del 7 de junio.",
+            "sha256": "867940eb23e9e5d442dcccc18aa35d1ea1ec076f7296c810f988fcc5f5ba74a3"
+          },
+          {
+            "file": "aprobadas/013_anhelo_un_conticinio.svg",
+            "verse": "anhelo un conticinio,",
+            "number": 13,
+            "page": 13,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Dos figuras contemplan la ciudad bajo la luna desde un mirador.",
+            "sha256": "52ea0ea4029e787c06ba42075d59ca3f64b996b57a1c51dbe7110dd0d1da5437"
+          },
+          {
+            "file": "aprobadas/014_adquiero_corazon_frio.svg",
+            "verse": "adquiero corazón frío,",
+            "number": 14,
+            "page": 14,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "El escritor, de espaldas ante la ventana, deja la silla vacía.",
+            "sha256": "0ad28a98485464cc5f0ee24496f312b48e3f829ad0136de581d34a57f2c00657"
+          },
+          {
+            "file": "aprobadas/015_ilustra_mi_poesia.svg",
+            "verse": "ilustra mi poesía.",
+            "number": 15,
+            "page": 15,
+            "status": "aprobada",
+            "date": "04-03",
+            "alt": "Ella dibuja la luna agrietada y la estrella en un lienzo.",
+            "sha256": "5b72a9ec1dad69a76419e263937650510776ea63264c5f623a58ae5ad33968f1"
+          }
+        ]
+      },
+      {
+        "poema": "poema-tristeza",
+        "fecha": "04-04",
+        "arte": "tristeza",
+        "figura": "011",
+        "descripcion": "Dos figuras se tienden la mano desde ventanas separadas.",
+        "portada": 26,
+        "simbolos": [
+          "Bosque",
+          "Loto",
+          "Carta",
+          "Ventana"
+        ],
+        "paginas": [
+          {
+            "number": 16,
+            "verse": "Noches desoladas,",
+            "status": "aprobada",
+            "file": "aprobadas/016_noches_desoladas.svg",
+            "page": 1,
+            "date": "04-04",
+            "alt": "Ella mira por la ventana junto al lienzo de la luna.",
+            "sha256": "a4ec2ffaccc170d1670e83b60004417c6bbfd36a58ccaa57a6552e7309c08963"
+          },
+          {
+            "number": 17,
+            "verse": "miradas que salvan,",
+            "status": "aprobada",
+            "file": "aprobadas/017_miradas_que_salvan.svg",
+            "page": 2,
+            "date": "04-04",
+            "alt": "Él contempla una fotografía junto al arroyo de noche.",
+            "sha256": "9e0b90816b3700a34f21aa99dd5c2a97d1d2f8155ee2774cc4bc95d65bf5917b"
+          },
+          {
+            "number": 18,
+            "verse": "noble corazón y\nbelleza que mil hadas.",
+            "status": "aprobada",
+            "file": "aprobadas/018_noble_corazon_y_belleza.svg",
+            "page": 3,
+            "date": "04-04",
+            "alt": "Ella ofrece una flor a un niño en un jardín.",
+            "sha256": "8d0c00fbe06506c6e0c38973bbdee4c1438302aac2206a7133e25cf2389ccd58"
+          },
+          {
+            "number": 19,
+            "verse": "Tristeza cual bosque en otoño,",
+            "status": "aprobada",
+            "file": "aprobadas/019_tristeza_cual_bosque_en_otono.svg",
+            "page": 4,
+            "date": "04-04",
+            "alt": "Las hojas de otoño caen sobre el arroyo.",
+            "sha256": "d638cd3afecab0c3b196e2808ccb176b3b07bb231e59012bba70214e75cd2fd1"
+          },
+          {
+            "number": 20,
+            "verse": "belleza cual flor de loto.",
+            "status": "aprobada",
+            "file": "aprobadas/020_belleza_cual_flor_de_loto.svg",
+            "page": 5,
+            "date": "04-04",
+            "alt": "Ella observa una flor de loto rosa a la orilla del agua.",
+            "sha256": "c4482ce2bf31c5a4ac9426d404bbed21c0b11d37c75b415e2c0442bd196bc0ff"
+          },
+          {
+            "number": 21,
+            "verse": "Lágrimas derramas, cual árbol de ramas.",
+            "status": "aprobada",
+            "file": "aprobadas/021_lagrimas_derramas.svg",
+            "page": 6,
+            "date": "04-04",
+            "alt": "La lluvia desdibuja los reflejos de la mujer y el árbol.",
+            "sha256": "bcf6084fb3244db614d6775ceb041a4137adaa366c3b8e9b0a3d46fe4a7c721b"
+          },
+          {
+            "number": 22,
+            "verse": "Alma bohemia y vagabunda,\ndivaga el amor que abunda.",
+            "status": "aprobada",
+            "file": "aprobadas/022_alma_bohemia_y_divaga_el_amor.svg",
+            "page": 7,
+            "date": "04-04",
+            "alt": "Entre botellas vacías, él bebe y ella aparece en el vidrio.",
+            "sha256": "3751d14460cb755ace4753e0022c5e90ea5b1f9c16867c9c7ed01d8da38b15a8"
+          },
+          {
+            "number": 24,
+            "verse": "Encuentra a su amor de ensueño,",
+            "status": "aprobada",
+            "file": "aprobadas/024_encuentra_a_su_amor_de_ensueno.svg",
+            "page": 8,
+            "date": "04-04",
+            "alt": "El bosque y la ciudad se encuentran en un puente bajo un arco.",
+            "sha256": "7b89662dd01531b5000994dc29cff487df56639c249c9ee0a9d841b07cee30bb"
+          },
+          {
+            "number": 25,
+            "verse": "le llora a su yo de pequeño.",
+            "status": "aprobada",
+            "file": "aprobadas/025_le_llora_a_su_yo_de_pequeno.svg",
+            "page": 9,
+            "date": "04-04",
+            "alt": "Desde la puerta iluminada, un adulto proyecta la sombra de un niño.",
+            "sha256": "a56c77b75c17dd4a05f286ee7203346d277c05805a898acd47162789d6a10d4b"
+          },
+          {
+            "number": 26,
+            "verse": "Imposibles amores amando,",
+            "status": "aprobada",
+            "file": "aprobadas/026_imposibles_amores_amando.svg",
+            "page": 10,
+            "date": "04-04",
+            "alt": "Dos figuras se tienden la mano desde ventanas separadas.",
+            "sha256": "4ca66cb44a47ad79a3e28b02b58fe431fb10265c4e9b2156f3fab4a21324acb4"
+          },
+          {
+            "number": 27,
+            "verse": "valiente paciente esperando,",
+            "status": "aprobada",
+            "file": "aprobadas/027_valiente_paciente_esperando.svg",
+            "page": 11,
+            "date": "04-04",
+            "alt": "El escritor espera frente a una silla vacía y dos tazas.",
+            "sha256": "694ca8d567b253d4738d0ea16b67f21a931c1b78428ac5f69a6c7c12a6317eb7"
+          },
+          {
+            "number": 28,
+            "verse": "un día de pronto aparezca,",
+            "status": "aprobada",
+            "file": "aprobadas/028_un_dia_de_pronto_aparezca.svg",
+            "page": 12,
+            "date": "04-04",
+            "alt": "Una sombra se acerca a las dos tazas y a la carta.",
+            "sha256": "dd3bb6938aa6c4176dfa75163d66d06d418268b8f606b6303cceef8460faec26"
+          },
+          {
+            "number": 29,
+            "verse": "la razón de su existencia.",
+            "status": "aprobada",
+            "file": "aprobadas/029_la_razon_de_su_existencia.svg",
+            "page": 13,
+            "date": "04-04",
+            "alt": "La pareja contempla la luna entre los dos poemas.",
+            "sha256": "45701f4d3de9ca7c3ad82d1eea8b99e8ae710a5eabd1286dc5fbf195f803ada7"
           }
         ]
       }

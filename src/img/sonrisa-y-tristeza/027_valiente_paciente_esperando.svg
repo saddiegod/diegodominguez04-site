@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="valiente paciente esperando, — La mesa intacta"><defs><linearGradient id="p27sky" x2="0" y2="1"><stop stop-color="#466c78"/><stop offset="1" stop-color="#d7c6a0"/></linearGradient>
+<linearGradient id="p27coat" x2="1" y2=".3"><stop stop-color="#254742"/><stop offset="1" stop-color="#5a7b6d"/></linearGradient>
+<linearGradient id="p27wall" x2="1" y2="1"><stop stop-color="#172f34"/><stop offset="1" stop-color="#405b54"/></linearGradient>
+<radialGradient id="p27light"><stop stop-color="#f5dca3" stop-opacity=".68"/><stop offset="1" stop-color="#f5dca3" stop-opacity="0"/></radialGradient>
+<g id="p27head"><path d="M-5 -98H5V-88H-5Z" fill="#baa08a"/><ellipse cx="1" cy="-106" rx="11" ry="13" fill="#baa08a"/><path d="M-10 -105Q-16 -123 1 -121Q16 -121 13 -107L7 -104 3 -114 -4 -106 -6 -96 -12 -100Z" fill="#34413a"/></g>
+<g id="p27seated">
+<ellipse cx="4" cy="2" rx="47" ry="5" fill="#182f2b" opacity=".3"/>
+<path d="M-18 -39L20 -34 25 -5H15L10 -25 -24 -26Z" fill="#303e3b"/><path d="M-25 -38L2 -28 -4 -5H-14L-11 -20 -31 -27Z" fill="#3b4b43"/>
+<path d="M15 -6H26L32 0H14ZM-15 -6H-4L2 0H-17Z" fill="#23342f"/>
+<path d="M-11 -91Q-26 -88 -23 -68L-25 -39Q-9 -30 10 -37L7 -69Q9 -85 -1 -91Z" fill="url(#p27coat)"/>
+<use href="#p27head" transform="translate(-5 0) rotate(5 0 -106)"/>
+<path d="M-18 -81L-15 -58 14 -39" stroke="#3d6559" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M2 -80L12 -58 21 -40" stroke="#618171" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M13 -40L20 -36M21 -40L26 -35" stroke="#baa08a" stroke-width="5" stroke-linecap="round"/>
+<path d="M-14 -87L-9 -77 -9 -43" stroke="#a3b5a0" stroke-width=".65" opacity=".65" fill="none"/>
+</g>
+<g id="p27chair"><path d="M-22 -82Q0 -88 22 -82V-75H-22Z" fill="#b39b76"/><path d="M-19 -76V-35M19 -76V-35M0 -76V-35" stroke="#9a8566" stroke-width="3"/><path d="M-24 -35H24V-27H-24Z" fill="#b39b76"/><path d="M-19 -27V0M19 -27V0" stroke="#8a795f" stroke-width="4"/></g>
+<g id="p27cup"><ellipse rx="22" ry="5" fill="#746d57" opacity=".45"/><ellipse rx="19" ry="4" fill="#e5dac0"/><path d="M-10 -18H10L8 -4Q0 2 -8 -4Z" fill="#d9d2b6"/><ellipse cy="-18" rx="10" ry="3" fill="#a28c6c"/><path d="M10 -15Q23 -15 13 -6L9 -7" fill="none" stroke="#d9d2b6" stroke-width="2.5"/></g>
+</defs><g id="p27s2">
+<rect width="720" height="392" fill="url(#p27wall)"/><path d="M0 279L720 265V392H0Z" fill="#46574c"/>
+<path d="M266 0H454V276H266Z" fill="#173135"/><path d="M278 0H442V276H278Z" fill="url(#p27sky)"/><circle cx="381" cy="85" r="29" fill="#e7d5ab"/>
+<path d="M278 187L322 148 359 175 394 140 442 176V276H278Z" fill="#718f83"/><path d="M278 218Q360 196 442 218V276H278Z" fill="#496c60"/>
+<path d="M279 276H441L644 392H76Z" fill="#c5b18a" opacity=".24"/>
+<ellipse cx="360" cy="304" rx="213" ry="88" fill="url(#p27light)" opacity=".38"/>
+<use href="#p27chair" transform="translate(216 343) scale(1.45)"/><use href="#p27seated" transform="translate(219 343) scale(1.45)"/>
+<use href="#p27chair" transform="translate(504 343) scale(1.45)"/>
+<path d="M274 258L446 258 492 283H228Z" fill="#b7a582"/><path d="M228 283H492V292H228Z" fill="#857359"/><path d="M245 292V348M475 292V348" stroke="#8b795e" stroke-width="7"/>
+<path d="M333 259H387L403 283H317Z" fill="#d8cbb0" opacity=".65"/>
+<use href="#p27cup" transform="translate(288 274) scale(.78)"/><use href="#p27cup" transform="translate(434 274) scale(.78)"/>
+<ellipse cx="360" cy="242" rx="51" ry="48" fill="url(#p27light)"/><path d="M357 270V243H363V270Z" fill="#e7d5ae"/><path d="M360 241Q352 234 361 224Q368 235 360 241Z" fill="#f2d08e"/>
+<path d="M24 24H696V368H24Z" fill="none" stroke="#b9c3ad" stroke-width=".65" opacity=".35"/>
+</g>
+</svg>
