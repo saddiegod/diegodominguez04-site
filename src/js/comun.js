@@ -24,6 +24,15 @@
       quotes[current].hidden=false;
       status.textContent='';
     };
+    document.querySelector('[data-share]').onclick=async()=>{
+      const quote=quotes[current];
+      const url=quote.querySelector('a').href;
+      const text=quote.querySelector('blockquote').textContent+' — '+quote.querySelector('a').textContent.replace(' ↗','');
+      try{
+        if(navigator.share)await navigator.share({text,url});
+        else {await navigator.clipboard.writeText(text+' '+url);status.textContent='Fragmento copiado.';}
+      }catch(error){if(error.name!=='AbortError')status.textContent=url;}
+    };
     document.querySelector('[data-keep]').onclick=()=>{
       const quote=quotes[current];
       const text=quote.querySelector('blockquote').textContent;

@@ -178,13 +178,13 @@ export function exhibitionPages(escape) {
           <div class="fases-toolbar">
             ${link(collection.url,'Índice de la colección')}
             <span>${position.format(index + 1)} / ${position.format(collection.pieces.length)}</span>
-            ${link(book + '#' + piece.poem.id,'365 poemas')}
+            ${link(book + '?texto#' + piece.poem.id,'365 poemas')}
           </div>
           ${filo?.stage ?? picture(piece.art('cielo'), piece.descripcion, 'class="fases-reader-art" fetchpriority="high"')}
           ${article}
           <div class="fases-controls" data-settings hidden aria-label="Opciones de lectura">
-            <button type="button" data-size="-1" aria-label="Disminuir tamaño de letra">A−</button>
-            <button type="button" data-size="1" aria-label="Aumentar tamaño de letra">A+</button>
+            <button type="button" data-size="-1" aria-label="A− Disminuir tamaño de letra">A−</button>
+            <button type="button" data-size="1" aria-label="A+ Aumentar tamaño de letra">A+</button>
             <button type="button" data-simple aria-pressed="false">Lectura simple</button>
             <label data-palette-control hidden><span class="sr-only">Tema de lectura</span>
               <select><option value="claro">Claro</option><option value="oscuro">Oscuro</option><option value="sepia">Sepia</option></select>
@@ -265,7 +265,7 @@ export function exhibitionPages(escape) {
       <div class="atlas-symbols">${symbols.map(symbol => `<details><summary>${e(symbol)}</summary><ul>
         ${allPieces.filter(piece => piece.simbolos.includes(symbol)).map(piece => `<li>${link(piece.url, piece.name)}</li>`).join('')}
       </ul></details>`).join('')}</div>
-      <p class="atlas-figure-links">${link('/glosario/', 'Glosario de la obra')}</p>
+      <p class="atlas-figure-links">${link('/glosario/', 'Glosario de la obra')} · ${link('/recorridos/', 'Recorridos')}</p>
     </main>`);
   return pages;
 }

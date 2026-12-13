@@ -4,7 +4,6 @@
   const art = find("[data-filo-art]");
   const compact = matchMedia("(max-width: 620px), (max-width: 960px) and (max-height: 500px) and (pointer: coarse)");
   const settings = find("[data-settings]");
-  const pager = find(".fases-pager");
   const modePanel = find("[data-filo-mode]");
   const toggle = find("[data-filo-full]");
 

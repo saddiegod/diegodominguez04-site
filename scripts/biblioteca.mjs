@@ -94,9 +94,18 @@ export function library(pages,e){
   writeFileSync('dist/data/lecturas.json',JSON.stringify({exhibits,routes,poems:poems.map(({article,lines,...p})=>p)}));
 }
 
-export function bookMarkup(html){
+export function bookMarkup(html,e){
   const links='<a href="/calendario/">Calendario</a><a href="/recorridos/">Recorridos</a><a href="/cuaderno/">Mi cuaderno</a>';
-  return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'')
+  const months=monthNames.map((month,i)=>{
+    const entries=poems.filter(p=>p.fecha.startsWith(pad(i+1)+'-'));
+    if(!entries.length)return '';
+    return `<details data-month><summary>${month} <span>${entries.length}</span></summary><ol>${entries.map(p=>
+      `<li><a href="#${p.id}" data-poem-link><span class="reader-day">${p.fecha.slice(3)}</span><span>${e(p.titulo)}</span></a></li>`).join('')}</ol></details>`;
+  }).join('');
+  return html.replace(/(<div class="reader-months" data-months>)[\s\S]*?<\/div>/,(_,tag)=>tag+months+'</div>')
+    .replace('aria-label="Reducir letra"','aria-label="A− Reducir letra"')
+    .replace('aria-label="Aumentar letra"','aria-label="A+ Aumentar letra"')
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'')
     .replace(/Absurdo · 365 Días, 365 Poemas|365 días, 365 poemas (?=\|)/g,book+' ')
     .replace(/<section class="wrap reader-works">[\s\S]*?<\/section>/,'')
     .replace('data-explore>Índice</a>','data-explore>Índice</a>'+links)
@@ -110,7 +119,7 @@ export function fragments(){
     const p=byId(id);
     const quote=p.lines.slice(0,2).join('\n');
     return `<div data-quote="${id}" ${i?'hidden':''}><blockquote>${quote}</blockquote><a href="${p.url}">${p.titulo} ↗</a></div>`;
-  }).join('')}</div><button data-other>Otro fragmento</button><button data-keep>Guardar en Mi cuaderno</button><p role="status"></p></section>`;
+  }).join('')}</div><button data-other>Otro fragmento</button><button data-keep>Guardar en Mi cuaderno</button><button data-share>Compartir</button><p role="status"></p></section>`;
 }
 
 export async function fonts() {
@@ -133,7 +142,7 @@ export function social(url,e){
   if(typeof item==='string' && !item.endsWith('.svg')) return item;
   const filename='/social/'+(item.id || item.split('/').slice(-2).join('-').slice(0,-4))+'.png';
   const artLayer=typeof item==='string' ? read('dist'+item).replace(/<svg\b[^>]*>/,s=>`<svg x="40" y="25" width="1120" height="580" viewBox="${s.match(/viewBox="([^"]+)"/)[1]}" xmlns="http://www.w3.org/2000/svg">`) :
-    [item.titulo,'Diego Domínguez'].map((line,i)=>`<text fill="#efe7d7" text-anchor="middle" font-family="Fraunces" x="600" y="${i?452:306}" font-size="${i?35:Math.min(88,1700/line.length)}">${e(line)}</text>`).join('');
+    [item.titulo,'Diego Domínguez'].map((line,i)=>`<text fill="#efe7d7" text-anchor="middle" font-family="Fraunces" x="600" y="${i?452:306}" font-size="${i?35:Math.min(88,1560/line.length)}">${e(line)}</text>`).join('');
   const svg=`<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#18161e"/>${artLayer}</svg>`;
   writeFileSync('dist'+filename,new Resvg(svg,{font:{fontBuffers:[Buffer.from(font)],loadSystemFonts:false,defaultFontFamily:'Fraunces'}}).render().asPng());
   return filename;

@@ -39,7 +39,7 @@ function build(dir = '') {
       const url = '/' + name.replace(/index\.html$/,'');
       let page = read(source);
       if (url === '/365/') {
-        page = bookMarkup(page).replaceAll('https://diegodominguez04.com/"', 'https://diegodominguez04.com/365/"');
+        page = bookMarkup(page,escape).replaceAll('https://diegodominguez04.com/"', 'https://diegodominguez04.com/365/"');
       }
       writePage(url, destination, page, source);
     } else {
@@ -65,6 +65,7 @@ function writePage(url, destination, html, source) {
   const canonical=origin+url;
   const desc=page.match(/<meta name="description" content="([^"]+)"/)?.[1] || title;
   const img=origin+social(url,escape);
+  if (url==='/365/' || url==='/archivo/')page=page.replace(/<meta property="og:url"[^>]+>/,`<meta property="og:url" content="${canonical}">`);
   const add=[];
   if(!page.includes('rel="canonical"')) add.push(`<link rel="canonical" href="${canonical}">`);
   if(!page.includes('meta name="description"')) add.push(`<meta name="description" content="${desc}">`);

@@ -140,3 +140,14 @@ body .reader-book,.reader-library #index-panel {border:0;padding:1rem}
 .reader-home .reader-book .reader-controls button {min-width:0;padding:.45rem}
 .reader-home .reader-book .reader-controls {font-size:.82rem}
 .reader-home .reader-cover-actions button:hover {background:none;color:var(--gold)}
+.reader-home .reader-months a {grid-template-columns:2.25rem minmax(0,1fr)}
+.reader-home .reader-day {border-inline-end:1px solid var(--rule);margin-right:.4rem}
+.reader-home .reader-index .mobile-index {background:#27242a;border-radius:0;border:1px solid var(--rule)}
+.sheet-nav a:focus,.sheet-nav a:hover {color:var(--gold)}
+.folio figcaption,.folio header {overflow-wrap:anywhere}
+.reading-jade [data-zoom] img {cursor:zoom-in}
+@media(max-width:400px){
+  .vestibule .doorways {font-size:.9rem;gap:.25rem .7rem}
+  .vestibule .doorways a:first-child {padding:.5rem}
+  .reader-home .reader-book [data-position] {font-size:.72rem}
+}

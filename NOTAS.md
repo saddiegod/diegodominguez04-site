@@ -1,36 +1,26 @@
-# Notas de implementación
+# Operación del museo
 
-- La raíz es el lector. `/365/` redirige a la raíz. El material anterior de esa página permanece en `/archivo/`. `/libro/` conserva su ficha, cuyo contenido difiere del archivo.
-- El libro contiene 188 textos publicados. El epígrafe muestra el 179/365 histórico. El lector muestra la posición real sobre el horizonte de 365. Los hashes numéricos son alias de la posición publicada y los nombres de poema siguen siendo enlaces estables.
-- Las calificaciones son anónimas y se actualizan por poema y navegador. Cambiar el almacenamiento local cambia el identificador. El reporte queda fuera del sitemap y omite contacto y hashes. Muestra los 100 comentarios públicos más recientes.
-- El límite de envíos es de 30 votos o 5 comentarios cada 10 minutos por hash de IP. El umbral de un segundo es una señal auxiliar y el límite se aplica en la base de datos. Se guardan comentarios antes de notificar. Si Resend falla, el comentario sigue en Supabase y la respuesta incluye `notificationSent: false`.
-- Reemplaza `data/poemas.json` cuando cambie el conjunto de poemas publicados, conservando el ID de cada pieza existente.
+## Lectura y edición
 
-## Configuración manual
+El manuscrito vive en `src/365/index.html`. IDs, títulos y fechas de `data/poemas.json` deben coincidir con sus artículos y su orden. El calendario y el índice se generan al compilar. Las cifras anteriores de 179 y 289 eran textos estáticos. La revisión encontró 188 artículos en 188 fechas distintas. Se mantiene «Vanentine's Day» como se publicó. El cierre del 4 de abril difiere entre libro y exposición, como explica README.
 
-1. Crea un proyecto Supabase y ejecuta `supabase/migrations/001_feedback.sql` con SQL Editor o Supabase CLI.
-2. Verifica tu dominio en Resend y genera la llave. Configura `NOTIFY_FROM` con una dirección del dominio y `NOTIFY_EMAIL` con tu buzón.
-3. En Netlify vincula GitHub al sitio, confirma la rama de producción y añade las variables de `.env.example` con alcance Functions. Usa los mismos nombres en un `.env` local ignorado para probar. La contraseña de `/punto/` se define en `SECTION_PASSWORD` y distingue mayúsculas.
-4. Para moderar un comentario, cambia únicamente `is_public` en Supabase. Confirma el consentimiento antes de publicarlo con nombre.
+Las URL individuales son `/365/<id sin poema->/`. Se conservan los enlaces antiguos y `/365/?texto#poema-tristeza` para la lectura continua. Abrir una página actualiza el marcador. Solo el lector marca Leído. La importación local fusiona fragmentos, favoritos y antología por ID, sin reenviar votos ni copiar identificadores anónimos o cartas.
 
-## Pruebas
+Los recorridos de `scripts/biblioteca.mjs` siguen motivos textuales. El absurdo pasa de la contradicción a Sísifo. El otro yo reúne el diálogo con el pasado y los tres rounds. Conticinio une silencio y noche. El tiempo y el olvido conecta memoria y despedida. A Dios sigue la invocación y el cuestionamiento. Amar contrasta razón y lenguaje. Son itinerarios editoriales, no declaraciones biográficas.
 
-Ejecuta `node scripts/build.mjs` y sirve `dist/` con Python. Para probar las funciones con variables reales, usa `npx netlify-cli dev` y abre el puerto que anuncie.
+## Servicios
 
-- En `/`, califica un poema y cambia su nota. `POST /api/rate` recibe ID, estrellas, UUID local, `website: ""` y `opened_at` en milisegundos, entre un segundo y un día atrás. El voto debe cambiar sin aumentar el conteo.
-- Envía un comentario con y sin nombre y contacto. `POST /api/comment` recibe ID, texto y los mismos campos antiabuso. Revisa el correo y marca un comentario público de prueba en Supabase.
-- Abre `/reporte/` o consulta `GET /api/report`. Comprueba conteo, estrellas y visibilidad de comentarios tras el minuto de caché.
-- En `/punto/`, prueba una contraseña incorrecta y después la correcta en un navegador nuevo. `POST /api/unlock` recibe `{"password":"…"}`. `GET /api/punto` responde 401 sin cookie. Prueba el atributo Secure en HTTPS y verifica el cierre tras 12 horas.
+- La prueba usa el almacén privado `lectura-pruebas` en Netlify Blobs. Producción usa Supabase si hay `SUPABASE_URL` o `SUPABASE_SERVICE_ROLE_KEY`. Requiere ambas, `IP_SALT` y la migración 001. Conservar la sal y el proyecto existentes. No repetir la migración en una base inicializada. El reporte previo de producción respondió HTTP 503. Revisar configuración y registros de Functions antes de integrar.
+- Sin configuración SQL se utiliza `lectura` en Netlify Blobs. Nunca se conmuta de base por errores temporales. No cambiar de backend sin migrar y conciliar los datos. El registro de votos en Blobs usa escrituras condicionales y está pensado para tráfico bajo. Revisar tamaño y cuotas antes de crecer.
+- Las cartas y comentarios se consultan desde la consola privada de Supabase en `comments` o en el almacén de Netlify bajo `cartas/`. Las cartas usan el identificador `correspondencia`. El reporte público devuelve solo estadísticas. Las entradas antiguas con `is_public` no se muestran. Los avisos al autor requieren `RESEND_API_KEY`, `NOTIFY_FROM` verificado y `NOTIFY_EMAIL`. Si falla la notificación, la carta sigue en el buzón privado.
+- Un voto por navegador y poema, actualizable. Borrar el identificador permite otro voto. Por hash de IP se admiten 30 votos en diez minutos y 20 por poema al día, cinco cartas en diez minutos y ocho solicitudes de avisos en diez minutos. Estos límites reducen abuso sin garantizar identidad.
+- Las suscripciones requieren Resend con remitente verificado y Blobs en producción. La confirmación caduca en 24 horas. La baja invalida los tokens y retira el correo del registro. Eliminar periódicamente las solicitudes caducadas y límites vencidos según la política de conservación. El coste depende del uso y las cuotas de Netlify, Supabase y Resend.
+- Para anunciar una exposición publicada con autorización específica del autor, desde un equipo editorial seguro con `NETLIFY_SITE_ID`, `NETLIFY_AUTH_TOKEN` y las variables de Resend, usar `node scripts/anunciar.mjs <slug> --enviar`. Solo incluye altas confirmadas, registra las entregas aceptadas y excluye repeticiones por slug. No se ejecuta en CI ni en los despliegues.
+- Mantener las credenciales y `SECTION_PASSWORD` y `SESSION_SECRET` fuera del cliente. El punto privado y su sesión no se modificaron. Los apéndices confirmados de `editorial/apendices.json` son públicos.
 
-- Configura `NOTIFY_FROM` como remitente verificado en Resend, por ejemplo `Diego <correo@tudominio.com>`. Se usa junto con `NOTIFY_EMAIL` para enviar las notificaciones.
-- Además del límite general, cada dirección de red puede emitir hasta 20 votos por poema en una ventana de 24 horas. Solo se conserva su hash con sal.
+## Nueva exposición y reversión
 
-## Edición del sitio literario
-
-- Las constelaciones parten de los temas editoriales existentes en los atributos `data-themes`. Para proponer cruces sin atribuir una intención al autor, añade entradas con estado `propuesta` en `editorial/constelaciones.json`; solo pasan al índice público cuando su estado sea `confirmada`. Usa el ID estable del poema.
-- Para publicar audio autorizado, coloca el archivo en el sitio y asigna `data-author-audio` y, si existe, `data-transcript` al poema. Si falta el archivo publicado, no añadas el atributo.
-- Los borradores y las pistas sin autorizar deben guardarse fuera de `src/` y `data/`. Publica una referencia aprobada como un enlace (visible o discreto) a un ID estable. La carpeta pública de datos y los enlaces ocultos no dan protección de acceso. Los materiales que deban seguir siendo privados pertenecen al servidor y requieren la sesión del punto.
-- Los apuntes de lectura son locales y conservan la clave anterior para retomar el libro. Borrar los datos del navegador borra el cuaderno de ese dispositivo. Marcar como leído es una decisión del visitante.
-- La correspondencia dirige al correo existente. Un formulario anónimo necesita un destino configurado antes de publicarse. Los veredictos, la fe de erratas y las pistas meta­narrativas quedan sin entradas públicas hasta que Diego apruebe material.
-
-`editorial/apendices.json` habilita referencias opcionales para La huida, Justicia justa, Diego y Fragmentos. Usa la ruta de página como clave, con `entradas` de tipo `{estado, titulo, href}` y, si procede, `discreto: true`. Solo las entradas confirmadas con enlaces internos se insertan en el HTML. Mantén borradores y detalles privados fuera del repositorio público.
+1. Registrar slug, número, estilo, portada, piezas y fechas en `editorial/colecciones.json`. Mantener una sola `destacada` y los originales en `src/img/<slug>/`.
+2. Reutilizar el lector de la familia correspondiente. Para una estructura narrativa nueva, incorporar su renderizador en `scripts/exposiciones.mjs` y su asociación de portada en `scripts/biblioteca.mjs`. El díptico 003 valida hashes y secuencia específicos. La obra 022 reúne dos versos y 023 no es una página independiente.
+3. Ejecutar `npm ci`, `npm run build` y `npm test` con Node 22 o posterior. El build empaqueta fuentes con licencias, genera imágenes sociales y excluye la tienda. Los originales se conservan en el repositorio. Revisar el despliegue de prueba, sin enviar avisos.
+4. Para revertir antes de integrar, cerrar el PR. Después de integrar, restaurar la versión anterior en Netlify y revertir el commit de integración. Conservar los almacenes.

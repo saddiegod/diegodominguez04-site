@@ -1,6 +1,6 @@
 # diegodominguez04.com
 
-Sitio editorial de Diego Domínguez. El poemario se lee en `/365/`. El sitio incluye `/libro/`, `/blog/` y sus artículos, `/la-huida/`, `/justicia-justa/`, `/glosario/`, `/conoceme/`, `/tienda/`, páginas de compra y avisos legales.
+Sitio editorial de Diego Domínguez. El poemario se lee en `/365/`. El sitio incluye `/libro/`, `/blog/` y sus artículos, `/la-huida/`, `/justicia-justa/`, `/glosario/`, `/conoceme/`, el Museo, el calendario y los avisos legales.
 
 Netlify aplica las redirecciones declaradas en `netlify.toml`. Los originales de trabajo se guardan en `.local/`.
 
@@ -9,7 +9,9 @@ Netlify aplica las redirecciones declaradas en `netlify.toml`. Los originales de
 Las páginas, imágenes y código del navegador viven en `src/`. El build de Node combina los partials de `src/_partials/`, genera el sitemap y publica `dist/`. Las funciones de Netlify están en `netlify/functions/`, la migración en `supabase/migrations/` y el catálogo público de poemas en `data/poemas.json`.
 
 ```sh
-node scripts/build.mjs
+npm ci
+npm run build
+npm test
 python3 -m http.server 4173 --directory dist
 npx netlify-cli dev
 ```
