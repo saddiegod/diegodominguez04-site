@@ -205,38 +205,4 @@
     }
   }
 
-  const silence = document.querySelector("[data-silence]");
-  document.querySelectorAll(".day.is-empty").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      if (!silence) return;
-      silence.textContent = "Las preguntas están ahí, formuladas. Pero no hay respuestas.";
-    });
-  });
-
-  document.querySelectorAll("[data-waitlist]").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      const wrap = form.parentElement;
-      const ok = wrap.querySelector(".wait-ok, [data-waitlist-ok]");
-      const err = wrap.querySelector(".wait-err");
-      fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      }).then(function (res) {
-        if (res.ok) {
-          form.style.display = "none";
-          if (ok) {
-            ok.hidden = false;
-            ok.removeAttribute("hidden");
-            ok.classList.add("is-on");
-          }
-        } else if (err) {
-          err.classList.add("is-on");
-        }
-      }).catch(function () {
-        if (err) err.classList.add("is-on");
-      });
-    });
-  });
 })();

@@ -1,3 +1,4 @@
+import { library, bookMarkup, dates, fragments, social, fonts } from './biblioteca.mjs';
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
@@ -26,9 +27,10 @@ const poemCount = JSON.parse(read('data/poemas.json')).length;
 const origin = 'https://diegodominguez04.com';
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist');
+await fonts();
 function build(dir = '') {
   for (const item of readdirSync(join('src',dir),{withFileTypes:true})) {
-    if (item.name.startsWith('_')) continue;
+    if ((!dir && ['tienda','compra-365','compra-como'].includes(item.name)) || item.name.startsWith('_')) continue;
     const name = join(dir,item.name);
     if(item.isDirectory()){build(name);continue;}
     const source = join('src',name);
@@ -37,7 +39,7 @@ function build(dir = '') {
       const url = '/' + name.replace(/index\.html$/,'');
       let page = read(source);
       if (url === '/365/') {
-        page = page.replaceAll('https://diegodominguez04.com/"', 'https://diegodominguez04.com/365/"');
+        page = bookMarkup(page,escape).replaceAll('https://diegodominguez04.com/"', 'https://diegodominguez04.com/365/"');
       }
       writePage(url, destination, page, source);
     } else {
@@ -57,18 +59,35 @@ function writePage(url, destination, html, source) {
   });
   page = page.replace('<!-- editorial-appendix -->', () => appendix(url));
   page = page.replaceAll('{{poem-count}}', String(poemCount));
+  page = page.replaceAll('{{date-count}}',String(dates.size));
+  if(url==='/blog/') page=page.replace('</h1>','</h1>'+fragments());
+  const title=page.match(/<title>(.*?)<\/title>/)?.[1] || 'Diego Domínguez';
+  const canonical=origin+url;
+  const desc=page.match(/<meta name="description" content="([^"]+)"/)?.[1] || title;
+  const img=origin+social(url,escape);
+  if (url==='/365/' || url==='/archivo/')page=page.replace(/<meta property="og:url"[^>]+>/,`<meta property="og:url" content="${canonical}">`);
+  const add=[];
+  if(!page.includes('rel="canonical"')) add.push(`<link rel="canonical" href="${canonical}">`);
+  if(!page.includes('meta name="description"')) add.push(`<meta name="description" content="${desc}">`);
+  if(!page.includes('property="og:title"')) add.push(`<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`);
+  if(url.startsWith('/365/') || url.startsWith('/obra/')) add.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':url==='/365/'?'Book':'CreativeWork',name:title.split(' | ')[0],url:canonical,inLanguage:'es',author:{'@type':'Person',name:'Diego Domínguez'}}).replaceAll('<','\\\\u003c')}</script>`);
+  page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"></head>');
+  if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
     const version = createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12);
     return attr+'="'+path+'?v='+version+'"';
   });
   mkdirSync(dirname(destination),{recursive:true});
   writeFileSync(destination,page);
+  if (url.startsWith('/obra/colecciones/') && page.includes('<link rel="canonical" href="'+origin+'/365/')) return;
   if (!url.endsWith('/') || /^\/(punto|reporte|archivo)\//.test(url)) return;
   const date = source && execFileSync('git',['log','-1','--format=%cs','--',source],{encoding:'utf8'}).trim();
   urls.push('<url><loc>'+origin+url+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+'</url>');
 }
 build();
-for (const [url, page] of exhibitionPages(escape)) {
+const pages=exhibitionPages(escape);
+library(pages,escape);
+for (const [url, page] of pages) {
   writePage(url, join('dist', url.slice(1), 'index.html'), page);
 }
 cpSync("data","dist/data",{recursive:true});

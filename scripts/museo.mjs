@@ -5,7 +5,7 @@ export const museumStyle = '<link rel="stylesheet" href="/css/museo.css">';
 export const museumScript = '<script src="/js/museo.js" defer></script>';
 const pad = n => String(n).padStart(3, '0');
 const dates = ['3 de abril','4 de abril'];
-const books = '/365/#';
+const books = '/365/?texto#';
 
 export function preparePages(piece, article, slug) {
   const first = piece.poema === 'poema-sonrisa';
@@ -77,9 +77,9 @@ export function reader(c,p,index,e) {
     <progress max="${p.pages.length}" value="1" aria-label="Progreso"></progress>
     <dialog aria-label="Índice de lectura"><form method="dialog"><button>Cerrar ×</button></form>
       <nav><a href="${c.url}">Exposición 003 · :) y :(</a>
-      <a href="${books+p.poema}">Versión del libro · Cuaderno y comentarios</a></nav>
+      <a href="${books+p.poema}">Lectura continua</a></nav>
       <aside hidden data-echo></aside>
-      <label>Tema <select><option value="jade">Jade</option><option value="claro">Claro</option><option value="sepia">Sepia</option><option value="oscuro">Oscuro</option></select></label>
+      <a href="#original">Poema completo y cuaderno</a>
       <ol>${p.pages.map(r=>`<li><a href="#${r.id}" data-src="${r.src}" data-alt="${e(r.alt)}"><small>${r.id}</small><span>${e(r.verse)}</span></a></li>`).join('')}</ol>
     </dialog>
     <noscript><a href="${books+p.poema}">Leer en el libro</a></noscript>

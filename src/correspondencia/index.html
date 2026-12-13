@@ -1,5 +1,12 @@
 <!doctype html>
 <html lang="es"><head><!-- head --><title>Correspondencia | Diego Domínguez</title><link rel="stylesheet" href="/css/editorial.css"></head>
 <body ><a class="skip" href="#contenido">Saltar al contenido</a><!-- header -->
-<main id="contenido" class="wrap editorial-text"><h1>Correspondencia</h1><p><a href="mailto:dominguezdiego2004@gmail.com">Escribir una carta</a></p></main>
+<main id="contenido" class="wrap editorial-text"><h1>Correspondencia</h1><section data-confirm></section>
+<form class="letter-form" data-letter hidden>
+<label>Tu carta<textarea name="body" rows="6" required maxlength="1000"></textarea></label>
+<label>Nombre opcional<input name="name" maxlength="100"></label>
+<label>Correo opcional<input type="email" name="contact" maxlength="200"></label>
+<label hidden>Web<input name="website" tabindex="-1" autocomplete="off"></label>
+<button>Enviar en privado</button><p role="status"></p></form>
+<p><a href="mailto:dominguezdiego2004@gmail.com">Escribir desde mi correo</a></p></main>
 <!-- footer --><script src="/js/site.js" defer></script></body></html>

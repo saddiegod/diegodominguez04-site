@@ -67,11 +67,12 @@
       record.status = record.status === value ? "" : value;
       persist();
     }
+    action("Antología", () => { record.anthology = !record.anthology; persist(); }).className="anthology";
     const favorite = action("Favorito", () => { record.favorite = !record.favorite; persist(); });
     const read = action("Leído", () => toggleState("read"));
     const pending = action("Pendiente", () => toggleState("pending"));
     action("Compartir", async () => {
-      const url = new URL("/365/#" + poem.id, location.origin).href;
+      const url = new URL("/365/" + poem.id.slice(6) + "/", location.origin).href;
       try {
         if (navigator.share) await navigator.share({ title: poem.querySelector("h1, h3").textContent, url });
         else {
@@ -98,6 +99,7 @@
       status.textContent ||= "Fragmento guardado.";
     });
     function render() {
+      controls.querySelector(".anthology").setAttribute("aria-pressed", String(!!record.anthology));
       favorite.setAttribute("aria-pressed", String(record.favorite));
       read.setAttribute("aria-pressed", String(record.status === "read"));
       pending.setAttribute("aria-pressed", String(record.status === "pending"));

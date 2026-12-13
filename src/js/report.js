@@ -28,7 +28,5 @@
     poems.forEach(p=>{const row=add('li','',rows); const link=add('a',p.titulo,row);link.href='/#'+p.id;
       row.append(document.createTextNode(stats.has(p.id)?' · '+Number(stats.get(p.id).avg).toFixed(2)+' ('+stats.get(p.id).count+' votos)':' · Sin votos'));
     });
-    if(report.comments.length) add('h2','Comentarios publicados');
-    for(const c of report.comments){const article=add('article','');add('h3',titles.get(c.poem_id)||c.poem_id,article);add('p',c.body,article);if(c.name)add('small',c.name,article);}
   } catch { status.textContent='El reporte todavía no está disponible.'; }
 })();

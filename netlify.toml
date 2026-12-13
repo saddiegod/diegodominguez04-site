@@ -6,6 +6,42 @@
     included_files = ["data/poemas.json"]
 
 [[redirects]]
+  from = "/compra-como/index.html"
+  to = "/obra/como-veo-la-vida/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/compra-como"
+  to = "/obra/como-veo-la-vida/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/compra-365/index.html"
+  to = "/365/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/compra-365"
+  to = "/365/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tienda/index.html"
+  to = "/obra/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tienda"
+  to = "/obra/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/atlas"
   to = "/museo/"
   status = 301
@@ -42,7 +78,7 @@
 
 [[redirects]]
   from = "/tienda.html"
-  to = "/tienda/"
+  to = "/obra/"
   status = 301
 
 [[redirects]]
@@ -52,12 +88,12 @@
 
 [[redirects]]
   from = "/compra-como.html"
-  to = "/compra-como/"
+  to = "/obra/como-veo-la-vida/"
   status = 301
 
 [[redirects]]
   from = "/compra-365.html"
-  to = "/compra-365/"
+  to = "/365/"
   status = 301
 
 [[redirects]]

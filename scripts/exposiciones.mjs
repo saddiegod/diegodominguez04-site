@@ -1,3 +1,4 @@
+import {home,architecture} from './salas.mjs';
 import { preparePages, entrance, diptych, reader, correspondence, rooms, museumStyle, museumScript } from './museo.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { estilosFilosofando, isFilosofando, readerFilosofando } from './filosofando.mjs';
@@ -108,7 +109,7 @@ export function exhibitionPages(escape) {
 
   const current = featured[0];
   page('/', current.titulo, current.descripcion, `fases-night fases-home estilo-${current.estilo}`,
-    current.estilo === 'jade' ? entrance(current,e,true) : cover(current,true), { head: '<script src="/js/lectura-anterior.js"></script>' });
+    home(current,collections,e), { head: '<script src="/js/lectura-anterior.js"></script>' });
   page(archive, 'Colecciones', 'Archivo editorial de colecciones ilustradas.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>
@@ -177,19 +178,19 @@ export function exhibitionPages(escape) {
           <div class="fases-toolbar">
             ${link(collection.url,'Índice de la colección')}
             <span>${position.format(index + 1)} / ${position.format(collection.pieces.length)}</span>
-            ${link(book + '#' + piece.poem.id,'365 poemas')}
+            ${link(book + '?texto#' + piece.poem.id,'365 poemas')}
           </div>
+          ${filo?.stage ?? picture(piece.art('cielo'), piece.descripcion, 'class="fases-reader-art" fetchpriority="high"')}
+          ${article}
           <div class="fases-controls" data-settings hidden aria-label="Opciones de lectura">
-            <button type="button" data-size="-1" aria-label="Disminuir tamaño de letra">A−</button>
-            <button type="button" data-size="1" aria-label="Aumentar tamaño de letra">A+</button>
+            <button type="button" data-size="-1" aria-label="A− Disminuir tamaño de letra">A−</button>
+            <button type="button" data-size="1" aria-label="A+ Aumentar tamaño de letra">A+</button>
             <button type="button" data-simple aria-pressed="false">Lectura simple</button>
             <label data-palette-control hidden><span class="sr-only">Tema de lectura</span>
               <select><option value="claro">Claro</option><option value="oscuro">Oscuro</option><option value="sepia">Sepia</option></select>
             </label>
             <button type="button" data-expand aria-pressed="false">Pantalla completa</button>
           </div>
-          ${filo?.stage ?? picture(piece.art('cielo'), piece.descripcion, 'class="fases-reader-art" fetchpriority="high"')}
-          ${article}
         </main>`,
         {
           head: '<link rel="stylesheet" href="/css/reader.css">' + (filo?.style ?? ''),
@@ -199,9 +200,9 @@ export function exhibitionPages(escape) {
   }
 
   const atlasHeader = (section) => {
-    const menu = [['Salas', atlas], ['Constelaciones', atlas + 'constelaciones/'], ['Símbolos', atlas + 'simbolos/']];
+    const menu = [['Salas', atlas], ['Atlas', atlas + 'constelaciones/'], ['Símbolos', atlas + 'simbolos/']];
     return `<header class="atlas-heading"><p class="fases-kicker">Diego Domínguez</p>
-      <h1>Museo.</h1><p class="fases-subtitle">Tres salas de arte y poesía.</p>
+      <h1>Museo.</h1>
       <nav class="atlas-nav" aria-label="Vistas del Museo">${menu.map(([name, url]) => link(url, name,
         name === section ? 'aria-current="page"' : '')).join('')}</nav>
     </header>`;
@@ -216,9 +217,9 @@ export function exhibitionPages(escape) {
   const gallery = pieces => `<ul class="atlas-grid">${pieces.map(piece => `<li><a href="${piece.figureUrl}">${frame(piece)}
         <span>${e(piece.lamina ?? piece.name)}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>`).join('')}</ul>`;
 
-  page(atlas, 'Museo · Salas', 'Tres salas de arte y poesía.', 'fases-ivory',
+  page(atlas, 'Museo · Salas', `${collections.length} salas`, 'fases-ivory',
     `<main class="museum" id="contenido">${atlasHeader('Salas')}
-      <nav class="room-list" aria-label="Salas">${collections.map(c=>link('#exposicion-'+c.numero,c.numero+' · '+c.titulo)).join('')}</nav>
+      ${architecture(collections,e)}
       ${[...collections].reverse().map(c=>`<section class="room estilo-${c.estilo}" id="exposicion-${c.numero}">
         <p class="plate">${c.label}</p><h2>${link(c.url,c.titulo)}</h2>
         ${c.estilo==='jade' ? diptych(c,e)+correspondence(c,e) :
@@ -241,7 +242,7 @@ export function exhibitionPages(escape) {
   }
 
   page(atlas + 'constelaciones/', 'Museo · Constelaciones', 'Poemas conectados en el Museo.', 'fases-ivory',
-    `<main class="fases-shell atlas-shell" id="contenido">${atlasHeader('Constelaciones')}
+    `<main class="fases-shell atlas-shell" id="contenido">${atlasHeader('Atlas')}
       ${collections.filter(collection => collection.constelacion).map(collection => `<section class="atlas-constellation">
         <p class="fases-kicker">Constelación · ${e(collection.numero)}</p>
         <h2>${e(collection.titulo.replace(/\.$/, ''))}</h2>
@@ -264,7 +265,7 @@ export function exhibitionPages(escape) {
       <div class="atlas-symbols">${symbols.map(symbol => `<details><summary>${e(symbol)}</summary><ul>
         ${allPieces.filter(piece => piece.simbolos.includes(symbol)).map(piece => `<li>${link(piece.url, piece.name)}</li>`).join('')}
       </ul></details>`).join('')}</div>
-      <p class="atlas-figure-links">${link('/glosario/', 'Glosario de la obra')}</p>
+      <p class="atlas-figure-links">${link('/glosario/', 'Glosario de la obra')} · ${link('/recorridos/', 'Recorridos')}</p>
     </main>`);
   return pages;
 }

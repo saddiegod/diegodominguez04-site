@@ -19,7 +19,7 @@
   }
   function setSimple(active) {
     reader.toggleAttribute("data-simple-mode", active);
-    palette.hidden = !active;
+    palette.hidden = true;
     simple.setAttribute("aria-pressed", String(active));
     simple.textContent = active ? "Ver ilustración" : "Lectura simple";
   }
@@ -34,7 +34,7 @@
   }
 
   themes.value = ["claro", "oscuro", "sepia"].includes(preferences.palette) ? preferences.palette : "claro";
-  reader.dataset.palette = themes.value;
+  reader.dataset.palette = "oscuro";
   setSize();
   setSimple(preferences.exhibitionSimple === true);
   settings.hidden = false;
@@ -68,6 +68,7 @@
   };
   document.addEventListener("fullscreenchange", () => setExpanded(document.fullscreenElement === reader));
 
+  const turnStory = direction => !reader.dispatchEvent(new CustomEvent('story-turn',{detail:direction,cancelable:true}));
   const capture = attach(poem, () => {});
   document.addEventListener("selectionchange", capture);
   const extras = document.createElement("details");
@@ -87,22 +88,24 @@
         event.target.closest("a,button,input,select,textarea,summary,[contenteditable]") ||
         !window.getSelection()?.isCollapsed) return;
     const destination = { ArrowLeft: previous, ArrowRight: next }[event.key];
+    if (event.key.startsWith("Arrow") && ["ArrowLeft","ArrowRight"].includes(event.key) && turnStory(event.key==="ArrowRight"?1:-1)) { event.preventDefault(); return; }
     if (destination) {
       event.preventDefault();
       location.assign(destination.href);
     }
   });
   let swipeStart;
-  reader.querySelector(".fases-reader-art").addEventListener("touchstart", event => {
-    swipeStart = event.touches.length === 1 ? event.touches[0] : undefined;
+  reader.addEventListener("touchstart", event => {
+    swipeStart = !event.target.closest("input,textarea,button,select,a") && event.touches.length === 1 && window.visualViewport?.scale <= 1 ? event.touches[0] : undefined;
   }, { passive: true });
-  reader.querySelector(".fases-reader-art").addEventListener("touchend", event => {
+  reader.addEventListener("touchend", event => {
     if (!swipeStart) return;
     const touch = event.changedTouches[0];
     const dx = touch.clientX - swipeStart.clientX;
     const dy = touch.clientY - swipeStart.clientY;
     swipeStart = undefined;
     if (Math.abs(dx) > 65 && Math.abs(dy) < 35) {
+      if (turnStory(dx<0?1:-1)) return;
       const destination = dx > 0 ? previous : next;
       if (destination) location.assign(destination.href);
     }

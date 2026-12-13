@@ -1,3 +1,10 @@
-import {database,json,safe} from '../lib/api.mjs';
+import {json} from '../lib/api.mjs';
+import {report} from '../lib/store.mjs';
 export const config={path:'/api/report',method:'GET'};
-export default safe(async ()=>json(await database('rpc/read_report',{method:'POST',data:{}}),200,{'Cache-Control':'public, max-age=60','Netlify-CDN-Cache-Control':'public, max-age=60'}));
+export default async function(){
+  try { return json(await report()); }
+  catch (error) {
+    console.error('Reporte no disponible',error.name);
+    return json({error:'Reporte no disponible.'},503);
+  }
+}
