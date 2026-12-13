@@ -44,7 +44,7 @@
         ['La luna','/obra/colecciones/las-fases-de-la-luna/'],
         ['13 minutos','/museo/grabados/004/']],
       '#015': [['La luna','/obra/colecciones/las-fases-de-la-luna/']],
-      '#016': [['El lienzo','../sonrisa/#015']],
+      '#016': [['El lienzo','../sonrisa/#015'],['La luna','/obra/colecciones/las-fases-de-la-luna/']],
       '#029': [['La galería','../sonrisa/#004'],['La luna','/obra/colecciones/las-fases-de-la-luna/']]
     };
     const echo = find('[data-echo]');
@@ -75,6 +75,23 @@
     const hash = (location.hash === '#original' ? '' : location.hash) || read(key);
     if(hash!=='#original') show(Math.max(0,links.findIndex(a=>a.hash===hash)),false);
   }
+  image.addEventListener('click',event=>{
+    const {left,top,width,height}=image.getBoundingClientRect();
+    const scale=Math.min(width/720,height/392);
+    const x=(event.clientX-left-(width-720*scale)/2)/scale;
+    const y=(event.clientY-top-(height-392*scale)/2)/scale;
+    const areas={
+      '#004':[[85,130,222,212,0],[236,102,482,235,1],[501,130,639,212,2]],
+      '#015':[[375,146,578,278,0]],
+      '#016':[[64,172,266,286,1]],
+      '#029':[[168,50,550,240,1]]
+    };
+    const hit=areas[links[page].hash]?.find(([a,b,c,d])=>x>=a&&x<=c&&y>=b&&y<=d);
+    if(hit){
+      event.stopPropagation();
+      find('[data-echo]').querySelectorAll('a')[hit[4]].click();
+    }
+  });
   restore();
   window.addEventListener('hashchange',restore);
   prev.onclick = () => show(page-1);

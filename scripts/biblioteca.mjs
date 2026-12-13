@@ -1,0 +1,136 @@
+import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs';
+import {Resvg} from '@resvg/resvg-js';
+import woff from 'wawoff2';
+
+const read = f => readFileSync(f,'utf8');
+const collections = JSON.parse(read('editorial/colecciones.json'));
+const art = new Map();
+const images = new Map();
+for (const c of collections) {
+  const url='/obra/colecciones/'+c.slug+'/';
+  images.set(url,c.portada);
+  if(c.destacada) images.set('/',c.portada);
+  for(const p of c.piezas) {
+    const page=url+p.poema.slice(6)+'/';
+    const cover=p.paginas ? p.paginas.find(r=>r.number===p.portada).file.replace('aprobadas/','/img/'+c.slug+'/') :
+      '/img/'+(c.estilo==='lunar'?'fases':c.slug)+'/'+p.arte+'-grabado.svg';
+    art.set(p.poema,{page,cover,collection:c.numero,sequence:p.paginas?.length||p.escenas?.length||1});
+    images.set(page,cover);
+  }
+}
+const articles=[...read('src/365/index.html').matchAll(/<article\b[^>]*\bid="(poema-[^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
+export const poems=JSON.parse(read('data/poemas.json')).map((p,i)=>{
+  const [article,id]=articles[i];
+  if(id!==p.id || !article.includes('datetime="'+p.fecha+'"') || !article.replaceAll('&#x27;',"'").includes('>'+p.titulo+'</h3>')) throw Error('Fuente inconsistente '+id);
+  const lines=article.split('class="reader-verses">')[1].split(/<br\s*\/?>|<\/p>/).map(x=>x.replace(/<[^>]*>/g,'').trim()).filter(Boolean);
+  return {...p,article,lines,art:art.get(id),url:'/365/'+id.slice(6)+'/'};
+});
+if (poems.length!==articles.length || new Set(poems.map(p=>p.url)).size!==articles.length) throw Error('Revisar índice');
+export const dates=new Set(poems.map(p=>p.fecha));
+export const routes=[
+ ['El absurdo','perfecta-contradiccion absoluto-amor-absurdo absurdo filosofando-4 el-mito-de-sisifo manifiesto-del-absurdo'],
+ ['El otro yo','a-mi-yo-del-pasado round-1 round-2 round-3 demonios-internos interno-al-demonio'],
+ ['Conticinio','silencio eterno-resplandor fondo sonrisa tristeza'],
+ ['El tiempo y el olvido','pasado renacimiento olvido-y-lamento bye depresion-el-tiempo-locura-todo'],
+ ['A Dios','a-dios filosofando-1 el-superhombre-jugando-a-ser-dios dios-ha-muerto-parte-1 dios-ha-muerto-parte-2 dios-ha-muerto-parte-3'],
+ ['Amar','amor-desde-la-razon mirarte belleza-inmarcesible lenguaje-del-amor altar-al-amar']
+].map(([name,slugs])=>({name,ids:slugs.split(' ').map(s=>'poema-'+s)}));
+const byId=id=>poems.find(p=>p.id===id);
+const monthNames='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ');
+const pad=n=>String(n).padStart(2,'0');
+const script=name=>`<script src="/js/${name}.js" defer></script>`;
+const extras=['reading-notes','feedback','pagina'].map(script).join('');
+const readerCSS='<link rel="stylesheet" href="/css/reader.css">';
+const book='365 días, 365 poemas.';
+export function library(pages,e){
+  function page(url,title,html,js='',description=book){
+    pages.set(url,`<!doctype html><html lang="es"><head><!-- head --><title>${e(title)} | Diego Domínguez</title>
+      <meta name="description" content="${e(description)}">${readerCSS}<link rel="stylesheet" href="/css/editorial.css"></head>
+      <body><a class="skip" href="#contenido">Saltar al contenido</a><!-- header -->
+      <main id="contenido">${html}</main><!-- footer -->${script('site')}${js}</body></html>`);
+  }
+  const link=(p,label)=>p ? `<a href="${p.url}">${e(label||p.titulo)}</a>`:'';
+  const calendar=[31,dates.has('02-29')?29:28,31,30,31,30,31,31,30,31,30,31].map((n,m)=>{
+    const days=Array.from({length:n},(_,i)=>{
+      const date=pad(m+1)+'-'+pad(i+1);
+      const list=poems.filter(p=>p.fecha===date);
+      return list.length ? list.map(p=>`<a href="${p.url}" title="${e(p.titulo)}" aria-label="${i+1} de ${monthNames[m]} · ${e(p.titulo)}">${i+1}</a>`).join(''):'<span aria-hidden="true"></span>';
+    });
+    return `<section><h2>${monthNames[m]}</h2><div>${days.join('')}</div></section>`;
+  }).join('');
+  page('/calendario/','Calendario literario',`<div class="wrap"><header class="atlas-heading"><h1>Calendario literario</h1>
+    <p><a href="/365/">${book}</a> · ${dates.size} / 365</p></header><div class="annual">${calendar}</div></div>`);
+  page('/cuaderno/','Mi cuaderno',`<div class="notebook"><h1>Mi cuaderno</h1><p>En este navegador · <a href="/365/#poemas">Índice</a></p>
+    <a data-resume hidden>Continuar leyendo</a><div data-notes></div>
+    <button data-export>Exportar cuaderno</button> <label>Importar cuaderno <input type="file" accept=".json" data-import></label>
+    <p role="status"></p></div>`,script('cuaderno'));
+  page('/recorridos/','Recorridos',`<div class="notebook"><h1>Recorridos</h1>${routes.map(({name,ids},i)=>`<section id="ruta-${i}"><h2>${name}</h2><ol>${ids.map(id=>`<li><a href="${byId(id).url}?ruta=${i}">${e(byId(id).titulo)}</a></li>`).join('')}</ol></section>`).join('')}</div>`);
+  page('/obra/como-veo-la-vida/','Cómo veo la vida a los 17 años',`<div class="editorial-text wrap"><a href="/obra/">Obra</a><h1>Cómo veo la vida a los 17 años</h1>
+    <p>2022 · 184 páginas</p><img width="300" src="/img/como.webp" alt="Portada de Cómo veo la vida a los 17 años">
+    <p>El inicio de mi arte. Primer libro de la colección. Pensamientos de la adolescencia, antes de que 365 se tomara el calendario.</p></div>`);
+  images.set('/obra/como-veo-la-vida/','/img/og-como.jpg');
+  for(const [i,p] of poems.entries()) {
+    const nav=`<nav class="sheet-nav" aria-label="Libro" data-book-id="${p.id}">${link(poems[i-1],'← Anterior')}<a href="/365/#poemas">Índice</a><a href="/cuaderno/">Mi cuaderno</a>${link(poems[i+1],'Siguiente →')}</nav>`;
+    const sheet=`<div class="sheet" id="original">${p.article.replace('<h3 ','<h1 ').replace('</h3>','</h1>')}</div>`;
+    if(!p.art) {
+      page(p.url,p.titulo,sheet+nav,extras,p.titulo+' · '+p.article.match(/<time[^>]*>(.*?)</)[1]+' · '+book);
+      images.set(p.url,p);
+      continue;
+    }
+    const original=pages.get(p.art.page);
+    const folio=original.includes('data-folio=');
+    const content=original.replace('</main>',`</main>${folio ? sheet : ''}${nav}`)
+      .replace('<figure id="'+p.id+'">','<figure>')
+      .replace('</body>',(folio ? extras : script('pagina'))+'</body>')
+      .replace('</head>',(folio ? readerCSS : '')+'</head>');
+    pages.set(p.art.page,content);
+    pages.set(p.url,content.replace('https://diegodominguez04.com'+p.art.page,'https://diegodominguez04.com'+p.url));
+    images.set(p.url,p.art.cover);
+  }
+  writeFileSync('dist/data/lecturas.json',JSON.stringify({routes,poems:poems.map(({article,lines,...p})=>p)}));
+}
+
+export function bookMarkup(html){
+  const links='<a href="/calendario/">Calendario</a><a href="/recorridos/">Recorridos</a><a href="/cuaderno/">Mi cuaderno</a>';
+  return html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'')
+    .replace(/Absurdo · 365 Días, 365 Poemas|365 días, 365 poemas (?=\|)/g,book+' ')
+    .replace(/<section class="wrap reader-works">[\s\S]*?<\/section>/,'')
+    .replace('data-explore>Índice</a>','data-explore>Índice</a>'+links)
+    .replace(/<div class="palette-options"[\s\S]*?<\/div>/,'')
+    .replaceAll('Buscar por título o fecha','Buscar por título, verso o fecha').replace('Buscar título o fecha','Título, verso o fecha')
+    .replace(/<article class="reader-poem" id="([^"]+)"/g,(tag,id)=>art.has(id)?tag+' data-art="'+byId(id).url+'"':tag);
+}
+
+export function fragments(){
+  return `<section class="fragment-picker" aria-label="Versos"><div aria-live="polite">${routes.flatMap(r=>r.ids).map((id,i)=>{
+    const p=byId(id);
+    const quote=p.lines.slice(0,2).join('\n');
+    return `<div data-quote="${id}" ${i?'hidden':''}><blockquote>${quote}</blockquote><a href="${p.url}">${p.titulo} ↗</a></div>`;
+  }).join('')}</div><button data-other>Otro fragmento</button><button data-keep>Guardar en Mi cuaderno</button><p role="status"></p></section>`;
+}
+
+export async function fonts() {
+mkdirSync('dist/data',{recursive:true});
+mkdirSync('dist/fonts',{recursive:true});
+mkdirSync('dist/social',{recursive:true});
+for(const family of ['outfit','fraunces','source-serif-4']){
+  const path='node_modules/@fontsource/'+family+'/';
+  cpSync(path+'LICENSE','dist/fonts/'+family+'.txt');
+  for(const style of family==='outfit'?['normal']:['normal','italic']){
+    cpSync(path+'files/'+family+'-latin-400-'+style+'.woff2','dist/fonts/'+family+'-'+style+'.woff2');
+  }
+}
+font=await woff.decompress(readFileSync('dist/fonts/fraunces-normal.woff2'));
+}
+let font;
+export function social(url,e){
+  const item=images.get(url);
+  if(!item) return '/img/og-365.jpg';
+  if(typeof item==='string' && !item.endsWith('.svg')) return item;
+  const filename='/social/'+(item.id || item.split('/').slice(-2).join('-').slice(0,-4))+'.png';
+  const artLayer=typeof item==='string' ? read('dist'+item).replace(/<svg\b[^>]*>/,s=>`<svg x="40" y="25" width="1120" height="580" viewBox="${s.match(/viewBox="([^"]+)"/)[1]}" xmlns="http://www.w3.org/2000/svg">`) :
+    [item.titulo,'Diego Domínguez'].map((line,i)=>`<text fill="#efe7d7" text-anchor="middle" font-family="Fraunces" x="600" y="${i?452:306}" font-size="${i?35:Math.min(88,1700/line.length)}">${e(line)}</text>`).join('');
+  const svg=`<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#18161e"/>${artLayer}</svg>`;
+  writeFileSync('dist'+filename,new Resvg(svg,{font:{fontBuffers:[Buffer.from(font)],loadSystemFonts:false,defaultFontFamily:'Fraunces'}}).render().asPng());
+  return filename;
+}

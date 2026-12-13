@@ -24,6 +24,7 @@
   const settings = document.querySelector(".reading-settings");
   const epigraph = document.querySelector("#epigrafe");
   let reading = false;
+  book.dataset.palette = "oscuro";
   let size = Number.isInteger(preferences.size) ? preferences.size : 0;
   function enterReading() {
     reading = true;
@@ -76,11 +77,6 @@
     enterReading();
     fullScreen.focus({ preventScroll: true });
   };
-  settings.querySelectorAll("[data-palette]").forEach(button => button.onclick = () => {
-    book.dataset.palette = preferences.palette = button.dataset.palette;
-    notes.savePreferences();
-    settings.querySelectorAll("[data-palette]").forEach(option => option.setAttribute("aria-pressed", String(option === button)));
-  });
   settings.querySelectorAll("[data-size]").forEach(button => button.onclick = () => {
     size = Math.max(-2,Math.min(5,size + Number(button.dataset.size)));
     book.style.setProperty("--reading-size", (1.15 + size * .12) + "rem");
@@ -88,7 +84,6 @@
     notes.savePreferences();
   });
   book.style.setProperty("--reading-size", (1.15 + size * .12) + "rem");
-  [...settings.querySelectorAll("[data-palette]")].find(button => button.dataset.palette === preferences.palette)?.click();
   let touch;
   book.addEventListener("touchstart", event => { touch = event.changedTouches[0]; },{passive:true});
   book.addEventListener("touchend", event => {
@@ -107,6 +102,11 @@
   }
 
   function showPoem(index, { navigate = false, focus = false, remember = false } = {}) {
+    if(focus && poems[index].dataset.art && !new URLSearchParams(location.search).has("texto")) {
+      if (!navigate) location.replace(poems[index].dataset.art);
+      else location.assign(poems[index].dataset.art);
+      return;
+    }
     poems[active].querySelectorAll("audio").forEach(player => player.pause());
     active = index;
     document.dispatchEvent(new CustomEvent("poem:changed",{detail:poems[index]}));
@@ -160,13 +160,22 @@
     const now = new Date();
     const date = [now.getMonth() + 1, now.getDate()].map(value => String(value).padStart(2, "0")).join("-");
     const today = document.querySelector("[data-today]");
-    const i = dates.indexOf(date);
-    today.hidden = i < 0;
-    if (i >= 0) today.href = "#" + poems[i].id;
+    const value = key => Date.parse("2000-"+key);
+    const distance = key => Math.min(Math.abs(value(key)-value(date)),366*86400000-Math.abs(value(key)-value(date)));
+    const i = dates.reduce((best,key,j)=>distance(key)<distance(dates[best])?j:best,0);
+    today.hidden = false;
+    today.textContent = dates[i]===date ? "Poema de hoy" : "Fecha cercana · "+poems[i].querySelector("time").textContent;
+    today.href = "#" + poems[i].id;
   }
   updateReadingCount();
   refreshToday();
   window.addEventListener("focus", refreshToday);
+  for(const poem of poems.filter(p=>p.dataset.art)){
+    const a=document.createElement('a');
+    a.href=poem.dataset.art;
+    a.textContent='Abrir versión ilustrada ↗';
+    poem.querySelector('.reader-poem-heading').append(a);
+  }
   const requested = resolveHash(location.hash);
   const saved = savedPoem();
   if (saved !== undefined) openBook.textContent = "Continuar leyendo";
@@ -198,6 +207,7 @@
   previous.addEventListener("click", () => turn(-1));
   next.addEventListener("click", () => turn(1));
   document.addEventListener("keydown", event => {
+    if(event.target.closest("[role=radio]"))return;
     if (event.key === "Escape" && reading) { exitReading(); return; }
     if (!reading || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,audio,[contenteditable],#index-panel")) return;
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -232,29 +242,40 @@
   });
 
   const fold = (text) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").trim();
-  const searchable = poems.map((poem) => fold(poem.querySelector("h3").textContent + " " + poem.querySelector("time").textContent));
+  const searchable = poems.map((poem) => fold(poem.querySelector("h3").textContent + " " + poem.querySelector("time").textContent + " " + poem.querySelector(".reader-verses").textContent));
   const state = document.createElement("select");
   state.setAttribute("aria-label", "Estado de lectura");
   for (const [value, label] of [["", "Todos"], ["read", "Leídos"], ["pending", "Pendientes"], ["favorite", "Favoritos"], ["unread", "Sin leer"]]) {
     state.add(new Option(label, value));
   }
-  query.after(state);
+  state.add(new Option('Ilustrados','art'));
+  const facet = (label,options) => {
+    const node = document.createElement('select');
+    node.setAttribute('aria-label',label);
+    node.add(new Option(label,''));
+    options.forEach(([key,text])=>node.add(new Option(text,key)));
+    node.onchange=filter;
+    return node;
+  };
+  const monthFilter=facet('Todos los meses',Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),new Intl.DateTimeFormat('es',{month:'long'}).format(new Date(2000,i,1))]));
+  const themeFilter=facet('Todos los temas',[...new Set(poems.flatMap(p=>p.dataset.themes.split('|')))].filter(Boolean).sort().map(t=>[t,t]));
+  query.after(state,monthFilter,themeFilter);
   function filter() {
     const words = fold(query.value).split(/\s+/).filter(Boolean);
     let count = 0;
     links.forEach((link, index) => {
       const record = notes.entry(poems[index].id);
-      const matchesState = !state.value || (state.value === "favorite" && record.favorite) ||
+      const matchesState = !state.value || (state.value==="art" && poems[index].dataset.art) || (state.value === "favorite" && record.favorite) ||
         (state.value === "unread" && record.status !== "read") || record.status === state.value;
-      const match = matchesState && words.every(word => searchable[index].includes(word));
+      const match = matchesState && dates[index].startsWith(monthFilter.value) && (!themeFilter.value || poems[index].dataset.themes.split("|").includes(themeFilter.value)) && words.every(word => searchable[index].includes(word));
       link.closest("li").hidden = !match;
       if (match) count++;
     });
     months.forEach((month) => {
       month.hidden = !month.querySelector("li:not([hidden])");
-      month.open = words.length > 0 ? !month.hidden : month.contains(links[active]);
+      month.open = words.length + state.value.length + themeFilter.value.length + monthFilter.value.length > 0 ? !month.hidden : month.contains(links[active]);
     });
-    results.hidden = words.length === 0 && !state.value;
+    results.hidden = words.length === 0 && !state.value && !themeFilter.value && !monthFilter.value;
     results.textContent = count === 1 ? "1 poema encontrado" : count + " poemas encontrados";
   }
   query.addEventListener("input", filter);
@@ -265,7 +286,7 @@
   const menu = panel.querySelector(".index-modes");
   const catalog = panel.querySelector("#catalog");
   const all = panel.querySelector("[data-months]");
-  let mode = "day";
+  let mode = "all";
   let month = Number(poems[active].querySelector("time").dateTime.slice(0, 2));
   let chosenDay = poems[active].querySelector("time").dateTime;
   const monthNames = "Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre".split(" ");
@@ -339,7 +360,7 @@
     for (let d=1; d<=new Date(2025,month,0).getDate(); d++) {
       const key = [month,d].map(v=>String(v).padStart(2,"0")).join("-");
       const b = button(String(d), () => { const i = dates.indexOf(key); if (i < 0) return; chosenDay = key; renderIndex(); setPanel(false); select(i); });
-      b.disabled = !dates.includes(key);
+      b.disabled = !dates.includes(key); if(b.disabled) b.textContent="";
       b.setAttribute("aria-label", d + " de " + monthNames[month-1]);
       b.setAttribute("aria-pressed", String(key === chosenDay));
       if (d === 1) b.style.gridColumnStart = (new Date(2025,month-1,1).getDay()+6)%7+1;

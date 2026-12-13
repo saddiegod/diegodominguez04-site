@@ -88,7 +88,8 @@
         event.target.closest("a,button,input,select,textarea,summary,[contenteditable]") ||
         !window.getSelection()?.isCollapsed) return;
     const destination = { ArrowLeft: previous, ArrowRight: next }[event.key];
-    if (event.key.startsWith("Arrow") && ["ArrowLeft","ArrowRight"].includes(event.key) && turnStory(event.key==="ArrowRight"?1:-1)) { event.preventDefault(); return; }\n    if (destination) {
+    if (event.key.startsWith("Arrow") && ["ArrowLeft","ArrowRight"].includes(event.key) && turnStory(event.key==="ArrowRight"?1:-1)) { event.preventDefault(); return; }
+    if (destination) {
       event.preventDefault();
       location.assign(destination.href);
     }
@@ -104,7 +105,8 @@
     const dy = touch.clientY - swipeStart.clientY;
     swipeStart = undefined;
     if (Math.abs(dx) > 65 && Math.abs(dy) < 35) {
-      if (turnStory(dx<0?1:-1)) return;\n      const destination = dx > 0 ? previous : next;
+      if (turnStory(dx<0?1:-1)) return;
+      const destination = dx > 0 ? previous : next;
       if (destination) location.assign(destination.href);
     }
   }, { passive: true });
