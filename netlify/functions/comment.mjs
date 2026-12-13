@@ -1,17 +1,26 @@
-import {clean,database,env,input,ipHash,json,limit,poems,safe,validSubmission} from '../lib/api.mjs';
+import {randomUUID} from 'node:crypto';
+import {clean,database,input,ipHash,json,poems,safe,validSubmission} from '../lib/api.mjs';
+import {allow,sql,store} from '../lib/store.mjs';
+import {configured,mail} from '../lib/mail.mjs';
 export const config={path:'/api/comment',method:'POST'};
 export default safe(async (request,context)=>{
-  const origin=request.headers.get('origin');
-  if(origin && origin!==new URL(request.url).origin)return json({error:'Solicitud inválida.'},403);
+  if(request.headers.get('origin')!==new URL(request.url).origin)return json({error:'Solicitud inválida.'},403);
   const data=await input(request);
-  if(!validSubmission(data) || !poems.has(data.poem_id)) return json({error:'Revisa el comentario.'},400);
-  const body=clean(data.body), name=clean(data.name), contact=clean(data.contact);
-  if(!body || body.length>1000 || name.length>100 || contact.length>200) return json({error:'Revisa los límites del comentario.'},400);
-  if(!(await limit(context,'comment',5))) return json({error:'Intenta más tarde.'},429);
-  const apiKey=env('RESEND_API_KEY'), email=env('NOTIFY_EMAIL'), from=env('NOTIFY_FROM');
-  const [saved]=await database('comments?select=id',{method:'POST',prefer:'return=representation',data:{poem_id:data.poem_id,body,name:name||null,contact:contact||null,ip_hash:ipHash(context)}});
-  try {
-    const result=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+apiKey,'Content-Type':'application/json','Idempotency-Key':'comment/'+saved.id},body:JSON.stringify({from,to:[email],subject:'Comentario en '+poems.get(data.poem_id).titulo,text:[body,name,contact].filter(Boolean).join('\n\n')})});
-    return json({ok:true,notificationSent:result.ok});
-  } catch {return json({ok:true,notificationSent:false});}
+  const letter=data?.kind==='letter';
+  if(!validSubmission(data)||(!letter&&!poems.has(data.poem_id)))return json({error:'Revisa el comentario.'},400);
+  const body=clean(data.body),name=clean(data.name),contact=clean(data.contact);
+  if(!body||body.length>1000||name.length>100||contact.length>200)return json({error:'Revisa la extensión.'},400);
+  if(!(await allow(context,'comment',5)))return json({error:'Intenta más tarde.'},429);
+  const id=randomUUID();
+  const row={poem_id:letter?'correspondencia':data.poem_id,body,name:name||null,contact:contact||null,is_public:false};
+  if(sql())await database('comments',{method:'POST',data:{...row,ip_hash:ipHash(context)}});
+  else await store().setJSON('cartas/'+id,{...row,created_at:new Date().toISOString()},{onlyIfNew:true});
+  let notificationSent=false;
+  if(configured()&&process.env.NOTIFY_EMAIL){
+    try {
+      await mail(process.env.NOTIFY_EMAIL,letter?'Correspondencia':'Comentario en '+poems.get(row.poem_id).titulo,[body,name,contact].filter(Boolean).join('\n\n'),'comment/'+id);
+      notificationSent=true;
+    } catch { /* La carta queda en el buzón privado. */ }
+  }
+  return json({ok:true,notificationSent});
 });

@@ -6,14 +6,32 @@
     localStorage.setItem('365-votante', anonymous);
   } catch { anonymous = crypto.randomUUID(); }
 
-  const selections = new Map();
+  const votesKey='365-estrellas-v1';
+  function localVotes(){try{return JSON.parse(localStorage.getItem(votesKey))||{};}catch{return {};}}
+  const selections = new Map(Object.entries(localVotes()));
   const section = document.createElement('section');
   section.className = 'reader-feedback';
   section.innerHTML = `<div class="rating-block"><p id="rating-label">Calificar poema</p><div class="rating-options" role="radiogroup" aria-labelledby="rating-label"></div><p role="status" aria-live="polite"></p></div>
-<details><summary>Dejar un comentario</summary><form><label>Comentario<textarea required name="body" maxlength="1000"></textarea></label><label>Nombre opcional<input name="name" maxlength="100"></label><label>Contacto opcional<input name="contact" maxlength="200"></label><div hidden><label>Sitio<input name="website" tabindex="-1" autocomplete="off"></label></div><button>Enviar comentario</button><p role="status"></p></form></details>
+<details><summary>Comentario privado al autor</summary><form><label>Comentario<textarea required name="body" maxlength="1000"></textarea></label><label>Nombre opcional<input name="name" maxlength="100"></label><label>Contacto opcional<input name="contact" maxlength="200"></label><div hidden><label>Sitio<input name="website" tabindex="-1" autocomplete="off"></label></div><button>Enviar comentario</button><p role="status"></p></form></details>
 <a href="/reporte/">Ver reporte de lectura</a>`;
   const group = section.querySelector('.rating-options');
   const status = section.querySelector('.rating-block [role=status]');
+  const average=document.createElement('p');
+  group.after(average);
+  let results;
+  async function stats(id,refresh=false){
+    if(refresh)results=null;
+    try{
+      results??=fetch('/api/report').then(r=>{if(!r.ok)throw Error();return r.json()});
+      const data=await results;
+      if(section.closest('[data-poem]')?.id!==id)return;
+      const row=data.poems.find(p=>p.poem_id===id);
+      average.textContent=row?Number(row.avg).toFixed(2)+' / 5 · '+row.count+(Number(row.count)===1?' voto':' votos'):'Sin valoraciones';
+    }catch{
+      results=null;
+      average.textContent='Promedio no disponible.';
+    }
+  }
   const stars = [];
   let selected = 0, preview = 0, sequence = 0;
   function paint() {
@@ -27,6 +45,8 @@
   async function save(value) {
     const poem = section.closest('[data-poem]');
     if (!poem) return;
+    if(group.hasAttribute('aria-busy'))return;
+    group.setAttribute('aria-busy','true');
     const id = poem.id, previous = selected, attempt = ++sequence;
     selected = value; selections.set(id, value); status.textContent = ''; paint();
     try {
@@ -35,13 +55,17 @@
         body:JSON.stringify({poem_id:id, stars:value, anon_id:anonymous, website:'', opened_at:started})
       });
       if (!response.ok) throw new Error();
-      if (attempt === sequence && section.closest('[data-poem]')?.id === id) status.textContent = 'Gracias';
+      const votes=localVotes();votes[id]=value;
+      try{localStorage.setItem(votesKey,JSON.stringify(votes));}catch{}
+      if (attempt === sequence && section.closest('[data-poem]')?.id === id){
+        status.textContent='Gracias';stats(id,true);
+      }
     } catch {
       if (attempt === sequence && section.closest('[data-poem]')?.id === id) {
         selected = previous; selections.set(id, previous); paint();
         status.textContent = 'No pudimos guardar tu calificación. Inténtalo de nuevo.';
       }
-    }
+    } finally { group.removeAttribute('aria-busy'); }
   }
   for (let value = 1; value <= 5; value++) {
     const star = document.createElement('button');
@@ -64,6 +88,7 @@
   const form = section.querySelector('form');
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    const original=section.closest("[data-poem]");
     const message = form.querySelector('[role=status]'), submit = form.querySelector('button');
     submit.disabled = true;
     try {
@@ -73,6 +98,7 @@
         body:JSON.stringify({...values, poem_id:section.closest('[data-poem]').id, opened_at:started})
       });
       if (!response.ok) throw new Error();
+      if(section.closest('[data-poem]')!==original)return;
       form.reset(); message.textContent = 'Comentario recibido.';
     } catch { message.textContent = 'No pudimos enviar tu comentario. Inténtalo de nuevo.'; }
     finally { submit.disabled = false; }
@@ -80,6 +106,8 @@
   function attach(poem) {
     if (!poem || section.parentNode === poem) return;
     sequence++; preview = 0; selected = selections.get(poem.id) || 0; paint();
+    average.textContent='';
+    stats(poem.id);
     status.textContent = ''; form.reset(); form.querySelector('[role=status]').textContent = '';
     section.querySelector('details').open = false; poem.append(section);
   }

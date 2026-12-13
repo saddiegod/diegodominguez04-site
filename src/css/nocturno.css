@@ -122,3 +122,21 @@ body .reader-book,.reader-library #index-panel {border:0;padding:1rem}
   .rail {gap:1rem}
   .reader-library #index-panel {padding:1rem}
 }
+.reading-jade .folio {flex:none}
+.lemma-stage,.lemma-stage .lemma {background:transparent;color:var(--ink)}
+.lemma-stage .lemma-word {color:var(--ink)}
+.lemma-stage .lemma-dd {color:var(--bone)}
+.empty-space-large {height:3rem}
+.reader-home .reader-cover-actions :is(a,button):not(.reader-open) {padding:.4rem .2rem;border:0;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.35rem}
+.reader-home .reader-cover-actions {gap:.35rem 1rem}
+.reader-home .reader-cover-actions .reader-open {border-radius:0}
+@media(min-width:761px){
+  .filo-reader .filo-figure {width:min(100%,77svh)}
+  .filo-reader .fases-paper {padding-top:.5rem}
+  .filo-reader .reader-poem-heading {margin-bottom:.4rem}
+  .filo-reader .reader-poem-heading h1 {font-size:2rem}
+}
+.reading-jade .sheet {padding-top:2rem;border-top:1px solid var(--rule)}
+.reader-home .reader-book .reader-controls button {min-width:0;padding:.45rem}
+.reader-home .reader-book .reader-controls {font-size:.82rem}
+.reader-home .reader-cover-actions button:hover {background:none;color:var(--gold)}
