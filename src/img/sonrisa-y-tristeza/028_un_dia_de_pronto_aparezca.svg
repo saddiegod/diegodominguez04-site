@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 392" role="img" aria-label="un día de pronto aparezca, — Una sombra inesperada"><defs><linearGradient id="u28wood" x2="0%" y2="100%"><stop stop-color="#c4ad85"/><stop offset="1" stop-color="#87795e"/></linearGradient>
+<linearGradient id="u28coat" x2="100%" y2="30%"><stop stop-color="#294c45"/><stop offset="1" stop-color="#628376"/></linearGradient>
+</defs><g id="u28s2">
+<rect width="720" height="392" fill="#203a37"/><path d="M50 0H670V392H50Z" fill="url(#u28wood)"/><path d="M50 0H670L611 392H109Z" fill="#d6c09a" opacity=".32"/>
+<g stroke="#736750" stroke-width=".8" opacity=".32"><path d="M176 0L157 392M302 0L292 392M427 0L438 392M553 0L580 392"/></g>
+<path d="M0 0H720V69L0 184Z" fill="#203a37" opacity=".6"/><path d="M50 392H670V347L50 242Z" fill="#203a37" opacity=".28"/>
+<g transform="translate(570 45) rotate(-130) scale(1.55 2.25)" fill="#315149" opacity=".72"><path d="M-10 0L-9 41H-3L0 6 4 41H11L10 0Z"/><path d="M-6 -55Q-17 -51 -13 -36L-8 -24 -29 3Q0 14 29 3L10 -24 13 -36Q16 -51 6 -55Z"/><path d="M-12 -47L-27 -20 -32 -11M12 -47L23 -26 35 -21" stroke="#315149" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cy="-69" rx="12" ry="14"/><path d="M-12 -69Q-17 -84 0 -85Q16 -84 13 -67L17 -49 0 -47Z"/></g>
+<path d="M437 0L720 0V392H187Z" fill="#f7dfab" opacity=".12"/>
+<g transform="translate(224 244)"><ellipse cx="15" cy="23" rx="58" ry="48" fill="#5e6a50" opacity=".26"/><circle r="48" fill="#e2d8bb"/><circle r="36" fill="none" stroke="#b0a68b" stroke-width="1.2"/><circle r="26" fill="#eae1c8"/><circle r="21" fill="#826b4e"/><path d="M22 -8Q48 -12 44 4Q41 14 23 9" stroke="#e2d8bb" stroke-width="7" fill="none"/><path d="M-8 -10Q-17 -2 -9 9" stroke="#d3bc91" stroke-width="1.5" fill="none" opacity=".7"/></g>
+<g transform="translate(494 248)"><ellipse cx="16" cy="22" rx="58" ry="48" fill="#5e6a50" opacity=".24"/><circle r="48" fill="#e2d8bb"/><circle r="36" fill="none" stroke="#b0a68b" stroke-width="1.2"/><circle r="26" fill="#eae1c8"/><circle r="21" fill="#826b4e"/><path d="M22 -8Q48 -12 44 4Q41 14 23 9" stroke="#e2d8bb" stroke-width="7" fill="none"/><path d="M-8 -10Q-17 -2 -9 9" stroke="#d3bc91" stroke-width="1.5" fill="none" opacity=".7"/></g>
+<path d="M0 357L132 310 169 326 64 392H0Z" fill="url(#u28coat)"/><path d="M132 310L155 289 175 293 182 305 169 326Z" fill="#bda18b"/>
+<path d="M339 152H381V177H339Z" fill="#f0dfbf" transform="rotate(-8 360 164)"/><path d="M339 152L360 167 381 152" stroke="#bba484" stroke-width=".8" fill="none" transform="rotate(-8 360 164)"/>
+</g>
+</svg>

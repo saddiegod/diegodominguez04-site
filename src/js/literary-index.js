@@ -18,8 +18,8 @@
   panel.id = "constelaciones";
   panel.hidden = !groups.size;
   const exhibition = document.createElement("a");
-  exhibition.href = "/atlas/constelaciones/";
-  exhibition.textContent = "Las fases de la luna en el Atlas";
+  exhibition.href = "/museo/constelaciones/";
+  exhibition.textContent = "Las fases de la luna en el Museo";
   panel.insertBefore(exhibition, target);
   function openFromLink() {
     if (location.hash === "#constelaciones") panel.open = true;

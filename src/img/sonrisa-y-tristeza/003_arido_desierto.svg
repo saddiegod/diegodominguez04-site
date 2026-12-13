@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="La ausencia — árido desierto">
+<defs>
+<linearGradient id="dsSky" x1="0%" y1="0%" x2="25%" y2="100%"><stop stop-color="#779b9f"/><stop offset=".55" stop-color="#a9b9ac"/><stop offset="1" stop-color="#ddcfb4"/></linearGradient>
+<radialGradient id="dsHalo"><stop stop-color="#f0dfb0" stop-opacity=".7"/><stop offset=".48" stop-color="#f0dfb0" stop-opacity=".22"/><stop offset="1" stop-color="#f0dfb0" stop-opacity="0"/></radialGradient>
+<linearGradient id="dsSand" x1="0%" y1="0%" x2="35%" y2="100%"><stop stop-color="#d8ba8c"/><stop offset="1" stop-color="#b08568"/></linearGradient>
+<linearGradient id="dsGold" x1="80%" y1="0%" x2="0%" y2="100%"><stop stop-color="#e1c39a"/><stop offset="1" stop-color="#b78b6d"/></linearGradient>
+<linearGradient id="dsShade" x1="80%" y1="0%" x2="15%" y2="100%"><stop stop-color="#b38e76"/><stop offset="1" stop-color="#765d57"/></linearGradient>
+<linearGradient id="dsFloor" x1="100%" y1="0%" x2="0%" y2="100%"><stop stop-color="#d2aa80"/><stop offset="1" stop-color="#9c7663"/></linearGradient>
+<g id="dsTree" fill="currentColor">
+<path d="M-4 0L-2 -24 -5 -48 0 -71 4 -73 1 -47 5 -21 7 0 1 -3Z"/>
+<path d="M0 -40L-20 -55 -28 -77 -25 -79 -15 -59 1 -49Z"/>
+<path d="M-17 -59L-37 -64 -42 -72 -39 -74 -33 -67 -15 -65Z"/>
+<path d="M1 -29L22 -50 29 -74 32 -75 26 -47 4 -19Z"/>
+<path d="M24 -53L42 -63 47 -76 49 -76 45 -60 23 -48Z"/>
+<path d="M1 -60L-10 -80 -8 -94 -5 -94 -6 -81 5 -67Z"/>
+<path d="M28 -69L21 -87 24 -88 32 -74Z"/>
+<path d="M-4 -3L-16 4 -21 5 -8 -6Z M5 -3L20 3 13 5 0 0Z"/>
+</g>
+</defs>
+<rect width="720" height="392" fill="url(#dsSky)"/>
+<ellipse cx="470" cy="90" rx="200" ry="152" fill="url(#dsHalo)"/>
+<circle cx="470" cy="90" r="36" fill="#f0dfb0" opacity=".92"/>
+<g id="dsDistantMountains">
+<path d="M0 194L90 139 178 162 297 53 386 145 440 114 514 172 611 99 720 175V228H0Z" fill="#929f98" opacity=".64"/>
+<path d="M178 162L297 53 324 111 386 145 349 154 295 122 239 176Z" fill="#b6b7a4" opacity=".58"/>
+</g>
+<g id="dsDunesBack">
+<path d="M0 216Q111 168 237 191Q399 229 522 195Q625 165 720 187V392H0Z" fill="#c2ab8d"/>
+<path d="M0 253Q142 189 291 228Q432 267 570 214Q637 190 720 219V392H0Z" fill="url(#dsSand)"/>
+<path d="M0 253Q142 189 291 228Q432 267 570 214Q468 278 371 268Q191 237 0 306Z" fill="#a78873"/>
+</g>
+<g id="dsDunesMiddle">
+<path d="M0 306C141 254 224 279 352 300C471 319 589 228 720 249V392H0Z" fill="url(#dsGold)"/>
+<path d="M352 300C471 319 589 228 720 249Q624 266 547 314Q435 369 352 300Z" fill="url(#dsShade)"/>
+<path d="M352 300C471 319 589 228 720 249" stroke="#e9cda0" stroke-width="1" fill="none" opacity=".7"/>
+</g>
+<g id="dsForeground">
+<path d="M0 392V322Q133 285 245 329Q361 376 476 345Q609 306 720 330V392Z" fill="url(#dsFloor)"/>
+<path d="M0 392V322Q133 285 245 329Q361 376 476 345Q306 424 191 365Q90 323 0 356Z" fill="#96715e"/>
+<path d="M0 322Q133 285 245 329Q361 376 476 345Q609 306 720 330" fill="none" stroke="#e3c395" stroke-width="1.1" opacity=".62"/>
+</g>
+<g id="dsLonelyTree">
+<path d="M192 341L101 366 69 377 128 367 196 343Z" fill="#644e49" opacity=".26"/>
+<path d="M151 356L133 351 139 360 124 363 158 358M107 365L83 361 91 370" fill="none" stroke="#644e49" stroke-width="1.7" opacity=".2"/>
+<use href="#dsTree" transform="translate(193 342) scale(.83)" style="color:#65534c"/>
+<path d="M194 338L193 302 190 286" fill="none" stroke="#d2b48c" stroke-width=".8" opacity=".43"/>
+</g>
+<path d="M0 381Q139 360 232 392H0ZM720 378Q618 366 558 392H720Z" fill="#82645a" opacity=".76"/>
+<g fill="none" stroke="#e8c99d" opacity=".36" stroke-width=".8"><path d="M385 364Q434 356 474 345"/><path d="M525 355Q597 335 651 338"/></g>
+</svg>
