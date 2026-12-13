@@ -1,0 +1,85 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {BlobsServer} from '@netlify/blobs/server';
+import {setEnvironmentContext} from '@netlify/blobs';
+import {store} from '../netlify/lib/store.mjs';
+import rate from '../netlify/functions/rate.mjs';
+import report from '../netlify/functions/report.mjs';
+import comment from '../netlify/functions/comment.mjs';
+import alerts from '../netlify/functions/exhibitions.mjs';
+
+const read=path=>readFileSync(path,'utf8');
+test('Catálogo, versos, enlaces y calendario',()=>{
+  const catalog=JSON.parse(read('data/poemas.json'));
+  const manuscript=read('src/365/index.html');
+  const calendar=read('dist/calendario/index.html');
+  const sitemap=read('dist/sitemap.xml');
+  const text=html=>html.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+  const verses=html=>text(html.split('class="reader-verses">')[1].split('</article>')[0]);
+  for(const p of catalog){
+    const path='/365/'+p.id.slice(6)+'/';
+    const page=read('dist'+path+'index.html');
+    assert.ok(sitemap.includes(path));
+    assert.ok(calendar.includes('href="'+path+'"'));
+    assert.ok(page.includes('datetime="'+p.fecha+'"'));
+    assert.ok(page.includes('id="'+p.id+'"'));
+    const original=verses(manuscript.split('id="'+p.id+'"')[1]);
+    assert.ok(verses(page).startsWith(original),p.id);
+    assert.ok(existsSync('dist'+page.match(/property="og:image" content="https:\/\/diegodominguez04.com([^"]+)"/)[1]));
+  }
+  assert.doesNotMatch(sitemap,/\/(compra-|tienda|atlas)/);
+  assert.doesNotMatch(read('dist/365/index.html'),/buy\.stripe|\/tienda\//);
+});
+
+test('Voto editable, límites, privacidad, doble confirmación y baja sin correo externo',async t=>{
+  const directory=mkdtempSync(join(tmpdir(),'museo-'));
+  const server=new BlobsServer({directory,token:'local'});
+  const {address}=await server.start();
+  t.after(async()=>{await server.stop();rmSync(directory,{recursive:true,force:true})});
+  const apiURL=new URL(address).origin;
+  setEnvironmentContext({apiURL,edgeURL:apiURL,uncachedEdgeURL:apiURL,siteID:'local',token:'local'});
+  for(const k of ['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','IP_SALT','NOTIFY_EMAIL'])delete process.env[k];
+  Object.assign(process.env,{NOTIFY_FROM:'test@example.invalid',RESEND_API_KEY:'test',CONTEXT:'production'});
+  const origin='https://example.invalid';
+  const messages=[];
+  const fetchLocal=globalThis.fetch;
+  globalThis.fetch=(url,opts)=>{
+    if(String(url)==='https://api.resend.com/emails'){
+      messages.push(JSON.parse(opts.body).text);
+      return Promise.resolve(new Response('{}'));
+    }
+    if(!String(url).startsWith(apiURL))throw Error('Solo localhost');
+    return fetchLocal(url,opts);
+  };
+  t.after(()=>{globalThis.fetch=fetchLocal});
+  await store().get('check');
+  const post=(fn,data)=>fn(new Request(origin+'/api',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({website:'',opened_at:Date.now()-3000,...data})}),{ip:'127.0.0.1'});
+  const user={poem_id:'poema-sonrisa',anon_id:crypto.randomUUID()};
+  assert.equal((await post(rate,{...user,stars:6})).status,400);
+  assert.equal((await post(rate,{...user,stars:2,website:'spam'})).status,400);
+  assert.equal((await post(rate,{...user,stars:3})).status,200);
+  assert.equal((await post(rate,{...user,stars:5})).status,200);
+  const stats=await (await report()).json();
+  assert.equal(stats.total,1);assert.equal(stats.average,5);
+  assert.equal((await post(comment,{...user,body:'privado'})).status,200);
+  assert.equal((await store().list({prefix:'cartas/'})).blobs.length,1);
+  assert.doesNotMatch(await (await report()).text(),/privado|comments|anon_hash/);
+  for(let i=0;i<4;i++)assert.equal((await post(comment,{kind:'letter',body:'test'})).status,200);
+  assert.equal((await post(comment,{kind:'letter',body:'test'})).status,429);
+  const email='test@example.invalid';
+  assert.equal((await post(alerts,{email})).status,400);
+  for(let i=0;i<2;i++)assert.equal((await post(alerts,{email,consent:true})).status,200);
+  assert.equal(messages.length,1);
+  const path=(await store().list({prefix:'avisos/'})).blobs[0].key;
+  const row=()=>store().get(path,{type:'json'});
+  assert.equal((await row()).active,false);
+  for(const action of ['confirm','cancel']){
+    const token=messages[0].split('#'+action+'=')[1].slice(0,64);
+    assert.equal((await post(alerts,{action,token})).status,200);
+    assert.equal((await row()).active,action==='confirm');
+    assert.equal((await post(alerts,{action,token})).status,400);
+  }
+});

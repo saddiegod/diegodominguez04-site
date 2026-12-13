@@ -78,6 +78,7 @@ function writePage(url, destination, html, source) {
   });
   mkdirSync(dirname(destination),{recursive:true});
   writeFileSync(destination,page);
+  if (url.startsWith('/obra/colecciones/') && page.includes('<link rel="canonical" href="'+origin+'/365/')) return;
   if (!url.endsWith('/') || /^\/(punto|reporte|archivo)\//.test(url)) return;
   const date = source && execFileSync('git',['log','-1','--format=%cs','--',source],{encoding:'utf8'}).trim();
   urls.push('<url><loc>'+origin+url+'</loc>'+(date?'<lastmod>'+date+'</lastmod>':'')+'</url>');

@@ -83,11 +83,15 @@ export function library(pages,e){
       .replace('<figure id="'+p.id+'">','<figure>')
       .replace('</body>',(folio ? extras : script('pagina'))+'</body>')
       .replace('</head>',(folio ? readerCSS : '')+'</head>');
-    pages.set(p.art.page,content);
+    pages.set(p.art.page,content.replace('https://diegodominguez04.com'+p.art.page,'https://diegodominguez04.com'+p.url));
     pages.set(p.url,content.replace('https://diegodominguez04.com'+p.art.page,'https://diegodominguez04.com'+p.url));
     images.set(p.url,p.art.cover);
   }
-  writeFileSync('dist/data/lecturas.json',JSON.stringify({routes,poems:poems.map(({article,lines,...p})=>p)}));
+  const exhibits=collections.map(c=>({
+    number:c.numero,poems:c.piezas.length,
+    works:c.piezas.reduce((n,p)=>n+(p.paginas?.length || (p.escenas?.length||1)+1+(c.estilo==='lunar'?2+Number(!!p.detalle):0)),0)
+  }));
+  writeFileSync('dist/data/lecturas.json',JSON.stringify({exhibits,routes,poems:poems.map(({article,lines,...p})=>p)}));
 }
 
 export function bookMarkup(html){

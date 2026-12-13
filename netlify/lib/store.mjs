@@ -3,8 +3,9 @@ import {createHmac,randomBytes} from 'node:crypto';
 import {database,limit} from './api.mjs';
 
 // Never switch an existing database to a second store on transient errors.
-export const sql=()=>Boolean(process.env.SUPABASE_URL || process.env.SUPABASE_SERVICE_ROLE_KEY);
-export const store=()=>getStore({name:process.env.CONTEXT==='production'?'lectura':'lectura-pruebas',consistency:'strong'});
+export const live=()=>process.env.CONTEXT==='production';
+export const sql=()=>live() && Boolean(process.env.SUPABASE_URL || process.env.SUPABASE_SERVICE_ROLE_KEY);
+export const store=()=>getStore({name:live()?'lectura':'lectura-pruebas',consistency:'strong'});
 export async function update(db,key,change){
   for(let n=0;n<6;n++){
     const current=await db.getWithMetadata(key,{type:'json'});

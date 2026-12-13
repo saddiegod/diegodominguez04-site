@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {clean,database,input,ipHash,json,poems,safe,validSubmission} from '../lib/api.mjs';
-import {allow,sql,store} from '../lib/store.mjs';
+import {allow,sql,store,live} from '../lib/store.mjs';
 import {configured,mail} from '../lib/mail.mjs';
 export const config={path:'/api/comment',method:'POST'};
 export default safe(async (request,context)=>{
@@ -16,7 +16,7 @@ export default safe(async (request,context)=>{
   if(sql())await database('comments',{method:'POST',data:{...row,ip_hash:ipHash(context)}});
   else await store().setJSON('cartas/'+id,{...row,created_at:new Date().toISOString()},{onlyIfNew:true});
   let notificationSent=false;
-  if(configured()&&process.env.NOTIFY_EMAIL){
+  if(live()&&configured()&&process.env.NOTIFY_EMAIL){
     try {
       await mail(process.env.NOTIFY_EMAIL,letter?'Correspondencia':'Comentario en '+poems.get(row.poem_id).titulo,[body,name,contact].filter(Boolean).join('\n\n'),'comment/'+id);
       notificationSent=true;

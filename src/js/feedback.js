@@ -12,7 +12,7 @@
   const section = document.createElement('section');
   section.className = 'reader-feedback';
   section.innerHTML = `<div class="rating-block"><p id="rating-label">Calificar poema</p><div class="rating-options" role="radiogroup" aria-labelledby="rating-label"></div><p role="status" aria-live="polite"></p></div>
-<details><summary>Comentario privado al autor</summary><form><label>Comentario<textarea required name="body" maxlength="1000"></textarea></label><label>Nombre opcional<input name="name" maxlength="100"></label><label>Contacto opcional<input name="contact" maxlength="200"></label><div hidden><label>Sitio<input name="website" tabindex="-1" autocomplete="off"></label></div><button>Enviar comentario</button><p role="status"></p></form></details>
+<details><summary>Comentario privado al autor</summary><form><label>Comentario<textarea required name="body" maxlength="1000"></textarea></label><label>Nombre opcional<input name="name" maxlength="100"></label><label>Contacto opcional<input name="contact" maxlength="200"></label><div hidden><label>Sitio<input name="website" tabindex="-1" autocomplete="off"></label></div><button>Enviar comentario</button><p role="status"></p></form><a data-mail>Escribir desde mi correo</a></details>
 <a href="/reporte/">Ver reporte de lectura</a>`;
   const group = section.querySelector('.rating-options');
   const status = section.querySelector('.rating-block [role=status]');
@@ -108,6 +108,8 @@
     sequence++; preview = 0; selected = selections.get(poem.id) || 0; paint();
     average.textContent='';
     stats(poem.id);
+    const direct=section.querySelector('[data-mail]');
+    direct.href='mailto:dominguezdiego2004@gmail.com?subject='+encodeURIComponent('Comentario · '+poem.querySelector('h1,h3').textContent);
     status.textContent = ''; form.reset(); form.querySelector('[role=status]').textContent = '';
     section.querySelector('details').open = false; poem.append(section);
   }
