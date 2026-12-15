@@ -91,7 +91,7 @@ export function library(pages,e){
       continue;
     }
     if(!p.art) {
-      page(p.url,p.titulo,sheet+nav,extras,p.titulo+' · '+p.article.match(/<time[^>]*>(.*?)</)[1]+' · '+book);
+      page(p.url,p.titulo,sheet.replace('class="sheet"','class="sheet edition"').replace('<article ',`<article data-leaf="${String(i+1).padStart(3,'0')}" `)+nav,extras,p.titulo+' · '+p.article.match(/<time[^>]*>(.*?)</)[1]+' · '+book);
       images.set(p.url,p);
       continue;
     }
@@ -129,7 +129,7 @@ export function bookMarkup(html,e){
     .replace('data-explore>Índice</a>','data-explore>Índice</a>'+links)
     .replace(/<div class="palette-options"[\s\S]*?<\/div>/,'')
     .replaceAll('Buscar por título o fecha','Buscar por título, verso o fecha').replace('Buscar título o fecha','Título, verso o fecha')
-    .replace(/<article class="reader-poem" id="([^"]+)"/g,(tag,id)=>art.has(id)?tag+' data-art="'+byId(id).url+'"':tag);
+    .replace(/<article class="reader-poem" id="([^"]+)"/g,(tag,id)=>art.has(id)?tag+' data-art="'+byId(id).url+'"':tag+` data-leaf="${String(poems.indexOf(byId(id))+1).padStart(3,'0')}"`);
 }
 
 export function fragments(){

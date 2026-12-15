@@ -115,7 +115,7 @@
       const target = entering ? caption : status;
       target.focus({ preventScroll: true });
       const showArt = compact.matches && !simple;
-      const destination = showArt ? art : entering ? band : target;
+      const destination = showArt ? (reader.classList.contains("composed") ? reader : art) : entering ? band : target;
       destination.scrollIntoView({ block: showArt ? "start" : "nearest", behavior: "instant" });
     }
     if (entering && animate) escapeFrame();

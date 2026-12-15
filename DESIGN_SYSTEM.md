@@ -29,3 +29,9 @@ Aa revela el ajuste de tamaño. Conservar la elección, los temas, las anotacion
 Una sola pieza opcional. Iniciar en silencio, sin precargar audio. Tras la activación, guardar posición y elección en la pestaña. La navegación entre documentos puede interrumpir brevemente la pieza o exigir otro toque. Aplicar rampas de ganancia cuando exista Web Audio.
 
 Ludwig van Beethoven (1770–1827), Sonata n.º 14, op. 27 n.º 2, I. Adagio sostenuto. Composición de dominio público. Interpretación de Paul Pitman para [Musopen](https://musopen.org/), liberada al dominio público mundial por Musopen según la [ficha de la grabación](https://commons.wikimedia.org/wiki/File%3ALudwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg). Crédito enlazado en el pie. Original Ogg Vorbis de 5 min 36 s convertido a MP3 estéreo a 128 kb/s para reproducción local. Verificar siempre los derechos de la composición y la interpretación de forma independiente antes de cualquier sustitución.
+
+## Primera vista móvil y edición de lectura
+
+En las obras ilustradas, reservar la primera pantalla para el cuadro y los versos. Los ajustes y herramientas del lector se sitúan debajo. Las obras narrativas conservan el orden de sus escenas. Medir las líneas después de cargar las fuentes y al cambiar la orientación, la altura disponible o el fragmento. En poemas extensos aprovechar columnas antes de reducir el cuerpo. Ampliar devuelve el texto a la composición de lectura sin ajuste y debe conservar el zoom nativo.
+
+La edición sin pintura lleva número de folio según el orden del manuscrito, fecha en versalitas, título en cursiva, un ornamento vectorial y versos en Source Serif 4. El mismo lenguaje se aplica al lector continuo y a los enlaces individuales. Mantener los saltos de verso del manuscrito.

@@ -1,0 +1,203 @@
+.viewport-ruler{position:fixed;inset:0 0 auto;visibility:hidden;pointer-events:none;height:100vh;height:100dvh}
+@media(max-width:760px),(max-height:520px) and (max-width:960px){
+ body.first-look{display:flex;flex-direction:column}
+ body.first-look>.site-header{position:static;order:4}
+ body.first-look>.site-footer{order:5}
+ .first-look main{width:100%;margin-top:0}
+ .first-look .piece-tools{position:static;padding:.15rem;gap:.25rem}
+ .first-look main:has(.painting){display:flex;flex-direction:column}
+ .first-look main:has(.painting)>.piece-tools{order:1}
+ .first-look main:has(.painting)>.sheet-nav{order:2}
+ .first-look .painting + .piece-tools{order:0}
+ .first-look .fases-reader{display:flex;flex-direction:column}
+ .first-look .fases-toolbar{order:2}
+ .first-look .fases-controls{order:1}
+ .first-look .view-choice{color:inherit;text-decoration:underline;text-underline-offset:.24em}
+ body.first-look .composed{--f:var(--poem-size,16px);font-size:var(--f);padding-top:calc(env(safe-area-inset-top) + var(--breath,0px));padding-bottom:env(safe-area-inset-bottom);padding-inline:max(3%,env(safe-area-inset-left)) max(3%,env(safe-area-inset-right))}
+ body.first-look .composed .reader-verses{font-size:var(--f);line-height:1.29;margin-inline:auto;width:fit-content;max-width:100%;text-wrap:pretty}
+ .composed .reader-column p{margin:0}
+ .composed .reader-column p+p,.composed .reader-sheet+.reader-sheet{margin-top:.65em}
+ .composed .reader-sheet-columns{display:block}
+ .composed .reader-column+.reader-column{margin-top:.65em}
+ .composed .fases-paper{width:100%;min-height:0;padding:.6em .25em .25em}
+ .composed .reader-poem-heading{margin:0 0 .65em;gap:.26em}
+ body .composed .fases-paper h1{font-size:1.48em;line-height:1.04}
+ .composed .reader-poem-heading time{font-size:.81em}
+ .composed img.fases-reader-art{width:100%;height:auto;max-height:min(28dvh,12em);object-fit:contain;margin:0}
+ .composed .fases-objects{margin:.15em 0 0;pointer-events:auto}
+ .composed .fases-objects img{margin-block:0;max-height:3.4em;object-fit:contain}
+ .composed .fases-objects img:first-child:last-child{margin-left:auto}
+ body .composed .filo-figure{width:100%;margin:0}
+ .composed .filo-frame img{height:auto;max-height:32dvh;object-fit:contain}
+ .composed .filo-figure figcaption{font-size:.68em;margin:.25em 0 0}
+ .composed .filo-progreso{font-size:.78em}
+ .composed .filo-modo{padding:.15em 0;margin-bottom:.4em}
+ .composed .filo-indicacion{display:none}
+ .composed .filo-acciones{margin:.55em 0 0;gap:.3em;display:flex;justify-content:space-between}
+ .composed .filo-acciones button{font-size:.75em;padding:.4em;min-height:42px}
+ .composed .filo-exterior{min-height:0;padding:0}
+ .composed .filo-exterior .filo-personaje{max-height:12dvh}
+ .composed .filo-pantalla{margin:.35em 0}
+ .composed .filo-pantalla[open] img{max-height:12dvh;object-fit:contain}
+ /* Piezas autónomas */
+ .first-look .painting.composed{min-height:100dvh;display:grid;align-content:center;padding-top:max(.35em,env(safe-area-inset-top));padding-bottom:max(.35em,env(safe-area-inset-bottom))}
+ .painting.composed .canvas{width:100%;min-width:0}
+ .painting.composed h1{font-size:2.6em;line-height:1;margin:.15em 0}
+ .painting.composed time{font-size:.85em}
+ .painting.composed small{font-size:.56em}
+ .painting.composed .canvas header{margin-bottom:.7em}
+ .painting.composed:is(.introspeccion,.a-dios) h1{font-size:2.36em}
+ .introspeccion.composed .canvas{font-size:1em;padding:6.2em 0 7.3em}
+ .introspeccion.composed .canvas:before{background-size:190% 100%;mask-image:linear-gradient(black 14%,transparent 21% 79%,black 86%)}
+ .introspeccion.composed .reader-verses{max-width:96%}
+ .a-dios.composed .canvas{padding:3.1em 5% 2.6em 11%}
+ .a-dios.composed .canvas:before{height:62%}
+ .a-dios.composed .canvas:after{width:22%;height:16%;bottom:2%;opacity:.55}
+ .a-dios.composed .reader-verses{z-index:1}
+ .soliloquio.composed .canvas{gap:.6em}
+ .soliloquio.composed .reader-verses{margin:0 0 0 1em;line-height:1.25}
+ .soliloquio.composed .reader-column p+p{padding-top:.42em;margin-top:.42em}
+ .soliloquio.composed img{max-height:32dvh;object-fit:contain}
+ .funcion-de-circo.composed .canvas{padding:1em 4%}
+ .funcion-de-circo.composed .reader-verses{padding-left:.65em;margin:0}
+ .funcion-de-circo.composed .reader-column p+p{padding-top:.64em}
+ .funcion-de-circo.composed .pista{height:auto;max-height:20dvh;width:auto;max-width:60%;margin:.6em 0}
+ .funcion-de-circo.composed .canvas>div>small{display:none}
+ .absurdo.composed .mirror{display:flex;align-items:center;justify-content:center;gap:12%;margin:0 0 .5em}
+ .absurdo.composed .mirror .goldframe{width:27%;margin:0}
+ .absurdo.composed .mirror :is(small,em){display:none}
+ .absurdo.composed .mirror h1{font-size:3em}
+ .absurdo.composed .mirror time{font-size:1em}
+ .absurdo.composed .reader-column{column-count:2;column-gap:.7em;column-fill:balance}
+ body .absurdo.composed .reader-verses{width:100%;line-height:1.12}
+ .absurdo.composed .reader-column p{padding:.21em .34em;box-shadow:none;margin:0 0 .25em;border-width:1px;box-decoration-break:clone}
+ .absurdo.composed .reader-column .turn-14{box-shadow:inset 0 0 0 1px #263f40,inset 0 0 0 2px #8c7854}
+ .absurdo.composed b{font-size:.76em;margin-right:.2em}
+ .absurdo.composed .reader-column:after{height:1em;width:.72em;margin:.2em auto}
+ .absurdo.composed .echo{vertical-align:baseline;text-underline-offset:.12em}
+}
+.composed,.composed *{transition-property:none}
+.expand-dialogue{display:none}
+.absurdo.composed .expand-dialogue{display:block;color:inherit;font:italic 14px var(--font-display);border:0;background:none;text-decoration:underline;text-underline-offset:.3em;min-height:44px;padding:0 .2rem}
+.absurdo.composed .mirror{gap:7%}
+@media(max-width:760px),(max-height:520px) and (max-width:960px){
+ .first-look .fases-reader.tight .reader-verses{line-height:1.18}
+ .composed.tight img.fases-reader-art,.composed.tight .filo-frame img{max-height:21dvh}
+ .fases-reader.tight .reader-poem-heading{flex-direction:row-reverse;align-items:center;justify-content:center;gap:.6rem;margin:0 auto .5em}
+ .fases-reader.tight .reader-poem-heading time{flex:none;font-size:1em}
+ .tight .reader-poem-heading time:before,.tight .reader-poem-heading time:after{display:none}
+ body .composed.tight .fases-paper h1{font-size:1.35em}
+ .composed.tight .reader-column p+p,.composed.tight .reader-sheet+.reader-sheet{margin-top:.42em}
+ .composed.tight .fases-objects img{max-height:2.25em}
+ .composed.tight .filo-figure figcaption{font-size:.82em}
+ .composed.tight .filo-portal-control{margin-top:0;min-height:34px}
+ .introspeccion.composed.tight .canvas{padding-block:5em 5.6em}
+ .a-dios.composed.tight .canvas{padding-block:2.5em 1.7em}
+ .absurdo.composed.tight .reader-column p{margin:0 0 .22em;padding:.15em .34em}
+ body .absurdo.composed.tight .reader-verses{line-height:1.095}
+ .absurdo.composed.tight .mirror .goldframe{max-width:20%}
+ .absurdo.composed.tight .reader-column{column-gap:.52em}
+ .composed .reader-poem-heading time{min-width:max-content}
+ .composed.tight .filo-acciones button{font-size:12px}
+ .composed.tight .filo-progreso{font-size:12px}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:960px){
+ body.first-look .fases-reader.composed{display:grid;grid-template-columns:36% 1fr;column-gap:3%;align-items:start;align-content:start}
+ .composed .fases-reader-art{grid-area:1/1}
+ .composed .reader-poem{grid-area:1/2}
+ .composed .fases-controls,.composed .fases-toolbar{grid-column:1/-1}
+ .composed .filo-exterior{grid-area:1/1;margin-top:40dvh}
+ .first-look .fases-reader.composed .fases-reader-art img,.first-look .fases-reader.composed img.fases-reader-art{max-height:37dvh}
+ .composed.fases-reader .reader-verses{line-height:1.2}
+ .first-look .composed.tight .reader-verses .reader-column{column-count:2;column-gap:1rem}
+ .first-look .composed.tight .reader-verses{width:100%}
+ .composed:is(.soliloquio,.funcion-de-circo,.absurdo) .canvas{display:grid;grid-template-columns:35% 1fr;gap:4%;align-items:center}
+ .composed.soliloquio .canvas>div{grid-column:2}
+ .soliloquio.composed figure{grid-area:1/1;position:static;margin:0}
+ .soliloquio.composed img{max-height:78dvh}
+ .composed.funcion-de-circo .pista{max-height:33dvh;max-width:100%}
+ .composed.absurdo .canvas{grid-template-columns:21% 1fr;gap:2%}
+ .absurdo.composed .mirror{position:static;display:block}
+ .absurdo.composed .canvas .mirror .goldframe{width:95%;max-width:none;margin:.8em auto}
+ body.first-look .composed.absurdo .reader-column{column-count:3;column-gap:.5rem}
+ .introspeccion.composed .canvas,.a-dios.composed .canvas{padding-block:2em}
+ .composed:is(.introspeccion,.a-dios) .reader-verses{width:85%;max-width:85%}
+ .composed:is(.introspeccion,.a-dios) .reader-column{columns:2}
+ .introspeccion.composed .canvas:before{background-size:100% 100%;mask-image:linear-gradient(to right,black,transparent 12% 88%,black)}
+ .a-dios.composed .canvas:after{display:none}
+ .a-dios.composed .canvas{padding-inline:7%}
+ .composed .canvas header h1{font-size:2em}
+}
+/* Edición de lectura */
+body:has(.sheet.edition){background:radial-gradient(ellipse 52rem 44rem at 50% 13rem,#292226 0%,#19171a 58%,#121215);color:#f2e7d4}
+.sheet.edition{margin:clamp(1.15rem,4vw,3.6rem) auto 1rem;padding:0;width:min(95%,51rem)}
+[data-leaf]{--foil:#d4ae79;--hair:color-mix(in srgb,var(--foil) 38%,transparent);--paper-text:#f1e7d8}
+.edition [data-leaf]{position:relative;padding:clamp(2rem,5vw,4.6rem) clamp(1.35rem,6vw,4.8rem) 1.5rem;border:1px solid var(--hair);outline:1px solid #c79e6529;outline-offset:-7px;background:linear-gradient(132deg,#ffffff03,transparent 42%,#0001)}
+[data-leaf] .reader-poem-heading{text-align:center;margin:0 auto clamp(1.5rem,4vw,2.7rem)}
+[data-leaf] .reader-poem-heading:before{content:"";display:block;width:9rem;height:2.7rem;background:url(/img/colofon.svg) center/contain no-repeat;margin:auto auto 1.1rem}
+[data-leaf] .reader-poem-heading time,.reader-book[data-palette] [data-leaf] .reader-poem-heading time{font:400 .72rem/1.5 var(--font-ui);text-transform:uppercase;letter-spacing:.23em;color:var(--foil)}
+.sheet.edition time:before{display:none}
+[data-leaf] .reader-poem-heading :is(h1,h3){margin:.7rem auto 0;max-width:21ch;font:italic 400 clamp(2.4rem,5vw,4.3rem)/1.05 var(--font-display);letter-spacing:-.043em;text-wrap:balance;overflow-wrap:anywhere}
+[data-leaf] .reader-poem-heading:after{display:block;content:"";margin:1.45rem auto 0;width:2rem;border-bottom:1px solid var(--hair)}
+.edition [data-leaf]:before{content:attr(data-leaf);position:absolute;top:1.35rem;right:1.6rem;font:italic .85rem var(--font-display);letter-spacing:.12em;color:var(--foil)}
+[data-leaf] .reader-verses,.reading-mode [data-leaf] .reader-verses{font:400 var(--reading-size,clamp(1.14rem,1.55vw,1.34rem))/1.68 "Source Serif 4",Georgia,serif;width:fit-content;max-width:100%;margin-inline:auto;letter-spacing:.002em;color:var(--paper-text);font-kerning:normal}
+[data-leaf] .reader-column p{margin-bottom:1.26em}
+[data-leaf] .reader-column p:last-child{margin-bottom:0}
+[data-leaf] .reader-column strong{font-weight:560}
+[data-leaf] .reader-column p:first-child>strong:first-child{color:var(--foil)}
+[data-leaf] .reader-verses:after{display:block;content:"";margin:2.8rem auto 2rem;width:.56rem;height:.56rem;border:1px solid var(--foil);transform:rotate(45deg);box-shadow:inset 0 0 0 2px transparent}
+[data-leaf] .reader-feedback,[data-leaf] .reading-notes{border-color:var(--hair);font:400 .89rem/1.5 var(--font-ui);margin-top:1.6rem}
+[data-leaf] .reading-notes button{border-radius:0;border-color:var(--hair)}
+.reader-book[data-palette=claro] [data-leaf],.reader-book[data-palette=sepia] [data-leaf]{--foil:#805327;--paper-text:#30231c}
+.reader-home.reading-mode .reader-book[data-palette=oscuro]{background:radial-gradient(ellipse at 50% 18%,#292226,#161517 85%);background-attachment:local}
+.reader-home.reading-mode .reader-book[data-palette=claro]{background:#fffaf0;color:#30231c}
+.reader-home.reading-mode .reader-book[data-palette=sepia]{background:#efdfc5;color:#30231c}
+.reader-home.reading-mode .reader-controls{background:var(--night);color:var(--bone)}
+.reading-mode .reader-book[data-palette=claro] .reader-controls,.reading-mode .reader-book[data-palette=sepia] .reader-controls{background:inherit;color:inherit}
+.reading-mode .reader-book [data-leaf]{padding-top:1.2rem}
+.reading-mode .reader-book .reading-settings{justify-content:center;font-size:.78rem}
+@media(max-width:600px){
+ .sheet.edition{width:calc(100% - 1.25rem);margin-top:.9rem}
+ .edition [data-leaf]{padding:2rem 1.18rem 1rem}
+ [data-leaf] .reader-poem-heading:before{width:6.5rem;height:2rem;margin-bottom:.65rem}
+ [data-leaf] .reader-poem-heading :is(h1,h3){font-size:clamp(2.2rem,10vw,3rem)}
+ [data-leaf] .reader-verses,.reading-mode [data-leaf] .reader-verses{line-height:1.55}
+ .edition [data-leaf]:before{top:1rem;right:1rem;font-size:.75rem}
+ .reading-mode .reader-book [data-leaf]{padding-top:.5rem}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .fases-reading .composed.tight .fases-paper .reader-sheet-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.72em}
+ .composed.tight .reader-sheet-columns .reader-column+.reader-column{margin-top:0}
+ .absurdo.composed .reader-column p:not(.turn-14){break-inside:avoid}
+ .absurdo.composed .reader-column p{orphans:2;widows:2}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:960px){
+ body.first-look .composed.absurdo .reader-verses .reader-column{column-count:4}
+ .a-dios.composed .canvas:before{width:6%}
+ .composed.a-dios .canvas{padding-left:11%}
+ .composed:is(.a-dios,.introspeccion) .reader-column p{break-inside:avoid}
+ .first-look .fases-reader.composed .reader-sheet-columns .reader-column{column-count:1}
+ .first-look .fases-reader.composed .reader-sheet-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .first-look .fases-reader.composed .reader-column+.reader-column{margin-top:0}
+ .first-look .composed .reader-poem-heading{margin-inline:0}
+}
+@media(max-width:460px){
+ .sheet.edition{width:calc(100% - .9rem)}
+ .edition [data-leaf]{padding-inline:1rem}
+ .edition [data-leaf] .reader-verses{font-size:clamp(1.03rem,4.4vw,1.18rem)}
+}
+@media(max-height:520px) and (max-width:960px) and (orientation:landscape){
+ .first-look .composed .filo-exterior{margin-top:calc(37dvh + 2.5em)}
+ .composed .filo-exterior .filo-personaje svg{max-height:20dvh}
+}
+@media(max-height:740px) and (orientation:portrait){
+ .absurdo.composed.tight .reader-column{column-count:3}
+ .absurdo.composed.tight .reader-column p{break-inside:auto}
+ .absurdo.composed.tight .reader-column b{margin:0}
+ .absurdo.composed.tight .reader-column .echo{display:inline}
+}
+.first-look main:has(.painting:not(.composed))>.piece-tools{order:-1}
+@media(max-width:760px){
+ .first-look:has(.painting:not(.composed)) .piece-tools{position:sticky;top:0;z-index:8;background:var(--night)}
+}
+.filo-reader.composed{overflow-anchor:none}

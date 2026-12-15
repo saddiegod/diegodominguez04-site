@@ -123,3 +123,16 @@ test('Galería completa, originales y sonido bajo demanda',()=>{
   assert.ok(existsSync('dist/audio/claro-de-luna.mp3'));
   assert.doesNotMatch(collection,/<audio|preload[^>]*mp3/);
 });
+
+test('La edición de lectura conserva el número del manuscrito y distingue las obras ilustradas',()=>{
+  const {poems}=JSON.parse(read('dist/data/lecturas.json'));
+  const book=read('dist/365/index.html');
+  poems.forEach((p,index)=>{
+    const leaf='data-leaf="'+String(index+1).padStart(3,'0')+'"';
+    const page=read('dist'+p.url+'index.html');
+    assert.equal(page.includes(leaf),!p.art,p.id);
+    assert.equal(book.includes(leaf),!p.art,p.id);
+    assert.ok(page.includes('/css/poesia.css?'));
+    if(p.art)assert.ok(page.includes('/js/poesia.js?'));
+  });
+});
