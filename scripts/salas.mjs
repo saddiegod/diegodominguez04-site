@@ -1,4 +1,4 @@
-import {diptych} from './museo.mjs';
+import {front} from './piezas.mjs';
 
 const picture = c => `<img src="${c.portada}" alt="${c.portadaAlt}" loading="lazy">`;
 function miniature(c) {
@@ -8,9 +8,7 @@ function miniature(c) {
 
 export function home(c, collections, e) {
   return `<main id="contenido" class="vestibule">
-    <header><a class="plate" href="${c.url}">${c.label}</a><h1>${e(c.titulo).replace(' y ',' <i>y</i> ')}</h1></header>
-    ${c.pieces[0].pages ? diptych(c,e) : `<a class="central-art" href="${c.url}">${picture(c).replace('loading="lazy"','fetchpriority="high"')}</a>`}
-    <nav class="doorways" aria-label="Exposición en curso"><a href="${c.url}">Entrar a la exposición →</a><a href="/museo/">Museo</a><a href="/365/">365 poemas</a></nav>
+    ${front()}
     <section class="shelf">
       <header><h2><a href="/museo/">Museo</a></h2>
       <button aria-label="Sala anterior" data-step="-1">←</button><button aria-label="Sala siguiente" data-step="1">→</button></header>

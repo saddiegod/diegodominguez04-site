@@ -1,3 +1,4 @@
+import {pieces,reading,mainWork} from './piezas.mjs';
 import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs';
 import {Resvg} from '@resvg/resvg-js';
 import woff from 'wawoff2';
@@ -18,6 +19,8 @@ for (const c of collections) {
     images.set(page,cover);
   }
 }
+images.set("/",mainWork.cover);
+for(const [id,{page,cover}] of pieces)art.set(id,{page,cover,sequence:1});
 const articles=[...read('src/365/index.html').matchAll(/<article\b[^>]*\bid="(poema-[^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
 export const poems=JSON.parse(read('data/poemas.json')).map((p,i)=>{
   const [article,id]=articles[i];
@@ -72,6 +75,11 @@ export function library(pages,e){
   for(const [i,p] of poems.entries()) {
     const nav=`<nav class="sheet-nav" aria-label="Libro" data-book-id="${p.id}">${link(poems[i-1],'← Anterior')}<a href="/365/#poemas">Índice</a><a href="/cuaderno/">Mi cuaderno</a>${link(poems[i+1],'Siguiente →')}</nav>`;
     const sheet=`<div class="sheet" id="original">${p.article.replace('<h3 ','<h1 ').replace('</h3>','</h1>')}</div>`;
+    if(pieces.has(p.id)){
+      page(p.url,p.titulo,reading(p,byId,e)+nav,extras+script("piezas"));
+      images.set(p.url,p.art.cover);
+      continue;
+    }
     if(!p.art) {
       page(p.url,p.titulo,sheet+nav,extras,p.titulo+' · '+p.article.match(/<time[^>]*>(.*?)</)[1]+' · '+book);
       images.set(p.url,p);

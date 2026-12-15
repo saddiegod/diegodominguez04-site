@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="none">
+<defs>
+<linearGradient id="vidrio"><stop stop-color="#ffb782" stop-opacity=".45"/><stop offset=".08" stop-color="#ad6272" stop-opacity=".5"/><stop offset="1" stop-color="#431f36" stop-opacity=".12"/></linearGradient>
+<radialGradient id="luz"><stop stop-color="#fff2b9"/><stop offset=".08" stop-color="#ffbc6c" stop-opacity=".91"/><stop offset=".34" stop-color="#df733f" stop-opacity=".35"/><stop offset="1" stop-color="#b63f4e" stop-opacity="0"/></radialGradient>
+</defs><g stroke="#d4956c" stroke-opacity=".51" fill="none"><path d="M60 951V356A340 330 0 0 1 740 356V951Z"/><circle cx="400" cy="180" r="131" opacity=".44"/><path d="M400 2V199M193 154H607M400 811V997"/></g><g transform="" stroke="#cf856e" stroke-width=".9" stroke-opacity=".78" fill="url(#vidrio)"><path d="M78 945V444l30 20V945Z"/>
+<path d="M101 945V398l30 20V945Z"/>
+<path d="M124 945V352l30 20V945Z"/>
+<path d="M147 945V306l30 20V945Z"/>
+<path d="M170 945V260l30 20V945Z"/>
+<path d="M193 945V214l30 20V945Z"/>
+<path d="M216 945V168l30 20V945Z"/>
+</g><g transform="translate(800) scale(-1 1)" stroke="#cf856e" stroke-width=".9" stroke-opacity=".78" fill="url(#vidrio)"><path d="M78 945V444l30 20V945Z"/>
+<path d="M101 945V398l30 20V945Z"/>
+<path d="M124 945V352l30 20V945Z"/>
+<path d="M147 945V306l30 20V945Z"/>
+<path d="M170 945V260l30 20V945Z"/>
+<path d="M193 945V214l30 20V945Z"/>
+<path d="M216 945V168l30 20V945Z"/>
+</g><rect x="215" y="165" width="370" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="215" y="925" width="370" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="245" y="146" width="310" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="245" y="909" width="310" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="275" y="127" width="250" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="275" y="893" width="250" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="305" y="108" width="190" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="305" y="877" width="190" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="335" y="89" width="130" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="335" y="861" width="130" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="365" y="70" width="70" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<rect x="365" y="845" width="70" height="18" fill="url(#vidrio)" stroke="#cc957a" stroke-opacity=".65"/>
+<ellipse cx="400" cy="137" rx="99" ry="83" fill="url(#luz)"/><ellipse cx="400" cy="137" rx="102" ry="7" fill="url(#luz)"/><ellipse cx="400" cy="922" rx="124" ry="56" fill="url(#luz)"/><ellipse cx="400" cy="922" rx="260" ry="6" fill="url(#luz)"/><path fill="#ffdea3" d="M393 130h14v14h-14z"/><path stroke="#f4ca8c" fill="none" d="M393 810h14v14h-14z"/>
+</svg>

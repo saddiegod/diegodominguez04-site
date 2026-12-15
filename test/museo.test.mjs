@@ -83,3 +83,26 @@ test('Voto editable, límites, privacidad, doble confirmación y baja sin correo
     assert.equal((await post(alerts,{action,token})).status,400);
   }
 });
+
+test('Cinco pinturas íntegras y ecos de absurdo',async()=>{
+  const {createHash}=await import('node:crypto');
+  const {obras}=JSON.parse(read('editorial/piezas/MANIFIESTO.json'));
+  const front=read('dist/index.html');
+  for(const {id_editorial,sha256_portada} of obras){
+    const key=id_editorial.slice(6);
+    const path='/365/'+key+'/';
+    const master=readFileSync('editorial/piezas/'+key+'.png');
+    assert.equal(createHash('sha256').update(master).digest('hex'),sha256_portada);
+    for(const page of [front,read('dist/museo/index.html'),read('dist/obra/colecciones/index.html')]){
+      assert.ok(page.includes('href="'+path+'"'));
+      assert.ok(page.includes('/img/piezas/'+key));
+    }
+    assert.ok(read('dist'+path+'index.html').includes('class="painting '+key+'"'));
+  }
+  const page=read('dist/365/absurdo/index.html');
+  const targets=[...page.matchAll(/data-target="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(targets.length,13);
+  assert.equal(targets.filter(t=>t==='/365/2074/').length,2);
+  for(const t of targets)assert.ok(existsSync('dist'+t+'index.html'));
+  assert.match(read('dist/365/a-dios/index.html'),/El amor de Miguel Ángel fungió como Calíope,/);
+});

@@ -1,3 +1,4 @@
+import {wall} from './piezas.mjs';
 import {home,architecture} from './salas.mjs';
 import { preparePages, entrance, diptych, reader, correspondence, rooms, museumStyle, museumScript } from './museo.mjs';
 import { existsSync, readFileSync } from 'node:fs';
@@ -108,13 +109,13 @@ export function exhibitionPages(escape) {
   </main>`;
 
   const current = featured[0];
-  page('/', current.titulo, current.descripcion, `fases-night fases-home estilo-${current.estilo}`,
+  page('/', "absurdo · Museo", "Un poema de Diego Domínguez y sus ecos en 365 días, 365 poemas.", "fases-night fases-home gabinete",
     home(current,collections,e), { head: '<script src="/js/lectura-anterior.js"></script>' });
   page(archive, 'Colecciones', 'Archivo editorial de colecciones ilustradas.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>
         <h1>Colecciones.</h1><p>Del libro al <a href="/museo/">Museo</a>.</p></header>
-      <div class="fases-archive">${[...collections].reverse().map(collection => collection.estilo === "jade" ? `<article class="fases-archive-entry jade-entry"><div><p class="fases-kicker">Exposición 003</p><h2>:) y :(</h2></div>${diptych(collection,e)}<div>${link(collection.url,"Explorar colección")}</div></article>` : `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
+      ${wall()}<div class="fases-archive">${[...collections].reverse().map(collection => collection.estilo === "jade" ? `<article class="fases-archive-entry jade-entry"><div><p class="fases-kicker">Exposición 003</p><h2>:) y :(</h2></div>${diptych(collection,e)}<div>${link(collection.url,"Explorar colección")}</div></article>` : `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
         ${collection.archivo || collection.portada ? picture(collection.archivo || collection.portada, isFilosofando(collection) ? collection.portadaAlt : '') : ''}
         <div><p class="fases-kicker">${e(collection.label)}</p><h2>${e(collection.titulo)}</h2>
           <p>${collection.pieces.length} poemas${collection.ficha ? ' · ' + e(collection.ficha) : ''}</p>
@@ -219,7 +220,7 @@ export function exhibitionPages(escape) {
 
   page(atlas, 'Museo · Salas', `${collections.length} salas`, 'fases-ivory',
     `<main class="museum" id="contenido">${atlasHeader('Salas')}
-      ${architecture(collections,e)}
+      ${architecture(collections,e)}${wall()}
       ${[...collections].reverse().map(c=>`<section class="room estilo-${c.estilo}" id="exposicion-${c.numero}">
         <p class="plate">${c.label}</p><h2>${link(c.url,c.titulo)}</h2>
         ${c.estilo==='jade' ? diptych(c,e)+correspondence(c,e) :

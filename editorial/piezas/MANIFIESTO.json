@@ -1,0 +1,96 @@
+{
+  "lote": "01",
+  "version": "final",
+  "obras": [
+    {
+      "poema": "Introspección",
+      "fecha": "01-01",
+      "id_editorial": "poema-introspeccion",
+      "carpeta": "01_Introspeccion",
+      "portada": "01_Introspeccion/portada.png",
+      "portada_original": "introspección_del_caos_a_la_claridad.png",
+      "dimensiones": [
+        1536,
+        1024
+      ],
+      "sha256_portada": "33ece919520a2b4a920c1dd6ff5852b2f5096ded8d431f7a489e67f10cdd0eeb",
+      "lectura": "El orden de la locura",
+      "referencia": "01_Introspeccion/referencia_lectura.png",
+      "sha256_referencia": "0a457bad33966d80a59d881656622a9501423f42e1efda0926bcf2b525ce2d8e",
+      "prototipo": null,
+      "estado": "aprobado artísticamente; implementación pendiente"
+    },
+    {
+      "poema": "Soliloquio",
+      "fecha": "06-16",
+      "id_editorial": "poema-soliloquio",
+      "carpeta": "02_Soliloquio",
+      "portada": "02_Soliloquio/portada.png",
+      "portada_original": "a_highly_detailed_cinematic_oil_painting_style_sc.png",
+      "dimensiones": [
+        1536,
+        1024
+      ],
+      "sha256_portada": "f6dea08d40ceee7501e67002b49fffa17091dfa7cd8ead77fe7b90f6353fab19",
+      "lectura": "III · Dos tiempos",
+      "referencia": "02_Soliloquio/referencia_lectura.png",
+      "sha256_referencia": "21df1962a0b85c4af9461b503c2dcacfecdab60897209eafd3396b14b2e6de65",
+      "prototipo": "02_Soliloquio/lector_aprobado.html",
+      "estado": "aprobado artísticamente; implementación pendiente"
+    },
+    {
+      "poema": "función de circo",
+      "fecha": "02-28",
+      "id_editorial": "poema-funcion-de-circo",
+      "carpeta": "03_Funcion_de_circo",
+      "portada": "03_Funcion_de_circo/portada.png",
+      "portada_original": "vanidad_tras_el_último_aplauso.png",
+      "dimensiones": [
+        1536,
+        1024
+      ],
+      "sha256_portada": "f1e319900c51a0e7a91726a240b78a192955b479e01cf2d5e29480b02c3a4a19",
+      "lectura": "III · La pista vacía (revisión 03)",
+      "referencia": "03_Funcion_de_circo/referencia_lectura.png",
+      "sha256_referencia": "351fac783c70498c253c8af674d77ea156243ece7ec0a0fe19d11f8a99901ca4",
+      "prototipo": "03_Funcion_de_circo/lector_aprobado.html",
+      "estado": "aprobado artísticamente; implementación pendiente"
+    },
+    {
+      "poema": "absurdo",
+      "fecha": "02-02",
+      "id_editorial": "poema-absurdo",
+      "carpeta": "04_Absurdo",
+      "portada": "04_Absurdo/portada.png",
+      "portada_original": "gabinete_barroco_del_absurdo.png",
+      "dimensiones": [
+        1448,
+        1086
+      ],
+      "sha256_portada": "428fc23f6a21d73749427858c147fc97409eb2786b563b02f02321eefd03c489",
+      "lectura": "II · El museo dentro del museo",
+      "referencia": "04_Absurdo/referencia_lectura.png",
+      "sha256_referencia": "f42c24b6beddfaa47a58d67e64b51c145eb2c10d3b7b9127f6a0e7d0dcea5846",
+      "prototipo": "04_Absurdo/lector_aprobado.html",
+      "estado": "aprobado artísticamente; implementación pendiente"
+    },
+    {
+      "poema": "a dios",
+      "fecha": "01-15",
+      "id_editorial": "poema-a-dios",
+      "carpeta": "05_A_dios",
+      "portada": "05_A_dios/portada.png",
+      "portada_original": "escultura_non_finita_ante_el_altar_resplandeciente.png",
+      "dimensiones": [
+        1448,
+        1086
+      ],
+      "sha256_portada": "c47f600e6e8f3c4a96a75c104ce07bedd5b47abf81118d56113edad3165381c3",
+      "lectura": "I · Manuscrito iluminado (última revisión)",
+      "referencia": "05_A_dios/referencia_lectura.png",
+      "sha256_referencia": "07d01e9120b2889f46f4193368d76702d42f79f22fcc641d4b97c799c51a0a46",
+      "prototipo": null,
+      "estado": "aprobado artísticamente; implementación pendiente"
+    }
+  ]
+}
