@@ -2,6 +2,13 @@
   const button=document.querySelector('#sound');
   if(!button)return;
   button.hidden=false;
+  const bar=document.querySelector('.turn,.fases-controls,.reading-settings,.piece-tools');
+  const twin=bar&&button.cloneNode(true);
+  if(twin){
+    twin.id='sound-reading';
+    twin.onclick=()=>button.click();
+    bar.append(twin);
+  }
   const music=new Audio();
   music.preload='none';
   music.loop=true;
@@ -14,6 +21,7 @@
   }
   function state(active){
     button.setAttribute('aria-pressed',String(active));
+    twin?.setAttribute('aria-pressed',String(active));
     button.title=(active?'Pausar':'Escuchar')+' Claro de luna · Beethoven · Paul Pitman, Musopen';
   }
   function pause(){
@@ -57,7 +65,7 @@
   window.addEventListener('pagehide',()=>{
     clearTimeout(timer);
     wanted=false;
-    if(music.src)pause();
+    if(music.src&&!music.paused)pause();
     state(false);
   });
   window.addEventListener('pageshow',()=>{

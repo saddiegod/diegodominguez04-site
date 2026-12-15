@@ -26,8 +26,8 @@ export function front(){
  <h1>${w.poema}</h1>
  <blockquote>La poesía es el<br>lienzo que habla,<br>y el lienzo es la<br>poesía en silencio.</blockquote>
  <a class="enter-piece" href="${w.page}">Leer el poema <span>⟶</span></a></div>
- <a class="goldframe" href="${w.page}">${painting(w)}</a>
- </section>${wall(true)}`;
+ <button class="goldframe" data-study aria-label="Contemplar absurdo">${painting(w)}</button>
+ </section><nav class="passage"><a href="/museo/">Salas del Museo</a><a href="/museo/coleccion/">Colección completa</a><a href="/365/">365 poemas</a></nav>${wall(true)}`;
 }
 
 const echoes=[

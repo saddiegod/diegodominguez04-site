@@ -1,20 +1,4 @@
 (() => {
-  const zoom = document.querySelector('[data-zoom]');
-  if (zoom) {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'contemplate';
-    dialog.setAttribute('aria-label','Cuadro ampliado');
-    const close = document.createElement('button');
-    close.textContent = 'Cerrar ×';
-    close.onclick = () => dialog.close();
-    document.body.append(dialog);
-    zoom.onclick = () => {
-      const image = zoom.parentElement.querySelector('img');
-      dialog.replaceChildren(image.cloneNode(), close);
-      dialog.showModal();
-    };
-  }
-
   const folio = document.querySelector('[data-folio]');
   if (!folio) return;
   const find = selector => folio.querySelector(selector);

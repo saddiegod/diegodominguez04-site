@@ -72,7 +72,7 @@ function writePage(url, destination, html, source) {
   if(!page.includes('property="og:title"')) add.push(`<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`);
   if(url.startsWith('/365/') || url.startsWith('/obra/')) add.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':url==='/365/'?'Book':'CreativeWork',name:title.split(' | ')[0],url:canonical,inLanguage:'es',author:{'@type':'Person',name:'Diego Domínguez'}}).replaceAll('<','\\\\u003c')}</script>`);
   if(/class="(painting |prints")/.test(page))add.push('<link rel="stylesheet" href="/css/piezas.css">');
-  page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"></head>');
+  page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"><link rel="stylesheet" href="/css/galeria.css"><script defer src="/js/galeria.js"></script><script defer src="/js/ambiente.js"></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
     const version = createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12);
@@ -88,6 +88,10 @@ function writePage(url, destination, html, source) {
 build();
 const pages=exhibitionPages(escape);
 library(pages,escape);
+for(const {id_editorial} of JSON.parse(read("editorial/piezas/MANIFIESTO.json")).obras){
+  const name=id_editorial.slice(6)+'.png';
+  cpSync('editorial/piezas/'+name,'dist/img/piezas/'+name);
+}
 for (const [url, page] of pages) {
   writePage(url, join('dist', url.slice(1), 'index.html'), page);
 }

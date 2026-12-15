@@ -115,7 +115,7 @@ export function exhibitionPages(escape) {
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>
         <h1>Colecciones.</h1><p>Del libro al <a href="/museo/">Museo</a>.</p></header>
-      ${wall()}<div class="fases-archive">${[...collections].reverse().map(collection => collection.estilo === "jade" ? `<article class="fases-archive-entry jade-entry"><div><p class="fases-kicker">Exposición 003</p><h2>:) y :(</h2></div>${diptych(collection,e)}<div>${link(collection.url,"Explorar colección")}</div></article>` : `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
+      <a class="catalogue-link" href="/museo/coleccion/">Colección completa →</a>${wall()}<div class="fases-archive">${[...collections].reverse().map(collection => collection.estilo === "jade" ? `<article class="fases-archive-entry jade-entry"><div><p class="fases-kicker">Exposición 003</p><h2>:) y :(</h2></div>${diptych(collection,e)}<div>${link(collection.url,"Explorar colección")}</div></article>` : `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
         ${collection.archivo || collection.portada ? picture(collection.archivo || collection.portada, isFilosofando(collection) ? collection.portadaAlt : '') : ''}
         <div><p class="fases-kicker">${e(collection.label)}</p><h2>${e(collection.titulo)}</h2>
           <p>${collection.pieces.length} poemas${collection.ficha ? ' · ' + e(collection.ficha) : ''}</p>
@@ -201,7 +201,7 @@ export function exhibitionPages(escape) {
   }
 
   const atlasHeader = (section) => {
-    const menu = [['Salas', atlas], ['Atlas', atlas + 'constelaciones/'], ['Símbolos', atlas + 'simbolos/']];
+    const menu = [['Salas', atlas], ['Colección completa',atlas+'coleccion/'], ['Atlas', atlas + 'constelaciones/'], ['Símbolos', atlas + 'simbolos/']];
     return `<header class="atlas-heading"><p class="fases-kicker">Diego Domínguez</p>
       <h1>Museo.</h1>
       <nav class="atlas-nav" aria-label="Vistas del Museo">${menu.map(([name, url]) => link(url, name,
