@@ -1,0 +1,31 @@
+# Museo de Diego Domínguez
+
+## Principio curatorial
+
+La primera mirada pertenece a la obra, la segunda a su título y la tercera a los caminos posibles. La portada permite contemplar la pintura y entrar al poema por separado. Museo abre las salas, Colección completa reúne los poemas ilustrados y el libro conserva el orden literario. No asignar una exposición, fecha o interpretación sin aprobación del autor.
+
+## Jerarquía y espacio
+
+- Usar Fraunces para títulos y cursivas, Source Serif 4 para lectura editorial y Outfit para navegación y datos. Cada interior puede conservar su propia familia. La cartela nunca compite en escala con el poema.
+- Mantener un límite de 75–76 rem en la galería y 42–43 rem en prosa. Reservar entre 3 y 7 rem para cambios de sección. En móvil reducir márgenes antes que la legibilidad. Ajustar los títulos breves a su columna mediante unidades de contenedor. Probar anchos intermedios y zoom.
+- Usar marfil, latón y fondos de carbón como materiales de transición. Conservar la luz, proporción y paleta particulares de cada sala. Los filetes separan recorridos. Evitar encerrar cada contenido en una tarjeta.
+- En Conóceme los números romanos ordenan los lugares. Mantener coordenadas y enlaces legibles incluso cuando no carguen las fotografías.
+
+## Recorrido y lectura
+
+El nombre devuelve a Inicio. Mantener visibles Museo y libro. Una imagen ampliable y el enlace de lectura tienen acciones distintas. En una ficha enlazada la tecla V abre el visor y el título conserva el destino. En el visor, Escape devuelve el foco, + y − amplían, 0 restablece y las flechas desplazan. Conservar el zoom del navegador fuera de la superficie táctil del visor. Tamaño objetivo de controles de 44 px. Mantener foco visible, nombres accesibles y alternativas de texto.
+
+Aa revela el ajuste de tamaño. Conservar la elección, los temas, las anotaciones y la lectura simple. Mantener versos seleccionables y contrastados. Dar prioridad a texto e ilustración juntos y permitir desplazamiento natural en obras largas. Revisar 320–430 px, horizontal, escritorio y WebKit. Fundidos breves solo cuando el usuario admite movimiento. No demorar la navegación.
+
+## Alta de obras
+
+1. Verificar el texto en src/365/index.html y la fecha e ID en data/poemas.json. Conservar puntuación y saltos. Registrar la aprobación y huella del maestro.
+2. Para una obra individual ampliar editorial/piezas/MANIFIESTO.json, guardar el maestro con el slug en editorial/piezas y las versiones web completa y miniatura en src/img/piezas. Añadir descripción y tratamiento de lectura en scripts/piezas.mjs. Para salas usar editorial/colecciones.json y verificar cada escena. La galería deriva sus entradas de poems y art en scripts/biblioteca.mjs. Registrar cualquier directorio artístico nuevo en src/js/galeria.js.
+3. Conservar SVG autocontenidos con viewBox. El PNG de un vector se calcula al pedirlo a 3000 px en el lado mayor. El SVG conserva la autoridad visual. Los PNG pictóricos se copian sin transformación para descarga. No recortar ni aplicar filtros a las pinturas. Mantener miniaturas diferidas y ordenar cronológicamente dentro de cada sala.
+4. Ejecutar npm run build y npm test. Revisar composiciones en ambos motores, gestos, teclado, retorno, enlaces, contraste, errores y exportaciones. Comparar con la aprobación del autor antes de publicar.
+
+## Sonido
+
+Una sola pieza opcional. Iniciar en silencio, sin precargar audio. Tras la activación, guardar posición y elección en la pestaña. La navegación entre documentos puede interrumpir brevemente la pieza o exigir otro toque. Aplicar rampas de ganancia cuando exista Web Audio.
+
+Ludwig van Beethoven (1770–1827), Sonata n.º 14, op. 27 n.º 2, I. Adagio sostenuto. Composición de dominio público. Interpretación de Paul Pitman para [Musopen](https://musopen.org/), liberada al dominio público mundial por Musopen según la [ficha de la grabación](https://commons.wikimedia.org/wiki/File%3ALudwig_van_Beethoven_-_sonata_no._14_in_c_sharp_minor_%27moonlight%27%2C_op._27_no._2_-_i._adagio_sostenuto.ogg). Crédito enlazado en el pie. Original Ogg Vorbis de 5 min 36 s convertido a MP3 estéreo a 128 kb/s para reproducción local. Verificar siempre los derechos de la composición y la interpretación de forma independiente antes de cualquier sustitución.

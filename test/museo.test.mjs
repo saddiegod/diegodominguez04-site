@@ -106,3 +106,20 @@ test('Cinco pinturas íntegras y ecos de absurdo',async()=>{
   for(const t of targets)assert.ok(existsSync('dist'+t+'index.html'));
   assert.match(read('dist/365/a-dios/index.html'),/El amor de Miguel Ángel fungió como Calíope,/);
 });
+
+test('Galería completa, originales y sonido bajo demanda',()=>{
+  const collection=read('dist/museo/coleccion/index.html');
+  const {poems}=JSON.parse(read('dist/data/lecturas.json'));
+  const illustrated=poems.filter(p=>p.art);
+  assert.equal((collection.match(/data-study/g)||[]).length,illustrated.length);
+  for(const p of illustrated){
+    assert.ok(collection.includes('href="'+p.url+'"'));
+    assert.ok(existsSync('dist'+p.art.cover));
+    if(p.art.cover.endsWith('.webp')){
+      const name=p.id.slice(6)+'.png';
+      assert.ok(readFileSync('dist/img/piezas/'+name).equals(readFileSync('editorial/piezas/'+name)));
+    }
+  }
+  assert.ok(existsSync('dist/audio/claro-de-luna.mp3'));
+  assert.doesNotMatch(collection,/<audio|preload[^>]*mp3/);
+});
