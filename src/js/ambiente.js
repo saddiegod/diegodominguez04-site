@@ -1,0 +1,66 @@
+(() => {
+  const button=document.querySelector('#sound');
+  if(!button)return;
+  button.hidden=false;
+  const music=new Audio();
+  music.preload='none';
+  music.loop=true;
+  let context,gain,timer,wanted=false;
+  const read=key=>{try{return sessionStorage.getItem('musica:'+key)}catch{}};
+  const save=(key,value)=>{try{sessionStorage.setItem('musica:'+key,value)}catch{}};
+  function fade(level){
+    if(!gain){music.volume=level;return}
+    gain.gain.setTargetAtTime(level,context.currentTime,.13);
+  }
+  function state(active){
+    button.setAttribute('aria-pressed',String(active));
+    button.title=(active?'Pausar':'Escuchar')+' Claro de luna · Beethoven · Paul Pitman, Musopen';
+  }
+  function pause(){
+    save('tiempo',music.currentTime);
+    music.pause();
+  }
+  async function play(){
+    clearTimeout(timer);
+    wanted=true;
+    if(!music.src){
+      music.src='/audio/claro-de-luna.mp3';
+      music.onloadedmetadata=()=>{music.currentTime=Number(read('tiempo'))||0};
+    }
+    try{
+      if(!context && window.AudioContext){
+        context=new AudioContext();
+        gain=context.createGain();
+        gain.gain.value=0;
+        context.createMediaElementSource(music).connect(gain).connect(context.destination);
+      }
+      if(context)await context.resume();
+      if(!wanted||context&&context.state!=='running')return;
+      await music.play();
+      if(!wanted)return;
+      fade(.32);
+      state(true);
+      save('activa','1');
+    }catch{
+      state(false);
+      button.title='Pulsa para reintentar · Claro de luna';
+    }
+  }
+  button.onclick=()=>{
+    if(music.paused||!wanted)return play();
+    wanted=false;
+    state(false);
+    save('activa','0');
+    fade(0);
+    timer=setTimeout(pause,550);
+  };
+  window.addEventListener('pagehide',()=>{
+    clearTimeout(timer);
+    wanted=false;
+    if(music.src)pause();
+    state(false);
+  });
+  window.addEventListener('pageshow',()=>{
+    if(read('activa')==='1' && (performance.getEntriesByType('navigation')[0]?.type==='back_forward'||document.referrer.startsWith(location.origin+'/')||music.src))play();
+  });
+})();
