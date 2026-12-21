@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      put('pintura',work.dataset.work);
      if(focused) (work.querySelector('a[aria-label="'+label+'"]')||work.querySelector('button')).focus({preventScroll:true});
      if(key)window.scrollTo({top:0,behavior:'instant'});
-     if(!navigator.connection?.saveData)prepare((i+1)%works.length).catch(()=>{});
+     if(!navigator.connection?.saveData&&i+1<works.length)prepare(i+1).catch(()=>{});
    }
    for(const b of stage.querySelectorAll('[data-save]')){
      const notes=window.readingNotes;
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      paint();
      b.onclick=()=>{record.favorite=!record.favorite;notes.saveEntries();paint()};
    }
-   const turn=d=>location.hash=works[(index+d+works.length)%works.length].dataset.work;
+   const turn=d=>{if(works[index+d])location.hash=works[index+d].dataset.work};
    addEventListener('hashchange',change);
    addEventListener('keydown',e=>{
      if(e.key==='Escape')menu.open=false;

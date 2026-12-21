@@ -71,6 +71,7 @@ function writePage(url, destination, html, source) {
   if(!page.includes('meta name="description"')) add.push(`<meta name="description" content="${desc}">`);
   if(!page.includes('property="og:title"')) add.push(`<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`);
   if(url.startsWith('/365/') || url.startsWith('/obra/')) add.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':url==='/365/'?'Book':'CreativeWork',name:title.split(' | ')[0],url:canonical,inLanguage:'es',author:{'@type':'Person',name:'Diego Domínguez'}}).replaceAll('<','\\\\u003c')}</script>`);
+  if(page.includes('class="visit"')||page.includes('class="triptych"'))add.push('<link rel="stylesheet" href="/css/lote.css">');
   if(/class="(painting |prints")/.test(page))add.push('<link rel="stylesheet" href="/css/piezas.css">');
   const work=page.match(/class="painting ([\w-]+)"/)?.[1];
   if(work && ['piano','psicopata-americano','perfido-lucido-ludico','meliflua-melopea-musitando'].includes(work))

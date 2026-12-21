@@ -1,3 +1,4 @@
+import {additions} from './lote.mjs';
 import {readFileSync} from 'node:fs';
 const works=JSON.parse(readFileSync('editorial/piezas/MANIFIESTO.json')).obras;
 const alt=[
@@ -22,7 +23,7 @@ function painting({cover,alt,dimensiones:[w,h]},small=false){
  return `<img width="${w}" height="${h}" alt="${alt}" src="${small?mini:cover}" ${small?'loading="lazy"':`srcset="${mini} 600w, ${cover} ${w}w" sizes="(max-width:760px) 92vw, 60vw" fetchpriority="high"`}>`;
 }
 export function wall(home=false){
- return `<section class="prints" id="pinturas"><h2>Poemas ilustrados</h2><div>${[...pieces.values()].filter(w=>!home||w!==mainWork).map(w=>`<a href="${w.page}">${painting(w,true)}<span>${w.poema}</span></a>`).join('')}</div></section>`;
+ return `<section class="prints" id="pinturas"><h2>Poemas ilustrados</h2><div>${[...pieces.values(),...(home?[]:[...additions.values()].map(w=>({...w,poema:w.act?'Dios ha muerto · '+w.act:({album:'Hogar',pared:'Mi vida',pausa:'Volver, volver, volver',carta:'amour fou'})[w.style]})))].filter(w=>!home||w!==mainWork).map(w=>`<a href="${w.page}">${painting(w,true)}<span>${w.poema}</span></a>`).join('')}</div></section>`;
 }
 export function front(){
  const w=mainWork;

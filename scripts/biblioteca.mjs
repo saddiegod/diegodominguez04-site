@@ -1,4 +1,5 @@
-import {permanent} from './permanente.mjs';
+import {additions,visit,epilogue,triptych,fourth} from './lote.mjs';
+import {permanent,order} from './permanente.mjs';
 import {pieces,reading,mainWork} from './piezas.mjs';
 import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs';
 import {Resvg} from '@resvg/resvg-js';
@@ -21,7 +22,7 @@ for (const c of collections) {
   }
 }
 images.set("/",mainWork.cover);
-for(const [id,{page,cover}] of pieces)art.set(id,{page,cover,sequence:1});
+for(const [id,{page,cover,act}] of [...pieces,...additions])art.set(id,{page,cover,collection:act?fourth.numero:undefined,sequence:1});
 const articles=[...read('src/365/index.html').matchAll(/<article\b[^>]*\bid="(poema-[^"]+)"[^>]*>[\s\S]*?<\/article>/g)];
 export const poems=JSON.parse(read('data/poemas.json')).map((p,i)=>{
   const [article,id]=articles[i];
@@ -39,6 +40,9 @@ export const routes=[
  ['A Dios','a-dios filosofando-1 el-superhombre-jugando-a-ser-dios dios-ha-muerto-parte-1 dios-ha-muerto-parte-2 dios-ha-muerto-parte-3'],
  ['Amar','amor-desde-la-razon mirarte belleza-inmarcesible lenguaje-del-amor altar-al-amar']
 ].map(([name,slugs])=>({name,ids:slugs.split(' ').map(s=>'poema-'+s)}));
+routes.push({name:'Museo · Recorrido completo',ids:[
+ ...collections.flatMap(c=>c.piezas.map(w=>w.poema)),...order.map(key=>'poema-'+key)
+]});
 const byId=id=>poems.find(p=>p.id===id);
 const monthNames='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ');
 const pad=n=>String(n).padStart(2,'0');
@@ -55,9 +59,11 @@ export function library(pages,e){
   }
   const link=(p,label)=>p ? `<a href="${p.url}">${e(label||p.titulo)}</a>`:'';
   const illustrated=poems.filter(p=>p.art);
+  page(fourth.url,fourth.titulo,triptych(byId));
+  images.set(fourth.url,fourth.portada);
   const sections=[['Obras individuales',undefined],...collections.map(c=>[c.titulo,c.numero])];
   page('/museo/coleccion/','Colección completa',`${permanent(poems,e)}<div id="series" class="promenade wrap">
-    <header><h2>Exposiciones</h2><p>${illustrated.length} poemas ilustrados en el Museo</p></header>
+    <header><h2>Exposiciones</h2><p>${illustrated.length} poemas ilustrados en el Museo</p><a href="${fourth.url}">004 · Dios ha muerto →</a></header>
     ${sections.slice(1).map(([title,number])=>`<section><h2>${number?'<small>'+number+'</small> ':''}${e(title)}</h2><div>
       ${illustrated.filter(p=>p.art.collection===number).map(p=>`<figure>
         <button data-study aria-label="Contemplar ${e(p.titulo)}"><img ${pieces.has(p.id)?`width="${pieces.get(p.id).dimensiones[0]}" height="${pieces.get(p.id).dimensiones[1]}"`:''} src="${p.art.cover.replace('.webp','-mini.webp')}" alt="${e(pieces.get(p.id)?.alt||p.titulo)}" loading="lazy"></button>
@@ -77,7 +83,7 @@ export function library(pages,e){
     <a data-resume hidden>Continuar leyendo</a><div data-notes></div>
     <button data-export>Exportar cuaderno</button> <label>Importar cuaderno <input type="file" accept=".json" data-import></label>
     <p role="status"></p></div>`,script('cuaderno'));
-  page('/recorridos/','Recorridos',`<div class="notebook"><h1>Recorridos</h1>${routes.map(({name,ids},i)=>`<section id="ruta-${i}"><h2>${name}</h2><ol>${ids.map(id=>`<li><a href="${byId(id).url}?ruta=${i}">${e(byId(id).titulo)}</a></li>`).join('')}</ol></section>`).join('')}</div>`);
+  page('/recorridos/','Recorridos',`<div class="notebook"><h1>Recorridos</h1>${routes.map(({name,ids},i)=>`<section id="ruta-${i}"><h2 ${name==='Museo · Recorrido completo'?'id="museo"':''}>${name}</h2><ol>${ids.map(id=>`<li><a href="${byId(id).url}?ruta=${i}">${e(byId(id).titulo)}</a></li>`).join('')}</ol></section>`).join('')}</div>`);
   page('/obra/como-veo-la-vida/','Cómo veo la vida a los 17 años',`<div class="editorial-text wrap"><a href="/obra/">Obra</a><h1>Cómo veo la vida a los 17 años</h1>
     <p>2022 · 184 páginas</p><img width="300" src="/img/como.webp" alt="Portada de Cómo veo la vida a los 17 años">
     <p>El inicio de mi arte. Primer libro de la colección. Pensamientos de la adolescencia, antes de que 365 se tomara el calendario.</p></div>`);
@@ -85,6 +91,13 @@ export function library(pages,e){
   for(const [i,p] of poems.entries()) {
     const nav=`<nav class="sheet-nav" aria-label="Libro" data-book-id="${p.id}">${link(poems[i-1],'← Anterior')}<a href="/365/#poemas">Índice</a><a href="/cuaderno/">Mi cuaderno</a>${link(poems[i+1],'Siguiente →')}</nav>`;
     const sheet=`<div class="sheet" id="original">${p.article.replace('<h3 ','<h1 ').replace('</h3>','</h1>')}</div>`;
+    if(additions.has(p.id)){
+      const w=additions.get(p.id);
+      const navigation=w.key===epilogue||w.act?nav.replace(/<a [^>]+>(← Anterior|Siguiente →)<\/a>/g,''):nav;
+      page(p.url,p.titulo,visit(p,w)+navigation,extras+script('lote'));
+      images.set(p.url,w.cover);
+      continue;
+    }
     if(pieces.has(p.id)){
       page(p.url,p.titulo,reading(p,byId,e)+nav,extras+script("piezas"));
       images.set(p.url,p.art.cover);
@@ -109,6 +122,7 @@ export function library(pages,e){
     number:c.numero,poems:c.piezas.length,
     works:c.piezas.reduce((n,p)=>n+(p.paginas?.length || (p.escenas?.length||1)+1+(c.estilo==='lunar'?2+Number(!!p.detalle):0)),0)
   }));
+  exhibits.push({number:'004',poems:3,works:4});
   writeFileSync('dist/data/lecturas.json',JSON.stringify({exhibits,routes,poems:poems.map(({article,lines,...p})=>p)}));
 }
 

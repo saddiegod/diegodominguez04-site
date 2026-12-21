@@ -42,3 +42,4 @@
 .point-page button { margin-block-start:.75rem; cursor:pointer; }
 .editorial-appendix { max-width:43rem; margin-block:1rem 3rem; }
 .editorial-appendix-discrete { font:.875rem/1.5 var(--font-ui); }
+.point-page #unlock [role=status]{font:italic 1.18rem/1.5 var(--font-display);color:var(--bone);min-height:3em;margin-top:2rem}

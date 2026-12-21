@@ -27,7 +27,8 @@ test('Catálogo, versos, enlaces y calendario',()=>{
     assert.ok(page.includes('datetime="'+p.fecha+'"'));
     assert.ok(page.includes('id="'+p.id+'"'));
     const original=verses(manuscript.split('id="'+p.id+'"')[1]);
-    assert.ok(verses(page).startsWith(original),p.id);
+    const reading=p.id==='poema-amour-fou'?page.replace(/<h2 lang="it">.*?<\/h2>|<div class="separator" aria-hidden="true">◆<\/div>/g,''):page;
+    assert.ok(verses(reading).startsWith(original),p.id);
     assert.ok(existsSync('dist'+page.match(/property="og:image" content="https:\/\/diegodominguez04.com([^"]+)"/)[1]));
   }
   assert.doesNotMatch(sitemap,/\/(compra-|tienda|atlas)/);
@@ -117,7 +118,7 @@ test('Galería completa, originales y sonido bajo demanda',()=>{
     assert.ok(existsSync('dist'+p.art.cover));
     if(p.art.cover.endsWith('.webp')){
       const name=p.id.slice(6)+'.png';
-      assert.ok(readFileSync('dist/img/piezas/'+name).equals(readFileSync('editorial/piezas/'+name)));
+      assert.ok(readFileSync('dist/img/piezas/'+name).equals(readFileSync((existsSync('editorial/piezas/'+name)?'editorial/piezas/':'src/img/piezas/')+name)));
     }
   }
   assert.ok(existsSync('dist/audio/claro-de-luna.mp3'));
@@ -156,12 +157,36 @@ test('Museo 02 · edición, cuatro escenas y ruta guardada',()=>{
 
 test('Recorrido permanente, ediciones y lectura protegida',()=>{
  const page=read('dist/museo/coleccion/index.html');
- assert.equal(new Set([...page.matchAll(/data-work="([^"]+)"/g)].map(m=>m[1])).size,10);
- assert.equal((page.match(/data-paint="/g)||[]).length,9);
+ assert.equal(new Set([...page.matchAll(/data-work="([^"]+)"/g)].map(m=>m[1])).size,17);
+ assert.equal((page.match(/data-paint="/g)||[]).length,16);
  for(const slug of ['luna','dos','absurdo'])assert.match(read('dist/ediciones/'+slug+'/index.html'),/<main .*<\/main>/s);
  for(const track of ['luna','mente','tristeza','sonrisa','novena','sala'])assert.ok(existsSync('dist/audio/'+track+'.mp3'));
  for(const path of ['365','365/antesala-de-mi-muerte'])assert.match(read('dist/'+path+'/index.html'),/ahora él ha dominado tu ser/);
  assert.equal((read('dist/conoceme/index.html').match(/google.com\/maps\/search/g)||[]).length,20);
  assert.doesNotMatch(read('src/js/punto.js'),/fetch|Storage|XMLHttpRequest|\.value/);
  assert.doesNotMatch(read('src/punto/index.html'),/name="password"/);
+});
+
+test('004, homenaje y epílogo del recorrido completo',()=>{
+ const {poems,routes}=JSON.parse(read('dist/data/lecturas.json'));
+ const ids=routes.find(r=>r.name==='Museo · Recorrido completo').ids;
+ assert.deepEqual(ids.toSorted(),poems.filter(p=>p.art).map(p=>p.id).sort());
+ assert.equal(ids.at(-1),'poema-mi-vida');
+ assert.ok(ids.includes('poema-hogar'));
+ const deck=read('dist/museo/coleccion/index.html');
+ assert.equal([...deck.matchAll(/data-work="([^"]+)"/g)].at(-1)[1],'mi-vida');
+ const book=read('dist/365/index.html');
+ const room=read('dist/obra/colecciones/dios-ha-muerto/index.html');
+ for(const key of ['dios-ha-muerto-parte-1','dios-ha-muerto-parte-2','dios-ha-muerto-parte-3','amour-fou','volver-volver-volver','hogar','mi-vida']){
+   const id='poema-'+key;
+   assert.equal(book.split('href="#'+id+'" data-poem-link').length,2);
+   const entry=poems.find(p=>p.id===id);
+   const page=read('dist'+entry.url+'index.html');
+   assert.doesNotMatch(page,/data:image\/.*;base64|pendiente de diseño/);
+   if(entry.art.collection==='004')assert.ok(room.includes('href="'+entry.url+'"'));
+   if(key==='mi-vida'){
+     assert.match(page,/Contemplar la última luz/);
+     assert.doesNotMatch(page,/Siguiente →/);
+   }
+ }
 });

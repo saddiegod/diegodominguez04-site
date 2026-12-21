@@ -117,7 +117,7 @@
     original.setAttribute('aria-label','Descargar SVG original');
     png.removeAttribute('aria-busy');
     if(svg)png.removeAttribute('href');
-    else if(/^antesala-[234]$/.test(name)){
+    else if(name==="dios-ha-muerto"||/^antesala-[234]$/.test(name)){
       png.href=path.replace('.webp','.jpg');
       png.download=name+'.jpg';
       png.textContent='JPG';
@@ -202,6 +202,7 @@
     zoomButton.onclick=()=>open(zoomButton.parentElement.querySelector('img'),zoomButton);
   }
   for(const pic of paintings){
+    if(pic.closest(".sunset,.triptych nav,#exposicion-004"))continue;
     const button=pic.closest('[data-zoom],[data-study]');
     const link=pic.closest('a');
     const target=button||pic;

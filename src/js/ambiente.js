@@ -1,6 +1,6 @@
 (() => {
   const button=document.querySelector('#sound');
-  if(!button)return;
+  if(!button||document.querySelector('.visit'))return;
   const path=location.pathname;
   const tracks=["Clair de lune · Claude Debussy · Laurens Goedhart", "Gnossienne n.º 1 · Erik Satie · La Pianista", "Liebestraum n.º 3 · Franz Liszt · Colección Al Goldstein · Pandora Music", "Preludio en mi menor, op. 28 n.º 4 · Frédéric Chopin · Ivan Ilić", "Gymnopédie n.º 1 · Erik Satie · Teknopazzo", "Novena sinfonía · II. Scherzo (fragmento) · Ludwig van Beethoven · Papalin", "Claro de luna · Beethoven · Paul Pitman"];
   const index=path==='/'||/perfido-lucido-ludico/.test(path)?5:

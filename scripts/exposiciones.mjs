@@ -1,3 +1,4 @@
+import {room,entrance as fourthEntrance,fourth} from './lote.mjs';
 import {foyer} from './permanente.mjs';
 import {wall} from './piezas.mjs';
 import {home,architecture} from './salas.mjs';
@@ -116,7 +117,7 @@ export function exhibitionPages(escape) {
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>
         <h1>Colecciones.</h1><p>Del libro al <a href="/museo/">Museo</a>.</p></header>
-      <a class="catalogue-link" href="/museo/coleccion/">Colección completa →</a>${wall()}<div class="fases-archive">${[...collections].reverse().map(collection => collection.estilo === "jade" ? `<article class="fases-archive-entry jade-entry"><div><p class="fases-kicker">Exposición 003</p><h2>:) y :(</h2></div>${diptych(collection,e)}<div>${link(collection.url,"Explorar colección")}</div></article>` : `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
+      <a class="catalogue-link" href="/museo/coleccion/">Colección completa →</a>${wall()}<div class="fases-archive">${fourthEntrance}${[...collections].reverse().map(collection => collection.estilo === "jade" ? `<article class="fases-archive-entry jade-entry"><div><p class="fases-kicker">Exposición 003</p><h2>:) y :(</h2></div>${diptych(collection,e)}<div>${link(collection.url,"Explorar colección")}</div></article>` : `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
         ${collection.archivo || collection.portada ? picture(collection.archivo || collection.portada, isFilosofando(collection) ? collection.portadaAlt : '') : ''}
         <div><p class="fases-kicker">${e(collection.label)}</p><h2>${e(collection.titulo)}</h2>
           <p>${collection.pieces.length} poemas${collection.ficha ? ' · ' + e(collection.ficha) : ''}</p>
@@ -219,9 +220,9 @@ export function exhibitionPages(escape) {
   const gallery = pieces => `<ul class="atlas-grid">${pieces.map(piece => `<li><a href="${piece.figureUrl}">${frame(piece)}
         <span>${e(piece.lamina ?? piece.name)}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>`).join('')}</ul>`;
 
-  page(atlas, 'Museo · Salas', `${collections.length} salas`, 'fases-ivory',
+  page(atlas, 'Museo · Salas', `${collections.length+1} salas`, 'fases-ivory',
     `<main class="museum" id="contenido">${foyer()}<div id="salas">${atlasHeader('Salas').replace('<h1>Museo.</h1>','<h2>Exposiciones</h2>')}
-      ${architecture(collections,e)}</div>
+      ${architecture([...collections,fourth],e)}</div>${room}
       ${[...collections].reverse().map(c=>`<section class="room estilo-${c.estilo}" id="exposicion-${c.numero}">
         <p class="plate">${c.label}</p><h2>${link(c.url,c.titulo)}</h2>
         ${c.estilo==='jade' ? diptych(c,e)+correspondence(c,e) :
