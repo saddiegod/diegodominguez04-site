@@ -137,5 +137,5 @@
       if (index) selection.column = index;
     };
   }
-  window.readingNotes = { entry, attach, preferences, savePreferences: () => save(preferenceKey, preferences) };
+  window.readingNotes = { entry, attach, saveEntries:()=>save(key,entries), preferences, savePreferences: () => save(preferenceKey, preferences) };
 })();

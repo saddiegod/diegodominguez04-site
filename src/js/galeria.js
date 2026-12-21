@@ -24,14 +24,14 @@
   }
 
   const paintings=document.querySelectorAll(['fases','filosofando','piezas','sonrisa-y-tristeza']
-    .map(folder=>`main img:not([src$="perro.png"])[src^="/img/${folder}/"]`).join(','));
+    .map(folder=>`main img:not([src$="perro.png"])[src^="/img/${folder}/"]`).concat('main img[data-paint]').join(','));
   if(!paintings.length)return;
   const viewer=document.createElement('dialog');
   viewer.className='loupe';
   viewer.setAttribute('aria-label','Contemplar pintura');
   viewer.innerHTML=`<div class="glass"><img alt="" draggable="false"></div>
     <div class="lens-bar">
-      <button data-less aria-label="Alejar">−</button>
+      <button data-pure aria-label="Solo obra, toca la imagen para volver" title="Solo pintura">⛶</button><button data-less aria-label="Alejar">−</button>
       <button data-reset aria-label="Restablecer escala">100%</button>
       <button data-more aria-label="Acercar">+</button>
       <a data-original download></a><a data-png download>PNG</a>
@@ -127,7 +127,29 @@
     viewer.showModal();
     zoom(1);
   }
+  const pure=find('[data-pure]');
+  pure.textContent='Solo obra';
+  const restoreBar=()=>{
+    viewer.classList.remove('absolute-art');
+    pure.focus({preventScroll:true});
+    if(document.fullscreenElement===viewer.parentElement&&ownScreen)document.exitFullscreen().catch(()=>{});
+    ownScreen=false;
+  };
+  let ownScreen=false;
+  pure.onclick=async()=>{
+    zoom(1);
+    viewer.classList.add('absolute-art');
+    viewer.focus();
+    if(!document.fullscreenElement&&document.body.requestFullscreen){
+      try{await document.body.requestFullscreen();ownScreen=true}catch{}
+    }
+  };
+  document.addEventListener('fullscreenchange',()=>{
+    if(ownScreen&&!document.fullscreenElement)restoreBar();
+  });
+  glass.addEventListener('click',()=>{if(viewer.classList.contains('absolute-art'))restoreBar()});
   viewer.onclose=()=>{
+    if(viewer.classList.contains('absolute-art'))restoreBar();
     token++;
     pointers.clear();
     if(blob)URL.revokeObjectURL(blob);
@@ -142,6 +164,7 @@
   reset.onclick=()=>zoom(1);
   viewer.onkeydown=e=>{
     e.stopPropagation();
+    if(viewer.classList.contains('absolute-art')&&['Escape','Enter',' '].includes(e.key)){e.preventDefault();restoreBar();return}
     if(e.key==='+'||e.key==='=')zoom(factor*1.5);
     if(e.key==='-')zoom(factor/1.5);
     if(e.key==='0')zoom(1);

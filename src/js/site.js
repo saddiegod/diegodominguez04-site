@@ -19,6 +19,7 @@
   function openNav() {
     if (!overlay) return;
     lastFocus = document.activeElement;
+    for(const el of document.querySelectorAll('body > main,body > header,body > footer'))el.inert=true;
     overlay.hidden = false;
     overlay.removeAttribute("hidden");
     overlay.classList.add("is-open");
@@ -28,7 +29,8 @@
     if (closeBtn) closeBtn.focus();
   }
   function closeNav() {
-    if (!overlay) return;
+    if (!overlay||overlay.hidden) return;
+    for(const el of document.querySelectorAll('body > main,body > header,body > footer'))el.inert=false;
     overlay.classList.remove("is-open");
     overlay.hidden = true;
     overlay.setAttribute("hidden", "");
@@ -46,6 +48,12 @@
   }
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeNav();
+    if(e.key==='Tab'&&overlay&&!overlay.hidden){
+      const items=overlay.querySelectorAll('a,button');
+      const first=items[0],last=items[items.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+      if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    }
   });
 
   const foots = document.querySelectorAll("[data-overlay-quotes]");

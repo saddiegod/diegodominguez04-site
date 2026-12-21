@@ -1,3 +1,4 @@
+import {permanent} from './permanente.mjs';
 import {pieces,reading,mainWork} from './piezas.mjs';
 import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs';
 import {Resvg} from '@resvg/resvg-js';
@@ -55,14 +56,13 @@ export function library(pages,e){
   const link=(p,label)=>p ? `<a href="${p.url}">${e(label||p.titulo)}</a>`:'';
   const illustrated=poems.filter(p=>p.art);
   const sections=[['Obras individuales',undefined],...collections.map(c=>[c.titulo,c.numero])];
-  page('/museo/coleccion/','Colección completa',`<div class="promenade wrap">
-    <header><a href="/museo/">← Museo</a><h1>Colección completa</h1>
-    <p>${illustrated.length} poemas ilustrados · Pulsa la pintura para ampliarla o el título para leer.</p></header>
-    ${sections.map(([title,number])=>`<section><h2>${number?'<small>'+number+'</small> ':''}${e(title)}</h2><div>
+  page('/museo/coleccion/','Colección completa',`${permanent(poems,e)}<div id="series" class="promenade wrap">
+    <header><h2>Exposiciones</h2><p>${illustrated.length} poemas ilustrados en el Museo</p></header>
+    ${sections.slice(1).map(([title,number])=>`<section><h2>${number?'<small>'+number+'</small> ':''}${e(title)}</h2><div>
       ${illustrated.filter(p=>p.art.collection===number).map(p=>`<figure>
         <button data-study aria-label="Contemplar ${e(p.titulo)}"><img ${pieces.has(p.id)?`width="${pieces.get(p.id).dimensiones[0]}" height="${pieces.get(p.id).dimensiones[1]}"`:''} src="${p.art.cover.replace('.webp','-mini.webp')}" alt="${e(pieces.get(p.id)?.alt||p.titulo)}" loading="lazy"></button>
         <figcaption><a href="${p.url}">${e(p.titulo)} →</a>${p.article.match(/<time.*?<\/time>/)[0]}</figcaption></figure>`).join('')}
-    </div></section>`).join('')}</div>`);
+    </div></section>`).join('')}</div>`,script("reading-notes"));
   const calendar=[31,dates.has('02-29')?29:28,31,30,31,30,31,31,30,31,30,31].map((n,m)=>{
     const days=Array.from({length:n},(_,i)=>{
       const date=pad(m+1)+'-'+pad(i+1);
@@ -113,12 +113,17 @@ export function library(pages,e){
 }
 
 export function bookMarkup(html,e){
-  const links='<a href="/calendario/">Calendario</a><a href="/recorridos/">Recorridos</a><a href="/cuaderno/">Mi cuaderno</a>';
+  const curated=JSON.parse(read('editorial/seleccion.json'));
+  const choice=curated.length?'<details><summary>Selección del autor</summary>'+curated.map(id=>{
+    const p=byId(id);
+    return `<a href="${p.url}">${e(p.titulo)}</a>`;
+  }).join(' · ')+'</details>':'';
+  const links=choice+'<a href="/calendario/">Calendario</a><a href="/recorridos/">Recorridos</a><a href="/cuaderno/">Mi cuaderno</a>';
   const months=monthNames.map((month,i)=>{
     const entries=poems.filter(p=>p.fecha.startsWith(pad(i+1)+'-'));
     if(!entries.length)return '';
     return `<details data-month><summary>${month} <span>${entries.length}</span></summary><ol>${entries.map(p=>
-      `<li><a href="#${p.id}" data-poem-link><span class="reader-day">${p.fecha.slice(3)}</span><span>${e(p.titulo)}</span></a></li>`).join('')}</ol></details>`;
+      `<li><a href="#${p.id}" data-poem-link><span class="reader-day">${p.fecha.slice(3)}</span><span>${e(p.titulo)}</span>${p.art?'<small title="Ilustrado" aria-label="Ilustrado"> ◇</small>':''}</a></li>`).join('')}</ol></details>`;
   }).join('');
   return html.replace(/(<div class="reader-months" data-months>)[\s\S]*?<\/div>/,(_,tag)=>tag+months+'</div>')
     .replace('aria-label="Reducir letra"','aria-label="A− Reducir letra"')
@@ -128,7 +133,7 @@ export function bookMarkup(html,e){
     .replace(/<section class="wrap reader-works">[\s\S]*?<\/section>/,'')
     .replace('data-explore>Índice</a>','data-explore>Índice</a>'+links)
     .replace(/<div class="palette-options"[\s\S]*?<\/div>/,'')
-    .replaceAll('Buscar por título o fecha','Buscar por título, verso o fecha').replace('Buscar título o fecha','Título, verso o fecha')
+    .replaceAll('Buscar por título o fecha','Título, fecha, verso o número').replace('Buscar título o fecha','Título, fecha o número')
     .replace(/<article class="reader-poem" id="([^"]+)"/g,(tag,id)=>art.has(id)?tag+' data-art="'+byId(id).url+'"':tag+` data-leaf="${String(poems.indexOf(byId(id))+1).padStart(3,'0')}"`);
 }
 

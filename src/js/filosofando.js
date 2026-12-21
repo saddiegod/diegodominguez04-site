@@ -100,6 +100,7 @@
     if (returnToRoom) returnToRoom.hidden = !final;
 
     if (band) {
+      if(frames[index+1])frames[index+1].loading='eager';
       frames.forEach((frame, number) => { frame.hidden = number !== index; });
       phone.hidden = index !== count - 2;
       if (phone.hidden) phone.open = false;
@@ -121,7 +122,14 @@
     if (entering && animate) escapeFrame();
   }
 
-  function setState(index, full, options) {
+  let request=0;
+  async function setState(index, full, options) {
+    const ticket=++request;
+    if(frames[index]&&!frames[index].complete){
+      frames[index].loading='eager';
+      try{await frames[index].decode()}catch{return}
+      if(ticket!==request)return;
+    }
     const url = new URL(location.href);
     if (index) url.searchParams.set(param, index + 1);
     else url.searchParams.delete(param);
@@ -146,6 +154,7 @@
   // The illustrated reader switches simple mode independently of this story.
   new MutationObserver(() => render()).observe(reader, { attributes: true, attributeFilter: ["data-simple-mode"] });
   window.addEventListener("popstate", () => {
+    request++;
     state = fromURL();
     render();
   });

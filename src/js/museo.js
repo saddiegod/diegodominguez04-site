@@ -13,11 +13,19 @@
   function read(k) { try { return localStorage.getItem(k); } catch { return null; } }
   function save(k,v) { try { localStorage.setItem(k,v); } catch {} }
   let page;
-  function show(i, update = true) {
+  let ticket=0;
+  async function show(i, update = true) {
+    const request=++ticket;
     if (i < 0) return;
     if (i >= links.length) return location.assign(folio.dataset.end);
     const link = links[i];
     const last = i === links.length-1;
+    if(page!==undefined&&image.getAttribute('src')!==link.dataset.src){
+      const buffer=new Image();
+      buffer.src=link.dataset.src;
+      try{await buffer.decode()}catch{return}
+      if(ticket!==request)return;
+    }
     if (update) history.replaceState(null,'',link.hash);
     save(key,link.hash);
     links[page]?.removeAttribute('aria-current');

@@ -50,7 +50,12 @@
   if(!room)return;
   const nav=room.querySelector('nav');
   const [prev,next,end]=nav.children;
-  let current=0,start;
+  const images=[...room.querySelectorAll('figure img')];
+  let current=0,start,ticket=0;
+  const ready=i=>{
+    images[i].loading='eager';
+    return images[i].decode();
+  };
   function show(i){
     current=Math.min(3,Math.max(0,i));
     room.querySelectorAll('figure,p').forEach((el,n)=>el.hidden=n%4!==current);
@@ -58,9 +63,18 @@
     next.hidden=current===3;
     end.hidden=!next.hidden;
     nav.hidden=false;
+    if(current<3)ready(current+1).catch(()=>{});
+
   }
-  const move=d=>{
-    show(current+d);
+  const move=async d=>{
+    const i=current+d,request=++ticket;
+    if(!images[i])return;
+    try{await ready(i)}catch{
+      if(request===ticket)nav.setAttribute('aria-label','No se pudo cargar la pintura. Vuelve a intentarlo.');
+      return;
+    }
+    if(request!==ticket)return;
+    show(i);
     room.closest('.painting').scrollIntoView({behavior:'instant'});
     if(document.activeElement===document.body)(current===3?end:next).focus({preventScroll:true});
   };

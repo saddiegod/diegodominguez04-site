@@ -153,3 +153,15 @@ test('Museo 02 · edición, cuatro escenas y ruta guardada',()=>{
     assert.ok(readFileSync('dist/img/piezas/'+file).equals(readFileSync('editorial/piezas/'+file)));
   }
 });
+
+test('Recorrido permanente, ediciones y lectura protegida',()=>{
+ const page=read('dist/museo/coleccion/index.html');
+ assert.equal(new Set([...page.matchAll(/data-work="([^"]+)"/g)].map(m=>m[1])).size,10);
+ assert.equal((page.match(/data-paint="/g)||[]).length,9);
+ for(const slug of ['luna','dos','absurdo'])assert.match(read('dist/ediciones/'+slug+'/index.html'),/<main .*<\/main>/s);
+ for(const track of ['luna','mente','tristeza','sonrisa','novena','sala'])assert.ok(existsSync('dist/audio/'+track+'.mp3'));
+ for(const path of ['365','365/antesala-de-mi-muerte'])assert.match(read('dist/'+path+'/index.html'),/ahora él ha dominado tu ser/);
+ assert.equal((read('dist/conoceme/index.html').match(/google.com\/maps\/search/g)||[]).length,20);
+ assert.doesNotMatch(read('src/js/punto.js'),/fetch|Storage|XMLHttpRequest|\.value/);
+ assert.doesNotMatch(read('src/punto/index.html'),/name="password"/);
+});

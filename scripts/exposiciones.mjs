@@ -1,3 +1,4 @@
+import {foyer} from './permanente.mjs';
 import {wall} from './piezas.mjs';
 import {home,architecture} from './salas.mjs';
 import { preparePages, entrance, diptych, reader, correspondence, rooms, museumStyle, museumScript } from './museo.mjs';
@@ -219,8 +220,8 @@ export function exhibitionPages(escape) {
         <span>${e(piece.lamina ?? piece.name)}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>`).join('')}</ul>`;
 
   page(atlas, 'Museo · Salas', `${collections.length} salas`, 'fases-ivory',
-    `<main class="museum" id="contenido">${atlasHeader('Salas')}
-      ${architecture(collections,e)}${wall()}
+    `<main class="museum" id="contenido">${foyer()}<div id="salas">${atlasHeader('Salas').replace('<h1>Museo.</h1>','<h2>Exposiciones</h2>')}
+      ${architecture(collections,e)}</div>
       ${[...collections].reverse().map(c=>`<section class="room estilo-${c.estilo}" id="exposicion-${c.numero}">
         <p class="plate">${c.label}</p><h2>${link(c.url,c.titulo)}</h2>
         ${c.estilo==='jade' ? diptych(c,e)+correspondence(c,e) :
@@ -228,7 +229,7 @@ export function exhibitionPages(escape) {
           gallery(allPieces.filter(p=>p.collection===c))}
         <p>${link(c.url,'Abrir colección →')}</p>
       </section>`).join('')}
-      <p class="atlas-figure-links">${link(archive,'Colecciones')} · ${link('/obra/','Obra')}</p>
+      <details id="pinturas" class="reserve"><summary>Índice de la colección permanente</summary>${wall().replace('id="pinturas"','')}</details><p class="atlas-figure-links">${link(archive,'Colecciones')} · ${link('/obra/','Obra')}</p>
     </main>`, { head: estilosFilosofando });
   for (const piece of allPieces.filter(p=>!p.pages)) {
     const siblings = piece.collection.pieces;

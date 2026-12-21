@@ -19,7 +19,7 @@
   }
   function setSimple(active) {
     reader.toggleAttribute("data-simple-mode", active);
-    palette.hidden = true;
+    palette.hidden = !active;
     simple.setAttribute("aria-pressed", String(active));
     simple.textContent = active ? "Ver ilustración" : "Lectura simple";
   }
@@ -34,7 +34,7 @@
   }
 
   themes.value = ["claro", "oscuro", "sepia"].includes(preferences.palette) ? preferences.palette : "claro";
-  reader.dataset.palette = "oscuro";
+  reader.dataset.palette = themes.value;
   setSize();
   setSimple(preferences.exhibitionSimple === true);
   settings.hidden = false;

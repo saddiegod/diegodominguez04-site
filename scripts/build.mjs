@@ -60,7 +60,7 @@ function writePage(url, destination, html, source) {
   page = page.replace('<!-- editorial-appendix -->', () => appendix(url));
   page = page.replaceAll('{{poem-count}}', String(poemCount));
   page = page.replaceAll('{{date-count}}',String(dates.size));
-  if(url==='/blog/') page=page.replace('</h1>','</h1>'+fragments());
+  if(url==='/blog/') page=page.replace('</article>\n<article class="blog-card">', '</article>'+fragments()+'<article class="blog-card">');
   const title=page.match(/<title>(.*?)<\/title>/)?.[1] || 'Diego Domínguez';
   const canonical=origin+url;
   const desc=page.match(/<meta name="description" content="([^"]+)"/)?.[1] || title;
@@ -76,6 +76,9 @@ function writePage(url, destination, html, source) {
   if(work && ['piano','psicopata-americano','perfido-lucido-ludico','meliflua-melopea-musitando'].includes(work))
     add.push(`<link rel="stylesheet" href="/css/${work}.css">`);
   const poetry=url.startsWith('/365/') || page.includes('data-exhibition-reader') ? '<link rel="stylesheet" href="/css/poesia.css"><script defer src="/js/poesia.js"></script>' : '';
+  if(!page.includes('class="point-page"')){
+    page=page.replace('</head>','<link rel="stylesheet" href="/css/institucion.css"><script defer src="/js/institucion.js"></script></head>');
+  }
   page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"><link rel="stylesheet" href="/css/galeria.css">'+poetry+'<script defer src="/js/galeria.js"></script><script defer src="/js/ambiente.js"></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {

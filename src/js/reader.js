@@ -261,13 +261,14 @@
   const themeFilter=facet('Todos los temas',[...new Set(poems.flatMap(p=>p.dataset.themes.split('|')))].filter(Boolean).sort().map(t=>[t,t]));
   query.after(state,monthFilter,themeFilter);
   function filter() {
+    const number=/^#?\d{1,3}$/.test(query.value.trim())?Number(query.value.trim().replace('#','')):null;
     const words = fold(query.value).split(/\s+/).filter(Boolean);
     let count = 0;
     links.forEach((link, index) => {
       const record = notes.entry(poems[index].id);
       const matchesState = !state.value || (state.value==="art" && poems[index].dataset.art) || (state.value === "favorite" && record.favorite) ||
         (state.value === "unread" && record.status !== "read") || record.status === state.value;
-      const match = matchesState && dates[index].startsWith(monthFilter.value) && (!themeFilter.value || poems[index].dataset.themes.split("|").includes(themeFilter.value)) && words.every(word => searchable[index].includes(word));
+      const match = matchesState && dates[index].startsWith(monthFilter.value) && (!themeFilter.value || poems[index].dataset.themes.split("|").includes(themeFilter.value)) && (number===null?words.every(word => searchable[index].includes(word)||dates[index].includes(word)):number===index+1);
       link.closest("li").hidden = !match;
       if (match) count++;
     });
@@ -279,6 +280,14 @@
     results.textContent = count === 1 ? "1 poema encontrado" : count + " poemas encontrados";
   }
   query.addEventListener("input", filter);
+  query.addEventListener("keydown",event=>{
+    if(event.key!=='Enter')return;
+    const visible=links.filter(a=>!a.closest('li').hidden);
+    if(visible.length===1){
+      event.preventDefault();
+      visible[0].click();
+    }
+  });
   state.addEventListener("change", filter);
   const panel = document.querySelector("#index-panel");
   const toggle = document.querySelector(".mobile-index");

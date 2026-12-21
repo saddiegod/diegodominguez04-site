@@ -31,13 +31,13 @@
 
 [[redirects]]
   from = "/tienda/index.html"
-  to = "/obra/"
+  to = "/manifiesto/"
   status = 301
   force = true
 
 [[redirects]]
   from = "/tienda"
-  to = "/obra/"
+  to = "/manifiesto/"
   status = 301
   force = true
 
@@ -78,7 +78,7 @@
 
 [[redirects]]
   from = "/tienda.html"
-  to = "/obra/"
+  to = "/manifiesto/"
   status = 301
 
 [[redirects]]
