@@ -134,3 +134,68 @@ article:has(.painting)>section{width:min(92%,42rem);margin:2rem auto}
  .introspeccion header{max-width:80%}
 }
 @media(max-height:720px){.mirror{position:static}}
+
+/* Edición Naranja mecánica */
+.mechanic{--orange:#f55206;--paper:#fffdf7;color:#10100f;background:var(--orange);box-shadow:0 0 0 100vmax var(--orange);clip-path:inset(0 -100vmax);padding:clamp(16px,3vh,34px) 0;font:700 .8rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.mechanic a{color:inherit;text-decoration:none}
+.edition,.mechanic nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.edition{border-block:2px solid;padding:7px 0}
+.edition i{background:currentColor;border-radius:50%;width:18px;height:18px;box-shadow:-24px 0 var(--paper),24px 0 var(--paper)}
+.mechanic :is(nav,.edition)>:first-child{justify-self:start}
+.mechanic :is(nav,.edition)>:last-child{justify-self:end}
+.vestibule .mechanic h1{font:1000 clamp(2rem,min(8.4vw,12svh),7rem)/.96 Arial,sans-serif;letter-spacing:-.075em;margin:.16em auto .22em}
+.mechanic em{font-style:normal;color:var(--paper)}
+.cinema{background:repeating-radial-gradient(circle at center,#111 0 9px,var(--orange) 10px 16px);border-block:6px solid;display:flex;justify-content:center}
+.cinema button,.chamber figure button{border:0;padding:0;background:none;display:block;cursor:zoom-in}
+.cinema button{width:min(100%,86svh);box-shadow:0 0 0 6px #10100f}
+.cinema img,.chamber img{display:block;width:100%;height:auto}
+.mechanic nav{padding-top:1.25rem}
+.mechanic nav a{padding:13px 0}
+.mechanic nav a:nth-child(2){background:#111;color:var(--paper);padding:16px 2.6em;border-radius:4em}
+.mechanic :focus-visible,.painting :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:740px){
+ .mechanic{font-size:clamp(10px,2.9vw,13px);letter-spacing:.04em}
+ .vestibule .mechanic h1{font-size:16vw;line-height:.84;margin:.36em 0}
+ .mechanic em{display:block}
+ .cinema{padding-block:5vw;overflow:hidden}
+ .mechanic nav{grid-template-columns:1fr 1fr;padding-top:1.1rem}
+ .mechanic nav a:nth-child(2){grid-column:1/-1;grid-row:1;font-size:.85rem}
+}
+
+/* Lienzos y secuencia de junio */
+.painting:has(.surface){isolation:isolate;overflow:clip}
+#original.painting .surface .reader-verses{font:inherit;max-width:none;width:100%;grid-column:2;grid-row:2;align-self:start}
+#original.painting .surface .composition{zoom:var(--zoom,1)}
+#original.painting .surface h1,#original.painting .surface time{font-family:inherit;line-height:1.22;color:inherit}
+#original.painting.piano .surface h1{font-family:Curatorial,Georgia,serif;color:#7a422d}
+#original.painting:is(.psicopata-americano,.perfido-lucido-ludico) h1{text-transform:uppercase}
+#original.painting.psicopata-americano .surface h1{color:#595b5b}
+#original.painting.perfido-lucido-ludico .surface .detail{display:block}
+#original.painting.perfido-lucido-ludico .surface .accent{color:#b43e00}
+#original.painting .surface .verse{margin-top:0}
+#original.painting .surface .last{margin-top:3.7em}
+#original.painting .surface .coda img{display:inline}
+#original.painting.piano figure img{object-fit:contain}
+@media(max-width:760px){#original.painting.piano .surface .reader-verses{grid-column:1}}
+@media(min-width:701px) and (max-width:830px){#original.perfido-lucido-ludico .surface .composition{max-width:360px}}
+.chamber{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2rem;padding:2rem;background:#151410;color:#eee2c9}
+.chamber figure{margin:0}
+.chamber h1{font-size:clamp(2rem,4vw,4rem)}
+.chamber .reader-verses{margin:1rem 0;font-size:calc(1.2rem * var(--zoom,1));line-height:1.48}
+.chamber figcaption,.chamber nav{font: .78rem/1.4 var(--font-ui);color:#ddc495;margin-top:.55rem}
+.chamber nav:not([hidden]){display:flex;justify-content:space-between;align-items:center}
+.chamber button,.chamber a{background:none;font:inherit;color:inherit;padding:10px;border:1px solid #897251}
+.chamber button:disabled{opacity:.48}
+.chamber [hidden]{display:none}
+.chamber .reader-column p+p{margin:0}
+@media(max-width:899px){.chamber{display:block;padding:1rem}.chamber figure{max-width:38rem;margin:auto}}
+.mechanic h1,#original:has(.surface,.chamber) h1{max-width:none}
+#original .surface .verse{color:inherit}
+#original .surface .reader-column{padding:0;border:0}
+#original .surface .coda{line-height:1}
+#original .surface .coda img{margin:auto}
+#original.psicopata-americano .surface{overflow:visible}
+#original.psicopata-americano .composition{color:#222}
+#original.meliflua-melopea-musitando header{color:#694786}
+#original .chamber h1{text-wrap:balance}
+@media(max-width:760px){.mechanic h1 em{letter-spacing:-.08em}}

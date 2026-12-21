@@ -19,7 +19,28 @@
     if(!gain){music.volume=level;return}
     gain.gain.setTargetAtTime(level,context.currentTime,.13);
   }
+  const volume=document.createElement('input');
+  volume.type='range';
+  volume.max='1';
+  volume.step='.01';
+  volume.value=read('volumen')??'0.32';
+  volume.setAttribute('aria-label','Volumen de la música');
+  volume.className='music-volume';
+  volume.hidden=true;
+  button.after(volume);
+  const second=twin&&volume.cloneNode();
+  if(second)twin.after(second);
+  for(const input of [volume,second].filter(Boolean)){
+    input.oninput=()=>{
+      volume.value=input.value;
+      if(second)second.value=input.value;
+      save('volumen',input.value);
+      fade(Number(input.value));
+    };
+  }
   function state(active){
+    volume.hidden=!active;
+    if(second)second.hidden=!active;
     button.setAttribute('aria-pressed',String(active));
     twin?.setAttribute('aria-pressed',String(active));
     button.title=(active?'Pausar':'Escuchar')+' Claro de luna · Beethoven · Paul Pitman, Musopen';
@@ -46,7 +67,7 @@
       if(!wanted||context&&context.state!=='running')return;
       await music.play();
       if(!wanted)return;
-      fade(.32);
+      fade(Number(volume.value));
       state(true);
       save('activa','1');
     }catch{
@@ -67,8 +88,5 @@
     wanted=false;
     if(music.src&&!music.paused)pause();
     state(false);
-  });
-  window.addEventListener('pageshow',()=>{
-    if(read('activa')==='1' && (performance.getEntriesByType('navigation')[0]?.type==='back_forward'||document.referrer.startsWith(location.origin+'/')||music.src))play();
   });
 })();

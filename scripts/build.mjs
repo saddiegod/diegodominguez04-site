@@ -72,6 +72,9 @@ function writePage(url, destination, html, source) {
   if(!page.includes('property="og:title"')) add.push(`<meta property="og:type" content="article"><meta property="og:title" content="${title}"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${desc}"><meta property="og:image" content="${img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">`);
   if(url.startsWith('/365/') || url.startsWith('/obra/')) add.push(`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@type':url==='/365/'?'Book':'CreativeWork',name:title.split(' | ')[0],url:canonical,inLanguage:'es',author:{'@type':'Person',name:'Diego Domínguez'}}).replaceAll('<','\\\\u003c')}</script>`);
   if(/class="(painting |prints")/.test(page))add.push('<link rel="stylesheet" href="/css/piezas.css">');
+  const work=page.match(/class="painting ([\w-]+)"/)?.[1];
+  if(work && ['piano','psicopata-americano','perfido-lucido-ludico','meliflua-melopea-musitando'].includes(work))
+    add.push(`<link rel="stylesheet" href="/css/${work}.css">`);
   const poetry=url.startsWith('/365/') || page.includes('data-exhibition-reader') ? '<link rel="stylesheet" href="/css/poesia.css"><script defer src="/js/poesia.js"></script>' : '';
   page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"><link rel="stylesheet" href="/css/galeria.css">'+poetry+'<script defer src="/js/galeria.js"></script><script defer src="/js/ambiente.js"></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
@@ -91,6 +94,9 @@ const pages=exhibitionPages(escape);
 library(pages,escape);
 for(const {id_editorial} of JSON.parse(read("editorial/piezas/MANIFIESTO.json")).obras){
   const name=id_editorial.slice(6)+'.png';
+  cpSync('editorial/piezas/'+name,'dist/img/piezas/'+name);
+}
+for(const name of ['antesala-1.png','antesala-2.jpg','antesala-3.jpg','antesala-4.jpg']){
   cpSync('editorial/piezas/'+name,'dist/img/piezas/'+name);
 }
 for (const [url, page] of pages) {

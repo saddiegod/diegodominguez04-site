@@ -6,7 +6,7 @@
   if (!document.querySelector('[data-exhibition-reader]')) {
     document.addEventListener('selectionchange',window.readingNotes.attach(article,()=>{}));
   }
-  if (!document.querySelector('[data-folio],[data-exhibition-reader]')) {
+  if (!document.querySelector('[data-folio],[data-chamber],[data-exhibition-reader]')) {
     const turn = direction=>{
       const link=[...nav.querySelectorAll('a')].find(a=>a.textContent.includes(direction>0?'Siguiente':'Anterior'));
       if(link) location.assign(link.href);

@@ -60,8 +60,8 @@ export function library(pages,e){
     <p>${illustrated.length} poemas ilustrados · Pulsa la pintura para ampliarla o el título para leer.</p></header>
     ${sections.map(([title,number])=>`<section><h2>${number?'<small>'+number+'</small> ':''}${e(title)}</h2><div>
       ${illustrated.filter(p=>p.art.collection===number).map(p=>`<figure>
-        <button data-study aria-label="Contemplar ${e(p.titulo)}"><img src="${p.art.cover.replace('.webp','-mini.webp')}" alt="${e(pieces.get(p.id)?.alt||p.titulo)}" loading="lazy"></button>
-        <figcaption><a href="${p.url}">${e(p.titulo)} ↗</a>${p.article.match(/<time.*?<\/time>/)[0]}</figcaption></figure>`).join('')}
+        <button data-study aria-label="Contemplar ${e(p.titulo)}"><img ${pieces.has(p.id)?`width="${pieces.get(p.id).dimensiones[0]}" height="${pieces.get(p.id).dimensiones[1]}"`:''} src="${p.art.cover.replace('.webp','-mini.webp')}" alt="${e(pieces.get(p.id)?.alt||p.titulo)}" loading="lazy"></button>
+        <figcaption><a href="${p.url}">${e(p.titulo)} →</a>${p.article.match(/<time.*?<\/time>/)[0]}</figcaption></figure>`).join('')}
     </div></section>`).join('')}</div>`);
   const calendar=[31,dates.has('02-29')?29:28,31,30,31,30,31,31,30,31,30,31].map((n,m)=>{
     const days=Array.from({length:n},(_,i)=>{

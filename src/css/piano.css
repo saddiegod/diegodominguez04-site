@@ -1,0 +1,68 @@
+@font-face{font-family:Curatorial;src:url(/img/piezas/curatorial.ttf) format('truetype');font-display:swap}
+.painting#original.piano *{box-sizing:border-box}
+.painting#original.piano{margin:0;min-height:100%;}
+.painting#original.piano{font-family:Georgia,'Times New Roman',serif;-webkit-text-size-adjust:100%;}
+.painting#original.piano .surface{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(38px,6vw,100px);padding:clamp(30px,5vw,90px);max-width:1500px;margin:auto;position:relative}
+.painting#original.piano figure{margin:0;min-width:0;position:relative}
+.painting#original.piano figure img{display:block;width:100%;height:auto;max-height:calc(100svh - 90px)}
+.painting#original.piano header{margin-bottom:clamp(24px,4vh,50px)}
+.painting#original.piano h1{font:400 clamp(70px,9vw,145px)/1 Curatorial,Georgia,serif;letter-spacing:-.065em;margin:0 0 10px}
+.painting#original.piano time{font:italic 17px Georgia,serif;display:block}
+.painting#original.piano .verses{font-size:clamp(17px,1.65vw,25px);line-height:1.34;letter-spacing:-.015em}
+.painting#original.piano .stanza{margin:0 0 .7em}
+.painting#original.piano .stanza:last-child{margin-bottom:0}
+.painting#original.piano .verse{display:block;overflow-wrap:normal}
+.painting#original.piano .copy{min-width:0;position:relative;z-index:1}
+.painting#original.piano .mast{display:contents}
+
+@media(max-width:760px){.painting#original.piano .surface{display:grid;grid-template-columns:1fr;gap:0;align-content:center;padding:16px 20px 22px;min-height:100svh;}
+.painting#original.piano .copy{display:contents}
+.painting#original.piano .mast{display:flex;align-items:center;justify-content:space-between;gap:18px;height:auto;margin-bottom:20px}
+.painting#original.piano header{margin:0;flex:1}
+.painting#original.piano h1{font-size:clamp(60px,19vw,87px);margin:0 0 12px}
+.painting#original.piano time{font-size:14px}
+.painting#original.piano figure{width:40%;max-width:150px;flex:none}
+.painting#original.piano figure img{max-height:180px;width:100%;height:auto}
+.painting#original.piano .verses{font-size:clamp(15px,4.25vw,19px);line-height:1.45;letter-spacing:-.018em;grid-row:2}
+.painting#original.piano .stanza{margin-bottom:.9em}
+}
+
+@media(max-width:760px) and (max-height:720px){.painting#original.piano .surface{padding-block:13px 17px}
+.painting#original.piano .mast{margin-bottom:12px}
+.painting#original.piano figure{width:36%;max-width:130px}
+.painting#original.piano figure img{max-height:135px}
+.painting#original.piano .verses{line-height:1.36}
+.painting#original.piano .stanza{margin-bottom:.7em}
+.painting#original.piano h1{font-size:67px}
+}
+
+@media(prefers-reduced-motion:reduce){.painting#original.piano *{animation:none!important}
+}
+.painting#original.piano{background:radial-gradient(ellipse at 18% 40%,#c5aa7c,#eadac0 51%,#f2e7d3 83%);color:#352b25}
+.painting#original.piano .surface{grid-template-columns:1.08fr 1fr;gap:clamp(25px,5vw,85px)}
+.painting#original.piano figure{grid-column:1;grid-row:1;max-width:605px;box-shadow:0 18px 46px #3b21192c}
+.painting#original.piano figure img{outline:1px solid #a28861;outline-offset:6px}
+.painting#original.piano .copy{grid-column:2;grid-row:1}
+.painting#original.piano h1{font-style:italic;color:#7a422d}
+.painting#original.piano time{color:#80604b}
+.painting#original.piano .stanza:nth-child(2){margin-left:1.1em}
+.painting#original.piano .stanza:nth-child(3){margin-left:.35em}
+.painting#original.piano .stanza:nth-child(4){margin-left:1.1em}
+.painting#original.piano .stanza:last-child .verse:last-child{color:#764632}
+ @media(max-width:760px){.painting#original.piano .surface{display:grid;grid-template-columns:1fr;background:linear-gradient(105deg,#e7d7bd 0%,#f3e7d2 49%,#e9d7b9 100%)}
+.painting#original.piano figure{order:-1;box-shadow:3px 6px 15px #684a2b34}
+.painting#original.piano figure img{outline-offset:3px}
+.painting#original.piano header{text-align:center}
+.painting#original.piano .stanza:nth-child(n){margin-left:0}
+.painting#original.piano .stanza:nth-child(2),.painting#original.piano .stanza:nth-child(4){padding-left:9px;border-left:1px solid #a37b50}
+}
+@media(min-width:761px){.painting#original.piano .surface{grid-template-rows:auto 1fr;align-content:center;row-gap:0}
+.painting#original.piano .mast{display:contents}
+.painting#original.piano .copy{display:contents}
+.painting#original.piano header{grid-column:1;grid-row:1;align-self:end}
+.painting#original.piano .verses{grid-column:1;grid-row:2;align-self:start}
+.painting#original.piano figure{grid-row:1/3;align-self:center}
+.painting#original.piano .surface{align-content:center;grid-template-rows:auto auto}
+}
+@media(min-width:761px){.painting#original.piano header,.painting#original.piano .verses{grid-column:2}
+}

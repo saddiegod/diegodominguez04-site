@@ -1,0 +1,14 @@
+.painting#original.meliflua-melopea-musitando *{box-sizing:border-box}
+.painting#original.meliflua-melopea-musitando{margin:0;color:#59446e;background:#faf7fc;font-family:Georgia,serif;min-height:100vh}
+.painting#original.meliflua-melopea-musitando:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at -8% 18%,#cbb2e6aa,transparent 43%),radial-gradient(ellipse at 108% 39%,#e4bfdcaa,transparent 44%),radial-gradient(ellipse at -10% 77%,#c4d2ef99,transparent 46%),radial-gradient(ellipse at 100% 96%,#d4b9e7aa,transparent 43%)}
+.painting#original.meliflua-melopea-musitando .surface{max-width:640px;margin:auto;padding:64px 22px 100px}
+.painting#original.meliflua-melopea-musitando header{margin:0 0 52px 4%;color:#8562a2}
+.painting#original.meliflua-melopea-musitando h1{font-size:clamp(19px,4vw,26px);font-weight:400;font-style:italic;margin:0 0 8px}
+.painting#original.meliflua-melopea-musitando time{font-size:12px;letter-spacing:.08em}
+.painting#original.meliflua-melopea-musitando .composition{font-size:clamp(17px,3.5vw,23px);line-height:1.65;outline:none}
+.painting#original.meliflua-melopea-musitando .verse{margin-left:var(--x);padding-top:var(--g);overflow-wrap:break-word}
+.painting#original.meliflua-melopea-musitando .end{margin:100px 0 65px 10%;line-height:1.8}
+ @media(max-width:420px){.painting#original.meliflua-melopea-musitando .surface{padding:40px 16px 70px}
+.painting#original.meliflua-melopea-musitando .verse{margin-left:calc(var(--x)*.75)}
+.painting#original.meliflua-melopea-musitando .end{margin-top:76px}
+}

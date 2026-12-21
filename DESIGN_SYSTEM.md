@@ -35,3 +35,9 @@ Ludwig van Beethoven (1770–1827), Sonata n.º 14, op. 27 n.º 2, I. Adagio sos
 En las obras ilustradas, reservar la primera pantalla para el cuadro y los versos. Los ajustes y herramientas del lector se sitúan debajo. Las obras narrativas conservan el orden de sus escenas. Medir las líneas después de cargar las fuentes y al cambiar la orientación, la altura disponible o el fragmento. En poemas extensos aprovechar columnas antes de reducir el cuerpo. Ampliar devuelve el texto a la composición de lectura sin ajuste y debe conservar el zoom nativo.
 
 La edición sin pintura lleva número de folio según el orden del manuscrito, fecha en versalitas, título en cursiva, un ornamento vectorial y versos en Source Serif 4. El mismo lenguaje se aplica al lector continuo y a los enlaces individuales. Mantener los saltos de verso del manuscrito.
+
+## Museo 02
+
+La edición de Naranja mecánica mantiene el Adagio de Beethoven interpretado por Paul Pitman, con la fuente y declaración de dominio público documentadas arriba. No se ha obtenido licencia para la banda sonora de la película. Se consultó la [guía de licencias de Warner](https://static-wbd-cdn.wbd.com/s3_assets/wp-content/uploads/2024/04/LICENSING-SUBMISSION-FORM-2024-WBD.pdf). Cada página comienza en silencio. El volumen se conserva durante la sesión.
+
+Las plantillas de editorial/piezas contienen posiciones de versos, que se completan al compilar desde el manuscrito. El lienzo de piano es el SVG interior del HTML aprobado. Se conservan Cormorant y la SIL OFL en src/img/piezas. Antesala separa los versos después del 16, 30 y 37. Las escenas 2 a 4 ofrecen los JPEG originales. Las lecturas continuas de Psicópata americano, Naranja mecánica y meliflua melopea musitando conservan el desplazamiento vertical para mantener legibles la tarjeta, el cartel y las sangrías. La ampliación manual permite desbordar la primera pantalla.

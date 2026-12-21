@@ -109,7 +109,7 @@ export function exhibitionPages(escape) {
   </main>`;
 
   const current = featured[0];
-  page('/', "absurdo · Museo", "Un poema de Diego Domínguez y sus ecos en 365 días, 365 poemas.", "fases-night fases-home gabinete",
+  page('/', "Naranja mecánica · Museo", "Naranja mecánica, de Diego Domínguez. Museo, Colección y 365 días, 365 poemas.", "fases-night fases-home gabinete",
     home(current,collections,e), { head: '<script src="/js/lectura-anterior.js"></script>' });
   page(archive, 'Colecciones', 'Archivo editorial de colecciones ilustradas.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">

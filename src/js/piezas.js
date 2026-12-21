@@ -44,3 +44,37 @@
     observer.observe(art.querySelector('p:last-child'));
   }
 })();
+
+(() => {
+  const room=document.querySelector('.chamber');
+  if(!room)return;
+  const nav=room.querySelector('nav');
+  const [prev,next,end]=nav.children;
+  let current=0,start;
+  function show(i){
+    current=Math.min(3,Math.max(0,i));
+    room.querySelectorAll('figure,p').forEach((el,n)=>el.hidden=n%4!==current);
+    prev.disabled=!current;
+    next.hidden=current===3;
+    end.hidden=!next.hidden;
+    nav.hidden=false;
+  }
+  const move=d=>{
+    show(current+d);
+    room.closest('.painting').scrollIntoView({behavior:'instant'});
+    if(document.activeElement===document.body)(current===3?end:next).focus({preventScroll:true});
+  };
+  prev.onclick=()=>move(-1);
+  next.onclick=()=>move(1);
+  document.addEventListener('keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable]'))return;
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
+  });
+  room.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
+  room.addEventListener('touchend',e=>{
+    if(!start||window.getSelection().toString())return;
+    const t=e.changedTouches[0],dx=t.clientX-start.clientX;
+    if(Math.abs(dx)>Math.max(50,Math.abs(t.clientY-start.clientY)*1.5))move(dx<0?1:-1);
+  });
+  show(0);
+})();

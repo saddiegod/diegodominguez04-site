@@ -1,5 +1,5 @@
 {
-  "lote": "01",
+  "lote": "01–02",
   "version": "final",
   "obras": [
     {
@@ -91,6 +91,51 @@
       "sha256_referencia": "07d01e9120b2889f46f4193368d76702d42f79f22fcc641d4b97c799c51a0a46",
       "prototipo": null,
       "estado": "aprobado artísticamente; implementación pendiente"
+    },
+    {
+      "poema": "piano",
+      "id_editorial": "poema-piano",
+      "dimensiones": [
+        1536,
+        1024
+      ],
+      "sha256_portada": "2d15a1d2c73b688331ccb206d2f6553acb9666e3b64e499e2a72a969884e9afa"
+    },
+    {
+      "poema": "Antesala de mi muerte",
+      "id_editorial": "poema-antesala-de-mi-muerte",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256_portada": "8b74d02ec61fa707e03a4a431097d799b6058e5885a4ecb7abc576058b45b761"
+    },
+    {
+      "poema": "Psicópata americano",
+      "id_editorial": "poema-psicopata-americano",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256_portada": "2d9285f2e0f66c662c3d4aab3787ac7ce42c4ecf461c128dd90ba5dd488fad4d"
+    },
+    {
+      "poema": "Naranja mecánica",
+      "id_editorial": "poema-perfido-lucido-ludico",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256_portada": "83f0875e5ca01150f1cd6a286858cfa3dfcee2bf555327e16a9117d792120313"
+    },
+    {
+      "poema": "meliflua melopea musitando",
+      "id_editorial": "poema-meliflua-melopea-musitando",
+      "dimensiones": [
+        1672,
+        941
+      ],
+      "sha256_portada": "aacff54a2b54e2ea121863d674e14c734116cff4d9b92093a647a6e3a9bbcb99"
     }
   ]
 }

@@ -24,7 +24,7 @@
   }
 
   const paintings=document.querySelectorAll(['fases','filosofando','piezas','sonrisa-y-tristeza']
-    .map(folder=>`main img[src^="/img/${folder}/"]`).join(','));
+    .map(folder=>`main img:not([src$="perro.png"])[src^="/img/${folder}/"]`).join(','));
   if(!paintings.length)return;
   const viewer=document.createElement('dialog');
   viewer.className='loupe';
@@ -117,7 +117,12 @@
     original.setAttribute('aria-label','Descargar SVG original');
     png.removeAttribute('aria-busy');
     if(svg)png.removeAttribute('href');
-    else png.href=path.replace('.webp','.png');
+    else if(/^antesala-[234]$/.test(name)){
+      png.href=path.replace('.webp','.jpg');
+      png.download=name+'.jpg';
+      png.textContent='JPG';
+      png.setAttribute('aria-label','Descargar JPG');
+    }else png.href=path.replace('.webp','.png');
     find('[role=status]').textContent='';
     viewer.showModal();
     zoom(1);

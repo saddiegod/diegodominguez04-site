@@ -13,7 +13,7 @@
   toggle.hidden=true;
   let natural=false,frame;
   const fit=()=>{
-    const active=mobile.matches&&!page.hasAttribute('data-simple-mode');
+    const active=(mobile.matches||page.matches(".antesala-de-mi-muerte")&&innerWidth<=899)&&!page.matches(".psicopata-americano,.perfido-lucido-ludico,.meliflua-melopea-musitando")&&!page.hasAttribute('data-simple-mode');
     if(toggle.hidden === active)toggle.hidden=!active;
     if(!exhibition && active && !natural && options.previousElementSibling!==page)page.after(options);
     if(!exhibition && (!active||natural) && options.previousElementSibling===page)page.closest('article').before(options);
@@ -32,7 +32,7 @@
     };
     // Measure the real line breaks, including the loaded typeface and current scene.
     if(!fits(14))page.classList.add('tight');
-    let low=8,high=21;
+    let low=page.querySelector(".chamber,.surface")?13:8,high=21;
     for(let i=0;i<7;i++){
       const mid=(low+high)/2;
       if(fits(mid))low=mid;else high=mid;

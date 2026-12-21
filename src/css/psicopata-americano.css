@@ -1,0 +1,19 @@
+.painting#original.psicopata-americano *{box-sizing:border-box}
+.painting#original.psicopata-americano{margin:0;color:#25272a;background:linear-gradient(180deg,#f0efeb 0%,#f0efeb 55%,#666c70 100%);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+.painting#original.psicopata-americano:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(128deg,transparent 0 190px,#72777a09 191px,transparent 194px 410px);}
+.painting#original.psicopata-americano .surface{position:relative;max-width:620px;margin:auto;padding:clamp(42px,9vw,110px) 24px 65px}
+.painting#original.psicopata-americano header{text-align:center;margin-bottom:70px}
+.painting#original.psicopata-americano h1{background:#f6f5ef;padding:clamp(28px,6vw,58px) 12px;margin:0;box-shadow:0 12px 30px #00000012,0 2px 3px #00000013,inset 0 1px white;font-size:clamp(12px,2.4vw,19px);font-weight:500;letter-spacing:.22em;color:#777b7b;text-shadow:0 1px #fff,0 -1px #34343455}
+.painting#original.psicopata-americano time{display:block;margin-top:24px;font-size:10px;letter-spacing:.12em;color:#606467}
+.painting#original.psicopata-americano .composition{position:relative;font-size:clamp(15px,2.1vw,19px);line-height:1.85;letter-spacing:.005em;outline:none}
+.painting#original.psicopata-americano .verse{position:relative;min-height:1.85em}
+.painting#original.psicopata-americano .v11:after{content:'';position:absolute;right:-38px;top:5px;width:23px;height:23px;border:2px solid #777b7c;border-radius:50%;background:radial-gradient(circle at 35% 55%,#8d9295 0 2px,transparent 3px),radial-gradient(circle at 65% 55%,#8d9295 0 2px,transparent 3px),linear-gradient(115deg,transparent 47%,#777 48% 51%,transparent 52%);opacity:.48;box-shadow:0 -7px 0 -5px #777,0 7px 0 -5px #777}
+.painting#original.psicopata-americano .v25:before{content:'';position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:100vw;height:60px;background:linear-gradient(180deg,#6c9caf19,transparent);border-top:1px solid #729ba51c}
+.painting#original.psicopata-americano .smoke{position:absolute;right:-30px;top:-35px;width:17px;height:100px;border-right:1px solid #7b82863d;border-radius:50%;transform:rotate(-12deg);mask-image:linear-gradient(transparent,black,transparent);pointer-events:none}
+.painting#original.psicopata-americano .coda{padding-top:clamp(180px,35vw,320px);text-align:center}
+.painting#original.psicopata-americano .coda img{width:115px;height:auto;opacity:.9}
+@media(max-width:700px){.painting#original.psicopata-americano .surface{padding-left:30px;padding-right:30px}
+.painting#original.psicopata-americano .v11:after{right:-24px;width:17px;height:17px}
+.painting#original.psicopata-americano .smoke{right:-17px}
+.painting#original.psicopata-americano header{margin-bottom:48px}
+}

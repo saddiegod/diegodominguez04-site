@@ -1,0 +1,32 @@
+.painting#original.perfido-lucido-ludico{--bg:#f3f2ed;}
+.painting#original.perfido-lucido-ludico *{box-sizing:border-box}
+.painting#original.perfido-lucido-ludico{color-scheme:light}
+.painting#original.perfido-lucido-ludico{margin:0;font-family:Arial,Helvetica,sans-serif;color:#191919;background:var(--bg);-webkit-font-smoothing:antialiased}
+.painting#original.perfido-lucido-ludico .surface{max-width:1100px;margin:auto;min-height:100vh;padding:clamp(44px,9vw,110px) 24px 65px;overflow:hidden}
+.painting#original.perfido-lucido-ludico header{text-align:center;margin-bottom:clamp(55px,10vw,100px)}
+.painting#original.perfido-lucido-ludico .host{width:clamp(70px,12vw,116px);aspect-ratio:1;border-radius:50%;background:#f36b08;margin:0 auto 30px}
+.painting#original.perfido-lucido-ludico h1{font-size:clamp(19px,3.2vw,32px);letter-spacing:.19em;font-weight:600;margin:0;line-height:1.4}
+.painting#original.perfido-lucido-ludico time{display:block;font-size:11px;letter-spacing:.12em;margin-top:15px;color:#555}
+.painting#original.perfido-lucido-ludico .composition{max-width:470px;margin:auto;outline:none;font-size:clamp(17px,2.1vw,22px);line-height:1.55;text-align:center}
+.painting#original.perfido-lucido-ludico .verse{position:relative;margin:0 0 22px;min-height:1.55em}
+.painting#original.perfido-lucido-ludico .accent{color:#c94b00;font-weight:600}
+.painting#original.perfido-lucido-ludico .detail{position:absolute;width:92px;top:50%;transform:translateY(-50%);right:calc(100% + 26px)}
+.painting#original.perfido-lucido-ludico .detail svg{display:block;width:100%;height:auto}
+.painting#original.perfido-lucido-ludico .plate{left:calc(100% + 26px);right:auto;width:110px}
+.painting#original.perfido-lucido-ludico .bar{height:10px;background:#f36b08;width:100%;margin:42px auto}
+.painting#original.perfido-lucido-ludico .last{margin-top:85px;margin-bottom:0}
+.painting#original.perfido-lucido-ludico .coda{padding-top:150px;text-align:center}
+.painting#original.perfido-lucido-ludico .end{width:19px;height:19px;background:#a65b30;border-radius:50%;margin:auto}
+@media(max-width:700px){.painting#original.perfido-lucido-ludico .surface{padding-inline:22px}
+.painting#original.perfido-lucido-ludico .composition{max-width:390px}
+.painting#original.perfido-lucido-ludico .detail,.painting#original.perfido-lucido-ludico .plate{position:static;transform:none;width:66px;margin:12px auto 0}
+.painting#original.perfido-lucido-ludico .plate{width:78px}
+.painting#original.perfido-lucido-ludico .verse{margin-bottom:19px}
+.painting#original.perfido-lucido-ludico .last{margin-top:70px}
+.painting#original.perfido-lucido-ludico .coda{padding-top:120px}
+}
+.painting#original.perfido-lucido-ludico header{border-bottom:3px solid #171717;padding-bottom:30px}
+.painting#original.perfido-lucido-ludico .host{width:clamp(90px,15vw,145px)}
+.painting#original.perfido-lucido-ludico .bar{height:25px;border-bottom:7px solid #171717}
+.painting#original.perfido-lucido-ludico .accent{font-weight:800}
+.painting#original.perfido-lucido-ludico h1{font-weight:800}

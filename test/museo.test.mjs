@@ -84,7 +84,7 @@ test('Voto editable, límites, privacidad, doble confirmación y baja sin correo
   }
 });
 
-test('Cinco pinturas íntegras y ecos de absurdo',async()=>{
+test('Diez pinturas íntegras y ecos de absurdo',async()=>{
   const {createHash}=await import('node:crypto');
   const {obras}=JSON.parse(read('editorial/piezas/MANIFIESTO.json'));
   const front=read('dist/index.html');
@@ -135,4 +135,21 @@ test('La edición de lectura conserva el número del manuscrito y distingue las 
     assert.ok(page.includes('/css/poesia.css?'));
     if(p.art)assert.ok(page.includes('/js/poesia.js?'));
   });
+});
+
+test('Museo 02 · edición, cuatro escenas y ruta guardada',()=>{
+  const slug='perfido-lucido-ludico';
+  const front=read('dist/index.html');
+  assert.match(front,/Naranja <em>mecánica/);
+  assert.ok(front.includes('href="/365/'+slug+'/"'));
+  const orange=read('dist/365/'+slug+'/index.html');
+  assert.match(orange,/<h1[^>]*>Naranja mecánica<\/h1>/);
+  assert.match(orange,/Pérfido, lúcido, lúdico,/);
+  const room=read('dist/365/antesala-de-mi-muerte/index.html');
+  const parts=room.split('class="reader-verses">')[1].split('</article>')[0];
+  assert.deepEqual([...parts.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(m=>m[1].split('<br>').length),[16,14,7,5]);
+  for(let i=1;i<=4;i++){
+    const file='antesala-'+i+(i===1?'.png':'.jpg');
+    assert.ok(readFileSync('dist/img/piezas/'+file).equals(readFileSync('editorial/piezas/'+file)));
+  }
 });

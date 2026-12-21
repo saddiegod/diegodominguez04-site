@@ -201,3 +201,49 @@ body:has(.sheet.edition){background:radial-gradient(ellipse 52rem 44rem at 50% 1
  .first-look:has(.painting:not(.composed)) .piece-tools{position:sticky;top:0;z-index:8;background:var(--night)}
 }
 .filo-reader.composed{overflow-anchor:none}
+
+body.first-look #original.painting.composed:has(.surface){padding-inline:0}
+body.first-look #original.painting.composed .surface{min-height:0;padding-block:.45em;max-width:100%}
+body.first-look #original.painting.composed .surface .composition{font-size:1em;zoom:1;line-height:1.3}
+body.first-look #original.painting.composed .surface .verse{min-height:0}
+body.first-look #original.painting.composed .surface .mast{margin-bottom:.6em}
+body.first-look #original.painting.composed.piano figure img{max-height:19dvh}
+body.first-look #original.painting.composed.piano .surface .stanza{margin:0 0 .45em}
+.first-look .painting.composed.antesala-de-mi-muerte{background:#151410}
+.composed .chamber{padding:0;gap:1em;grid-template-columns:1fr 1.3fr}
+.composed .chamber h1{font-size:1.48em;letter-spacing:-.03em}
+.composed .chamber header{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.composed .chamber header time{font-size:.68em;white-space:nowrap}
+.composed .chamber img{max-height:34dvh;object-fit:contain}
+.composed .chamber figcaption{font-size:.66em;letter-spacing:.08em;margin:.28em 0}
+body.first-look .composed .chamber .reader-verses{margin:0;width:100%;line-height:1.25;text-wrap:wrap}
+.composed .chamber nav{font-size:max(12px,.72em)}
+.composed.tight .chamber img{max-height:23dvh}
+body.first-look .composed.tight .chamber .reader-verses{line-height:1.17}
+@media(orientation:landscape){.composed .chamber{display:grid}.composed .chamber figure img{max-height:76dvh}}
+@media(min-width:761px) and (max-width:899px){
+ body.first-look:has(.chamber){display:flex;flex-direction:column}
+ body.first-look:has(.chamber)>.site-header{position:static;order:4}
+ body.first-look:has(.chamber)>.site-footer{order:5}
+ .first-look .painting.composed.antesala-de-mi-muerte{font-size:var(--poem-size);min-height:100dvh;display:grid;align-content:center;padding:1rem}
+ .composed .chamber .reader-verses{font-size:1em}
+}
+@media(orientation:landscape) and (max-height:520px){
+ body.first-look #original.painting.composed.piano .surface{display:grid;grid-template-columns:30% 1fr;gap:4%;padding:0 3%;align-items:center}
+ #original.painting.composed.piano .surface .copy{display:contents}
+ #original.painting.composed.piano .surface .mast{display:flex;flex-direction:column;gap:.45em;margin:0}
+ #original.painting.composed.piano .surface h1{font-size:2.4em;margin:0}
+ #original.painting.composed.piano .surface header{margin:0;text-align:center}
+ #original.painting.composed.piano .surface figure{width:fit-content;order:-1}
+ body.first-look #original.painting.composed.piano .surface figure img{width:auto;height:55dvh;max-height:55dvh;max-width:100%;object-fit:contain}
+ #original.painting.composed.piano .surface .reader-verses{grid-area:1/2;align-self:center}
+ body.first-look #original.painting.composed.piano .composition{line-height:1.2;column-count:1}
+ .composed .chamber figure button{width:100%}
+ .composed.tight .chamber figure img{max-height:72dvh}
+}
+@media(min-width:961px) and (min-height:700px){
+ #original.painting.piano .surface{padding-block:2vh;min-height:calc(100dvh - 8rem)}
+ #original.painting.piano .surface .composition{font-size:clamp(17px,2.32vh,24px)}
+ #original.painting.piano .surface h1{font-size:clamp(70px,10vh,128px)}
+ #original.painting.piano .surface figure img{max-height:77dvh}
+}
