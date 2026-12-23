@@ -69,7 +69,7 @@ function interior(p,w,date){
  <p role="status"></p><button type="button" data-replay>Reanudar la partida</button></dialog></div></aside><section class="reading"><div class="poem-text">${stanzas(p)}</div><div class="song"><span class="note" aria-hidden="true">♪</span><span><span class="micro">Referencia musical</span><br><em>Vicente Fernández · Volver, volver</em></span></div></section></div></div>`;
  case 'carta': return `<div class="leather"><div class="interior"><header><div class="crest" aria-hidden="true">AF</div><div class="kicker">RISTORANTE ITALIANO</div><h1>AMOUR FOU</h1><span hidden>${date}</span><div class="kicker">RISTORANTE CLASSICO</div></header>${menu(p)}</div></div>`;
  case 'pared': return `<section class="corridor" aria-label="Pasillo del museo">
- <small>Epílogo</small><button data-study aria-label="Contemplar el pasillo">${picture(w)}</button>
+ <a class="leave-hall" href="/museo/coleccion/#hogar">← Colección</a><small>Epílogo</small><button data-study aria-label="Contemplar el pasillo">${picture(w)}</button>
  <a href="#epitafio">Entrar a la última sala →</a></section>
  <div id="epitafio" tabindex="-1" class="interior"><article><h1>Mi vida</h1>${date}${stanzas(p)}</article></div>`;
  default:return `<div class="interior">${picture(w)}<article><header><small>${date}</small></header>

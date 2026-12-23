@@ -45,8 +45,14 @@ document.addEventListener('DOMContentLoaded',()=>{
      const focused=works[index].contains(document.activeElement);
      const label=document.activeElement.getAttribute('aria-label');
      menu.open=false;
-     try{await prepare(i)}catch{if(i!==index){menu.open=true;return}}
+     stage.setAttribute('aria-busy','true');
+     try{await prepare(i)}catch{
+       if(token!==serial)return;
+       stage.removeAttribute('aria-busy');
+       if(i!==index){menu.open=true;return}
+     }
      if(token!==serial)return;
+     stage.removeAttribute("aria-busy");
      works[index].hidden=true;
      index=i;
      const work=works[i];
@@ -70,7 +76,11 @@ document.addEventListener('DOMContentLoaded',()=>{
      paint();
      b.onclick=()=>{record.favorite=!record.favorite;notes.saveEntries();paint()};
    }
-   const turn=d=>{if(works[index+d])location.hash=works[index+d].dataset.work};
+   const turn=d=>{
+     const requested=works.findIndex(f=>f.dataset.work===location.hash.slice(1));
+     const target=works[(requested<0?index:requested)+d];
+     if(target)location.hash=target.dataset.work;
+   };
    addEventListener('hashchange',change);
    addEventListener('keydown',e=>{
      if(e.key==='Escape')menu.open=false;

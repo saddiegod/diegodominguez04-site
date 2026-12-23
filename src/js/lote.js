@@ -60,7 +60,7 @@
      last.close();
      if(focus){
        scrollTo({top:0,behavior:'instant'});
-       (reading?epitaph:hall.querySelector('a')).focus({preventScroll:true});
+       (reading?epitaph:hall.querySelector('a[href="#epitafio"]')).focus({preventScroll:true});
      }
    }
  };
