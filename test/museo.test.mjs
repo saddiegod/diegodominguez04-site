@@ -112,9 +112,14 @@ test('Galería completa, originales y sonido bajo demanda',()=>{
   const collection=read('dist/museo/coleccion/index.html');
   const {poems}=JSON.parse(read('dist/data/lecturas.json'));
   const illustrated=poems.filter(p=>p.art);
-  assert.equal((collection.match(/data-study/g)||[]).length,illustrated.length);
+  const chapel=read('dist/obra/colecciones/dios-ha-muerto/index.html');
+  const acts=illustrated.filter(p=>p.art.collection==='004');
+  assert.equal(acts.length,3);
+  assert.equal((collection.match(/data-study/g)||[]).length,illustrated.length-acts.length);
+  assert.equal((chapel.match(/data-study/g)||[]).length,1+acts.length);
+  assert.match(collection,/href="\/obra\/colecciones\/dios-ha-muerto\/"/);
   for(const p of illustrated){
-    assert.ok(collection.includes('href="'+p.url+'"'));
+    assert.ok((acts.includes(p)?chapel:collection).includes('href="'+p.url+'"'));
     assert.ok(existsSync('dist'+p.art.cover));
     if(p.art.cover.endsWith('.webp')){
       const name=p.id.slice(6)+'.png';
@@ -157,8 +162,8 @@ test('Museo 02 · edición, cuatro escenas y ruta guardada',()=>{
 
 test('Recorrido permanente, ediciones y lectura protegida',()=>{
  const page=read('dist/museo/coleccion/index.html');
- assert.equal(new Set([...page.matchAll(/data-work="([^"]+)"/g)].map(m=>m[1])).size,17);
- assert.equal((page.match(/data-paint="/g)||[]).length,16);
+ assert.equal(new Set([...page.matchAll(/data-work="([^"]+)"/g)].map(m=>m[1])).size,14);
+ assert.equal((page.match(/data-paint="/g)||[]).length,13);
  for(const slug of ['luna','dos','absurdo'])assert.match(read('dist/ediciones/'+slug+'/index.html'),/<main .*<\/main>/s);
  for(const track of ['luna','mente','tristeza','sonrisa','novena','sala'])assert.ok(existsSync('dist/audio/'+track+'.mp3'));
  for(const path of ['365','365/antesala-de-mi-muerte'])assert.match(read('dist/'+path+'/index.html'),/ahora él ha dominado tu ser/);
@@ -189,4 +194,18 @@ test('004, homenaje y epílogo del recorrido completo',()=>{
      assert.doesNotMatch(page,/Siguiente →/);
    }
  }
+});
+
+test('Vestíbulo y sala 004 continua',()=>{
+ const home=read('dist/index.html');
+ for(const key of ['amour-fou','volver-volver-volver','hogar','mi-vida'])assert.ok(home.includes('href="/365/'+key+'/"'));
+ assert.match(home,/href="\/obra\/colecciones\/dios-ha-muerto\/"/);
+ assert.doesNotMatch(home,/dios-ha-muerto-parte-/);
+ const chapel=read('dist/obra/colecciones/dios-ha-muerto/index.html');
+ for(const [i,next] of [[1,'acto-2'],[2,'acto-3'],[3,'portada']]){
+   const panel=chapel.split('id="acto-'+i+'"')[1].split('</section>')[0];
+   assert.ok(panel.includes('href="#'+next+'"'));
+ }
+ assert.match(home,/En memoria de mi abuelita/);
+ assert.match(home,/Dora María/);
 });

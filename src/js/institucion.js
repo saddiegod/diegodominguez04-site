@@ -37,6 +37,8 @@ document.addEventListener('DOMContentLoaded',()=>{
    async function change(){
      const token=++serial;
      const key=location.hash.slice(1);
+     const oldAct=key.match(/^dios-ha-muerto-parte-([123])$/);
+     if(oldAct){location.replace('/obra/colecciones/dios-ha-muerto/#acto-'+oldAct[1]);return}
      if(key==='series'){menu.open=false;document.querySelector('#series').scrollIntoView();return}
      const i=Math.max(0,works.findIndex(f=>f.dataset.work===key));
      const focused=works[index].contains(document.activeElement);

@@ -1,4 +1,5 @@
-import {front} from './piezas.mjs';
+import {fourth} from './lote.mjs';
+import {front,wall} from './piezas.mjs';
 
 const picture = c => `<img src="${c.portada}" alt="${c.portadaAlt}" loading="lazy">`;
 function miniature(c) {
@@ -9,12 +10,15 @@ function miniature(c) {
 export function home(c, collections, e) {
   return `<main id="contenido" class="vestibule">
     ${front()}
-    <section class="shelf">
-      <header><h2><a href="/museo/">Museo</a></h2>
-      <button aria-label="Sala anterior" data-step="-1">←</button><button aria-label="Sala siguiente" data-step="1">→</button></header>
-      <div class="rail" tabindex="0" aria-label="Exposiciones">${collections.map(x=>`<a href="${x.url}" class="estilo-${x.estilo}">
-        <div>${miniature(x)}</div><small>${x.numero}</small> ${e(x.titulo)}</a>`).join('')}</div>
+    <nav class="threshold" aria-label="Visitar el Museo"><a href="#salas">Colección 004 ↓</a><a href="#pinturas">Poemas ilustrados ↓</a></nav>
+    <section class="wings" id="salas" aria-label="Exposiciones">
+      <a class="altarpiece" href="${fourth.url}">
+        <img width="1672" height="941" src="${fourth.portada}" alt="Tríptico bajo la luz de la bóveda">
+        <div><small>Colección 004</small><h2>Dios ha muerto</h2><span>Recorrer los tres actos →</span></div>
+      </a>
+      <div class="halls">${collections.map(x=>`<a href="${x.url}"><div>${miniature(x)}</div><small>${x.numero}</small> ${e(x.titulo)}</a>`).join('')}</div>
     </section>
+    ${wall(true)}
     <section class="fases-book"><div><h2>365 días, 365 poemas.</h2>
     <p>{{poem-count}} poemas · {{date-count}} / 365 días</p>
     <div class="fases-book-links"><a href="/365/">Abrir el libro</a><a href="/calendario/">Calendario</a><a href="/365/?azar">Al azar</a><a data-resume hidden>Continuar leyendo</a></div>
@@ -25,7 +29,7 @@ export function home(c, collections, e) {
 export function architecture(collections,e) {
   return `<nav class="arcade" aria-label="Plano del Museo">${collections.map((c,i)=>{
     const key='luz'+i;
-    const color=['#c2cbec','#dfc792','#d8adbc'][i%3];
+    const color=['#c2cbec','#dfc792','#d8adbc','#edaa55'][i%4];
     return `<a href="#exposicion-${c.numero}" aria-label="Sala ${c.numero} · ${e(c.titulo)}">
       <svg viewBox="0 0 340 365" aria-hidden="true">
         <defs>

@@ -1,3 +1,4 @@
+import {memoria} from './memoria.mjs';
 import { library, bookMarkup, dates, fragments, social, fonts } from './biblioteca.mjs';
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -54,7 +55,8 @@ function build(dir = '') {
 }
 function writePage(url, destination, html, source) {
   let page = html.replace(/<!-- (head|header|footer) -->/g,(_, key)=>{
-    if(key !== 'header') return parts[key];
+    if(key === "footer") return parts.footer.replace('class="site-footer">',()=>'class="site-footer">'+memoria(url));
+    if(key !== "header") return parts[key];
     return parts.header.replaceAll('href="'+url+'">','href="'+url+'" aria-current="page">');
   });
   page = page.replace('<!-- editorial-appendix -->', () => appendix(url));
@@ -81,6 +83,7 @@ function writePage(url, destination, html, source) {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/institucion.css"><script defer src="/js/institucion.js"></script></head>');
   }
   page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"><link rel="stylesheet" href="/css/galeria.css">'+poetry+'<script defer src="/js/galeria.js"></script><script defer src="/js/ambiente.js"></script></head>');
+  if(page.includes('class="site-footer"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/umbral.css"><script src="/js/umbral.js" defer></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
     const version = createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12);

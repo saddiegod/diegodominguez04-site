@@ -23,7 +23,10 @@ function painting({cover,alt,dimensiones:[w,h]},small=false){
  return `<img width="${w}" height="${h}" alt="${alt}" src="${small?mini:cover}" ${small?'loading="lazy"':`srcset="${mini} 600w, ${cover} ${w}w" sizes="(max-width:760px) 92vw, 60vw" fetchpriority="high"`}>`;
 }
 export function wall(home=false){
- return `<section class="prints" id="pinturas"><h2>Poemas ilustrados</h2><div>${[...pieces.values(),...(home?[]:[...additions.values()].map(w=>({...w,poema:w.act?'Dios ha muerto · '+w.act:({album:'Hogar',pared:'Mi vida',pausa:'Volver, volver, volver',carta:'amour fou'})[w.style]})))].filter(w=>!home||w!==mainWork).map(w=>`<a href="${w.page}">${painting(w,true)}<span>${w.poema}</span></a>`).join('')}</div></section>`;
+ const titles={album:'Hogar',pared:'Mi vida',pausa:'Volver, volver, volver',carta:'amour fou'};
+ const recent=[...additions.values()].filter(w=>!w.act);
+ const catalog=[...recent,...pieces.values()].filter(w=>!home||w!==mainWork);
+ return `<section class="prints" id="pinturas"><h2>Poemas ilustrados</h2><div>${catalog.map(w=>`<a href="${w.page}">${painting(w,true)}<span>${w.poema||titles[w.style]}</span></a>`).join('')}</div></section>`;
 }
 export function front(){
  const w=mainWork;
@@ -32,7 +35,7 @@ export function front(){
  <h1>Naranja <em>mecánica</em></h1>
  <div class="cinema"><button data-study aria-label="Contemplar Naranja mecánica">${painting(w)}</button></div>
  <nav aria-label="Accesos principales"><a href="/museo/coleccion/">Colección</a><a href="${w.page}">Leer el poema →</a><a href="/365/">365 poemas</a></nav>
- </section>${wall(true)}`;
+ </section>`;
 }
 
 function interior(k,lines,title,date){

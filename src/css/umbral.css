@@ -1,0 +1,110 @@
+/* Vestíbulo y alas */
+.threshold,.transom,.panel-act nav,.halls small,.altarpiece small,.memory-sign,.remembrance a{
+ font:400 .75rem/1.4 var(--font-ui);letter-spacing:.15em;text-transform:uppercase
+}
+.threshold{display:flex;justify-content:center;gap:6vw;padding:1.3rem 0;border-bottom:1px solid #d9bb834d}
+.threshold a,.wings a,.chapel a,.fourth-wing a,.remembrance a{text-decoration:none;color:inherit}
+.wings{scroll-margin-top:4rem;padding:clamp(2rem,6vw,6rem) 0}
+.wings .altarpiece{display:grid;grid-template-columns:62% 1fr;align-items:center;text-align:left;gap:5%;padding:5% 4%;background:radial-gradient(ellipse at var(--spot,34%) 0%,#78583677,transparent 62%),linear-gradient(110deg,#231c15,#120f0c);border-block:1px solid #cfac704d}
+.altarpiece img,.fourth-wing img,.nave img{display:block;width:100%;height:auto;box-shadow:0 1.4rem 2.7rem #0009,0 0 0 1px #ae8e55}
+.wings small,.threshold a,.altarpiece span,.fourth-wing span{color:#e2bd83}
+.wings h2{color:#f9efd9;font:400 clamp(2.6rem,5.3vw,5.2rem)/.98 var(--font-display);letter-spacing:-.05em;margin:.32em 0 .6em;text-wrap:balance}
+.altarpiece span,.fourth-wing span,.nave>a{font:italic 1.18rem var(--font-display)}
+.halls{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4%;margin-top:3rem;text-align:left;font:400 clamp(1.2rem,2vw,1.7rem) var(--font-display)}
+.halls small{margin-right:.55rem}
+.halls a>div{display:flex;align-items:center;justify-content:center;aspect-ratio:1.65;margin-bottom:1rem;padding:7%;background:radial-gradient(ellipse at top,#4a4650,#141419)}
+.halls a:nth-child(2)>div{background:radial-gradient(ellipse at top,#4d493d,#191915)}
+.halls a:last-child>div{background:radial-gradient(ellipse at top,#374b47,#161d22)}
+.halls img{min-width:0;max-width:100%;width:100%;height:100%;max-height:11vw;object-fit:contain;filter:drop-shadow(0 .6rem .5rem #0009)}
+.halls img:not(:only-child){width:49%}
+.gabinete .prints{padding-top:1rem;text-align:left}
+.gabinete .prints h2{font:400 clamp(2.2rem,4.7vw,4rem)/1.1 var(--font-display);text-transform:none;letter-spacing:-.04em;border-top:1px solid #ceb88a50;padding-top:1em;color:#f8e9cf}
+.gabinete .prints>div{grid-template-columns:repeat(12,1fr);gap:clamp(2rem,4vw,4rem) 3%;align-items:center}
+.gabinete .prints a{grid-column:span 4}
+.gabinete .prints a:nth-child(-n+4){grid-column:span 6}
+.gabinete .prints img{outline:1px solid #ceb48a75;outline-offset:4px}
+.fourth-wing a{display:block;max-width:58rem;margin:auto;text-align:center}
+.fourth-wing span{display:block;margin:1.6rem 0}
+@media(prefers-reduced-motion:no-preference){
+ .lit-wall{animation:light-wall .78s ease-out both}
+ @keyframes light-wall{from{filter:brightness(.53);transform:translateY(12px)}}
+ :is(.prints,.halls,.altarpiece,.fourth-wing,.nave) img{transition:transform .65s,filter .65s}
+ :is(.prints a,.halls a,.altarpiece,.fourth-wing a,.nave button):is(:hover,:focus-visible) img{transform:translateY(-4px);filter:brightness(1.1)}
+}
+/* Tríptico */
+.chapel{background:radial-gradient(ellipse at var(--spot,46%) -20%,#67492d 0,transparent 62%),linear-gradient(90deg,#0e0a07,#211913 50%,#0e0a07);color:#f7e9d1;padding:0 5vw 2rem;min-height:90svh}
+.chapel [hidden]{display:none}
+.chapel section:focus{outline:0}
+.chapel button,.memory-sign button{color:inherit;padding:0;border:0;background:transparent;cursor:pointer}
+.chapel [data-study]{cursor:zoom-in;display:block;margin:auto;max-width:100%}
+.transom,.panel-act nav{display:flex;align-items:center;justify-content:space-between;color:#dec294;max-width:76rem;margin:auto;border-bottom:1px solid #dbc49947}
+.transom>div{display:flex}
+.transom a,.panel-act nav :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:40px;font:inherit}
+.transom a span{margin-left:.5em}
+.transom [aria-current],.chapel a:hover{color:#fff;text-decoration:underline;text-underline-offset:.45em}
+.nave{text-align:center}
+.nave h1{font:400 clamp(2.6rem,min(7vw,9svh),6rem)/1 var(--font-display);letter-spacing:-.05em;margin:.36em auto;max-width:none;color:inherit}
+.retablo{position:relative;width:min(100%,98svh,65rem);margin:auto}
+.retablo button{width:100%}
+.nave>a{display:inline-block;margin-top:1.6rem;color:#efcf95;border-bottom:1px solid #a48c63;padding:.4em 0}
+.panel-act{display:grid;grid-template-columns:46% 1fr;align-items:center;gap:6%;max-width:72rem;margin:auto;padding:4vh 0}
+.panel-act img{display:block;width:auto;max-width:100%;height:auto;max-height:74svh;box-shadow:0 1.6rem 4rem #000b}
+.panel-act h2{font:400 clamp(1.8rem,3vw,3.1rem)/1.1 var(--font-display);letter-spacing:-.034em;margin:0 0 .75em;color:#efd3a0;text-wrap:balance}
+.panel-act p{font:400 calc(clamp(17px,1.35vw,21px) + var(--increment,0px))/1.55 'Source Serif 4',Georgia,serif;color:inherit}
+.panel-act nav{margin-top:2rem;border-top:1px solid #dbc49947;flex-wrap:wrap;letter-spacing:.07em}
+.panel-act nav a:first-child{font-size:1.3rem}
+.panel-act nav a:last-child{margin-left:auto}
+@media(prefers-reduced-motion:no-preference){
+ .chapel section:not([hidden]){animation:open-wing .6s ease-out}
+ @keyframes open-wing{from{opacity:.28;filter:brightness(.65)}}
+}
+@media(max-width:740px){
+ .threshold,.transom{font-size:.65rem;letter-spacing:.09em}
+ .wings .altarpiece{display:flex;flex-direction:column;text-align:center;padding:6% 4%}
+ .altarpiece div{margin-top:1.5rem}
+ .wings h2{font-size:clamp(2rem,9vw,3rem);margin:.25em auto}
+ .halls{grid-template-columns:1fr;gap:2rem;margin-top:2rem}
+ .halls img{max-height:43vw}
+ .gabinete .prints a{grid-column:span 6}
+ .gabinete .prints a:last-child{grid-column:span 12}
+ .gabinete .prints>div{column-gap:6%}
+ .permanent header{gap:.35rem}
+ .permanent header :is(a,summary){font-size:clamp(.66rem,3.1vw,.86rem)}
+ .transom a span{display:none}
+ .nave{padding-top:6svh}
+ .nave h1{margin-bottom:.8em}
+ .panel-act{display:block;padding:1rem 0}
+ .panel-act img{max-height:32svh}
+ .panel-act h2{font-size:clamp(1.25rem,5vw,1.6rem);margin:1rem 0 .65rem;text-align:center}
+ .panel-act p{font-size:calc(16px + var(--increment,0px));line-height:1.38;margin:0}
+ .panel-act nav{margin-top:1rem;font-size:.69rem;letter-spacing:0}
+}
+/* Una rama de latón */
+.site-footer{position:relative}
+.engraving{position:absolute;bottom:.6rem;right:4vw;font:9px Georgia,serif;letter-spacing:.2em;opacity:.29;pointer-events:none}
+.memory-sign{text-align:center;margin:0 auto 2rem}
+.memory-sign button{width:72px;color:#c6a368}
+.memory-sign svg{width:100%;display:block}
+.remembrance{background:#151612;color:#ebdbb9;border:1px solid #a98e59;padding:0 0 1.6rem;text-align:center;width:min(90vw,44rem);max-height:90svh;margin:auto}
+.remembrance::backdrop{background:#060705e8}
+.remembrance button{position:absolute;right:.65rem;top:.65rem;border:1px solid #ebdbb970;background:#100f0dcc;color:#fff;width:44px;height:44px;cursor:pointer;font-size:22px;border-radius:50%}
+.remembrance img{display:block;width:100%;height:auto;max-height:53svh;object-fit:contain}
+.site-footer .remembrance p{font:400 1rem/1.45 var(--font-display);letter-spacing:0;text-transform:none;color:inherit;margin:1.2rem 0}
+.remembrance em{font-size:clamp(2rem,6vw,3.6rem)}
+@media(prefers-reduced-motion:no-preference){
+ .memory-sign .plumage{transform-origin:51px 75px;transition:transform .45s}
+ .memory-sign button:is(:hover,:focus-visible) .plumage{transform:rotate(8deg)}
+ .remembrance[open]{animation:open-wing .65s ease-out}
+}
+.retablo>a{position:absolute;left:calc(13.5% + var(--panel)*24.4%);top:6%;width:24%;height:71%}
+.retablo>a:is(:hover,:focus-visible){outline:1px solid #ffde9e;outline-offset:-2px;background:radial-gradient(ellipse at top,#ffcb673b,transparent);box-shadow:0 0 3rem #eab05938,inset 0 0 1.5rem #ffb13725}
+.chapel .study-all{display:block;margin:.6rem auto 0;color:#d5bd99;font:400 .72rem var(--font-ui);letter-spacing:.12em;text-transform:uppercase;min-height:44px}
+.chapel .study-all[hidden]{display:none}
+.museum #exposicion-004{background:radial-gradient(ellipse at var(--spot,50%) 0,#64422588,transparent 80%),linear-gradient(90deg,#100e0c,#261d14,#100e0c);border-block:1px solid #dba66255}
+.museum #exposicion-004 .orbit{font:italic 1.25rem var(--font-display);color:#f1ce96}
+.museum #exposicion-004 img{display:block;width:100%;margin:0 auto 2rem;box-shadow:0 1.8rem 3rem #0009}
+@media(prefers-reduced-motion:no-preference){
+ .retablo>a{transition:box-shadow .5s}
+ .chapel:has(#acto-2:not([hidden])){--spot:35%}
+ .chapel:has(#acto-3:not([hidden])){--spot:70%}
+}

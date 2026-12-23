@@ -20,9 +20,30 @@ function picture(w){
  return `<img class="mini cover" width="${width}" height="${height}" src="${w.cover}" srcset="${w.cover.replace('.webp','-mini.webp')} 600w, ${w.cover} ${width}w" sizes="(max-width:650px) 96vw, ${w.act?'340px':'48vw'}" alt="${w.alt}">`;
 }
 export function triptych(byId){
- return `<section class="triptych"><a href="/museo/#salas">← Museo</a><h1>Dios ha muerto</h1>
- <button data-study aria-label="Contemplar el tríptico"><img src="${fourth.portada}" alt="Los tres actos en sus marcos dorados"></button>
- <nav>${acts.map(w=>`<a href="${w.page}">${picture(w)}<span>${byId('poema-'+w.key).lines[0]}</span></a>`).join('')}</nav></section>`;
+ const title='Dios ha muerto';
+ const path=n=>n?'#acto-'+n:'#portada';
+ const rom=['','I','II','III'];
+ return `<div class="chapel">
+ <nav class="transom" aria-label="Colección 004"><a href="/museo/#exposicion-004">← Museo</a>
+ <a href="#portada">004 <span>· ${title}</span></a>
+ <div>${acts.map(w=>`<a aria-label="Acto ${rom[w.act]}" href="${path(w.act)}">${rom[w.act]}</a>`).join('')}</div></nav>
+ <section id="portada" class="nave" tabindex="-1">
+ <h1>${title}</h1>
+ <div class="retablo"><button data-study aria-label="Contemplar el tríptico"><img fetchpriority="high" src="${fourth.portada}" alt="Los tres actos en sus marcos dorados"></button>
+ ${acts.map(w=>`<a href="${path(w.act)}" aria-label="Entrar al acto ${rom[w.act]}" style="--panel:${w.act-1}"></a>`).join('')}</div>
+ <a href="#acto-1">Iniciar recorrido →</a><button class="study-all" hidden>Ampliar tríptico</button>
+ </section>
+ ${acts.map(w=>{
+ const p=byId('poema-'+w.key);
+ return `<section id="acto-${w.act}" class="panel-act" tabindex="-1" aria-labelledby="act-title-${w.act}">
+ <button data-study aria-label="Ampliar pintura del acto ${rom[w.act]}"><img loading="lazy" src="${w.cover}" width="1024" height="1536" alt="${w.alt}"></button>
+ <article><h2 id="act-title-${w.act}">${p.lines[0]}</h2>
+ <p>${p.lines.slice(1).join(' ')}</p>
+ <nav><a href="${path(w.act-1)}" aria-label="Volver a ${w.act===1?'portada':'acto '+rom[w.act-1]}">←</a>
+ <a href="${w.page}" aria-label="Abrir acto ${rom[w.act]} en el libro">Libro</a>
+ <button data-scale="-1" aria-label="Reducir letra">A−</button><button data-scale="1" aria-label="Aumentar letra">A+</button>
+ <a href="${path((w.act+1)%4)}">${w.act===3?'Volver al tríptico':'Acto '+rom[w.act+1]} →</a></nav></article></section>`;
+ }).join('')}</div>`;
 }
 function stanzas(p){
  return `<div class="reader-verses"><div class="reader-column">${[...p.article.matchAll(/<p>(.*?)<\/p>/gs)].map(m=>`<p class="stanza">${m[1]}</p>`).join('\n')}</div></div>`;
@@ -50,7 +71,7 @@ function interior(p,w,date){
 const light=`<button class="last-light" aria-haspopup="dialog">Contemplar la última luz →<small>Una última mirada al Museo</small></button>
  <dialog class="sunset" aria-label="La última luz"><img src="/img/piezas/ultima-luz.webp" fetchpriority="low" alt="La cúpula del Museo entre árboles al atardecer">
  <nav><button>← Mi vida</button><a download href="/img/piezas/ultima-luz.png">Descargar</a><a href="/museo/">Volver al Museo</a></nav></dialog>`;
-const bench=`<a class="bench" href="/museo/coleccion/#mi-vida" aria-label="Banca dedicada a la abuelita de Diego · Ir al epílogo"><svg width="144" height="46" viewBox="0 0 144 46" aria-hidden="true"><ellipse cx="72" cy="39" rx="71" ry="5" fill="#372412" opacity=".3"/><path fill="#87613f" d="M22 18h100l12 7H10z"/><path fill="#bc986b" d="M10 25h124v4H10zM21 29h5v10h-5zM118 29h5v10h-5z"/><path stroke="#ecc27c" d="M64 27h16"/></svg>Mi vida · Epílogo →</a>`;
+const bench=`<a class="bench" href="/museo/coleccion/#mi-vida" aria-label="Banca dedicada a la abuelita de Diego · Ir al epílogo"><svg width="144" height="46" viewBox="0 0 144 46" aria-hidden="true"><ellipse cx="72" cy="39" rx="71" ry="5" fill="#372412" opacity=".3"/><path fill="#87613f" d="M22 18h100l12 7H10z"/><path fill="#bc986b" d="M10 25h124v4H10zM21 29h5v10h-5zM118 29h5v10h-5z"/><path stroke="#ecc27c" d="M64 27h16"/></svg>En memoria de Dora María · Mi vida →</a>`;
 export function visit(p,w){
  const date=p.article.match(/<time.*?<\/time>/)[0];
  const {act,key}=w;
@@ -59,5 +80,5 @@ export function visit(p,w){
  <a href="${fourth.url}">${next?'Colección 004':'Finalizar · Volver a 004'}</a>${next?`<a href="${next.page}">Acto ${'I'.repeat(act+1)} →</a>`:''}</nav>`:
  key===epilogue?light:key==='hogar'?bench:'';
  return `<div data-poem id="${p.id}" class="visit"><div class="lienzo ${w.style}">${interior(p,w,date)}</div>${after}
- <div class="visit-tools"><a href="/museo/coleccion/#${key}">Ver portada</a><button data-font="-1" aria-label="Reducir letra">A−</button><button data-font="1" aria-label="Aumentar letra">A+</button><a href="/365/?texto#${p.id}">Solo texto</a></div></div>`;
+ <div class="visit-tools"><a href="${act?fourth.url+"#acto-"+act:"/museo/coleccion/#"+key}">${act?"Recorrer la colección":"Ver portada"}</a><button data-font="-1" aria-label="Reducir letra">A−</button><button data-font="1" aria-label="Aumentar letra">A+</button><a href="/365/?texto#${p.id}">Solo texto</a></div></div>`;
 }

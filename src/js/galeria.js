@@ -202,7 +202,7 @@
     zoomButton.onclick=()=>open(zoomButton.parentElement.querySelector('img'),zoomButton);
   }
   for(const pic of paintings){
-    if(pic.closest(".sunset,.triptych nav,#exposicion-004"))continue;
+    if(pic.closest(".sunset,.triptych nav,#exposicion-004,.wings,.prints,.fourth-wing,.remembrance"))continue;
     const button=pic.closest('[data-zoom],[data-study]');
     const link=pic.closest('a');
     const target=button||pic;

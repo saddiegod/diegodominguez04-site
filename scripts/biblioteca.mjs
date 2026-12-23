@@ -41,7 +41,7 @@ export const routes=[
  ['Amar','amor-desde-la-razon mirarte belleza-inmarcesible lenguaje-del-amor altar-al-amar']
 ].map(([name,slugs])=>({name,ids:slugs.split(' ').map(s=>'poema-'+s)}));
 routes.push({name:'Museo · Recorrido completo',ids:[
- ...collections.flatMap(c=>c.piezas.map(w=>w.poema)),...order.map(key=>'poema-'+key)
+ ...collections.flatMap(c=>c.piezas.map(w=>w.poema)),...[...additions].filter(([,w])=>w.act).map(([id])=>id),...order.map(key=>'poema-'+key)
 ]});
 const byId=id=>poems.find(p=>p.id===id);
 const monthNames='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ');
@@ -59,16 +59,19 @@ export function library(pages,e){
   }
   const link=(p,label)=>p ? `<a href="${p.url}">${e(label||p.titulo)}</a>`:'';
   const illustrated=poems.filter(p=>p.art);
-  page(fourth.url,fourth.titulo,triptych(byId));
+  page(fourth.url,fourth.titulo,triptych(byId),script('reading-notes'));
   images.set(fourth.url,fourth.portada);
   const sections=[['Obras individuales',undefined],...collections.map(c=>[c.titulo,c.numero])];
   page('/museo/coleccion/','Colección completa',`${permanent(poems,e)}<div id="series" class="promenade wrap">
-    <header><h2>Exposiciones</h2><p>${illustrated.length} poemas ilustrados en el Museo</p><a href="${fourth.url}">004 · Dios ha muerto →</a></header>
+    <header><h2>Exposiciones</h2><p>${illustrated.length} poemas ilustrados en el Museo</p></header>
     ${sections.slice(1).map(([title,number])=>`<section><h2>${number?'<small>'+number+'</small> ':''}${e(title)}</h2><div>
       ${illustrated.filter(p=>p.art.collection===number).map(p=>`<figure>
         <button data-study aria-label="Contemplar ${e(p.titulo)}"><img ${pieces.has(p.id)?`width="${pieces.get(p.id).dimensiones[0]}" height="${pieces.get(p.id).dimensiones[1]}"`:''} src="${p.art.cover.replace('.webp','-mini.webp')}" alt="${e(pieces.get(p.id)?.alt||p.titulo)}" loading="lazy"></button>
         <figcaption><a href="${p.url}">${e(p.titulo)} →</a>${p.article.match(/<time.*?<\/time>/)[0]}</figcaption></figure>`).join('')}
-    </div></section>`).join('')}</div>`,script("reading-notes"));
+    </div></section>`).join('')}
+    <section class="fourth-wing"><h2><small>004</small> Dios ha muerto</h2>
+      <a href="${fourth.url}"><img loading="lazy" src="${fourth.portada}" alt="Tríptico de Dios ha muerto"><span>Recorrer los tres actos →</span></a>
+    </section></div>`,script("reading-notes"));
   const calendar=[31,dates.has('02-29')?29:28,31,30,31,30,31,31,30,31,30,31].map((n,m)=>{
     const days=Array.from({length:n},(_,i)=>{
       const date=pad(m+1)+'-'+pad(i+1);

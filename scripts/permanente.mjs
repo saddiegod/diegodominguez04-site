@@ -12,7 +12,7 @@ const route=[
  ['piano','#356268',''],
  ['meliflua-melopea-musitando','#a789ba','light'],
  ['a-dios','#675242','bronze'],
- ...[...additions.values()].filter(w=>w.key!==epilogue).map(w=>[w.key,({album:'#627450',pausa:'#23516a',carta:'#8e3943'})[w.style]||'#80532e','']),
+ ...[...additions.values()].filter(w=>!w.act&&w.key!==epilogue).map(w=>[w.key,({album:'#627450',pausa:'#23516a',carta:'#8e3943'})[w.style]||'#80532e','']),
  [epilogue,'#b0783c','bronze']
 ];
 export const order=route.map(([key])=>key);
@@ -32,15 +32,15 @@ export function permanent(poems,e){
    const id='poema-'+slug;
    return {...(pieces.get(id)||additions.get(id)),...poems.find(p=>p.id===id),tone,frame};
  });
- if(works.length!==pieces.size+additions.size || new Set(order).size!==works.length || order.at(-1)!==epilogue || !order.includes('hogar'))throw Error('Revisar recorrido');
+ if(works.length!==pieces.size+[...additions.values()].filter(w=>!w.act).length || new Set(order).size!==works.length || order.at(-1)!==epilogue || !order.includes('hogar'))throw Error('Revisar recorrido');
  const labels=works.map((w,i)=>`<a href="#${w.key}"><small>${String(i+1).padStart(2,'0')}</small> ${e(w.titulo)}</a>`).join('');
  return `<section class="permanent" aria-label="Colección permanente">
- <header><a href="/museo/">← Museo</a><details><summary>Índice de obras</summary><nav>${labels}<a href="#series">Exposiciones</a></nav></details></header>
+ <header><a href="/museo/">← Museo</a><a href="#series">Exposiciones</a><details><summary>Índice de obras</summary><nav>${labels}<a href="#series">Exposiciones</a></nav></details></header>
  <div aria-live="polite">${works.map((w,i)=>`<figure data-work="${w.key}" class="${w.frame}" style="--tone:${w.tone}" ${i?'hidden':''}>
  <button data-study aria-label="Ampliar ${e(w.titulo)}"><img ${i?'data-paint':'src'}="${w.cover}" width="${w.dimensiones[0]}" height="${w.dimensiones[1]}" alt="${w.alt}"></button>
  <figcaption><div><small>Colección permanente · ${String(i+1).padStart(2,'0')} / ${works.length}</small>
  <h1><a href="${w.url}">${e(w.titulo)}</a></h1>
- <p>${w.act?`<a href="/obra/colecciones/dios-ha-muerto/">004 · Acto ${w.act}</a>`:w.key===epilogue?"Epílogo":"Diego Domínguez"} · ${w.article.match(/<time.*?<\/time>/)[0]}${i===0?' · 4 escenas':''}</p></div>
+ <p>${w.key===epilogue?"Epílogo":"Diego Domínguez"} · ${w.article.match(/<time.*?<\/time>/)[0]}${i===0?' · 4 escenas':''}</p></div>
  <nav>${i?`<a href="#${works[i-1].key}" aria-label="Pintura anterior">←</a>`:''}
  <a href="${w.url}">${w.key===epilogue?'Entrar':'Leer poema'}</a><button data-save="${w.id}" aria-pressed="false" aria-label="Favorito">♡</button>
  ${w.key===epilogue?'':`<a href="#${works[i+1].key}" aria-label="Pintura siguiente">→</a>`}</nav></figcaption></figure>`).join('')}</div>
