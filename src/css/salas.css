@@ -163,3 +163,54 @@ body .permanent:not(.pale){background:radial-gradient(ellipse 62% 74% at 50% 15%
 @media(max-width:800px){.site-header .route-line a[aria-label="Contemplar la pintura"]{display:none}}
 
 
+
+/* Epílogo */
+body:has(.corridor){background:#15130f}
+body:has(.corridor) :is(.site-footer,.site-header){display:none}
+#poema-mi-vida.visit [hidden]{display:none!important}
+.visit .lienzo.pared{min-height:0;background:none}
+.corridor{display:grid;justify-items:center;align-content:center;gap:clamp(1.5rem,5vh,4rem);min-height:100svh;padding:4rem 4vw;color:#f1deb7}
+.corridor small{font: .7rem var(--font-ui)!important;text-transform:uppercase;letter-spacing:.38em}
+.corridor button{background:none;padding:0;cursor:zoom-in;box-shadow:0 2rem 5rem #0009;border:1px solid #af9458}
+.corridor button img{display:block;width:min(90vw,115svh);height:auto}
+.corridor a,.visit .last-light{font:italic clamp(1.16rem,2vw,1.6rem) var(--font-display);text-decoration:none;border:0;border-bottom:1px solid #b99b66;padding:.7rem 0;color:#f0d8a5}
+.visit .lienzo.pared #epitafio{background:#eae1d0 url('/img/piezas/marmol.webp') center/cover;min-height:calc(100svh - 10rem);padding:2.5svh 3vw}
+#epitafio:focus{outline:none}
+.visit .pared #epitafio article{background:none;box-shadow:none;text-align:center;padding:1.5rem .25rem;color:#3c3225}
+.visit .pared #epitafio p{font-size:calc(clamp(1rem,min(2.28vh,1.6vw),1.38rem) + var(--step));line-height:1.4;text-wrap:balance}
+.visit .last-light{margin:1.1rem auto}
+.visit:has(.corridor) .visit-tools{gap:.9rem;padding:0 0 max(.5rem,env(safe-area-inset-bottom));font-size:.8rem}
+.visit:has(.corridor) .visit-tools button{min-width:44px}
+.sunset nav{gap:.75rem 2rem}
+.sunset img{cursor:pointer}
+.sunset.quiet{grid-template-rows:100%}
+.sunset.quiet nav{visibility:hidden}
+@media(max-width:760px){
+ .visit .lienzo.pared #epitafio{min-height:0}
+ .visit .pared #epitafio article{padding:.75rem .15rem}
+ .visit .pared #epitafio p{font-size:calc(clamp(15px,4vw,18px) + var(--step));line-height:1.34}
+ .sunset nav{gap:.5rem;font-size:.82rem}
+}
+/* Una noche guardada */
+.visit .pausa .game .load{background:none;color:#f3d7ab;border:0;border-radius:0;border-bottom:1px solid;padding:0;font:italic 1.08rem var(--font-display)}
+.visit .pausa .game .load:before{display:none}
+dialog.rewind{width:min(94vw,65rem);max-height:96dvh;padding:1.6rem 4vw 1rem;background:#101922;color:#f3e4cb;border:1px solid #857965;text-align:center}
+.rewind::backdrop{background:#060b12ed}
+dialog.rewind small{font: .7rem var(--font-ui)!important;letter-spacing:.14em;text-transform:uppercase;padding-right:2rem;display:block}
+.visit .pausa .game .rewind img{width:auto;max-width:100%;height:auto;max-height:52svh;position:static;display:block;object-fit:contain;margin:1.6rem auto;opacity:1}
+dialog.rewind blockquote{margin:1rem auto;font:italic clamp(1.2rem,2.6vw,1.8rem)/1.2 var(--font-display)}
+.visit dialog.rewind p{font:1.03rem var(--font-body);color:#c4d4df}
+dialog.rewind button{color:inherit;font:1rem var(--font-ui);background:none;border:0;border-bottom:1px solid #dfc28b;cursor:pointer}
+dialog.rewind form button{position:absolute;right:.5rem;top:.35rem;width:44px;font-size:1.5rem;border:0}
+html:has(.rewind[open]){overflow:hidden}
+body.point-page{background:#101213;color:#ebdabd}
+.point-page main.editorial-text{display:grid;place-items:center;min-height:100svh;padding:3rem 0}
+.exit-point{position:absolute;top:max(1rem,env(safe-area-inset-top));left:5vw;font:.85rem var(--font-ui);text-decoration:none;padding:.85rem}
+.point-page #unlock{display:grid;grid-template-columns:1fr auto;align-items:end;width:min(80vw,22rem);gap:1rem}
+.point-page #unlock .point-mark{grid-column:1/-1;margin:0 auto 2rem;font-size:4rem;color:#edc181}
+.point-page #unlock label{font:.7rem var(--font-ui);text-transform:uppercase;letter-spacing:.18em}
+.point-page #unlock input,.point-page #unlock button{width:100%;background:none;color:inherit;border:0;border-bottom:1px solid #ae9367;border-radius:0;min-height:48px;font-size:1rem}
+.point-page #unlock button{font:italic 1.2rem var(--font-display)}
+.point-page #unlock [role=status]{grid-column:1/-1;min-height:4rem;text-align:center;font:italic 1.15rem var(--font-display)}
+
+

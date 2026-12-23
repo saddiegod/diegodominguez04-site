@@ -60,15 +60,24 @@ function menu(p){
 function interior(p,w,date){
  switch(w.style){
  case 'album': return `<div class="interior"><article class="sleeve"><div class="left">${picture(w)}<div class="caption"><h1>Hogar</h1>${date}</div></div><div class="paper"><div class="poem-text">${stanzas(p)}</div><footer class="label">Diego Domínguez</footer></div></article></div>`;
- case 'pausa': return `<div class="interior pause"><header class="gamebar"><span class="micro"><span class="pauseicon" aria-hidden="true"><i></i><i></i></span>Partida en pausa</span><span class="micro">Viernes por la noche</span></header><div class="grid"><aside class="game"><button class="coverbtn" type="button" data-study aria-label="Contemplar la pintura completa">${picture(w)}</button><div class="content">${date}<h1>Volver, volver, volver</h1><button class="load" type="button" data-open>Cargar recuerdo</button></div></aside><section class="reading"><div class="poem-text">${stanzas(p)}</div><div class="song"><span class="note" aria-hidden="true">♪</span><span><span class="micro">Referencia musical</span><br><em>Vicente Fernández · Volver, volver</em></span></div></section></div></div>`;
+ case 'pausa': return `<div class="interior pause"><header class="gamebar"><span class="micro"><span class="pauseicon" aria-hidden="true"><i></i><i></i></span>Partida en pausa</span><span class="micro">Viernes por la noche</span></header><div class="grid"><aside class="game"><button class="coverbtn" type="button" data-study aria-label="Contemplar la pintura completa">${picture(w)}</button><div class="content">${date}<h1>Volver, volver, volver</h1><button class="load" type="button" data-open aria-haspopup="dialog">Cargar recuerdo</button>
+ <dialog class="rewind" aria-labelledby="saved-night">
+ <form method="dialog"><button aria-label="Volver al poema" autofocus>×</button></form>
+ <small id="saved-night">Partida guardada · Viernes por la noche</small>
+ ${picture(w)}
+ <blockquote>${p.lines[2]}</blockquote>
+ <p role="status"></p><button type="button" data-replay>Reanudar la partida</button></dialog></div></aside><section class="reading"><div class="poem-text">${stanzas(p)}</div><div class="song"><span class="note" aria-hidden="true">♪</span><span><span class="micro">Referencia musical</span><br><em>Vicente Fernández · Volver, volver</em></span></div></section></div></div>`;
  case 'carta': return `<div class="leather"><div class="interior"><header><div class="crest" aria-hidden="true">AF</div><div class="kicker">RISTORANTE ITALIANO</div><h1>AMOUR FOU</h1><span hidden>${date}</span><div class="kicker">RISTORANTE CLASSICO</div></header>${menu(p)}</div></div>`;
- case 'pared': return `<div class="interior"><article><h1>Mi vida</h1>${date}${stanzas(p)}</article></div>`;
+ case 'pared': return `<section class="corridor" aria-label="Pasillo del museo">
+ <small>Epílogo</small><button data-study aria-label="Contemplar el pasillo">${picture(w)}</button>
+ <a href="#epitafio">Entrar a la última sala →</a></section>
+ <div id="epitafio" tabindex="-1" class="interior"><article><h1>Mi vida</h1>${date}${stanzas(p)}</article></div>`;
  default:return `<div class="interior">${picture(w)}<article><header><small>${date}</small></header>
  <div class="reader-verses"><div class="reader-column"><h1>${p.lines[0]}</h1>
  ${w.act===3?'<hr>':''}<p class="poem-text">${p.lines.slice(1).join(' ')}</p></div></div></article></div>`;
  }
 }
-const light=`<button class="last-light" aria-haspopup="dialog">Contemplar la última luz →<small>Una última mirada al Museo</small></button>
+const light=`<button class="last-light" aria-haspopup="dialog">Contemplar la última luz →</button>
  <dialog class="sunset" aria-label="La última luz"><img src="/img/piezas/ultima-luz.webp" fetchpriority="low" alt="La cúpula del Museo entre árboles al atardecer">
  <nav><button>← Mi vida</button><a download href="/img/piezas/ultima-luz.png">Descargar</a><a href="/museo/">Volver al Museo</a></nav></dialog>`;
 const bench=`<a class="bench" href="/museo/coleccion/#mi-vida" aria-label="Banca dedicada a la abuelita de Diego · Ir al epílogo"><svg width="144" height="46" viewBox="0 0 144 46" aria-hidden="true"><ellipse cx="72" cy="39" rx="71" ry="5" fill="#372412" opacity=".3"/><path fill="#87613f" d="M22 18h100l12 7H10z"/><path fill="#bc986b" d="M10 25h124v4H10zM21 29h5v10h-5zM118 29h5v10h-5z"/><path stroke="#ecc27c" d="M64 27h16"/></svg>En memoria de Dora María · Mi vida →</a>`;
@@ -80,5 +89,5 @@ export function visit(p,w){
  <a href="${fourth.url}">${next?'Colección 004':'Finalizar · Volver a 004'}</a>${next?`<a href="${next.page}">Acto ${'I'.repeat(act+1)} →</a>`:''}</nav>`:
  key===epilogue?light:key==='hogar'?bench:'';
  return `<div data-poem id="${p.id}" class="visit"><div class="lienzo ${w.style}">${interior(p,w,date)}</div>${after}
- <div class="visit-tools"><a href="${act?fourth.url+"#acto-"+act:"/museo/coleccion/#"+key}">${act?"Recorrer la colección":"Ver portada"}</a><button data-font="-1" aria-label="Reducir letra">A−</button><button data-font="1" aria-label="Aumentar letra">A+</button><a href="/365/?texto#${p.id}">Solo texto</a></div></div>`;
+ <div class="visit-tools">${key===epilogue?'<a href="#pasillo">← Pasillo</a>':""}<a ${key===epilogue?'hidden':''} href="${act?fourth.url+"#acto-"+act:"/museo/coleccion/#"+key}">${act?"Recorrer la colección":"Ver portada"}</a><button data-font="-1" aria-label="Reducir letra">A−</button><button data-font="1" aria-label="Aumentar letra">A+</button><a href="/365/?texto#${p.id}">Solo texto</a></div></div>`;
 }

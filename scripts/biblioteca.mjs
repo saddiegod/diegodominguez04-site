@@ -139,7 +139,7 @@ export function library(pages,e){
     if(additions.has(p.id)){
       const w=additions.get(p.id);
       const navigation=w.key===epilogue||w.act?nav.replace(/<a [^>]+>(← Anterior|Siguiente →)<\/a>/g,''):nav;
-      page(p.url,p.titulo,visit(p,w)+navigation,extras+script('lote'));
+      page(p.url,p.titulo,visit(p,w)+navigation,(w.key===epilogue?script('reading-notes')+script('pagina'):extras)+script('lote'));
       images.set(p.url,w.cover);
       continue;
     }

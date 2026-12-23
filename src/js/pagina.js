@@ -17,7 +17,10 @@
     localStorage.setItem('365-ultimo-poema','#'+id);
     if(painting)localStorage.setItem('museo:pintura',id.slice(6));
   } catch {}
-  if(finale)return;
+  if(finale){
+    nav.hidden=true;
+    return;
+  }
   if(!exhibition){
     document.addEventListener('selectionchange',window.readingNotes.attach(article,()=>{}));
     const drawer=document.createElement('details');

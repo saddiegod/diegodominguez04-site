@@ -108,6 +108,7 @@
     finally { submit.disabled = false; }
   });
   function attach(poem) {
+    if(poem?.id==='poema-mi-vida'){section.remove();return}
     if (!poem || section.parentNode === poem) return;
     sequence++; preview = 0; selected = selections.get(poem.id) || 0; paint();
     average.textContent='';

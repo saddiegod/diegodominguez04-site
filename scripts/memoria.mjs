@@ -13,7 +13,9 @@ export function memoria(url){
  const idx=main.indexOf(url);
  const mark=marks[idx<0?[...url].reduce((v,c)=>v+c.charCodeAt(0),0)%marks.length:idx];
  const trace=`<span aria-hidden="true" class="engraving">${mark}</span>`;
- if(idx<0 && !['/365/','/obra/','/blog/','/cuaderno/','/obra/colecciones/'].includes(url))return trace;
+ if(url==='/conoceme/')return trace;
+ if(idx<0)return '';
+ if(idx===2||idx===3||idx===5)return trace;
  return `<div class="memory-sign"><button aria-label="En memoria de Dora María" aria-haspopup="dialog">${bird}</button>${trace}</div>
  <dialog class="remembrance" aria-label="En memoria de Dora María">
  <button aria-label="Cerrar homenaje">×</button>
