@@ -1,4 +1,22 @@
 (() => {
+  const index=document.querySelector('.chapter-index');
+  if(!index)return;
+  const entries=[...index.querySelectorAll('a')];
+  let scheduled=false;
+  function track(){
+    const current=entries.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=innerHeight*.4).at(-1);
+    for(const item of entries){
+      if(item===current)item.setAttribute('aria-current','location');
+      else item.removeAttribute('aria-current');
+    }
+    scheduled=false;
+  }
+  addEventListener('scroll',()=>{
+    if(!scheduled){scheduled=true;requestAnimationFrame(track)}
+  },{passive:true});
+  track();
+})();
+(() => {
   const resume=document.querySelector('[data-resume]');
   try {
     const id=localStorage.getItem('365-ultimo-poema');

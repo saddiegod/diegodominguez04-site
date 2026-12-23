@@ -89,7 +89,7 @@ body .museum .lobby{display:flex;justify-content:space-between;gap:1.5rem;flex-w
  .museum .lobby nav a:not([hidden]){font:.84rem var(--font-ui)}
 }
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
+ .visit .lienzo,.sheet.edition,.proscenium figure{animation:enter-room .23s ease-out}
  ::view-transition-group(root){animation-duration:.18s}
  .admission span{transition:transform .24s}
  .admission:hover span{transform:translateX(5px)}
@@ -174,9 +174,9 @@ body:has(.corridor) :is(.site-footer,.site-header){display:none}
 .corridor button{background:none;padding:0;cursor:zoom-in;box-shadow:0 2rem 5rem #0009;border:1px solid #af9458}
 .corridor button img{display:block;width:min(90vw,115svh);height:auto}
 .corridor a,.visit .last-light{font:italic clamp(1.16rem,2vw,1.6rem) var(--font-display);text-decoration:none;border:0;border-bottom:1px solid #b99b66;padding:.7rem 0;color:#f0d8a5}
-.visit .lienzo.pared #epitafio{background:#eae1d0 url('/img/piezas/marmol.webp') center/cover;min-height:calc(100svh - 10rem);padding:2.5svh 3vw}
+.visit .lienzo.pared #epitafio{background:#eae1d0;min-height:calc(100svh - 10rem);padding:2.5svh 3vw}
 #epitafio:focus{outline:none}
-.visit .pared #epitafio article{background:none;box-shadow:none;text-align:center;padding:1.5rem .25rem;color:#3c3225}
+.visit .pared #epitafio article{background:none;box-shadow:none;text-shadow:none;text-align:center;padding:1.5rem .25rem;color:#3c3225}
 .visit .pared #epitafio p{font-size:calc(clamp(1rem,min(2.28vh,1.6vw),1.38rem) + var(--step));line-height:1.4;text-wrap:balance}
 .visit .last-light{margin:1.1rem auto}
 .visit:has(.corridor) .visit-tools{gap:.9rem;padding:0 0 max(.5rem,env(safe-area-inset-bottom));font-size:.8rem}
@@ -213,4 +213,68 @@ body.point-page{background:#101213;color:#ebdabd}
 .point-page #unlock button{font:italic 1.2rem var(--font-display)}
 .point-page #unlock [role=status]{grid-column:1/-1;min-height:4rem;text-align:center;font:italic 1.15rem var(--font-display)}
 
+
+
+/* Ediciones de lectura */
+.corridor .leave-hall{position:absolute;top:max(1rem,env(safe-area-inset-top));left:5%;font:.8rem var(--font-ui);border:0}
+body .reader-home .reader-cover{background:#152120;color:#f4ead5;border-bottom:1px solid #ae9b774f}
+body .reader-cover-inner{width:min(88%,69rem);padding:5vh 0}
+.reader-home .reader-cover-copy{min-width:0}
+body .reader-home .reader-cover h1{font-size:clamp(3rem,7.9vw,7rem);margin-bottom:2.5rem}
+body .reader-home .reader-cover-actions{gap:.55rem 1.4rem}
+.reader-cover-actions .book-links{flex-basis:100%}
+.book-links summary{cursor:pointer;padding:.8rem 0;font:.9rem var(--font-ui);color:#e7ceaa}
+.book-links nav{display:flex;gap:1.5rem;flex-wrap:wrap}
+body .reader-home .reader-cover-actions a.reader-open{background:#eedebd;padding:.8rem 1.5rem}
+body .blog-shelf{padding-top:clamp(1rem,4vw,3rem)}
+body .blog-shelf h1{font-size:clamp(3rem,13vw,11.5rem);border-top:3px double #ddc9ad;margin-bottom:.13em}
+.blog-shelf .editorial-links{display:flex;align-items:center;flex-wrap:wrap;gap:.8rem;font: .78rem var(--font-ui);text-transform:uppercase;letter-spacing:.12em}
+.blog-shelf .editorial-links span{margin-right:auto}
+.blog-shelf .fragment-list{max-width:none}
+body .blog-shelf .fragment-list .journal-photo{filter:none;float:none;margin:0}
+body .blog-shelf .fragment-list .blog-card{gap:5%;margin:1.4rem auto;padding:2.4rem 0}
+body .blog-shelf .blog-card time{font:.72rem var(--font-ui);color:#e3bd89;letter-spacing:.14em;text-transform:uppercase}
+.blog-shelf .blog-card p{font:clamp(1.08rem,1.5vw,1.35rem)/1.56 'Source Serif 4',serif}
+.blog-shelf h2 a{text-decoration:none}
+.blog-shelf h2 a:hover{font-style:italic}
+body .blog-shelf .fragment-picker{padding-block:2.8rem;border-block:1px solid #c6b08055;text-align:center}
+body.forest-edition main{background:#132820;padding:4vw 0}
+body.forest-edition main .editorial-text{width:min(92%,52rem);background:#f6efde;color:#2f392e;padding:clamp(2rem,7vw,6rem) 7%;outline:1px solid #bba278;outline-offset:-.8rem;box-shadow:0 2rem 5rem #0004}
+body.forest-edition main .editorial-text h1{font-size:clamp(3.2rem,11vw,7.2rem);color:#203e33;text-align:center;white-space:nowrap;margin:.28em auto .5em}
+body.forest-edition main .editorial-text .kicker{color:#755b35;text-align:center;font:.71rem var(--font-ui);letter-spacing:.2em}
+body.forest-edition main .editorial-text .verse{color:inherit;max-width:27rem;line-height:1.65}
+body.forest-edition .verse:first-of-type:first-letter,body.forest-edition h1+.verse:first-letter{float:left;font:italic 3.5em/.91 var(--font-display);padding-right:.09em;color:#85552f}
+body.dossier main{--line:#92afb54a;background:#11161b}
+body.dossier main .editorial-text{max-width:55rem;width:94%;padding-top:3rem}
+.case-file{display:flex;justify-content:space-between;font:.8rem monospace;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.9rem;color:#9fd1d6}
+body.dossier main .editorial-text h1{font-size:clamp(3.35rem,9vw,7rem);border-block:1px solid #99bcb9;padding:.28em 0}
+body.dossier .chapter-index{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-block:1px solid var(--line);background:#11161bf7;padding:env(safe-area-inset-top) 0 0;margin:1rem auto 2.5rem}
+.chapter-index a{display:grid;place-items:center;min-height:44px;font:.79rem var(--font-ui);text-decoration:none}
+.chapter-index a[aria-current],.chapter-index a:hover{color:#b3ecf3;box-shadow:inset 0 -2px}
+body.dossier article.editorial-text [id]{scroll-margin-top:8rem}
+body.dossier article.editorial-text p[id]{margin-top:4em;color:#a6cdda;padding-top:1.2rem;border-top:1px solid var(--line)}
+body.manifest .codex{max-width:48rem;padding-block:9svh}
+body.manifest .codex p{font:clamp(1.35rem,3vw,2.25rem)/1.42 'Source Serif 4',serif;text-wrap:pretty}
+.codex section h2 a:has(img){display:grid;grid-template-columns:20% 1fr auto;align-items:center;gap:5%;text-decoration:none;font-size:clamp(1.32rem,4.2vw,3.3rem)}
+.codex h2 img{width:100%;height:auto;max-height:8rem;object-fit:contain}
+.codex h2 a:hover span{font-style:italic}
+@media(max-width:760px){
+ body .reader-home .reader-cover-inner{display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:1.2rem 1rem;padding:1rem 0}
+ .reader-home .reader-cover-copy{display:contents}
+ .reader-home .reader-label,.reader-home .reader-cover-actions,.reader-home .reader-cover-edition{grid-column:1/-1;margin:0}
+ .reader-home .reader-cover .reader-jacket{grid-column:2;grid-row:2}
+ body .reader-home .reader-cover h1{font-size:10.1vw;margin:0}
+ body .reader-home .reader-cover-actions{gap:.3rem .95rem}
+ .blog-shelf .editorial-links{font-size:.64rem;gap:.32rem;letter-spacing:.06em}
+ body .blog-shelf .fragment-list .blog-card{gap:1.4rem;padding:1.5rem 0}
+ body .blog-shelf .entry-title{font-size:clamp(2rem,9vw,3rem)}
+ body.forest-edition main .editorial-text{padding:2.8rem 7%}
+ body.forest-edition main .editorial-text .verse{font-size:1.1rem;line-height:1.6}
+ body.dossier .chapter-index{grid-template-columns:repeat(3,1fr)}
+ body.dossier main .editorial-text{padding-inline:5%}
+}
+@media(max-width:760px) and (min-height:760px){
+ .visit .lienzo.album,.visit .lienzo.pausa{--base:clamp(16px,4.1vw,18px)}
+ .visit .lienzo :is(.paper,.reading) .stanza{line-height:1.4}
+}
 

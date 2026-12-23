@@ -177,7 +177,7 @@ export function bookMarkup(html,e){
     const p=byId(id);
     return `<a href="${p.url}">${e(p.titulo)}</a>`;
   }).join(' · ')+'</details>':'';
-  const links=choice+'<a href="/calendario/">Calendario</a><a href="/recorridos/">Recorridos</a><a href="/cuaderno/">Mi cuaderno</a>';
+  const links=choice+'<details class="book-links"><summary>Explorar</summary><nav><a href="/calendario/">Calendario</a><a href="/recorridos/">Recorridos</a><a href="/cuaderno/">Mi cuaderno</a></nav></details>';
   const months=monthNames.map((month,i)=>{
     const entries=poems.filter(p=>p.fecha.startsWith(pad(i+1)+'-'));
     if(!entries.length)return '';
