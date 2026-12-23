@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const room=path.match(/^\/obra\/colecciones\/([^/]+)\/$/);
  if(room)put('sala',room[1]);
  for(const link of document.querySelectorAll('[data-permanent],.permanent figure a[href^="/365/"],.reserve a[href^="/365/"]'))link.search='?ruta=permanente';
+ for(const link of document.querySelectorAll('[data-work="mi-vida"] figcaption a[href^="/365/"]'))link.hash='epitafio';
  const foyer=one('.atrium');
  if(foyer){
    if(location.hash==='#pinturas')one('.reserve').open=true;

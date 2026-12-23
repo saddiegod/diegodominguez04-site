@@ -41,3 +41,13 @@ La edición sin pintura lleva número de folio según el orden del manuscrito, f
 La edición de Naranja mecánica mantiene el Adagio de Beethoven interpretado por Paul Pitman, con la fuente y declaración de dominio público documentadas arriba. No se ha obtenido licencia para la banda sonora de la película. Se consultó la [guía de licencias de Warner](https://static-wbd-cdn.wbd.com/s3_assets/wp-content/uploads/2024/04/LICENSING-SUBMISSION-FORM-2024-WBD.pdf). Cada página comienza en silencio. El volumen se conserva durante la sesión.
 
 Las plantillas de editorial/piezas contienen posiciones de versos, que se completan al compilar desde el manuscrito. El lienzo de piano es el SVG interior del HTML aprobado. Se conservan Cormorant y la SIL OFL en src/img/piezas. Antesala separa los versos después del 16, 30 y 37. Las escenas 2 a 4 ofrecen los JPEG originales. Las lecturas continuas de Psicópata americano, Naranja mecánica y meliflua melopea musitando conservan el desplazamiento vertical para mantener legibles la tarjeta, el cartel y las sangrías. La ampliación manual permite desbordar la primera pantalla.
+
+## Vestíbulo y continuidad
+
+El vestíbulo presenta Antesala de mi muerte con su imagen aprobada completa. La edición de Naranja mecánica sigue en /ediciones/naranja/. El acceso a las salas abre la exposición directamente. El visor mantiene la descarga del original y devuelve el foco a la pintura.
+
+El generador de biblioteca calcula los vecinos en cada contexto a partir de la fuente correspondiente. /365/ conserva el orden del libro. En los enlaces de sala se sigue el orden de la exposición. El parámetro ruta acepta el índice del recorrido o permanente. Dentro de una escena las flechas recorren primero los fragmentos. El índice del recorrido completo agrupa los tres actos de 004 y el paso de III a la permanente conserva el contexto.
+
+Mantener Mi vida al final de order y fuera de las altas automáticas. La página del epílogo abre el pasillo. Desde el mismo cuadro en la permanente se entra directamente al epitafio. La última luz se abre por decisión del visitante. No añadir telemetría, recomendaciones ni controles de participación a esa pantalla.
+
+Para revisar un cambio ejecutar npm run build y npm test. Probar las flechas con un visor abierto, la navegación rápida en ambos sentidos, la restauración del texto, la selección y el silencio. Comprobar 375, 390, 430 y 1440 px en la vista previa antes de integrar.
