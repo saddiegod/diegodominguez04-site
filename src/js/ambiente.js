@@ -3,12 +3,12 @@
   if(!button||document.querySelector('.visit'))return;
   const path=location.pathname;
   const tracks=["Clair de lune · Claude Debussy · Laurens Goedhart", "Gnossienne n.º 1 · Erik Satie · La Pianista", "Liebestraum n.º 3 · Franz Liszt · Colección Al Goldstein · Pandora Music", "Preludio en mi menor, op. 28 n.º 4 · Frédéric Chopin · Ivan Ilić", "Gymnopédie n.º 1 · Erik Satie · Teknopazzo", "Novena sinfonía · II. Scherzo (fragmento) · Ludwig van Beethoven · Papalin", "Claro de luna · Beethoven · Paul Pitman"];
-  const index=path==='/'||/perfido-lucido-ludico/.test(path)?5:
+  const index=/ediciones\/naranja|perfido-lucido-ludico/.test(path)?5:
     /sonrisa-y-tristeza\/tristeza|\/365\/tristeza/.test(path)?3:
     /sonrisa|ediciones\/dos/.test(path)?2:
     /filosofando/.test(path)?1:
     /las-fases|ediciones\/luna|img\/fases/.test(path)||document.querySelector('.fases-reader-art')?0:
-    path.startsWith('/museo/')||document.querySelector('.painting')?4:6;
+    path==='/'||path.startsWith('/museo/')||document.querySelector('.painting')?4:6;
   const track=['luna','mente','sonrisa','tristeza','sala','novena','claro-de-luna'][index];
   button.title=tracks[index];
   button.setAttribute('aria-label','Música · '+tracks[index]);

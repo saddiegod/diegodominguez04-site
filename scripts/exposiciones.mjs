@@ -1,6 +1,6 @@
 import {room,entrance as fourthEntrance,fourth} from './lote.mjs';
 import {foyer} from './permanente.mjs';
-import {wall} from './piezas.mjs';
+import {front,wall} from './piezas.mjs';
 import {home,architecture} from './salas.mjs';
 import { preparePages, entrance, diptych, reader, correspondence, rooms, museumStyle, museumScript } from './museo.mjs';
 import { existsSync, readFileSync } from 'node:fs';
@@ -111,7 +111,10 @@ export function exhibitionPages(escape) {
   </main>`;
 
   const current = featured[0];
-  page('/', "Naranja mecánica · Museo", "Naranja mecánica, de Diego Domínguez. Museo, Colección y 365 días, 365 poemas.", "fases-night fases-home gabinete",
+  page('/ediciones/naranja/', 'Naranja mecánica · Ediciones', 'Portada del Museo dedicada a Naranja mecánica.', 'fases-night fases-home gabinete',
+    '<main id="contenido" class="vestibule">'+front()+'<p><a href="/ediciones/">Todas las ediciones</a></p></main>',
+    {head:'<link rel="stylesheet" href="/css/piezas.css">'});
+  page('/', "Museo", "Museo de Diego Domínguez. Exposiciones, poemas ilustrados y 365 días, 365 poemas.", "fases-night fases-home portada",
     home(current,collections,e), { head: '<script src="/js/lectura-anterior.js"></script>' });
   page(archive, 'Colecciones', 'Archivo editorial de colecciones ilustradas.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">

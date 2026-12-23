@@ -86,6 +86,10 @@ function writePage(url, destination, html, source) {
   page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"><link rel="stylesheet" href="/css/galeria.css">'+poetry+'<script defer src="/js/galeria.js"></script><script defer src="/js/ambiente.js"></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/umbral.css"><script src="/js/umbral.js" defer></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
+  if (url==='/') page=page.replace(/<a class="wordmark"[^>]*>[\s\S]*?<\/a>/,'<a class="wordmark" href="/" aria-label="Diego Domínguez · Inicio">dd.</a>');
+  if (url!=='/conoceme/') {
+    page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');
+  }
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
     if (!versions.has(path)) versions.set(path,createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12));
     const version = versions.get(path);

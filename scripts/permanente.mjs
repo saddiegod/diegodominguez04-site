@@ -18,14 +18,9 @@ const route=[
 export const order=route.map(([key])=>key);
 
 export function foyer(){
- const w=pieces.get('poema-antesala-de-mi-muerte');
- return `<section class="atrium">
-  <div class="arch"><button data-study aria-label="Contemplar Antesala de mi muerte"><img src="${w.cover}" srcset="${w.cover.replace('.webp','-mini.webp')} 600w, ${w.cover} 1672w" sizes="(max-width:760px) 94vw, 63vw" width="${w.dimensiones[0]}" height="${w.dimensiones[1]}" fetchpriority="high" alt="${w.alt}"></button>
-  <a href="${w.page}">Antesala de mi muerte <span>10 de junio</span></a></div>
-  <header><small>Diego Domínguez</small><h1>Museo</h1>
-  <a href="#salas"><i>I</i> Exposiciones</a>
-  <a href="/museo/coleccion/"><i>II</i> Colección permanente</a>
-  <a href="/recorridos/#museo"><i>III</i> Recorrido completo</a><a hidden data-return></a></header></section>`;
+ return `<header class="atrium lobby"><div><small>Museo · Diego Domínguez</small><h1>Salas</h1></div>
+   <nav aria-label="Visita"><a href="/museo/coleccion/">Colección permanente →</a>
+   <a href="/recorridos/#museo">Recorrido completo →</a><a hidden data-return></a></nav></header>`;
 }
 export function permanent(poems,e){
  const works=route.map(([slug,tone,frame])=>{
