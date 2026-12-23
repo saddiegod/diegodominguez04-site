@@ -35,7 +35,7 @@ export function home(c, collections, e) {
     <section id="pinturas" class="directory">
       <h2><a href="/museo/coleccion/">Colección permanente →</a></h2>
       <details><summary>Índice de pinturas</summary>
-      ${works.map(w=>`<a data-permanent href="${w.page}">${w.poema==='Naranja mecánica'?'Naranja <em>mecánica</em>':e(w.poema||titles[w.style])}</a>`).join('')}
+      ${works.map(w=>`<a data-permanent href="${w.page}"><img width="96" height="64" src="${w.cover.replace('.webp','-mini.webp')}" loading="lazy" alt=""><span>${w.poema==='Naranja mecánica'?'Naranja <em>mecánica</em>':e(w.poema||titles[w.style])}</span></a>`).join('')}
       </details>
     </section>
     <section class="fases-book"><div><h2>365 días, 365 poemas.</h2>

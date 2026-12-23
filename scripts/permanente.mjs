@@ -28,7 +28,7 @@ export function permanent(poems,e){
    return {...(pieces.get(id)||additions.get(id)),...poems.find(p=>p.id===id),tone,frame};
  });
  if(works.length!==pieces.size+[...additions.values()].filter(w=>!w.act).length || new Set(order).size!==works.length || order.at(-1)!==epilogue || !order.includes('hogar'))throw Error('Revisar recorrido');
- const labels=works.map((w,i)=>`<a href="#${w.key}"><small>${String(i+1).padStart(2,'0')}</small> ${e(w.titulo)}</a>`).join('');
+ const labels=works.map((w,i)=>`<div><a href="#${w.key}"><small>${String(i+1).padStart(2,'0')}</small> ${e(w.titulo)}</a><button data-save="${w.id}" aria-pressed="false" aria-label="Favorito · ${e(w.titulo)}">♡</button></div>`).join('');
  return `<section class="permanent" aria-label="Colección permanente">
  <header><a href="/museo/">← Museo</a><a href="#series">Exposiciones</a><details><summary>Índice de obras</summary><nav>${labels}<a href="#series">Exposiciones</a></nav></details></header>
  <div aria-live="polite">${works.map((w,i)=>`<figure data-work="${w.key}" class="${w.frame}" style="--tone:${w.tone}" ${i?'hidden':''}>
@@ -36,8 +36,8 @@ export function permanent(poems,e){
  <figcaption><div><small>Colección permanente · ${String(i+1).padStart(2,'0')} / ${works.length}</small>
  <h1><a href="${w.url}">${e(w.titulo)}</a></h1>
  <p>${w.key===epilogue?"Epílogo":"Diego Domínguez"} · ${w.article.match(/<time.*?<\/time>/)[0]}${i===0?' · 4 escenas':''}</p></div>
- <nav>${i?`<a href="#${works[i-1].key}" aria-label="Pintura anterior">←</a>`:''}
- <a href="${w.url}">${w.key===epilogue?'Entrar':'Leer poema'}</a><button data-save="${w.id}" aria-pressed="false" aria-label="Favorito">♡</button>
- ${w.key===epilogue?'':`<a href="#${works[i+1].key}" aria-label="Pintura siguiente">→</a>`}</nav></figcaption></figure>`).join('')}</div>
+ <nav>${i?`<a href="#${works[i-1].key}" aria-label="Pintura anterior">←</a>`:'<span></span>'}
+ <a href="${w.url}">${w.key===epilogue?'Entrar':'Leer poema'}</a>
+ ${w.key===epilogue?'<span></span>':`<a href="#${works[i+1].key}" aria-label="Pintura siguiente">→</a>`}</nav></figcaption></figure>`).join('')}</div>
  <noscript>${works.map(w=>`<a href="${w.url}">${e(w.titulo)}</a>`).join(' · ')}</noscript></section>`;
 }

@@ -15,7 +15,6 @@
     return link;
   };
   const target = panel.querySelector("[data-constellations]");
-  panel.id = "constelaciones";
   panel.hidden = !groups.size;
   const exhibition = document.createElement("a");
   exhibition.href = "/museo/constelaciones/";

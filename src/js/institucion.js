@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      const key=location.hash.slice(1);
      const oldAct=key.match(/^dios-ha-muerto-parte-([123])$/);
      if(oldAct){location.replace('/obra/colecciones/dios-ha-muerto/#acto-'+oldAct[1]);return}
-     if(key==='series'){menu.open=false;document.querySelector('#series').scrollIntoView();return}
+     if(key==='series'){stage.removeAttribute('aria-busy');menu.open=false;document.querySelector('#series').scrollIntoView();return}
      const i=Math.max(0,works.findIndex(f=>f.dataset.work===key));
      const focused=works[index].contains(document.activeElement);
      const label=document.activeElement.getAttribute('aria-label');
@@ -81,10 +81,14 @@ document.addEventListener('DOMContentLoaded',()=>{
      const target=works[(requested<0?index:requested)+d];
      if(target)location.hash=target.dataset.work;
    };
+   stage.addEventListener('click',event=>{
+     const link=event.target.closest('a');
+     if(link?.hash===location.hash&&menu.contains(link))menu.open=false;
+   });
    addEventListener('hashchange',change);
    addEventListener('keydown',e=>{
      if(e.key==='Escape')menu.open=false;
-     if(one('dialog[open],.nav-open')||menu.open||e.altKey||e.metaKey||e.target.matches('input')||stage.getBoundingClientRect().bottom<innerHeight/2)return;
+     if(e.defaultPrevented||e.shiftKey||e.ctrlKey||!getSelection().isCollapsed||one('dialog[open],.nav-open')||menu.open||e.altKey||e.metaKey||e.target.matches('input')||stage.getBoundingClientRect().bottom<innerHeight/2)return;
      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
    });
    let start;

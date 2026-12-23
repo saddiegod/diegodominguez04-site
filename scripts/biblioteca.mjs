@@ -185,6 +185,7 @@ export function bookMarkup(html,e){
       `<li><a href="#${p.id}" data-poem-link><span class="reader-day">${p.fecha.slice(3)}</span><span>${e(p.titulo)}</span>${p.art?'<small title="Ilustrado" aria-label="Ilustrado"> ◇</small>':''}</a></li>`).join('')}</ol></details>`;
   }).join('');
   return html.replace(/(<div class="reader-months" data-months>)[\s\S]*?<\/div>/,(_,tag)=>tag+months+'</div>')
+    .replace('<details class="constellations"', '<details id="constelaciones" class="constellations"')
     .replace('aria-label="Reducir letra"','aria-label="A− Reducir letra"')
     .replace('aria-label="Aumentar letra"','aria-label="A+ Aumentar letra"')
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'')

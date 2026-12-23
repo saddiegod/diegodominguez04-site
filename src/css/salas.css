@@ -44,7 +44,8 @@ body.portada{background:#131514;color:#faf1e2}
 .directory b{text-align:right;font:400 .55em var(--font-ui)}
 .directory small,.directory b{color:#dabb8b}
 .directory summary{cursor:pointer;font:1rem var(--font-ui);padding-block:1rem}
-.directory details a{display:block;padding:1rem 0;border-top:1px solid #fff2;font:1.36rem var(--font-display)}
+.directory details img{width:clamp(4rem,10vw,7rem);height:4.4rem;object-fit:contain}
+.directory details a{display:flex;gap:4%;align-items:center;padding:1rem 0;border-top:1px solid #fff2;font:1.36rem var(--font-display)}
 .directory details a:hover,.directory>a:hover{color:#f5ce92}
 body .museum .lobby{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;background:none;min-height:0;width:min(90%,74rem);margin:5vh auto 0;padding:0}
 .museum .lobby:before,.museum .lobby:after,.museum #salas .atlas-heading :is(h2,p){display:none}
@@ -278,3 +279,50 @@ body.manifest .codex p{font:clamp(1.35rem,3vw,2.25rem)/1.42 'Source Serif 4',ser
  .visit .lienzo :is(.paper,.reading) .stanza{line-height:1.4}
 }
 
+
+/* Las cuatro salas conservan sus lectores y materiales originales. */
+.permanent details nav>div{display:flex;align-items:center}
+.permanent details nav>div a{flex:1}
+.permanent figcaption nav{display:grid;grid-template-columns:48px auto 48px;justify-content:space-between;align-items:center}
+.permanent figcaption [aria-label]{font-size:1.6rem}
+body:has(.permanent) .nav-collection-mobile{display:none}
+body:has(.permanent) .wordmark{margin-right:auto}
+body .permanent header{border-bottom:1px solid #c8b08047}
+.permanent figure{padding-block:1rem}
+.permanent details nav a{min-height:44px}
+.permanent details [data-save][aria-pressed=true]{color:#edc893}
+body.reading-jade:not([data-tone]){background:color-mix(in srgb,#193d39,#201626 var(--dusk,0%));color:#f5eddd}
+body.reading-jade .folio figcaption{text-wrap:balance}
+body.estilo-jade:not(.fases-home) .diptych span{min-height:52px}
+body.estilo-jade:not(.fases-home) .diptych a:first-child span{color:#d6edc4}
+body.estilo-jade:not(.fases-home) .diptych a:last-child span{color:#eabdcf}
+body.estilo-lunar .fases-cover-art{width:min(95%,45rem);margin:2svh auto}
+body.estilo-lunar .fases-cover h1{font-style:italic;letter-spacing:-.052em}
+body.estilo-lunar .fases-lineup{border-block:1px solid #bcc7f036;padding-block:1.7rem}
+body.estilo-terrestre .filo-room-cover{box-shadow:0 2rem 3rem #0006,0 0 0 8px #20221d,0 0 0 9px #b6af874f}
+.filo-index .filo-collection-hero .fases-entry{margin-top:2rem}
+body .chapel .nave .study-all{min-height:44px}
+@media(min-width:960px){
+ .filo-index .filo-collection-hero{display:grid;grid-template-columns:35fr 58fr;column-gap:7%;grid-template-rows:1fr auto 1fr;text-align:left;align-items:center;min-height:66svh}
+ .filo-index .filo-collection-hero h1{font-size:min(5.6vw,5rem);margin:.3em 0}
+ .filo-index .filo-room-cover{grid-area:1/2/4/3;width:96%}
+ .filo-index .filo-collection-hero .fases-kicker{align-self:end}
+ .filo-index .filo-collection-hero .fases-entry{justify-self:start;align-self:start;margin:1rem 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ body.reading-jade{transition:background-color .45s}
+}
+@media(max-width:800px){
+ body:not(.first-look) .site-header:has(.route-line){position:sticky;top:0;padding-top:env(safe-area-inset-top)}
+ body:not(.first-look) [data-poem]>.route-line,.first-look .site-header .route-line{display:none}
+ body.first-look .site-header .wordmark{display:flex;margin-right:auto}
+ .permanent figcaption nav{margin-top:.9rem}
+ .permanent figcaption nav a:not([aria-label]){justify-self:center}
+ body .absurdo.composed .reader-column{column-count:1}
+ body .absurdo.composed .reader-verses{line-height:1.45}
+ body .absurdo.composed .reader-column p{margin-bottom:1em;padding:.5em .8em;border:0;border-left:1px solid #cebd91}
+ body .absurdo.composed .reader-column p:nth-child(even){margin-left:7%}
+ .margins .piece-tools{position:static}
+ body.leaf-page[data-paper] .margins{background:transparent;color:inherit}
+ body.leaf-page[data-paper] .margins summary{color:inherit}
+}

@@ -76,6 +76,7 @@
       }
       if(context&&context.state!=='running')await context.resume();
       if(!wanted||context&&context.state!=='running')return;
+      if(!gain)music.volume=Number(volume.value);
       await music.play();
       if(!wanted)return;
       fade(Number(volume.value));

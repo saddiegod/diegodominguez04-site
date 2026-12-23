@@ -48,6 +48,8 @@
       a.href = url;
       echo.append(' · ',a);
     }
+    const dusk=(folio.dataset.folio==='poema-sonrisa'?i:15+i)/27;
+    document.body.style.setProperty('--dusk',Math.min(100,Math.round(dusk*100))+'%');
     image.src = link.dataset.src;
     image.alt = link.dataset.alt;
     verse.textContent = link.querySelector('span').textContent;
