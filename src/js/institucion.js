@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const path=location.pathname;
  const room=path.match(/^\/obra\/colecciones\/([^/]+)\/$/);
  if(room)put('sala',room[1]);
+ for(const link of document.querySelectorAll('[data-permanent],.permanent figure a[href^="/365/"],.reserve a[href^="/365/"]'))link.search='?ruta=permanente';
  const foyer=one('.atrium');
  if(foyer){
    if(location.hash==='#pinturas')one('.reserve').open=true;
@@ -54,6 +55,10 @@ document.addEventListener('DOMContentLoaded',()=>{
      stage.classList.toggle('pale',work.classList.contains('light'));
      put('pintura',work.dataset.work);
      if(focused) (work.querySelector('a[aria-label="'+label+'"]')||work.querySelector('button')).focus({preventScroll:true});
+     for(const link of menu.querySelectorAll('a')) {
+       if(link.hash==='#'+work.dataset.work)link.setAttribute('aria-current','step');
+       else link.removeAttribute('aria-current');
+     }
      if(key)window.scrollTo({top:0,behavior:'instant'});
      if(!navigator.connection?.saveData&&i+1<works.length)prepare(i+1).catch(()=>{});
    }
@@ -75,7 +80,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    let start;
    stage.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
    stage.addEventListener('touchend',e=>{
-     if(!start||menu.open)return;
+     if(!start||menu.open||window.visualViewport?.scale>1||!getSelection().isCollapsed)return;
      const t=e.changedTouches[0],dx=t.clientX-start.clientX;
      if(Math.abs(dx)>Math.max(55,2*Math.abs(t.clientY-start.clientY)))turn(dx<0?1:-1);
    },{passive:true});

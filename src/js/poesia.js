@@ -15,8 +15,6 @@
   const fit=()=>{
     const active=(mobile.matches||page.matches(".antesala-de-mi-muerte")&&innerWidth<=899)&&!page.matches(".psicopata-americano,.perfido-lucido-ludico,.meliflua-melopea-musitando")&&!page.hasAttribute('data-simple-mode');
     if(toggle.hidden === active)toggle.hidden=!active;
-    if(!exhibition && active && !natural && options.previousElementSibling!==page)page.after(options);
-    if(!exhibition && (!active||natural) && options.previousElementSibling===page)page.closest('article').before(options);
     document.body.classList.toggle('first-look',active);
     page.classList.toggle('composed',active&&!natural);
     if(!active||natural)return;

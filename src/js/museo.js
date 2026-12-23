@@ -16,7 +16,7 @@
   let ticket=0;
   async function show(i, update = true) {
     const request=++ticket;
-    if (i < 0) return;
+    if(i<0)return document.dispatchEvent(new CustomEvent('work-turn',{detail:-1,cancelable:true}));
     if (i >= links.length) return location.assign(folio.dataset.end);
     const link = links[i];
     const last = i === links.length-1;
@@ -53,13 +53,18 @@
     verse.textContent = link.querySelector('span').textContent;
     find('output').textContent = (i+1)+' / '+links.length;
     find('progress').value = i+1;
-    prev.disabled = i===0;
+    prev.disabled = i===0&&!folio.dataset.hasPrevious;
     next.textContent = last ? (folio.dataset.end.endsWith('#016') ? ':( →' : 'Sala →') : '→';
     next.setAttribute('aria-label',last ? (folio.dataset.end.endsWith('#016') ? 'Continuar a :(' : 'Volver a la exposición') : 'Cuadro siguiente');
+    if(last&&folio.dataset.forward){
+      next.textContent='→';
+      next.setAttribute('aria-label','Continuar a '+folio.dataset.forward);
+    }
     if (update && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       find('figure').animate([{opacity:.45},{opacity:1}],{duration:340});
     }
-    for (const adjacent of [links[i-1],links[i+1]]) {
+    if(navigator.connection?.saveData)return;
+    for (const adjacent of [links[i+1]]) {
       if (adjacent) new Image().src = adjacent.dataset.src;
     }
   }
@@ -99,7 +104,7 @@
     show(i);
   });
   document.addEventListener('keydown',event=>{
-    if (event.target.closest('input,textarea,select,[role=radio]') || folio.getBoundingClientRect().bottom < innerHeight/2 || document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.target.closest('input,textarea,select,[role=radio]') || folio.getBoundingClientRect().bottom < innerHeight/2 || document.querySelector('dialog[open],.nav-open')|| !getSelection().isCollapsed || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (['ArrowLeft','ArrowRight'].includes(event.key)) {
       event.preventDefault();
       show(page+(event.key==='ArrowRight'?1:-1));

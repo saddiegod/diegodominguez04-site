@@ -45,6 +45,47 @@ routes.push({name:'Museo · Recorrido completo',ids:[
  ...collections.flatMap(c=>c.piezas.map(w=>w.poema)),...[...additions].filter(([,w])=>w.act).map(([id])=>id),...order.map(key=>'poema-'+key)
 ]});
 const byId=id=>poems.find(p=>p.id===id);
+// Sólo se serializan las dos páginas vecinas de cada itinerario disponible.
+const museumRoute=routes.length-1;
+const tour=(id,key)=>{
+  const p=byId(id);
+  const act=additions.get(id)?.act;
+  if(act && key===museumRoute) return fourth.url+'?ruta='+key+'#acto-'+act;
+  return p.url+'?ruta='+key;
+};
+const permanentIds=order.map(key=>'poema-'+key);
+function paths(p){
+  const paths={};
+  function include(key,ids,label,index,url){
+    const i=ids.indexOf(p.id);
+    if(i<0)return;
+    const side=d=>{
+      const id=ids[i+d];
+      if(!id)return null;
+      const item=byId(id);
+      const cover=item.art?.cover;
+      return {title:item.titulo,url:url(id),cover};
+    };
+    paths[key]={label,index,position:i+1,total:ids.length,prev:side(-1),next:side(1)};
+  }
+  include('libro',poems.map(item=>item.id),'Libro','/365/#poemas',id=>byId(id).url);
+  include('permanente',permanentIds,'Colección','/museo/coleccion/#'+p.id.slice(6),id=>tour(id,'permanente'));
+  for(const c of collections){
+    include('sala',c.piezas.map(w=>w.poema),'Sala '+c.numero,'/obra/colecciones/'+c.slug+'/',id=>byId(id).art.page);
+  }
+  routes.forEach((r,i)=>include(i,r.ids,i===museumRoute?'Museo':r.name,'/recorridos/#ruta-'+i,id=>tour(id,i)));
+  return paths;
+}
+function itinerary({name,ids},i,e){
+  const museum=i===museumRoute;
+  const stops=ids.filter(id=>!museum||!(additions.get(id)?.act>1));
+  return `<section id="ruta-${i}"><h2 ${museum?'id="museo"':''}>${name}</h2>
+    <a class="begin-route" href="${tour(ids[0],i)}">Comenzar recorrido →</a>
+    <ol>${stops.map(id=>{
+      const chapel=museum&&additions.get(id)?.act;
+      return `<li><a href="${chapel?fourth.url+'?ruta='+i:tour(id,i)}">${chapel?'Dios ha muerto · I – III':e(byId(id).titulo)}</a></li>`;
+    }).join('')}</ol></section>`;
+}
 const monthNames='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ');
 const pad=n=>String(n).padStart(2,'0');
 const script=name=>`<script src="/js/${name}.js" defer></script>`;
@@ -60,7 +101,7 @@ export function library(pages,e){
   }
   const link=(p,label)=>p ? `<a href="${p.url}">${e(label||p.titulo)}</a>`:'';
   const illustrated=poems.filter(p=>p.art);
-  page(fourth.url,fourth.titulo,triptych(byId),script('reading-notes'));
+  page(fourth.url,fourth.titulo,triptych(byId).replace('class="chapel"',`class="chapel" data-tour="${museumRoute}" data-prev="${tour(routes[museumRoute].ids[collections.flatMap(c=>c.piezas).length-1],museumRoute)}" data-next="${tour(permanentIds[0],museumRoute)}"`),script('reading-notes'));
   images.set(fourth.url,fourth.portada);
   const sections=[['Obras individuales',undefined],...collections.map(c=>[c.titulo,c.numero])];
   page('/museo/coleccion/','Colección completa',`${permanent(poems,e)}<div id="series" class="promenade wrap">
@@ -87,13 +128,13 @@ export function library(pages,e){
     <a data-resume hidden>Continuar leyendo</a><div data-notes></div>
     <button data-export>Exportar cuaderno</button> <label>Importar cuaderno <input type="file" accept=".json" data-import></label>
     <p role="status"></p></div>`,script('cuaderno'));
-  page('/recorridos/','Recorridos',`<div class="notebook"><h1>Recorridos</h1>${routes.map(({name,ids},i)=>`<section id="ruta-${i}"><h2 ${name==='Museo · Recorrido completo'?'id="museo"':''}>${name}</h2><ol>${ids.map(id=>`<li><a href="${byId(id).url}?ruta=${i}">${e(byId(id).titulo)}</a></li>`).join('')}</ol></section>`).join('')}</div>`);
+  page('/recorridos/','Recorridos',`<div class="notebook"><h1>Recorridos</h1>${routes.map((r,i)=>itinerary(r,i,e)).join('')}</div>`);
   page('/obra/como-veo-la-vida/','Cómo veo la vida a los 17 años',`<div class="editorial-text wrap"><a href="/obra/">Obra</a><h1>Cómo veo la vida a los 17 años</h1>
     <p>2022 · 184 páginas</p><img width="300" src="/img/como.webp" alt="Portada de Cómo veo la vida a los 17 años">
     <p>El inicio de mi arte. Primer libro de la colección. Pensamientos de la adolescencia, antes de que 365 se tomara el calendario.</p></div>`);
   images.set('/obra/como-veo-la-vida/','/img/og-como.jpg');
   for(const [i,p] of poems.entries()) {
-    const nav=`<nav class="sheet-nav" aria-label="Libro" data-book-id="${p.id}">${link(poems[i-1],'← Anterior')}<a href="/365/#poemas">Índice</a><a href="/cuaderno/">Mi cuaderno</a>${link(poems[i+1],'Siguiente →')}</nav>`;
+    const nav=`<nav class="sheet-nav" aria-label="Libro" data-book-id="${p.id}" data-paths="${e(JSON.stringify(paths(p)))}">${link(poems[i-1],'← Anterior')}<a href="/365/#poemas">Índice</a><a href="/cuaderno/">Mi cuaderno</a>${link(poems[i+1],'Siguiente →')}</nav>`;
     const sheet=`<div class="sheet" id="original">${p.article.replace('<h3 ','<h1 ').replace('</h3>','</h1>')}</div>`;
     if(additions.has(p.id)){
       const w=additions.get(p.id);

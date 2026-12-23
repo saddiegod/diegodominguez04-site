@@ -1,6 +1,6 @@
 (() => {
   const button=document.querySelector('#sound');
-  if(!button||document.querySelector('.visit'))return;
+  if(!button||document.querySelector('.pared'))return;
   const path=location.pathname;
   const tracks=["Clair de lune · Claude Debussy · Laurens Goedhart", "Gnossienne n.º 1 · Erik Satie · La Pianista", "Liebestraum n.º 3 · Franz Liszt · Colección Al Goldstein · Pandora Music", "Preludio en mi menor, op. 28 n.º 4 · Frédéric Chopin · Ivan Ilić", "Gymnopédie n.º 1 · Erik Satie · Teknopazzo", "Novena sinfonía · II. Scherzo (fragmento) · Ludwig van Beethoven · Papalin", "Claro de luna · Beethoven · Paul Pitman"];
   const index=/ediciones\/naranja|perfido-lucido-ludico/.test(path)?5:
@@ -8,7 +8,7 @@
     /sonrisa|ediciones\/dos/.test(path)?2:
     /filosofando/.test(path)?1:
     /las-fases|ediciones\/luna|img\/fases/.test(path)||document.querySelector('.fases-reader-art')?0:
-    path==='/'||path.startsWith('/museo/')||document.querySelector('.painting')?4:6;
+    path==='/'||path.startsWith('/museo/')||document.querySelector('.painting,.visit:not(:has(.acts))')?4:6;
   const track=['luna','mente','sonrisa','tristeza','sala','novena','claro-de-luna'][index];
   button.title=tracks[index];
   button.setAttribute('aria-label','Música · '+tracks[index]);
@@ -68,13 +68,13 @@
       music.onloadedmetadata=()=>{music.currentTime=Number(read('tiempo-'+track))||0};
     }
     try{
-      if(!context && window.AudioContext){
+      if(!context && window.AudioContext && navigator.userActivation?.isActive){
         context=new AudioContext();
         gain=context.createGain();
         gain.gain.value=0;
         context.createMediaElementSource(music).connect(gain).connect(context.destination);
       }
-      if(context)await context.resume();
+      if(context&&context.state!=='running')await context.resume();
       if(!wanted||context&&context.state!=='running')return;
       await music.play();
       if(!wanted)return;
@@ -94,6 +94,10 @@
     fade(0);
     timer=setTimeout(pause,550);
   };
+  // Only a same-tab navigation following explicit playback can resume.
+  window.addEventListener('pageshow',()=>{
+    if(read('activa')==='1'&&location.pathname!=='/conoceme/')play();
+  });
   window.addEventListener('pagehide',()=>{
     clearTimeout(timer);
     wanted=false;

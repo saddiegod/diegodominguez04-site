@@ -94,3 +94,72 @@ body .museum .lobby{display:flex;justify-content:space-between;gap:1.5rem;flex-w
  .admission span{transition:transform .24s}
  .admission:hover span{transform:translateX(5px)}
 }
+
+/* Navegación y márgenes */
+.proscenium figcaption{color:#f5e6cf}
+.proscenium figure{margin-top:0}
+.portada .site-header .nav-desktop a.nav-point{display:none}
+.route-line{display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap;font:400 .85rem/1.2 var(--font-ui);color:inherit}
+.route-line a{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none;min-width:44px;min-height:44px;white-space:pre}
+.route-line a[aria-label^="Anterior"],.route-line a[aria-label^="Siguiente"]{font:1.5rem Georgia,serif}
+.route-line a:hover,.margins summary:hover{color:#e5bc7b}
+.route-line a:focus-visible{outline-offset:-2px}
+.site-header .route-line{margin-inline:auto}
+.site-header:has(.route-line){color:#f1e5d1;background:#141516}
+.margins{max-width:42rem;margin:1.5rem auto;padding:0 4%;color:#eadfcf;background:#151514;text-align:left;font:.9rem/1.5 var(--font-ui)}
+.margins summary,.begin-route{display:flex;align-items:center;justify-content:center;min-height:48px;color:#e1c69d;cursor:pointer}
+.margins summary:before{content:"+";padding-right:.7rem}
+.margins[open] summary:before{content:"−"}
+.margins .reader-feedback,.margins .reading-notes{padding:1rem 0;margin:0;color:inherit}
+.margins .reader-feedback summary{display:list-item}
+.margins .reader-feedback summary:before{content:none}
+.sheet-nav[hidden],.fases-pager[hidden]{display:none!important}
+.solo-piece .margins{position:relative}
+.fases-paper .route-line{padding-block:1rem}
+body .permanent{background:radial-gradient(ellipse 62% 74% at 50% 15%,color-mix(in srgb,var(--glow,#83512e) 55%,#393831),transparent),#121313}
+body .permanent.pale{background:#dfd5e2}
+.permanent figcaption{color:inherit;border-color:#ba956b69}
+.permanent details nav a[aria-current]{color:#f8cd8d;border-left:2px solid;padding-left:1rem}
+.permanent header a,.permanent summary{min-height:44px;line-height:44px}
+.permanent header{padding:.15rem 0}
+body .permanent figure:not([hidden]){animation-duration:.2s}
+.permanent figcaption nav a:not([aria-label]){font:italic 1.25rem var(--font-display);border-bottom:1px solid #be9e67}
+.permanent figcaption nav [aria-label]{min-width:48px;min-height:48px}
+.permanent figcaption nav [data-save]{font-size:1rem}
+@media(max-width:800px){
+ .proscenium nav{font-size:.67rem}
+ .proscenium h1{font-size:min(11.2vw,4.2rem)}
+ .proscenium figcaption span{font-size:.66rem}
+ body .site-header:has(.route-line) .wrap{gap:0;width:96%}
+ .site-header:has(.route-line) .wordmark{display:none}
+ .site-header .route-line{gap:0;font-size:.78rem;flex:1}
+ .site-header .route-line a:nth-child(4){display:none}
+ .permanent header{gap:.45rem}
+ .permanent header :is(a,summary){font-size:.78rem}
+ .permanent figcaption nav{width:100%;justify-content:space-around}
+ .permanent figcaption h1 a{font-size:clamp(1.85rem,8vw,3rem)}
+ .permanent figcaption p{font-size:.9rem}
+ .permanent figcaption{gap:.8rem;text-align:center;justify-content:center}
+ .permanent img{max-height:max(40svh,calc(100svh - 22rem))}
+ .permanent nav [aria-label]{font-size:1.5rem}
+ .permanent figure>button{width:100%}
+ .permanent figure img{margin:auto}
+ .margins{width:94%}
+}
+@media(max-height:740px) and (min-width:801px){
+ .proscenium{padding-block:5.5rem 1rem}
+ .proscenium figure{width:min(100%,85svh)}
+ .proscenium:after{top:87%}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+
+body .permanent:not(.pale){background:radial-gradient(ellipse 62% 74% at 50% 15%,color-mix(in srgb,var(--glow,#83512e) 55%,#393831),transparent),#121313}
+[data-poem]>.route-line{margin:1rem auto}
+:where(.reading-jade,.first-look) .route-line{padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:801px){.site-header:has(.route-line){position:sticky!important;top:0}body:has(.site-header .route-line) [data-poem]>.route-line{display:none}}
+@media(max-width:800px){.site-header .route-line a[aria-label="Contemplar la pintura"]{display:none}}
+
+
