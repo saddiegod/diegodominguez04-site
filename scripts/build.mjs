@@ -9,6 +9,7 @@ import { exhibitionPages } from './exposiciones.mjs';
 const read = file => readFileSync(file, 'utf8');
 const parts = Object.fromEntries(['head','header','footer'].map(name => [name, read('src/_partials/'+name+'.html')]));
 const urls = [];
+const versions = new Map();
 const appendices = JSON.parse(read('editorial/apendices.json'));
 const escape = value => String(value).replace(/[&<>"']/g, char => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -32,7 +33,7 @@ await fonts();
 function build(dir = '') {
   for (const item of readdirSync(join('src',dir),{withFileTypes:true})) {
     if ((!dir && ['tienda','compra-365','compra-como'].includes(item.name)) || item.name.startsWith('_')) continue;
-    const name = join(dir,item.name);
+    const name = dir ? dir + '/' + item.name : item.name;
     if(item.isDirectory()){build(name);continue;}
     const source = join('src',name);
     const destination = join('dist',name);
@@ -86,7 +87,8 @@ function writePage(url, destination, html, source) {
   if(page.includes('class="site-footer"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/umbral.css"><script src="/js/umbral.js" defer></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
-    const version = createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12);
+    if (!versions.has(path)) versions.set(path,createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12));
+    const version = versions.get(path);
     return attr+'="'+path+'?v='+version+'"';
   });
   mkdirSync(dirname(destination),{recursive:true});
