@@ -1,24 +1,43 @@
 import {fourth} from './lote.mjs';
-import {front,wall} from './piezas.mjs';
-
-const picture = c => `<img src="${c.portada}" alt="${c.portadaAlt}" loading="lazy">`;
-function miniature(c) {
-  const images = c.pieces.filter(p=>p.pages).map(p=>p.pages.find(r=>r.number===p.portada).src);
-  return images.length ? images.map(src=>`<img src="${src}" loading="lazy" alt="">`).join('') : picture(c);
-}
+import {pieces} from './piezas.mjs';
+import {additions} from './lote.mjs';
+import {order} from './permanente.mjs';
 
 export function home(c, collections, e) {
+  const w=pieces.get('poema-antesala-de-mi-muerte');
+  const titles={album:'Hogar',pared:'Mi vida',pausa:'Volver, volver, volver',carta:'amour fou'};
+  const works=order.map(key=>pieces.get('poema-'+key)||additions.get('poema-'+key));
   return `<main id="contenido" class="vestibule">
-    ${front()}
-    <nav class="threshold" aria-label="Visitar el Museo"><a href="#salas">Colección 004 ↓</a><a href="#pinturas">Poemas ilustrados ↓</a></nav>
-    <section class="wings" id="salas" aria-label="Exposiciones">
-      <a class="altarpiece" href="${fourth.url}">
-        <img width="1672" height="941" src="${fourth.portada}" alt="Tríptico bajo la luz de la bóveda">
-        <div><small>Colección 004</small><h2>Dios ha muerto</h2><span>Recorrer los tres actos →</span></div>
-      </a>
-      <div class="halls">${collections.map(x=>`<a href="${x.url}"><div>${miniature(x)}</div><small>${x.numero}</small> ${e(x.titulo)}</a>`).join('')}</div>
+    <section class="proscenium">
+      <div class="inscription">
+        <h1><span>Museo</span> Diego <br><em>Domínguez</em></h1>
+        <a class="admission" href="/museo/">Entrar al museo <span aria-hidden="true">⟶</span></a>
+      </div>
+      <figure>
+        <button data-study aria-label="Contemplar Antesala de mi muerte">
+          <img src="${w.cover}" srcset="${w.cover.replace('.webp','-mini.webp')} 600w, ${w.cover} 1672w" sizes="(max-width:800px) 90vw, 56vw" alt="${w.alt}" width="1672" height="941" fetchpriority="high">
+        </button>
+        <figcaption><a href="${w.page}" data-permanent>Antesala de mi muerte <span>Leer poema ↗</span></a></figcaption>
+      </figure>
+      <nav aria-label="Accesos del vestíbulo">
+        <a href="#salas"><i>I</i> Exposiciones</a>
+        <a href="/museo/coleccion/"><i>II</i> Colección permanente</a>
+        <a href="/recorridos/#museo"><i>III</i> Recorrido completo</a>
+      </nav>
     </section>
-    ${wall(true)}
+    <section id="salas" class="directory">
+      <h2>Exposiciones</h2>
+      ${[...collections,fourth].map(room=>`<a href="${room.url}" data-hall="${room.numero}">
+        <small>${room.numero}</small><span>${e(room.titulo)}</span>
+        <img src="${room.portada.replace('.webp','-mini.webp')}" loading="lazy" alt="">
+        <b aria-hidden="true">↗</b></a>`).join('')}
+    </section>
+    <section id="pinturas" class="directory">
+      <h2><a href="/museo/coleccion/">Colección permanente →</a></h2>
+      <details><summary>Índice de pinturas</summary>
+      ${works.map(w=>`<a data-permanent href="${w.page}"><img width="96" height="64" src="${w.cover.replace('.webp','-mini.webp')}" loading="lazy" alt=""><span>${w.poema==='Naranja mecánica'?'Naranja <em>mecánica</em>':e(w.poema||titles[w.style])}</span></a>`).join('')}
+      </details>
+    </section>
     <section class="fases-book"><div><h2>365 días, 365 poemas.</h2>
     <p>{{poem-count}} poemas · {{date-count}} / 365 días</p>
     <div class="fases-book-links"><a href="/365/">Abrir el libro</a><a href="/calendario/">Calendario</a><a href="/365/?azar">Al azar</a><a data-resume hidden>Continuar leyendo</a></div>
@@ -27,26 +46,9 @@ export function home(c, collections, e) {
 }
 
 export function architecture(collections,e) {
-  return `<nav class="arcade" aria-label="Plano del Museo">${collections.map((c,i)=>{
-    const key='luz'+i;
-    const color=['#c2cbec','#dfc792','#d8adbc','#edaa55'][i%4];
-    return `<a href="#exposicion-${c.numero}" aria-label="Sala ${c.numero} · ${e(c.titulo)}">
-      <svg viewBox="0 0 340 365" aria-hidden="true">
-        <defs>
-          <linearGradient id="${key}" x2="0" y2="1"><stop stop-color="${color}" stop-opacity=".2"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient>
-          <radialGradient id="${key}pared" cy="0" r="1"><stop stop-color="${color}" stop-opacity=".34"/><stop offset="1" stop-color="${color}" stop-opacity=".025"/></radialGradient>
-        </defs>
-        <g stroke="${color}" stroke-width=".6" stroke-opacity=".56" fill="none">
-          <path d="M0 28H340V302H0Z M18 302V46H322V302 M0 28L64 82H276L340 28 M0 302L64 260H276L340 302"/>
-          <path fill="url(#${key}pared)" d="M64 260V82H276V260Z"/>
-          <path d="M64 260L8 350M276 260L332 350M0 326H340" opacity=".42"/>
-          <path d="M102 56H238" stroke-width="2"/>
-          <path fill="url(#${key})" stroke="none" d="M102 56H238L301 260H39Z"/>
-          <path fill="url(#${key})" stroke="none" d="M65 260H275L339 365H1Z"/>
-          <rect x="83" y="117" width="174" height="100" fill="#101118"/>
-          <image href="${c.portada}" x="86" y="120" width="168" height="94" preserveAspectRatio="xMidYMid meet"/>
-          <path d="M150 233H190M120 288H220V293H120ZM127 293V308M213 293V308" />
-        </g>
-      </svg><small>${c.numero}</small> ${e(c.titulo)}</a>`;
-  }).join('')}</nav>`;
+  const colors=['#1b2036','#30362e','#233f3d','#44271b'];
+  return `<nav class="arcade" aria-label="Salas">${collections.map((c,i)=>`
+    <a href="${c.url}" style="--wall:${colors[i]||'#25201e'}">
+      <div><img src="${c.portada}" alt=""></div><small>${c.numero}</small> ${e(c.titulo)}
+    </a>`).join('')}</nav>`;
 }

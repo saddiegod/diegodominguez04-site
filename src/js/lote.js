@@ -20,27 +20,61 @@
    for(const a of work.querySelectorAll('.acts a[href^="/365/"]'))a.search='?ruta='+route;
  }
  const load=one('[data-open]');
- if(load)load.onclick=()=>one('.coverbtn').click();
+ if(load){
+   const memory=one('.rewind');
+   const again=one('[data-replay]');
+   const message=memory.querySelector('[role=status]');
+   const quote=memory.querySelector('blockquote');
+   const lines=[...work.querySelectorAll('.stanza')];
+   const first=quote.textContent;
+   load.onclick=()=>{
+     message.textContent='';
+     quote.textContent=first;
+     again.textContent='Reanudar la partida';
+     memory.showModal();
+   };
+   again.onclick=()=>{
+     if(message.textContent){memory.close();return}
+     quote.textContent=lines[1].innerText.split('\n')[0];
+     message.textContent='La habitación sigue ahí. Esa noche ya pasó.';
+     again.textContent='Volver al poema';
+     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+       quote.animate([{opacity:0},{opacity:1}],{duration:720});
+     }
+   };
+ }
  const last=one('.sunset');
  if(!last)return;
  const open=one('.last-light');
- function show(){
-   if(!last.open)last.showModal();
- }
- open.onclick=()=>{
-   history.pushState({...history.state,light:true},'','#ultima-luz');
-   show();
- };
- function close(){
-   if(history.state?.light)history.back();
-   else{
-     history.replaceState(null,'',location.pathname+location.search);
+ const epitaph=one('#epitafio');
+ const hall=one('.corridor');
+ const tools=one('.visit-tools');
+ const sync=(focus=false)=>{
+   const outside=location.hash==='#ultima-luz';
+   const reading=outside||location.hash==='#epitafio';
+   hall.hidden=reading;
+   epitaph.hidden=open.hidden=tools.hidden=!reading;
+   if(outside){
+     if(!last.open)last.showModal();
+   }else{
      last.close();
+     if(focus){
+       scrollTo({top:0,behavior:'instant'});
+       (reading?epitaph:hall.querySelector('a[href="#epitafio"]')).focus({preventScroll:true});
+     }
    }
- }
+ };
+ open.onclick=()=>{location.hash='ultima-luz'};
+ const close=()=>{location.replace('#epitafio')};
  last.querySelector('button').onclick=close;
  last.oncancel=e=>{e.preventDefault();close()};
- const sync=()=>location.hash==='#ultima-luz'?show():last.close();
- window.addEventListener('popstate',sync);
+ last.querySelector('img').onclick=()=>last.classList.toggle('quiet');
+ last.addEventListener('keydown',()=>last.classList.remove('quiet'));
+ window.addEventListener('hashchange',()=>sync(true));
+ addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||one('dialog[open],.nav-open')||!getSelection().isCollapsed)return;
+   if(e.key==='ArrowRight')location.hash=hall.hidden?'ultima-luz':'epitafio';
+   if(e.key==='ArrowLeft'&&hall.hidden)location.hash='pasillo';
+ });
  sync();
 })();

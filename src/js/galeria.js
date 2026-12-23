@@ -100,8 +100,9 @@
   };
   function open(source,control){
     const visit=find('[data-visit]');
-    visit.hidden=!control.matches('a');
-    if(!visit.hidden)visit.href=control.href;
+    const destination=control.matches('a')?control:control.closest('[data-work],.proscenium')?.querySelector('figcaption a');
+    visit.hidden=!destination;
+    if(destination)visit.href=destination.href;
     trigger=control;returnY=scrollY;
     const path=new URL(source.src).pathname.replace('-mini.webp','.webp');
     const svg=path.endsWith('.svg');
@@ -202,7 +203,7 @@
     zoomButton.onclick=()=>open(zoomButton.parentElement.querySelector('img'),zoomButton);
   }
   for(const pic of paintings){
-    if(pic.closest(".sunset,.triptych nav,#exposicion-004,.wings,.prints,.fourth-wing,.remembrance"))continue;
+    if(pic.closest(".rewind,.arcade,.directory,.sunset,.triptych nav,#exposicion-004,.wings,.prints,.fourth-wing,.remembrance"))continue;
     const button=pic.closest('[data-zoom],[data-study]');
     const link=pic.closest('a');
     const target=button||pic;

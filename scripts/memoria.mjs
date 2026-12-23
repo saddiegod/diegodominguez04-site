@@ -9,11 +9,13 @@ const bird=`<svg viewBox="0 0 110 114" fill="none" stroke="currentColor" stroke-
 <circle cx="70" cy="21" r="4"/><circle fill="currentColor" cx="70" cy="21" r="1"/>
 <path d="M50 70L47 76M60 70L59 74M44 78Q47 71 51 78M55 76Q58 70 63 76"/></g></svg>`;
 export function memoria(url){
- const main=['/','/museo/','/museo/coleccion/','/obra/colecciones/dios-ha-muerto/','/365/hogar/','/365/mi-vida/'];
+ const main=['/','/museo/','/museo/coleccion/','/obra/colecciones/dios-ha-muerto/','/365/hogar/','/ediciones/'];
  const idx=main.indexOf(url);
  const mark=marks[idx<0?[...url].reduce((v,c)=>v+c.charCodeAt(0),0)%marks.length:idx];
  const trace=`<span aria-hidden="true" class="engraving">${mark}</span>`;
- if(idx<0 && !['/365/','/obra/','/blog/','/cuaderno/','/obra/colecciones/'].includes(url))return trace;
+ if(url==='/conoceme/')return trace;
+ if(idx<0)return '';
+ if(idx===2||idx===3||idx===5)return trace;
  return `<div class="memory-sign"><button aria-label="En memoria de Dora María" aria-haspopup="dialog">${bird}</button>${trace}</div>
  <dialog class="remembrance" aria-label="En memoria de Dora María">
  <button aria-label="Cerrar homenaje">×</button>

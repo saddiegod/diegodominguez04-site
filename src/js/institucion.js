@@ -5,6 +5,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  const path=location.pathname;
  const room=path.match(/^\/obra\/colecciones\/([^/]+)\/$/);
  if(room)put('sala',room[1]);
+ for(const link of document.querySelectorAll('[data-permanent],.permanent figure a[href^="/365/"],.reserve a[href^="/365/"]')){
+   link.search='?ruta=permanente';
+   if(link.closest('[data-work="mi-vida"]'))link.hash='epitafio';
+ }
  const foyer=one('.atrium');
  if(foyer){
    if(location.hash==='#pinturas')one('.reserve').open=true;
@@ -39,13 +43,19 @@ document.addEventListener('DOMContentLoaded',()=>{
      const key=location.hash.slice(1);
      const oldAct=key.match(/^dios-ha-muerto-parte-([123])$/);
      if(oldAct){location.replace('/obra/colecciones/dios-ha-muerto/#acto-'+oldAct[1]);return}
-     if(key==='series'){menu.open=false;document.querySelector('#series').scrollIntoView();return}
+     if(key==='series'){stage.removeAttribute('aria-busy');menu.open=false;document.querySelector('#series').scrollIntoView();return}
      const i=Math.max(0,works.findIndex(f=>f.dataset.work===key));
      const focused=works[index].contains(document.activeElement);
      const label=document.activeElement.getAttribute('aria-label');
      menu.open=false;
-     try{await prepare(i)}catch{if(i!==index){menu.open=true;return}}
+     stage.setAttribute('aria-busy','true');
+     try{await prepare(i)}catch{
+       if(token!==serial)return;
+       stage.removeAttribute('aria-busy');
+       if(i!==index){menu.open=true;return}
+     }
      if(token!==serial)return;
+     stage.removeAttribute("aria-busy");
      works[index].hidden=true;
      index=i;
      const work=works[i];
@@ -54,6 +64,10 @@ document.addEventListener('DOMContentLoaded',()=>{
      stage.classList.toggle('pale',work.classList.contains('light'));
      put('pintura',work.dataset.work);
      if(focused) (work.querySelector('a[aria-label="'+label+'"]')||work.querySelector('button')).focus({preventScroll:true});
+     for(const link of menu.querySelectorAll('a')) {
+       if(link.hash==='#'+work.dataset.work)link.setAttribute('aria-current','step');
+       else link.removeAttribute('aria-current');
+     }
      if(key)window.scrollTo({top:0,behavior:'instant'});
      if(!navigator.connection?.saveData&&i+1<works.length)prepare(i+1).catch(()=>{});
    }
@@ -65,17 +79,25 @@ document.addEventListener('DOMContentLoaded',()=>{
      paint();
      b.onclick=()=>{record.favorite=!record.favorite;notes.saveEntries();paint()};
    }
-   const turn=d=>{if(works[index+d])location.hash=works[index+d].dataset.work};
+   const turn=d=>{
+     const requested=works.findIndex(f=>f.dataset.work===location.hash.slice(1));
+     const target=works[(requested<0?index:requested)+d];
+     if(target)location.hash=target.dataset.work;
+   };
+   stage.addEventListener('click',event=>{
+     const link=event.target.closest('a');
+     if(link?.hash===location.hash&&menu.contains(link))menu.open=false;
+   });
    addEventListener('hashchange',change);
    addEventListener('keydown',e=>{
      if(e.key==='Escape')menu.open=false;
-     if(one('dialog[open],.nav-open')||menu.open||e.altKey||e.metaKey||e.target.matches('input')||stage.getBoundingClientRect().bottom<innerHeight/2)return;
+     if(e.defaultPrevented||e.shiftKey||e.ctrlKey||!getSelection().isCollapsed||one('dialog[open],.nav-open')||menu.open||e.altKey||e.metaKey||e.target.matches('input')||stage.getBoundingClientRect().bottom<innerHeight/2)return;
      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
    });
    let start;
    stage.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
    stage.addEventListener('touchend',e=>{
-     if(!start||menu.open)return;
+     if(!start||menu.open||window.visualViewport?.scale>1||!getSelection().isCollapsed)return;
      const t=e.changedTouches[0],dx=t.clientX-start.clientX;
      if(Math.abs(dx)>Math.max(55,2*Math.abs(t.clientY-start.clientY)))turn(dx<0?1:-1);
    },{passive:true});

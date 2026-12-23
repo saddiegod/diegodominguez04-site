@@ -25,7 +25,7 @@ function painting({cover,alt,dimensiones:[w,h]},small=false){
 export function wall(home=false){
  const titles={album:'Hogar',pared:'Mi vida',pausa:'Volver, volver, volver',carta:'amour fou'};
  const recent=[...additions.values()].filter(w=>!w.act);
- const catalog=[...recent,...pieces.values()].filter(w=>!home||w!==mainWork);
+ const catalog=[...pieces.values(),...recent.filter(w=>w.key!=='mi-vida'),...recent.filter(w=>w.key==='mi-vida')].filter(w=>!home||w!==mainWork);
  return `<section class="prints" id="pinturas"><h2>Poemas ilustrados</h2><div>${catalog.map(w=>`<a href="${w.page}">${painting(w,true)}<span>${w.poema||titles[w.style]}</span></a>`).join('')}</div></section>`;
 }
 export function front(){

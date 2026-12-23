@@ -209,3 +209,36 @@ test('Vestíbulo y sala 004 continua',()=>{
  assert.match(home,/En memoria de mi abuelita/);
  assert.match(home,/Dora María/);
 });
+
+test('El libro y cada recorrido tienen vecinos propios y destinos válidos',()=>{
+  const {poems,routes}=JSON.parse(read('dist/data/lecturas.json'));
+  const paths=p=>JSON.parse(read('dist'+p.url+'index.html').match(/data-paths="([^"]+)"/)[1]
+    .replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&'));
+  const museum=routes.findIndex(r=>r.name==='Museo · Recorrido completo');
+  for(const [i,p] of poems.entries()){
+    const list=paths(p);
+    assert.equal(list.libro.prev?.url,poems[i-1]?.url);
+    assert.equal(list.libro.next?.url,poems[i+1]?.url);
+    for(const path of Object.values(list)){
+      for(const item of [path.prev,path.next].filter(Boolean)){
+        const url=new URL(item.url,'https://diegodominguez04.com');
+        const file='dist'+url.pathname+'index.html';
+        assert.ok(existsSync(file),file);
+        if(url.hash)assert.ok(read(file).includes('id="'+url.hash.slice(1)+'"'));
+        if(item.cover)assert.ok(existsSync('dist'+item.cover),item.cover);
+      }
+    }
+    if(p.art){
+      assert.ok(list[museum]);
+      assert.equal(list[museum].next===null,p.id==='poema-mi-vida');
+      if(!p.art.collection)assert.equal(list.permanente.next===null,p.id==='poema-mi-vida');
+    }
+  }
+  const route=read('dist/recorridos/index.html').split('id="museo"')[1];
+  assert.match(route,/Dios ha muerto · I – III/);
+  assert.doesNotMatch(route,/dios-ha-muerto-parte-/);
+  const end=read('dist/365/mi-vida/index.html');
+  assert.match(end,/class="corridor"[\s\S]*id="epitafio"[\s\S]*class="last-light"[\s\S]*class="sunset"/);
+  assert.doesNotMatch(end,/src="\/js\/feedback\.js/);
+  assert.match(read('dist/ediciones/naranja/index.html'),/Naranja <em>mecánica/);
+});

@@ -15,8 +15,6 @@
   const fit=()=>{
     const active=(mobile.matches||page.matches(".antesala-de-mi-muerte")&&innerWidth<=899)&&!page.matches(".psicopata-americano,.perfido-lucido-ludico,.meliflua-melopea-musitando")&&!page.hasAttribute('data-simple-mode');
     if(toggle.hidden === active)toggle.hidden=!active;
-    if(!exhibition && active && !natural && options.previousElementSibling!==page)page.after(options);
-    if(!exhibition && (!active||natural) && options.previousElementSibling===page)page.closest('article').before(options);
     document.body.classList.toggle('first-look',active);
     page.classList.toggle('composed',active&&!natural);
     if(!active||natural)return;
@@ -32,14 +30,14 @@
     };
     // Measure the real line breaks, including the loaded typeface and current scene.
     if(!fits(14))page.classList.add('tight');
-    let low=14,high=21;
+    let low=page.matches('.absurdo')?17:14,high=21;
     for(let i=0;i<7;i++){
       const mid=(low+high)/2;
       if(fits(mid))low=mid;else high=mid;
     }
     fits(low);
     // Give long unsegmented dialogues their natural leading at the reading floor.
-    if(low===14&&page.matches('.absurdo'))page.classList.remove('tight');
+    if(page.matches('.absurdo'))page.classList.remove('tight');
     page.style.removeProperty("min-height");
     const spare=bottom-(paper.getBoundingClientRect().bottom-top);
     if(magnify&&magnify.hidden!==(low>=15))magnify.hidden=low>=15;

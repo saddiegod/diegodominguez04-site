@@ -108,10 +108,11 @@
     finally { submit.disabled = false; }
   });
   function attach(poem) {
+    if(poem?.id==='poema-mi-vida'){section.remove();return}
     if (!poem || section.parentNode === poem) return;
     sequence++; preview = 0; selected = selections.get(poem.id) || 0; paint();
     average.textContent='';
-    stats(poem.id);
+    participation.ontoggle=()=>{if(participation.open) stats(poem.id)};
     const direct=section.querySelector('[data-mail]');
     direct.href='mailto:dominguezdiego2004@gmail.com?subject='+encodeURIComponent('Comentario · '+poem.querySelector('h1,h3').textContent);
     status.textContent = ''; form.reset(); form.querySelector('[role=status]').textContent = '';

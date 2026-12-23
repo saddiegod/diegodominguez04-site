@@ -38,6 +38,16 @@
  expand.hidden=false;
  expand.onclick=()=>find('.retablo button').click();
  const pages=[...room.querySelectorAll('section')];
+ const touring=new URLSearchParams(location.search).get('ruta')===room.dataset.tour;
+ if(touring){
+   const forward=find('#acto-3 nav a:last-child');
+   forward.href=room.dataset.next;
+   forward.textContent='Colección permanente →';
+   const back=document.createElement('a');
+   back.href=room.dataset.prev;
+   back.textContent='← Sala 003';
+   find('.nave').append(back);
+ }
  let current=0,scale=0;
  try{scale=Number(localStorage.getItem('004:size'))||0}catch{}
  function size(delta){
@@ -65,7 +75,11 @@
  show(!!location.hash);
  addEventListener('hashchange',()=>show(true));
  const move=d=>{
-   if(find('dialog[open],.nav-open')||!pages[current+d])return;
+   if(find('dialog[open],.nav-open')||!getSelection().isCollapsed)return;
+   if(!pages[current+d]){
+     if(touring)location.assign(d>0?room.dataset.next:room.dataset.prev);
+     return;
+   }
    location.hash=pages[current+d].id;
  };
  addEventListener('keydown',e=>{

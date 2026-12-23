@@ -8,8 +8,7 @@
   const expand = settings.querySelector("[data-expand]");
   const { attach, preferences, savePreferences } = window.readingNotes;
   const pager = poem.querySelector(".fases-pager");
-  const previous = pager.querySelector("[rel=prev]");
-  const next = pager.querySelector("[rel=next], [data-restart]");
+  const advance=detail=>document.dispatchEvent(new CustomEvent('work-turn',{detail,cancelable:true}));
   let size = Number.isInteger(preferences.size) ? preferences.size : 0;
 
   function setSize() {
@@ -87,11 +86,11 @@
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
         event.target.closest("a,button,input,select,textarea,summary,[contenteditable]") ||
         !window.getSelection()?.isCollapsed) return;
-    const destination = { ArrowLeft: previous, ArrowRight: next }[event.key];
-    if (event.key.startsWith("Arrow") && ["ArrowLeft","ArrowRight"].includes(event.key) && turnStory(event.key==="ArrowRight"?1:-1)) { event.preventDefault(); return; }
-    if (destination) {
+    if(document.querySelector('dialog[open],.nav-open'))return;
+    if(["ArrowLeft","ArrowRight"].includes(event.key)){
+      const d=event.key==="ArrowRight"?1:-1;
       event.preventDefault();
-      location.assign(destination.href);
+      if(!turnStory(d))advance(d);
     }
   });
   let swipeStart;
@@ -99,15 +98,14 @@
     swipeStart = !event.target.closest("input,textarea,button,select,a") && event.touches.length === 1 && window.visualViewport?.scale <= 1 ? event.touches[0] : undefined;
   }, { passive: true });
   reader.addEventListener("touchend", event => {
-    if (!swipeStart) return;
+    if (!swipeStart||!getSelection().isCollapsed||window.visualViewport?.scale>1) return;
     const touch = event.changedTouches[0];
     const dx = touch.clientX - swipeStart.clientX;
     const dy = touch.clientY - swipeStart.clientY;
     swipeStart = undefined;
     if (Math.abs(dx) > 65 && Math.abs(dy) < 35) {
       if (turnStory(dx<0?1:-1)) return;
-      const destination = dx > 0 ? previous : next;
-      if (destination) location.assign(destination.href);
+      advance(dx<0?1:-1);
     }
   }, { passive: true });
 })();

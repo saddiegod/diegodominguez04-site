@@ -58,17 +58,18 @@
   };
   function show(i){
     current=Math.min(3,Math.max(0,i));
+    try{sessionStorage.setItem('antesala:escena',current)}catch{}
     room.querySelectorAll('figure,p').forEach((el,n)=>el.hidden=n%4!==current);
     prev.disabled=!current;
     next.hidden=current===3;
     end.hidden=!next.hidden;
     nav.hidden=false;
-    if(current<3)ready(current+1).catch(()=>{});
+    if(current<3&&!navigator.connection?.saveData)ready(current+1).catch(()=>{});
 
   }
   const move=async d=>{
     const i=current+d,request=++ticket;
-    if(!images[i])return;
+    if(!images[i])return document.dispatchEvent(new CustomEvent('work-turn',{detail:d,cancelable:true}));
     try{await ready(i)}catch{
       if(request===ticket)nav.setAttribute('aria-label','No se pudo cargar la pintura. Vuelve a intentarlo.');
       return;
@@ -81,14 +82,15 @@
   prev.onclick=()=>move(-1);
   next.onclick=()=>move(1);
   document.addEventListener('keydown',e=>{
-    if(e.altKey||e.metaKey||e.ctrlKey||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select,[contenteditable]'))return;
+    if(e.altKey||e.metaKey||e.ctrlKey||document.querySelector('dialog[open],.nav-open')||!getSelection().isCollapsed||e.target.closest('input,textarea,select,[contenteditable]'))return;
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1)}
   });
   room.addEventListener('touchstart',e=>start=e.touches.length===1?e.touches[0]:null,{passive:true});
   room.addEventListener('touchend',e=>{
-    if(!start||window.getSelection().toString())return;
+    if(!start||window.visualViewport?.scale>1||window.getSelection().toString())return;
     const t=e.changedTouches[0],dx=t.clientX-start.clientX;
     if(Math.abs(dx)>Math.max(50,Math.abs(t.clientY-start.clientY)*1.5))move(dx<0?1:-1);
   });
-  show(0);
+  try{current=Number(sessionStorage.getItem('antesala:escena'))||0}catch{}
+  show(current);
 })();

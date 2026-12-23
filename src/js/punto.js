@@ -1,10 +1,10 @@
 (() => {
  const form=document.querySelector('#unlock');
  const replies=[
-   'La puerta permanece cerrada.',
-   'Nadie abre al otro lado.',
-   'Aún no es posible entrar.',
-   'El umbral sigue en silencio.'
+   'La llave gira. La puerta, no.',
+   'El cerrojo ha olvidado todas las llaves.',
+   'Del otro lado, otra puerta cerrada.',
+   'El muro no recuerda la entrada.'
  ];
  let i=0;
  form.onsubmit=e=>{
