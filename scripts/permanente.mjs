@@ -19,7 +19,7 @@ export const order=route.map(([key])=>key);
 
 export function foyer(){
  return `<header class="atrium lobby"><div><small>Museo · Diego Domínguez</small><h1>Salas</h1></div>
-   <nav aria-label="Visita"><a href="/museo/coleccion/">Colección permanente →</a>
+   <nav aria-label="Visita"><a href="/museo/sala/">Entrar en la sala →</a><a href="/museo/coleccion/">Colección permanente →</a>
    <a href="/recorridos/#museo">Recorrido completo →</a><a hidden data-return></a></nav></header>`;
 }
 export function permanent(poems,e){
