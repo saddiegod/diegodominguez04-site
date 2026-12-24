@@ -1,4 +1,4 @@
-import {roomPage} from './sala.mjs';
+import {roomPages} from './sala.mjs';
 import {additions,visit,epilogue,triptych,fourth} from './lote.mjs';
 import {permanent,order} from './permanente.mjs';
 import {pieces,reading,mainWork} from './piezas.mjs';
@@ -94,7 +94,7 @@ const extras=['reading-notes','feedback','pagina'].map(script).join('');
 const readerCSS='<link rel="stylesheet" href="/css/reader.css">';
 const book='365 días, 365 poemas.';
 export function library(pages,e){
-  pages.set('/museo/sala/',roomPage(poems,e));
+  for(const [url,html] of roomPages(byId,collections,e))pages.set(url,html);
   function page(url,title,html,js='',description=book){
     pages.set(url,`<!doctype html><html lang="es"><head><!-- head --><title>${e(title)} | Diego Domínguez</title>
       <meta name="description" content="${e(description)}">${readerCSS}<link rel="stylesheet" href="/css/editorial.css"></head>

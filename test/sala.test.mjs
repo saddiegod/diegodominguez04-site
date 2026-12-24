@@ -1,25 +1,71 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
+import {order} from '../scripts/permanente.mjs';
+import {additions} from '../scripts/lote.mjs';
 import {pieces} from '../scripts/piezas.mjs';
 
 const read=path=>readFileSync(path,'utf8');
-test('Sala caminable: las cinco obras se pueden leer desde el HTML sin motor gráfico',()=>{
-  const html=read('dist/museo/sala/index.html');
-  const book=read('src/365/index.html');
-  assert.match(read('dist/museo/index.html'),/href="\/museo\/sala\/"/);
-  assert.match(html,/href="\/museo\/"/);
-  assert.equal(html.match(/class="entry"/g).length,5);
-  for(const slug of ['antesala-de-mi-muerte','soliloquio','funcion-de-circo','piano','a-dios']){
-    const id='poema-'+slug;
-    const {key,cover,page}=pieces.get(id);
-    const article=html.split('<article class="paper" id="'+key+'">')[1].split('</article>')[0];
-    assert.ok(html.includes('class="entry" href="#'+key+'"'));
-    const original=book.split('id="'+id+'"')[1].split('</article>')[0];
-    assert.ok(article.includes(original.split('class="reader-verses">')[1].trim()),slug);
-    assert.ok(article.includes(original.match(/<time.*?<\/time>/)[0]));
-    assert.ok(article.includes('src="'+cover+'"'));
-    assert.ok(existsSync('dist'+cover)&&existsSync('dist'+cover.replace('.webp','-mini.webp')));
-    assert.ok(existsSync('dist'+page+'index.html'));
+const root='/museo/sala/';
+const collections=JSON.parse(read('editorial/colecciones.json'));
+const book=read('src/365/index.html');
+const source=id=>book.split('id="'+id+'"')[1].split('</article>')[0];
+const text=html=>html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+const rooms=['',...collections.map(c=>c.slug+'/'),'dios-ha-muerto/'].map(path=>read('dist'+root+path+'index.html'));
+const articles=html=>[...html.matchAll(/<article class="paper" id="([^"]+)">([\s\S]*?)<\/article>/g)].map(([,key,content])=>({
+  key,content,src:content.match(/class="study" href="([^"]+)"/)[1],
+  verses:text(content.split('class="verses">')[1].split(/<details>|<a class="(?:edition|study)/)[0])
+}));
+function compare(id,group){
+  const original=source(id);
+  assert.equal(group.map(a=>a.verses).join(' '),text(original.split('class="reader-verses">')[1]),id);
+  for(const item of group)assert.ok(item.content.includes(original.match(/<time.*?<\/time>/)[0]),id);
+}
+
+test('Plano, accesos, imágenes y lectura estática de las cinco salas',()=>{
+  assert.ok(read('dist/museo/index.html').includes('href="'+root+'"'));
+  assert.deepEqual(rooms.map(html=>articles(html).length),[14,5,7,28,3]);
+  for(const html of rooms){
+    assert.equal(html.match(/data-total=/g).length,5);
+    assert.deepEqual([...html.matchAll(/class="entry" href="#([^"]+)"/g)].map(m=>m[1]),articles(html).map(w=>w.key));
+    for(const [,path] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)){
+      assert.ok(existsSync('dist'+path+(path.endsWith('/')?'index.html':'')),path);
+    }
+    for(const [,hash] of html.matchAll(/href="#([^"]+)"/g)){
+      assert.ok(hash==='sala'||html.includes('id="'+hash+'"'),hash);
+    }
+  }
+});
+test('Catorce cuadros en orden, epílogo y tríptico con tres actos íntegros',()=>{
+  assert.deepEqual(articles(rooms[0]).map(w=>w.key),order);
+  assert.equal(order.at(-1),'mi-vida');
+  assert.ok(rooms[4].includes('/img/piezas/dios-ha-muerto.webp'));
+  assert.deepEqual(articles(rooms[4]).map(w=>w.key),[1,2,3].map(n=>'dios-ha-muerto-parte-'+n));
+  for(const w of [...articles(rooms[0]),...articles(rooms[4])]){
+    const id='poema-'+w.key;
+    assert.equal(w.src,(pieces.get(id)||additions.get(id)).cover);
+    compare(id,[w]);
+  }
+});
+test('Exposiciones en orden, grabados, cuatro escenas del marco y las dos ediciones del díptico',()=>{
+  for(const [i,c] of collections.entries()){
+    const all=articles(rooms[i+1]);
+    const base='/img/'+(i===0?'fases':c.slug)+'/';
+    for(const p of c.piezas){
+      if(p.paginas){
+        for(const page of p.paginas){
+          const item=all.shift();
+          assert.equal(item.src,base+page.file.split('/').pop());
+          assert.equal(item.verses,text(page.verse));
+        }
+      }else{
+        const group=all.splice(0,p.escenas?.length||1);
+        compare(p.poema,group);
+        assert.deepEqual(group.map(w=>w.src),p.escenas?.map(scene=>base+scene.archivo)||[base+p.arte+'-cielo.svg']);
+        assert.ok(group[0].content.includes(base+p.arte+'-grabado.svg'));
+        if(!i)assert.ok(group[0].content.includes(base+p.arte+'-objeto.svg'));
+      }
+    }
+    assert.equal(all.length,0);
   }
 });
