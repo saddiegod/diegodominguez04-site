@@ -80,14 +80,15 @@ function writePage(url, destination, html, source) {
   if(work && ['piano','psicopata-americano','perfido-lucido-ludico','meliflua-melopea-musitando'].includes(work))
     add.push(`<link rel="stylesheet" href="/css/${work}.css">`);
   const poetry=url.startsWith('/365/') || page.includes('data-exhibition-reader') ? '<link rel="stylesheet" href="/css/poesia.css"><script defer src="/js/poesia.js"></script>' : '';
-  if(!page.includes('class="point-page"')){
+  if(url!=='/museo/sala/'&&!page.includes('class="point-page"')){
     page=page.replace('</head>','<link rel="stylesheet" href="/css/institucion.css"><script defer src="/js/institucion.js"></script></head>');
   }
-  page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"><link rel="stylesheet" href="/css/galeria.css">'+poetry+'<script defer src="/js/galeria.js"></script><script defer src="/js/ambiente.js"></script></head>');
+  if(url==='/museo/sala/') page=page.replace('</head>',add.join('\n')+'</head>');
+  else page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"><link rel="stylesheet" href="/css/galeria.css">'+poetry+'<script defer src="/js/galeria.js"></script><script defer src="/js/ambiente.js"></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/umbral.css"><script src="/js/umbral.js" defer></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
   if (url==='/') page=page.replace(/<a class="wordmark"[^>]*>[\s\S]*?<\/a>/,'<a class="wordmark" href="/" aria-label="Diego Domínguez · Inicio">dd.</a>');
-  if (url!=='/conoceme/') {
+  if (url!=='/conoceme/' && url!=='/museo/sala/') {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');
   }
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
