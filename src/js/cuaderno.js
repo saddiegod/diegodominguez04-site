@@ -4,7 +4,7 @@
   const load=k=>JSON.parse(localStorage.getItem(k)||'{}');
   try {
     const catalog=await fetch('/data/lecturas.json').then(r=>r.json());
-    const poems=catalog.poems,entries=load(key),votes=load(ratings);
+    const poems=catalog.poems.concat(catalog.texts||[]),entries=load(key),votes=load(ratings);
     const add=(tag,text,parent=root)=>{
       const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
     };
@@ -55,7 +55,7 @@
           }
         }
         localStorage.setItem(key,JSON.stringify(merged));localStorage.setItem(ratings,JSON.stringify(stars));
-        if(!localStorage.getItem(last)&&poems.some(p=>'#'+p.id===incoming.last))localStorage.setItem(last,incoming.last);
+        if(!localStorage.getItem(last)&&catalog.poems.some(p=>'#'+p.id===incoming.last))localStorage.setItem(last,incoming.last);
         location.reload();
       } catch {msg.textContent='No se pudo importar. Revisa el archivo y el espacio disponible.'}
     };
