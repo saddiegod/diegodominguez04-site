@@ -1,87 +1,133 @@
 function openRoom(){
-  if(!window.PointerEvent)return;
   const $=s=>document.querySelector(s);
-  const room=$('#room'), view=$('#viewport'), list=$('#lista');
+  const room=$('#room'),view=$('#viewport'),list=$('#lista'),plan=$('#plano');
   if(getComputedStyle(view).position!=='fixed'){
     if(document.readyState!=='complete')addEventListener('load',openRoom,{once:true});
     return;
   }
-  const home=$('[data-home]'), action=$('#approach'), hint=$('#hint');
+  const home=$('[data-home]'), action=$('#approach'), hint=$('#hint'),zoom=$('#zoom');
   const works=[...document.querySelectorAll('article')];
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI,hypot,atan2}=Math;
+  const dialog=$('dialog');
+  function study(link){
+    if(!dialog.showModal){location.href=link.href;return}
+    const img=dialog.querySelector('img');
+    img.src=link.href;img.alt=link.querySelector('img').alt;
+    img.classList.remove('large');
+    dialog.showModal();
+    dialog.querySelector('div').scrollTo(0,0);
+  }
+  dialog.querySelector('button').onclick=()=>dialog.close();
+  dialog.querySelector('img').onclick=e=>{
+    const box=dialog.querySelector('div');
+    if(e.target.classList.toggle('large')){
+      box.scrollTo((box.scrollWidth-box.clientWidth)/2,(box.scrollHeight-box.clientHeight)/2);
+    }
+  };
+  for(const link of document.querySelectorAll('.study'))link.onclick=e=>{
+    if(dialog.showModal){e.preventDefault();study(link)}
+  };
+  const storage='visita:'+location.pathname;
+  let seen=new Set();
+  try{seen=new Set(JSON.parse(sessionStorage.getItem(storage)||'[]'))}catch{}
+  function progress(){
+    const remaining=works.length-seen.size;
+    for(const label of document.querySelectorAll('[data-count]'))label.textContent=remaining?'Sin abrir · '+remaining:'Todas abiertas';
+    for(const entry of list.querySelectorAll('.entry')){
+      const done=seen.has(entry.hash);
+      entry.classList.toggle('read',done);
+      entry.setAttribute('aria-label',entry.querySelector('em').textContent+(done?' · Abierta':' · Sin abrir'));
+    }
+    for(const link of plan.querySelectorAll('[data-total]')){
+      let count=seen.size;
+      if(!link.hasAttribute('aria-current')){
+        try{count=JSON.parse(sessionStorage.getItem('visita:'+link.pathname)||'[]').length}catch{count=0}
+      }
+      link.querySelector('span').textContent=(link.hasAttribute('aria-current')?'Estás aquí · ':'')+count+' / '+link.dataset.total;
+    }
+  }
+  function record(){
+    if(works.some(w=>'#'+w.id===location.hash)){
+      seen.add(location.hash);
+      try{sessionStorage.setItem(storage,JSON.stringify([...seen]))}catch{}
+    }
+    progress();
+  }
+  record();
+  addEventListener('hashchange',record);
+  addEventListener('pageshow',progress);
   const canvas=document.createElement('canvas');
   const ctx=canvas.getContext('2d',{alpha:false});
-  if(!ctx)return;
+  if(!ctx||!window.PointerEvent||typeof elevation!=='function')return;
   view.append(canvas);
-  const radius=520,eye=204,tau=2*PI;
-  const wrap=a=>atan2(sin(a),cos(a));
-  const surfaces=works.concat(null).map((article,i)=>{
-    const a=i*tau/(works.length+1);
-    const title=article?.querySelector('h2').textContent||'Salida';
-    const image=list.querySelectorAll('img')[i];
-    const height=image?26+368*image.getAttribute('height')/image.getAttribute('width'):375;
-    const texture=document.createElement('canvas');
-    texture.width=1204;texture.height=1040;
-    const s={a,x:sin(a),z:-cos(a),title,texture,height,image};
-    if(image){
-      image.addEventListener('load',()=>{paint(s);if(!room.hidden)draw()});
-      image.loading='eager';
-    }
-    paint(s);
-    return s;
-  });
 
-  // Cache the six elevations. Only the projection changes while walking.
-  function paint({texture,title,image,height}){
-    const c=texture.getContext('2d');
-    c.setTransform(2,0,0,2,0,0);
-    function rect(color,x,y,w,h){c.fillStyle=color;c.fillRect(x,y,w,h)}
-    const light=c.createRadialGradient(301,114,10,301,130,365);
-    light.addColorStop(0,'#928363');light.addColorStop(.63,'#354840');light.addColorStop(1,'#13211f');
-    rect(light,0,0,602,520);
-    for(const y of [0,444]){
-      rect('#211913',0,y,602,76);
-      for(const offset of [4,10,38,43,65,72])rect('#987448',0,y+offset,602,2);
-      for(let x=5;x<602;x+=74){
-        rect('#554131',x,y+12,70,24);rect('#2c2018',x+2,y+14,66,20);
+  const hall=Number(document.body.dataset.hall),eye=212;
+  const wrap=a=>atan2(sin(a),cos(a));
+  const entries=[...list.querySelectorAll('.entry')];
+  const doors=[...list.querySelectorAll('[data-door]')];
+  // Clockwise bays, starting on the north wall. Door indices never enter the poem sequence.
+  const [cols,rows,portals,start]=[
+    [6,3,[5,8,14,17],0],[2,2,[3,6,7],0],[3,2,[3,6,9],0],
+    [12,4,[12,26,30,31],0],[3,2,[4,6,8,9],0]
+  ][hall];
+  const X=cols*300,Z=rows*300;
+  const surfaces=[],paintings=[];
+  let next=0;
+  for(let wall=0;wall<4;wall++){
+    const a=wall*PI/2,nx=Math.round(sin(a)),nz=-Math.round(cos(a));
+    const length=wall%2?rows:cols,dist=wall%2?X:Z;
+    for(let j=0;j<length;j++){
+      const slot=surfaces.length;
+      const door=doors[portals.indexOf(slot)%doors.length];
+      const altar=hall===4&&slot===0;
+      const index=door||altar||next===entries.length?-1:next++;
+      const side=600*(j+.5-length/2);
+      const image=altar?list.querySelector('.study img'):entries[index]?.querySelector('img');
+      const title=altar?'Dios ha muerto':door?.textContent||entries[index]?.querySelector('em').textContent||'';
+      const s={a,nx,nz,x:nx*dist-nz*side,z:nz*dist+nx*side,slot,index,image,title,door,altar};
+      if(image){
+        if(!altar)paintings.push(s);
+        image.addEventListener('load',()=>{
+          s.texture=null;
+          if(!room.hidden)schedule();
+        });
+        image.loading='eager';
       }
+      surfaces.push(s);
     }
-    for(const x of [0,578]){
-      rect('#241e17',x,0,24,520);
-      for(let j=3;j<24;j+=6)rect('#756045',x+j,0,2,520);
-    }
-    c.textAlign='center';
-    if(!image){
-      c.beginPath();c.arc(301,268,112,PI,tau);c.lineTo(413,520);c.lineTo(189,520);
-      c.fillStyle='#080e0e';c.fill();c.strokeStyle='#977344';c.lineWidth=10;c.stroke();
-      c.fillStyle='#f6db9b';c.font='26px Georgia';c.fillText(title,301,324);
-      return;
-    }
-    c.shadowColor='#ffe5af';c.shadowBlur=36;
-    rect('#ffe3aa',235,106,132,5);
-    c.shadowColor='#000c';c.shadowOffsetY=18;
-    const top=285-height/2;
-    rect('#19120d',104,top,394,height);
-    c.shadowColor='transparent';
-    for(const [i,color] of [[0,'#b58c50'],[3,'#382718'],[6,'#99713e'],[8,'#442e18'],[11,'#c9a361']]){
-      rect(color,104+i,top+i,394-2*i,height-2*i);
-    }
-    if(image.naturalWidth)c.drawImage(image,117,top+13,368,height-26);
-    rect('#d4bc8a',206,447,190,27);
-    c.fillStyle='#251e16';c.font='italic 15px Georgia';c.fillText(title,301,466);
+  }
+  const origin=surfaces[start];
+  const entrance=hall===0?[origin.x+415,-Z+700,-.39]:hall===4?[origin.x+45,-Z+580,-.065]:[origin.x+150,-Z+685,-.16];
+  let [x,z,yaw]=entrance;
+  let focal=0,active,near,drag,animation,redraw,pending;
+  function schedule(){
+    if(!redraw)redraw=requestAnimationFrame(()=>{redraw=0;if(!room.hidden)draw()});
+  }
+  function intersect(u){
+    const dx=sin(yaw)+u*cos(yaw),dz=-cos(yaw)+u*sin(yaw);
+    const tx=dx?((dx>0?X:-X)-x)/dx:Infinity;
+    const tz=dz?((dz>0?Z:-Z)-z)/dz:Infinity;
+    const depth=Math.min(tx,tz);
+    const wall=tx<tz?(dx>0?1:3):(dz>0?2:0);
+    const offset=[0,cols,cols+rows,2*cols+rows][wall];
+    const end=[cols,cols+rows,2*cols+rows,surfaces.length][wall];
+    const side=[X+x+depth*dx,Z+z+depth*dz,X-x-depth*dx,Z-z-depth*dz][wall];
+    const j=Math.min(end-offset-1,Math.max(0,Math.floor(side/600)));
+    return {s:surfaces[offset+j],depth,side:side-600*j-300};
   }
 
-  // Cast a horizontal ray per strip. Vertical lines stay vertical at eye level.
   function project(){
     if(!canvas.width||!canvas.height)return;
     const w=canvas.width,h=canvas.height,k=w/view.clientWidth;
     const horizon=h*.46,f=focal*k;
     const base=ctx.createLinearGradient(0,0,0,h);
-    base.addColorStop(0,'#64523c');base.addColorStop(.46,'#150e09');base.addColorStop(1,'#865f40');
+    const [top,floorColor]=[['#483325','#8b6646'],['#060c20','#273660'],['#17203a','#473833'],
+      [active?.index>=22?'#142039':'#535332',active?.index>=22?'#42536c':'#8a804e'],['#1c1214','#65514a']][hall];
+    base.addColorStop(0,top);base.addColorStop(.46,'#090a0b');base.addColorStop(1,floorColor);
     ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
     const glow=ctx.createRadialGradient(w/2,h*.77,0,w/2,h*.77,h*.39);
-    glow.addColorStop(0,'#e7ae693f');glow.addColorStop(1,'#180a0544');
+    glow.addColorStop(0,hall===1?'#8ebaf940':'#e7ae693f');glow.addColorStop(1,'#180a0544');
     ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
     const sn=sin(yaw),cs=cos(yaw);
     // Project the parquet seams, clipping at the bottom of the screen.
@@ -91,10 +137,10 @@ function openRoom(){
     };
     ctx.strokeStyle='#1e100997';ctx.lineWidth=k;
     ctx.beginPath();
-    const far=horizon+eye*f/920;
+    const far=horizon+eye*f/(2*hypot(X,Z));
     for(let axis=0;axis<2;axis++){
-      const step=axis?112:42;
-      for(let n=-630;n<=630;n+=step){
+      const step=hall===1||hall===4?120:axis?132:54;
+      for(let n=-(axis?Z:X);n<=(axis?Z:X);n+=step){
         const line=[];
         const corners=[[0,h],[w,h],[w,far],[0,far]];
         corners.forEach(([a,b],i)=>{
@@ -109,100 +155,111 @@ function openRoom(){
       }
     }
     ctx.stroke();
-    for(let px=0;px<w;px++){
-      const u=(px+.5-w/2)/f;
-      const {s,depth,side}=intersect(u);
+    const visible=new Set();
+    // Reflected light beneath each bay on polished stone or wooden flooring.
+    ctx.save();
+    ctx.translate(0,2*horizon);
+    ctx.scale(1,-1);
+    ctx.globalAlpha=hall===1?.29:hall===4?.19:.13;
+    for(let px=0;px<w;px+=4){
+      const {s,depth,side}=intersect((px+2-w/2)/f);
+      visible.add(s);
+      if(!s.texture)s.texture=elevation(s,hall);
       const scale=f/depth;
-      const width=Math.min(6,2/scale);
-      ctx.drawImage(s.texture,Math.max(0,Math.min(1204-width,602+2*side-width/2)),0,width,1040,
-        px,horizon-316*scale,1,520*scale);
+      ctx.drawImage(s.texture,Math.max(0,Math.min(708,354+1.2*side)),0,12,840,
+        px,horizon-912*scale,4,700*scale);
     }
-  }
-  function intersect(u){
-    const dx=sin(yaw)+u*cos(yaw),dz=-cos(yaw)+u*sin(yaw);
-    let depth=Infinity,s;
-    for(const surface of surfaces){
-      const dot=dx*surface.x+dz*surface.z;
-      if(dot<=0)continue;
-      const t=(radius-x*surface.x-z*surface.z)/dot;
-      if(t<depth){depth=t;s=surface}
+    ctx.restore();
+    const stride=Math.max(1,Math.round(k*(drag?1.35:.7)));
+    for(let px=0;px<w;px+=stride){
+      const {s,depth,side}=intersect((px+stride*.5-w/2)/f);
+      const scale=f/depth;
+      if(!s.texture)s.texture=elevation(s,hall);
+      const width=Math.min(32,1.2*stride/scale);
+      const sx=Math.max(0,Math.min(720-width,360+1.2*side-width/2));
+      ctx.drawImage(s.texture,sx,0,width,840,px,horizon-488*scale,stride,700*scale);
     }
-    const side=-(x+dx*depth)*s.z+(z+dz*depth)*s.x;
-    return {s,depth,side};
+    // Keep only nearby elevations between frames, particularly in the 28-scene gallery.
+    for(const s of surfaces)if(s.texture&&!visible.has(s)&&hypot(x-s.x,z-s.z)>1600){
+      s.texture.width=0;s.texture=null;
+    }
+    const shade=ctx.createRadialGradient(w/2,h*.46,Math.min(w,h)*.25,w/2,h*.46,hypot(w,h)*.56);
+    shade.addColorStop(0,'transparent');shade.addColorStop(1,'#06050a99');
+    ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
   }
-  // The camera stays inside all six half-planes, including during interpolation.
-  let x=162,z=100,yaw=-.19,focal=0,active=0,near=-1,animation=0,drag;
-  let pending=-1,caption='';
+
+  let caption;
   function draw(){
+    active=intersect(0).s;
     project();
-    let best=Infinity;
-    surfaces.forEach((s,i)=>{
-      const dx=s.x*radius-x,dz=s.z*radius-z;
-      const offset=Math.abs(wrap(atan2(dx,-dz)-yaw));
-      if(offset<best){best=offset;active=i}
-    });
-    const label=near===active?'Leer poema':active===works.length?'Salir':'Acercarse';
-    const key=active+label;
-    if(key!==caption){
-      caption=key;
-      action.textContent=surfaces[active].title;
-      const sub=document.createElement('small');
-      sub.textContent=label;
-      action.append(sub);
+    if(!active.image&&!active.door){
+      active=surfaces.reduce((best,s)=>s.image||s.door?(
+        Math.abs(wrap(atan2(s.x-x,z-s.z)-yaw))<Math.abs(wrap(atan2(best.x-x,z-best.z)-yaw))?s:best):best,origin);
     }
+    const label=active.door?'Atravesar':near===active?(active.altar?'Comenzar':'Leer'):'Acercarse';
+    const key=active.slot+label;
+    if(key===caption)return;
+    caption=key;
+    zoom.hidden=near!==active;
+    action.textContent=active.title;
+    const sub=document.createElement('small');
+    sub.textContent=(active.altar?'Tríptico · ':active.door?'':(active.index+1)+' / '+works.length+' · ')+label;
+    action.append(sub);
   }
   function resize(){
     const ratio=Math.min(2,devicePixelRatio,1920/view.clientWidth);
     canvas.width=Math.round(view.clientWidth*ratio);
     canvas.height=Math.round(view.clientHeight*ratio);
-    focal=Math.min(view.clientWidth*.86,view.clientHeight*.65);
-
+    focal=Math.min(view.clientWidth*.84,view.clientHeight*.72);
     draw();
   }
   function stop(){
-    cancelAnimationFrame(animation);
-    pending=-1;
+    cancelAnimationFrame(animation);canvas.style.opacity=1;
+    pending=null;
   }
-  function move(tx,tz,angle,focus=-1){
+  function move(tx,tz,angle,focus=null,enter=null){
     stop();
     hint.hidden=true;
-    const dx=tx-x,dz=tz-z,da=wrap(angle-yaw);
-    let fraction=1;
-    for(const s of surfaces){
-      const outward=dx*s.x+dz*s.z;
-      if(outward>0)fraction=Math.min(fraction,(radius-265-x*s.x-z*s.z)/outward);
-    }
+    const clamp=(n,max)=>Math.max(255-max,Math.min(max-255,n));
+    const dx=clamp(tx,X)-x,dz=clamp(tz,Z)-z,da=wrap(angle-yaw);
     const start=performance.now(),ox=x,oz=z,oa=yaw;
-    const duration=motion.matches?0:Math.min(720,310+Math.abs(da)*125+hypot(dx,dz)*.6);
-    near=-1;
+    const far=hypot(dx,dz)>1100||Math.abs(da)>1.9;
+    const duration=motion.matches?0:far?360:Math.min(700,270+Math.abs(da)*90+hypot(dx,dz)*.42);
+    near=null;
     pending=focus;
     function tick(now){
-      const t=duration?Math.min(1,(now-start)/duration):1;
-      const k=t*t*(3-2*t);
-      x=ox+k*dx*fraction;
-      z=oz+k*dz*fraction;
-      yaw=oa+k*da;
+      const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1;
+      const k=far?Number(t>=.5):t*t*(3-2*t);
+      if(far)canvas.style.opacity=Math.abs(2*t-1);
+      x=ox+k*dx;z=oz+k*dz;yaw=oa+k*da;
       if(t<1)animation=requestAnimationFrame(tick);
-      else{near=focus;pending=-1;yaw=wrap(angle)}
+      else{near=focus;pending=null;yaw=wrap(angle)}
       draw();
+      if(t===1&&enter)location.assign(enter.href);
     }
     tick(start);
   }
-  function approach(i){
-    if(i===works.length){location.assign('/museo/');return}
-    if(near===i){location.hash=works[i].id;return}
-    const s=surfaces[i];
-    move(s.x*160,s.z*160,s.a,i);
+  function approach(s){
+    if(s.door){
+      const preload=document.createElement('link');
+      preload.rel='prefetch';preload.href=s.door.href;document.head.append(preload);
+      move(s.x-s.nx*255,s.z-s.nz*255,s.a,null,s.door);
+    }else if(s.image){
+      if(s.altar&&near===s){location.hash=works[0].id;return}
+      if(near===s){location.hash=works[s.index].id;return}
+      move(s.x-s.nx*385,s.z-s.nz*385,s.a,s);
+    }
   }
   function step(d){
-    const from=pending>=0?pending:active;
-    const i=from===works.length&&d>0?0:(from+d+works.length)%works.length;
-    const s=surfaces[i];
-    move(160*s.x,160*s.z,s.a,i);
+    const from=pending||active;
+    if(hall===4&&((from.index===2&&d===1)||(from.index===0&&d===-1))){approach(origin);return}
+    const i=from.index<0?(d>0?0:works.length-1):(from.index+d+works.length)%works.length;
+    approach(paintings[i]);
   }
   function walk(forward,right){
     move(x+forward*sin(yaw)+right*cos(yaw),z-forward*cos(yaw)+right*sin(yaw),yaw);
   }
+
   view.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0||window.visualViewport?.scale>1)return;
     stop();
@@ -214,99 +271,93 @@ function openRoom(){
     const dx=e.clientX-drag.x;
     if(Math.abs(dx)<7&&!drag.moved)return;
     drag.moved=true;
-    near=-1;
+    near=null;
     hint.hidden=true;
     yaw=wrap(drag.a-dx*1.8/view.clientWidth);
-    draw();
+    schedule();
   };
-  view.onpointercancel=view.onlostpointercapture=()=>{drag=null};
+  view.onpointercancel=view.onlostpointercapture=()=>{drag=null;schedule()};
   view.onpointerup=e=>{
     if(drag?.id!==e.pointerId)return;
     const tap=drag;
-    drag=null;
+    drag=null;schedule();
     if(tap.moved||hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return;
     // Ray from the camera to the closest wall or the floor.
     const u=(tap.x-view.clientWidth/2)/focal,v=(tap.y-view.clientHeight*.46)/focal;
     const {s,depth,side}=intersect(u);
     const h=v*depth;
     if(h>=eye){
-      const stride=Math.min(eye/v,165/hypot(1,u));
+      const stride=Math.min(eye/v,300/hypot(1,u));
       return walk(stride,u*stride);
     }
-    if(s.image){
-      if(Math.abs(side)<=197&&Math.abs(h+31)<=s.height/2+6)approach(surfaces.indexOf(s));
-    }else if(Math.abs(side)<=123&&h>=-171)location.assign('/museo/');
+    if(s.image&&Math.abs(side)<=s.w/2+25&&Math.abs(h+38)<=s.h/2+25)approach(s);
+    if(s.door&&Math.abs(side)<=166&&h>=-210)approach(s);
   };
-  home.onclick=()=>move(0,0,0);
+  home.onclick=()=>move(...entrance);
+  zoom.onclick=()=>study((active.altar?list:works[active.index]).querySelector('.study'));
   action.onclick=()=>approach(active);
   for(const b of room.querySelectorAll('[data-step]'))b.onclick=()=>step(+b.dataset.step);
 
-  for(const a of document.querySelectorAll('[data-back]')){
-    a.href='#sala';
-    a.textContent='Volver a la sala';
-  }
-  let reading=-1,failed=false;
+
   const positions=new Map();
-  addEventListener('scroll',()=>{
-    if(reading>=0&&location.hash==='#'+works[reading].id)positions.set(reading,scrollY);
-  });
+  let reading=-1,failed=false;
   function route(initial=false){
+    const previous=reading;
     reading=works.findIndex(w=>'#'+w.id===location.hash);
     stop();
-    const menu=location.hash==='#lista'||(failed&&reading<0);
-    room.hidden=menu||reading>=0;
+    const map=location.hash==='#plano';
+    const menu=!map&&(location.hash==='#lista'||(failed&&reading<0));
+    room.hidden=menu||map||reading>=0;
     list.hidden=!menu;
     home.hidden=room.hidden;
-    document.querySelector('header a:last-child').textContent=menu?'Volver a la sala':'Lista de obras';
-    document.querySelector('header a:last-child').href=menu?'#sala':'#lista';
-    if(failed){
-      document.querySelector('header a:last-child').hidden=menu;
-      for(const a of document.querySelectorAll('[data-back]')){
-        a.href='#lista';a.textContent='Lista de obras';
-      }
+    const close=$('header a:last-child');
+    close.textContent=menu&&!failed?'Volver':'Lista de obras';
+    close.href=menu&&!failed?'#sala':'#lista';
+    close.hidden=menu&&failed;
+    for(const a of document.querySelectorAll('[data-back]')){
+      a.href=failed?'#lista':'#sala';a.textContent=failed?'Lista de obras':'Volver a la sala';
     }
     if(reading>=0){
       const w=works[reading];
-      if(!failed&&near!==reading){
-        const s=surfaces[reading];
-        stop();x=s.x*160;z=s.z*160;yaw=s.a;near=reading;hint.hidden=true;
+      if(previous<0&&!(near?.altar&&reading===0)&&near!==paintings[reading]){
+        const s=paintings[reading];
+        x=s.x-s.nx*385;z=s.z-s.nz*385;yaw=s.a;near=s;hint.hidden=true;
       }
       w.querySelector('h2').focus({preventScroll:true});
-    }else if(menu){
-      list.querySelector('.entry').focus({preventScroll:true});
+    }else if(menu||map){
+      (map?plan:list).querySelector('a').focus({preventScroll:true});
     }else{
       resize();
       if(!initial)action.focus({preventScroll:true});
     }
     scrollTo(0,positions.get(reading)||0);
   }
+  addEventListener('scroll',()=>{
+    if(reading>=0&&location.hash==='#'+works[reading].id)positions.set(reading,scrollY);
+  });
   addEventListener('hashchange',()=>route());
   addEventListener('resize',()=>{if(!room.hidden)resize()});
   addEventListener('keydown',e=>{
-    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    if(failed&&e.key==='Escape'){location.hash='lista';return}
-    if(e.key==='Escape'){if(room.hidden)location.hash='sala';else home.click();return}
+    if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    if(e.key==='Escape'){if(room.hidden)location.hash=failed?'lista':'sala';else home.click();return}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       const d=e.key==='ArrowRight'?1:-1;
-      if(reading>=0)location.replace('#'+works[(reading+d+works.length)%works.length].id);
+      if(reading>=0)location.replace('#'+(works[reading+d]?.id||'lista'));
       else if(!room.hidden)step(d);
       return;
     }
     if(room.hidden)return;
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){
-      e.preventDefault();walk(e.key==='ArrowUp'?90:-90,0);
+      e.preventDefault();walk(e.key==='ArrowUp'?160:-160,0);
     }
     if(e.key==='Home')home.click();
   });
   canvas.addEventListener('contextlost',()=>{
-    stop();
     failed=true;
     if(reading<0)location.hash='lista';
     route();
   });
   route(true);
-  if(window.ResizeObserver){
-    new ResizeObserver(()=>{if(!room.hidden)resize()}).observe(view);
-  }
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!room.hidden)resize()}).observe(view);
 }
 openRoom();
