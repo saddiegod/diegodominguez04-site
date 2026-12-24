@@ -1,7 +1,11 @@
-(() => {
+function openRoom(){
   if(!window.PointerEvent)return;
   const $=s=>document.querySelector(s);
   const room=$('#room'), view=$('#viewport'), list=$('#lista');
+  if(getComputedStyle(view).position!=='fixed'){
+    if(document.readyState!=='complete')addEventListener('load',openRoom,{once:true});
+    return;
+  }
   const home=$('[data-home]'), action=$('#approach'), hint=$('#hint');
   const works=[...document.querySelectorAll('article')];
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -301,4 +305,8 @@
     route();
   });
   route(true);
-})();
+  if(window.ResizeObserver){
+    new ResizeObserver(()=>{if(!room.hidden)resize()}).observe(view);
+  }
+}
+openRoom();
