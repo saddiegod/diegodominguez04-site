@@ -33,8 +33,9 @@ document.addEventListener('DOMContentLoaded',()=>{
    const menu=stage.querySelector('details');
    let index=0,serial=0;
    const pic=i=>works[i].querySelector('img');
-   function prepare(i){
+   async function prepare(i){
      const img=pic(i);
+     if(!img)return;
      if(!img.src)img.src=img.dataset.paint;
      return img.decode();
    }
@@ -63,7 +64,7 @@ document.addEventListener('DOMContentLoaded',()=>{
      stage.style.setProperty('--glow',work.style.getPropertyValue('--tone'));
      stage.classList.toggle('pale',work.classList.contains('light'));
      put('pintura',work.dataset.work);
-     if(focused) (work.querySelector('a[aria-label="'+label+'"]')||work.querySelector('button')).focus({preventScroll:true});
+     if(focused) (work.querySelector('a[aria-label="'+label+'"]')||work.querySelector('button,a')).focus({preventScroll:true});
      for(const link of menu.querySelectorAll('a')) {
        if(link.hash==='#'+work.dataset.work)link.setAttribute('aria-current','step');
        else link.removeAttribute('aria-current');

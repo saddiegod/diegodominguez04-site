@@ -271,7 +271,7 @@ export function exhibitionPages(escape) {
       <div class="atlas-symbols">${symbols.map(symbol => `<details><summary>${e(symbol)}</summary><ul>
         ${allPieces.filter(piece => piece.simbolos.includes(symbol)).map(piece => `<li>${link(piece.url, piece.name)}</li>`).join('')}
       </ul></details>`).join('')}</div>
-      <p class="atlas-figure-links">${link('/glosario/', 'Glosario de la obra')} · ${link('/recorridos/', 'Recorridos')}</p>
+      <p class="atlas-figure-links">${link('/glosario/', 'Glosario de la obra')} · ${link('/museo/recorrido/', 'Recorrido completo')}</p>
     </main>`);
   return pages;
 }
