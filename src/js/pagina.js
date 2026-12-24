@@ -5,16 +5,17 @@
   const article=document.getElementById(id);
   const finale=id==='poema-mi-vida';
   const options=JSON.parse(nav.dataset.paths);
-  const requested=new URLSearchParams(location.search).get('ruta');
+  const route=new URLSearchParams(location.search).get('ruta');
+  const requested=route==='6'?'museo':route;
   const path=Object.hasOwn(options,requested)?options[requested]:
-    (location.pathname.startsWith('/obra/')&&options.sala)||options.libro;
+    (location.pathname.startsWith('/obra/')&&options.sala)||options.libro||options.permanente;
   const {prev,next,label,index,position,total}=path;
   const painting=options.permanente;
   const folio=one('[data-folio]');
   const chamber=one('[data-chamber]');
   const exhibition=one('[data-exhibition-reader]');
   try {
-    localStorage.setItem('365-ultimo-poema','#'+id);
+    if(options.libro)localStorage.setItem('365-ultimo-poema','#'+id);
     if(painting)localStorage.setItem('museo:pintura',id.slice(6));
   } catch {}
   if(finale){
@@ -44,7 +45,7 @@
   if(prev)link('←',prev.url,'Anterior · '+prev.title);
   link(label+'  '+position+' / '+total,index,'Índice · '+label+' · '+position+' de '+total);
   if(next)link('→',next.url,'Siguiente · '+next.title);
-  if(painting&&path!==painting)link('Ver pintura',painting.index,'Contemplar la pintura');
+  if(painting&&path!==painting)link(options.libro?'Ver pintura':'Colección',painting.index,options.libro?'Contemplar la pintura':'Colección permanente');
   if(folio){
     folio.querySelector('dialog nav').append(line);
   }else if(exhibition){
@@ -74,9 +75,9 @@
       if(settings)article.querySelector('.margins summary').after(settings);
     });
   }
-  // The manuscript remains available alongside a themed or exhibition route.
+  // The manuscript remains available alongside a museum or exhibition route.
   if(!folio&&!exhibition)article.querySelector('.margins').before(line.cloneNode(true));
-  if(path===options.libro)nav.hidden=true;
+  if(!options.libro||path===options.libro)nav.hidden=true;
   else{
     const more=document.createElement('details');
     more.className='margins';

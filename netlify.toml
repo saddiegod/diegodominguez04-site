@@ -6,6 +6,16 @@
     included_files = ["data/poemas.json"]
 
 [[redirects]]
+  from = "/recorridos/*"
+  to = "/museo/recorrido/"
+  status = 301
+
+[[redirects]]
+  from = "/recorridos"
+  to = "/museo/recorrido/"
+  status = 301
+
+[[redirects]]
   from = "/compra-como/index.html"
   to = "/obra/como-veo-la-vida/"
   status = 301

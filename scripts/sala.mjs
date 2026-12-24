@@ -1,5 +1,5 @@
 import {pieces} from './piezas.mjs';
-import {order} from './permanente.mjs';
+import {order,texts} from './permanente.mjs';
 import {additions,fourth} from './lote.mjs';
 import {preparePages} from './museo.mjs';
 
@@ -94,6 +94,7 @@ function render(r,i,rooms,e){
 <p data-count></p>
 ${i===4?study(fourth.portada,'Los tres actos en sus marcos dorados'):''}
 ${works.map((w,j)=>`<a class="entry" href="#${w.key}"><span>${pad(j+1)}</span>${image(w.cover.replace('.webp','-mini.webp'),'')}<em>${title(w)}</em></a>`).join('')}
+${i===0?`<nav class="doors" aria-label="Poemas sin pintura"><h2>Colección permanente</h2>${texts.map(p=>`<a href="${p.url}">${e(p.titulo)}</a>`).join('')}</nav>`:''}
 <nav class="doors" aria-label="Puertas">${doors.map(n=>`<a data-door="${n}" href="${rooms[n].url}">${e(label(n))}</a>`).join('')}</nav>
 </section>
 ${works.map((w,j)=>`<article class="paper" id="${w.key}">

@@ -38,7 +38,7 @@
  expand.hidden=false;
  expand.onclick=()=>find('.retablo button').click();
  const pages=[...room.querySelectorAll('section')];
- const touring=new URLSearchParams(location.search).get('ruta')===room.dataset.tour;
+ const touring=[room.dataset.tour,'6'].includes(new URLSearchParams(location.search).get('ruta'));
  if(touring){
    const forward=find('#acto-3 nav a:last-child');
    forward.href=room.dataset.next;

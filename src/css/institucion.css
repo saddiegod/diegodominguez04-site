@@ -180,3 +180,28 @@ body .fragment-list .fragment-picker{margin:2rem auto 4rem;width:min(100%,45rem)
 body .coordinate-grid .coordinate-link span{overflow-wrap:normal;text-wrap:balance}
 @media(max-width:480px){body .coordinate-grid .coordinate-link span{font-size:clamp(.72rem,3.2vw,.9rem)}}
 body .permanent details a:focus-visible,body .permanent a:focus-visible{outline:2px solid currentColor}
+
+/* Colección permanente · poemas sin pintura */
+.permanent .excerpt{
+ display:block;margin:auto;width:fit-content;max-width:100%;padding:1.2em 0;
+ font:italic clamp(1.25rem,5vw,2.4rem)/1.55 var(--font-display);
+ letter-spacing:-.015em;color:#f5e3c1;overflow-wrap:anywhere
+}
+.museum-tour,.museum-poem{max-width:40rem;margin:auto;padding:clamp(2rem,7vh,5rem) max(6vw,env(safe-area-inset-left)) calc(5rem + env(safe-area-inset-bottom))}
+.museum-tour h1,.museum-poem h1{font:400 clamp(2.8rem,11vw,5rem)/1.02 var(--font-display);letter-spacing:-.045em;margin:1.8rem 0}
+.museum-tour h2{font:400 1.65rem/1.2 var(--font-display);margin:2.4rem 0 .6rem}
+.museum-tour ol{list-style:none;padding:0;margin:0}
+.museum-tour li{border-bottom:1px solid currentColor;color:inherit;border-color:color-mix(in srgb,currentColor 18%,transparent)}
+.museum-tour li a,.museum-tour>a,.back-collection{display:flex;min-height:46px;align-items:center;text-decoration:none;color:inherit}
+.museum-tour li a{justify-content:space-between;gap:1rem}
+.museum-tour li a::after{content:'→';opacity:.65}
+.museum-tour li a:hover,.back-collection:hover{text-decoration:underline}
+.museum-tour>a,.back-collection{font: .9rem var(--font-ui)}
+.museum-poem .reader-column{font:400 clamp(1.08rem,4.6vw,1.35rem)/1.65 var(--font-display);overflow-wrap:anywhere;margin-bottom:2.5rem}
+@media(min-width:700px){.museum-tour,.museum-poem{padding-inline:1.5rem}}
+
+@media(max-width:699px){
+ .museum-poem{padding-top:1rem}
+ .museum-poem h1{margin:.8rem 0 1.4rem}
+ .museum-poem .reader-column{font-size:clamp(1.06rem,4.4vw,1.16rem);line-height:1.56}
+}

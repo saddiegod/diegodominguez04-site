@@ -22,7 +22,7 @@ export function home(c, collections, e) {
       <nav aria-label="Accesos del vestíbulo">
         <a href="#salas"><i>I</i> Exposiciones</a>
         <a href="/museo/coleccion/"><i>II</i> Colección permanente</a>
-        <a href="/recorridos/#museo"><i>III</i> Recorrido completo</a>
+        <a href="/museo/recorrido/"><i>III</i> Recorrido completo</a>
       </nav>
     </section>
     <section id="salas" class="directory">
