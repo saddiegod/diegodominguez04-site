@@ -57,21 +57,29 @@ function openRoom(){
   record();
   addEventListener('hashchange',record);
   addEventListener('pageshow',progress);
+  const previews=[...list.querySelectorAll('[data-thumb]')];
+  function revealList(){
+    for(const img of previews)if(!img.hasAttribute('src'))img.src=img.dataset.thumb;
+  }
   const canvas=document.createElement('canvas');
-  const ctx=canvas.getContext('2d',{alpha:false});
-  if(!ctx||!window.PointerEvent||typeof elevation!=='function')return;
+  if(!window.PointerEvent||typeof galleryEngine!=='function')return revealList();
   view.append(canvas);
-
   const hall=Number(document.body.dataset.hall),eye=212;
   const wrap=a=>atan2(sin(a),cos(a));
   const entries=[...list.querySelectorAll('.entry')];
   const doors=[...list.querySelectorAll('[data-door]')];
   // Clockwise bays, starting on the north wall. Door indices never enter the poem sequence.
-  const [cols,rows,portals,start]=[
-    [6,3,[5,8,14,17],0],[2,2,[3,6,7],0],[3,2,[3,6,9],0],
-    [12,4,[12,26,30,31],0],[3,2,[4,6,8,9],0]
-  ][hall];
+  const [width,rows,doorSlots]=[
+    [6,3,[5,8,14,17]],[2,2,[3,6,7]],[3,2,[3,6,9]],
+    [12,4,[12,26,30,31]],[3,2,[4,6,8,9]]
+  ][hall]||[4,3,doors.map((_,i)=>3+i*3)];
+  const portals=doorSlots.slice();
+  while(portals.length<doors.length)portals.push(portals.at(-1)+1);
+  const cols=Math.max(width,Math.ceil((entries.length+portals.length+(hall===4?1:0))/2)-rows);
   const X=cols*300,Z=rows*300;
+  let render;
+  try{render=galleryEngine(canvas,hall,X,Z)}catch(err){console.warn(err);return revealList()}
+  if(!render)return revealList();
   const surfaces=[],paintings=[];
   let next=0;
   for(let wall=0;wall<4;wall++){
@@ -87,18 +95,39 @@ function openRoom(){
       const title=altar?'Dios ha muerto':door?.textContent||entries[index]?.querySelector('em').textContent||'';
       const s={a,nx,nz,x:nx*dist-nz*side,z:nz*dist+nx*side,slot,index,image,title,door,altar};
       if(image){
+        s.request=()=>{
+          if(!image.hasAttribute('src'))image.src=image.dataset.thumb;
+          image.loading='eager';
+        };
         if(!altar)paintings.push(s);
         image.addEventListener('load',()=>{
-          s.texture=null;
-          if(!room.hidden)schedule();
+          if(!room.hidden){if(s===near)resize();else schedule()}
         });
-        image.loading='eager';
+
       }
       surfaces.push(s);
     }
   }
-  const origin=surfaces[start];
-  const entrance=hall===0?[origin.x+415,-Z+700,-.39]:hall===4?[origin.x+45,-Z+580,-.065]:[origin.x+150,-Z+685,-.16];
+  const origin=surfaces[0];
+  const returnKey='sala:camara:'+location.pathname;
+  let prior;
+  function remember(){
+    try{sessionStorage.setItem(returnKey,JSON.stringify({x,z,yaw,slot:near?.slot,prior}))}catch{}
+  }
+  function restore(){
+    try{
+      const state=JSON.parse(sessionStorage.getItem(returnKey));
+      if(!state||![state.x,state.z,state.yaw].every(Number.isFinite)||Math.abs(state.x)>X-180||Math.abs(state.z)>Z-180)return;
+      ({x,z,yaw,prior}=state);
+      near=surfaces[state.slot];hint.hidden=true;
+    }catch{}
+  }
+  function arrival(){
+    const tall=innerWidth<innerHeight;
+    const offset=tall?172:365,distance=tall?540:665;
+    return [origin.x+offset,-Z+distance,-Math.atan2(offset-30,distance)];
+  }
+  const entrance=arrival();
   let [x,z,yaw]=entrance;
   let focal=0,active,near,drag,animation,redraw,pending;
   function schedule(){
@@ -117,77 +146,18 @@ function openRoom(){
     return {s:surfaces[offset+j],depth,side:side-600*j-300};
   }
 
+  const horizon=.485;
   function project(){
-    if(!canvas.width||!canvas.height)return;
-    const w=canvas.width,h=canvas.height,k=w/view.clientWidth;
-    const horizon=h*.46,f=focal*k;
-    const base=ctx.createLinearGradient(0,0,0,h);
-    const [top,floorColor]=[['#483325','#8b6646'],['#060c20','#273660'],['#17203a','#473833'],
-      [active?.index>=22?'#142039':'#535332',active?.index>=22?'#42536c':'#8a804e'],['#1c1214','#65514a']][hall];
-    base.addColorStop(0,top);base.addColorStop(.46,'#090a0b');base.addColorStop(1,floorColor);
-    ctx.fillStyle=base;ctx.fillRect(0,0,w,h);
-    const glow=ctx.createRadialGradient(w/2,h*.77,0,w/2,h*.77,h*.39);
-    glow.addColorStop(0,hall===1?'#8ebaf940':'#e7ae693f');glow.addColorStop(1,'#180a0544');
-    ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
-    const sn=sin(yaw),cs=cos(yaw);
-    // Project the parquet seams, clipping at the bottom of the screen.
-    const floor=(sx,sy)=>{
-      const depth=eye*f/(sy-horizon),side=(sx-w/2)*depth/f;
-      return [x+depth*sn+side*cs,z-depth*cs+side*sn];
-    };
-    ctx.strokeStyle='#1e100997';ctx.lineWidth=k;
-    ctx.beginPath();
-    const far=horizon+eye*f/(2*hypot(X,Z));
-    for(let axis=0;axis<2;axis++){
-      const step=hall===1||hall===4?120:axis?132:54;
-      for(let n=-(axis?Z:X);n<=(axis?Z:X);n+=step){
-        const line=[];
-        const corners=[[0,h],[w,h],[w,far],[0,far]];
-        corners.forEach(([a,b],i)=>{
-          const [d,e]=corners[(i+1)%4];
-          const p=floor(a,b)[axis],q=floor(d,e)[axis];
-          if((p<n)===(q<n))return;
-          const t=(n-p)/(q-p);
-          const sy=horizon+1/((1-t)/(b-horizon)+t/(e-horizon));
-          line.push([a+(d-a)*t,sy]);
-        });
-        if(line.length===2){ctx.moveTo(...line[0]);ctx.lineTo(...line[1])}
-      }
-    }
-    ctx.stroke();
-    const visible=new Set();
-    // Reflected light beneath each bay on polished stone or wooden flooring.
-    ctx.save();
-    ctx.translate(0,2*horizon);
-    ctx.scale(1,-1);
-    ctx.globalAlpha=hall===1?.29:hall===4?.19:.13;
-    for(let px=0;px<w;px+=4){
-      const {s,depth,side}=intersect((px+2-w/2)/f);
-      visible.add(s);
-      if(!s.texture)s.texture=elevation(s,hall);
-      const scale=f/depth;
-      ctx.drawImage(s.texture,Math.max(0,Math.min(708,354+1.2*side)),0,12,840,
-        px,horizon-912*scale,4,700*scale);
-    }
-    ctx.restore();
-    const stride=Math.max(1,Math.round(k*(drag?1.35:.7)));
-    for(let px=0;px<w;px+=stride){
-      const {s,depth,side}=intersect((px+stride*.5-w/2)/f);
-      const scale=f/depth;
-      if(!s.texture)s.texture=elevation(s,hall);
-      const width=Math.min(32,1.2*stride/scale);
-      const sx=Math.max(0,Math.min(720-width,360+1.2*side-width/2));
-      ctx.drawImage(s.texture,sx,0,width,840,px,horizon-488*scale,stride,700*scale);
-    }
-    // Keep only nearby elevations between frames, particularly in the 28-scene gallery.
-    for(const s of surfaces)if(s.texture&&!visible.has(s)&&hypot(x-s.x,z-s.z)>1600){
-      s.texture.width=0;s.texture=null;
-    }
-    const shade=ctx.createRadialGradient(w/2,h*.46,Math.min(w,h)*.25,w/2,h*.46,hypot(w,h)*.56);
-    shade.addColorStop(0,'transparent');shade.addColorStop(1,'#06050a99');
-    ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
+    if(!canvas.width||!canvas.height||failed)return;
+    try{
+      render({x,z,yaw,horizon,focal:focal*canvas.width/view.clientWidth,eye,surfaces,near});
+    }catch(error){console.warn(error);fallback()}
   }
 
+  const plaque=document.createElement('span');
+  plaque.className='plaque';
+  plaque.setAttribute('aria-hidden','true');
+  room.append(plaque);
   let caption;
   function draw(){
     active=intersect(0).s;
@@ -196,21 +166,35 @@ function openRoom(){
       active=surfaces.reduce((best,s)=>s.image||s.door?(
         Math.abs(wrap(atan2(s.x-x,z-s.z)-yaw))<Math.abs(wrap(atan2(best.x-x,z-best.z)-yaw))?s:best):best,origin);
     }
+    if(failed)return;
+    if(near&&near===active){
+      room.style.setProperty('--plaque-y',(horizon*view.clientHeight+(near.h/2+6)*focal/(distance(near)-3))+'px');
+    }
     const label=active.door?'Atravesar':near===active?(active.altar?'Comenzar':'Leer'):'Acercarse';
     const key=active.slot+label;
     if(key===caption)return;
     caption=key;
     zoom.hidden=near!==active;
+    plaque.hidden=zoom.hidden;
+    plaque.textContent=active.title;
+    home.textContent=near&&prior?'Retroceder':'Centrar';
+    const next=paintings[active.index+1];
+    if(next&&!navigator.connection?.saveData)next.request();
     action.textContent=active.title;
     const sub=document.createElement('small');
     sub.textContent=(active.altar?'Tríptico · ':active.door?'':(active.index+1)+' / '+works.length+' · ')+label;
     action.append(sub);
   }
   function resize(){
-    const ratio=Math.min(2,devicePixelRatio,1920/view.clientWidth);
+    if(!view.clientWidth||!view.clientHeight)return;
+    const ratio=Math.min(2,devicePixelRatio,1800/Math.max(view.clientHeight,view.clientWidth));
     canvas.width=Math.round(view.clientWidth*ratio);
     canvas.height=Math.round(view.clientHeight*ratio);
-    focal=Math.min(view.clientWidth*.84,view.clientHeight*.72);
+    focal=Math.min(view.clientWidth*.925,view.clientHeight*.89);
+    if(near){
+      const d=distance(near);
+      x=near.x-near.nx*d;z=near.z-near.nz*d;
+    }
     draw();
   }
   function stop(){
@@ -220,11 +204,13 @@ function openRoom(){
   function move(tx,tz,angle,focus=null,enter=null){
     stop();
     hint.hidden=true;
-    const clamp=(n,max)=>Math.max(255-max,Math.min(max-255,n));
+    const clamp=(n,max)=>Math.max(185-max,Math.min(max-185,n));
     const dx=clamp(tx,X)-x,dz=clamp(tz,Z)-z,da=wrap(angle-yaw);
     const start=performance.now(),ox=x,oz=z,oa=yaw;
     const far=hypot(dx,dz)>1100||Math.abs(da)>1.9;
-    const duration=motion.matches?0:far?360:Math.min(700,270+Math.abs(da)*90+hypot(dx,dz)*.42);
+    const duration=motion.matches?0:far?320:Math.min(540,215+Math.abs(da)*75+hypot(dx,dz)*.36);
+    if(focus&&!near&&!prior)prior=[x,z,yaw];
+    if(!focus)prior=null;
     near=null;
     pending=focus;
     function tick(now){
@@ -239,15 +225,32 @@ function openRoom(){
     }
     tick(start);
   }
+  function distance(s){
+    const ar=s.image.naturalWidth/s.image.naturalHeight||1.6;
+    const width=Math.min(411,277*ar);
+    return 15+Math.max((width+44)*focal/(view.clientWidth*.89),(width/ar+126)*focal/Math.max(145,view.clientHeight-130),210);
+  }
   function approach(s){
     if(s.door){
+      remember();
       const preload=document.createElement('link');
       preload.rel='prefetch';preload.href=s.door.href;document.head.append(preload);
       move(s.x-s.nx*255,s.z-s.nz*255,s.a,null,s.door);
     }else if(s.image){
-      if(s.altar&&near===s){location.hash=works[0].id;return}
-      if(near===s){location.hash=works[s.index].id;return}
-      move(s.x-s.nx*385,s.z-s.nz*385,s.a,s);
+      if(near===s){
+        const item=works[s.altar?0:s.index];
+        seen.add('#'+item.id);
+        try{sessionStorage.setItem(storage,JSON.stringify([...seen]))}catch{}
+        progress();remember();
+        const url=new URL(item.querySelector('.edition').href);
+        url.searchParams.delete('ruta');
+        url.searchParams.set('visita',location.pathname);
+        const scene=item.id.match(/^filosofando-4-(\d+)$/);
+        if(scene)url.searchParams.set('escena',scene[1]);
+        location.assign(url.href);return;
+      }
+      s.request();
+      move(s.x-s.nx*distance(s),s.z-s.nz*distance(s),s.a,s);
     }
   }
   function step(d){
@@ -263,17 +266,22 @@ function openRoom(){
   view.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0||window.visualViewport?.scale>1)return;
     stop();
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,moved:false};
+    drag={ox:x,oz:z,id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,moved:false};
     view.setPointerCapture(e.pointerId);
   };
   view.onpointermove=e=>{
     if(drag?.id!==e.pointerId)return;
     const dx=e.clientX-drag.x;
-    if(Math.abs(dx)<7&&!drag.moved)return;
+    const dy=drag.y-e.clientY;
+    if(hypot(dx,dy)<7&&!drag.moved)return;
     drag.moved=true;
     near=null;
     hint.hidden=true;
-    yaw=wrap(drag.a-dx*1.8/view.clientWidth);
+    prior=null;
+    yaw=wrap(drag.a-dx*2.25/view.clientWidth);
+    const stride=dy*1.3;
+    x=Math.max(185-X,Math.min(X-185,drag.ox+stride*sin(drag.a)));
+    z=Math.max(185-Z,Math.min(Z-185,drag.oz-stride*cos(drag.a)));
     schedule();
   };
   view.onpointercancel=view.onlostpointercapture=()=>{drag=null;schedule()};
@@ -283,24 +291,45 @@ function openRoom(){
     drag=null;schedule();
     if(tap.moved||hypot(e.clientX-tap.x,e.clientY-tap.y)>12)return;
     // Ray from the camera to the closest wall or the floor.
-    const u=(tap.x-view.clientWidth/2)/focal,v=(tap.y-view.clientHeight*.46)/focal;
+    const u=(tap.x-view.clientWidth/2)/focal,v=(tap.y-view.clientHeight*horizon)/focal;
     const {s,depth,side}=intersect(u);
     const h=v*depth;
     if(h>=eye){
       const stride=Math.min(eye/v,300/hypot(1,u));
       return walk(stride,u*stride);
     }
-    if(s.image&&Math.abs(side)<=s.w/2+25&&Math.abs(h+38)<=s.h/2+25)approach(s);
-    if(s.door&&Math.abs(side)<=166&&h>=-210)approach(s);
+    if(s.image&&Math.abs(side)<=s.w/2+25&&h>=-38-s.h/2-25&&h<=s.h/2+35)approach(s);
+    if(s.door&&Math.abs(side)<=166&&h>=-276)approach(s);
   };
-  home.onclick=()=>move(...entrance);
+  home.onclick=()=>move(...(near&&prior?prior:arrival()));
+  const rail=room.querySelector('.rail');
+  let touch;
+  rail.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+  rail.addEventListener('touchend',e=>{
+    if(!touch)return;
+    const t=e.changedTouches[0],dx=t.clientX-touch.clientX;
+    if(Math.abs(dx)>Math.max(43,2*Math.abs(t.clientY-touch.clientY))){
+      e.preventDefault();step(dx<0?1:-1);
+    }
+    touch=null;
+  },{passive:false});
   zoom.onclick=()=>study((active.altar?list:works[active.index]).querySelector('.study'));
   action.onclick=()=>approach(active);
   for(const b of room.querySelectorAll('[data-step]'))b.onclick=()=>step(+b.dataset.step);
 
 
+  if(location.hash==='#regreso'||performance.getEntriesByType('navigation')[0]?.type==='back_forward')restore();
+  addEventListener('pagehide',remember);
+  addEventListener('pageshow',e=>{if(e.persisted&&!room.hidden)resize()});
   const positions=new Map();
-  let reading=-1,failed=false;
+  let reading=-1,failed=false,selection;
+  // Keep each hash as a shareable, script-independent reading link.
+  entries.forEach((link,i)=>link.addEventListener('click',e=>{
+    if(failed||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();
+    selection=paintings[i];
+    location.hash='sala';
+  }));
   function route(initial=false){
     const previous=reading;
     reading=works.findIndex(w=>'#'+w.id===location.hash);
@@ -309,9 +338,10 @@ function openRoom(){
     const menu=!map&&(location.hash==='#lista'||(failed&&reading<0));
     room.hidden=menu||map||reading>=0;
     list.hidden=!menu;
+    if(menu)revealList();
     home.hidden=room.hidden;
     const close=$('header a:last-child');
-    close.textContent=menu&&!failed?'Volver':'Lista de obras';
+    close.textContent=menu&&!failed?'Volver':'Índice';
     close.href=menu&&!failed?'#sala':'#lista';
     close.hidden=menu&&failed;
     for(const a of document.querySelectorAll('[data-back]')){
@@ -321,13 +351,17 @@ function openRoom(){
       const w=works[reading];
       if(previous<0&&!(near?.altar&&reading===0)&&near!==paintings[reading]){
         const s=paintings[reading];
-        x=s.x-s.nx*385;z=s.z-s.nz*385;yaw=s.a;near=s;hint.hidden=true;
+        yaw=s.a;near=s;hint.hidden=true;
       }
       w.querySelector('h2').focus({preventScroll:true});
     }else if(menu||map){
       (map?plan:list).querySelector('a').focus({preventScroll:true});
     }else{
       resize();
+      if(selection){
+        if(selection!==near)approach(selection);
+        selection=null;
+      }
       if(!initial)action.focus({preventScroll:true});
     }
     scrollTo(0,positions.get(reading)||0);
@@ -350,13 +384,18 @@ function openRoom(){
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){
       e.preventDefault();walk(e.key==='ArrowUp'?160:-160,0);
     }
+    if(['a','d','w','s'].includes(e.key.toLowerCase())){
+      const key=e.key.toLowerCase();
+      walk(key==='w'?145:key==='s'?-145:0,key==='a'?-145:key==='d'?145:0);
+    }
     if(e.key==='Home')home.click();
   });
-  canvas.addEventListener('contextlost',()=>{
+  function fallback(){
     failed=true;
     if(reading<0)location.hash='lista';
     route();
-  });
+  }
+  canvas.addEventListener('webglcontextlost',fallback);
   route(true);
   if(window.ResizeObserver)new ResizeObserver(()=>{if(!room.hidden)resize()}).observe(view);
 }
