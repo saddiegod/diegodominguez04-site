@@ -1,28 +1,29 @@
 import {fourth} from './lote.mjs';
-import {pieces} from './piezas.mjs';
+import {pieces,mainWork} from './piezas.mjs';
 import {additions} from './lote.mjs';
 import {order} from './permanente.mjs';
 
 export function home(c, collections, e) {
-  const w=pieces.get('poema-antesala-de-mi-muerte');
+  const w=mainWork;
   const titles={album:'Hogar',pared:'Mi vida',pausa:'Volver, volver, volver',carta:'amour fou'};
   const works=order.map(key=>pieces.get('poema-'+key)||additions.get('poema-'+key));
   return `<main id="contenido" class="vestibule">
     <section class="proscenium">
       <div class="inscription">
-        <h1><span>Museo</span> Diego <br><em>Domínguez</em></h1>
+        <h1><span>Museo</span> Diego<br> <em>Domínguez</em></h1>
         <a class="admission" href="/museo/sala/">Entrar al museo <span aria-hidden="true">⟶</span></a>
       </div>
       <figure>
-        <button data-study aria-label="Contemplar Antesala de mi muerte">
-          <img src="${w.cover}" srcset="${w.cover.replace('.webp','-mini.webp')} 600w, ${w.cover} 1672w" sizes="(max-width:800px) 90vw, 56vw" alt="${w.alt}" width="1672" height="941" fetchpriority="high">
-        </button>
-        <figcaption><a href="${w.page}" data-permanent>Antesala de mi muerte <span>Leer poema ↗</span></a></figcaption>
+        <div class="poster-art">
+        <button data-study aria-label="Contemplar Naranja mecánica">
+          <img src="${w.cover}" srcset="${w.cover.replace('.webp','-mini.webp')} 600w, ${w.cover} 1672w" sizes="(max-width:800px) 90vw, 47vw" alt="${w.alt}" width="1672" height="941" fetchpriority="high">
+        </button></div>
+        <figcaption><a href="${w.page}" data-permanent>Naranja <em>mecánica</em> <span>Leer poema</span></a></figcaption>
       </figure>
       <nav aria-label="Accesos del vestíbulo">
-        <a href="#salas"><i>I</i> Exposiciones</a>
-        <a href="/museo/coleccion/"><i>II</i> Colección permanente</a>
-        <a href="/museo/recorrido/"><i>III</i> Recorrido completo</a>
+        <a href="#salas"><i aria-hidden="true">01</i> Exposiciones</a>
+        <a href="/museo/coleccion/"><i aria-hidden="true">02</i> Colección permanente</a>
+        <a href="/museo/recorrido/"><i aria-hidden="true">03</i> Recorrido completo</a>
       </nav>
     </section>
     <section id="salas" class="directory">
@@ -30,7 +31,7 @@ export function home(c, collections, e) {
       ${[...collections,fourth].map(room=>`<a href="${room.url}" data-hall="${room.numero}">
         <small>${room.numero}</small><span>${e(room.titulo)}</span>
         <img src="${room.portada.replace('.webp','-mini.webp')}" loading="lazy" alt="">
-        <b aria-hidden="true">↗</b></a>`).join('')}
+        <b aria-hidden="true"></b></a>`).join('')}
     </section>
     <section id="pinturas" class="directory">
       <h2><a href="/museo/coleccion/">Colección permanente →</a></h2>

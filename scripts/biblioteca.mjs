@@ -22,7 +22,7 @@ for (const c of collections) {
     images.set(page,cover);
   }
 }
-images.set("/",pieces.get('poema-antesala-de-mi-muerte').cover);
+images.set("/",mainWork.cover);
 images.set("/ediciones/naranja/",mainWork.cover);
 for(const [id,{page,cover,act}] of [...pieces,...additions])art.set(id,{page,cover,collection:act?fourth.numero:undefined,sequence:1});
 const articles=[...read('src/365/index.html').matchAll(/<article\b[^>]*\bid="(poema-[^"]+)"[^>]*>[\s\S]*?<\/article>/g)];

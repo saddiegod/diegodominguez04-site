@@ -1,6 +1,5 @@
-/* Vestíbulo. La luz cae en el muro, nunca encima de la pintura. */
 body.portada{background:#131514;color:#faf1e2}
-.portada .site-header{position:absolute;inset:0 0 auto;background:none;border:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.portada .site-header{position:absolute;inset:0 0 auto;background:#10100f;border:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .portada .site-header .wrap{width:89%;max-width:none;padding:calc(1.35rem + env(safe-area-inset-top)) 0 1rem;border-bottom:1px solid #f4e6c231}
 .portada .site-header .wordmark{font:italic 2.3rem/1 var(--font-display);letter-spacing:-.1em;color:#f5e4c4}
 .portada .site-header .nav-desktop a{letter-spacing:.14em;font-size:.71rem;min-height:44px;display:flex;align-items:center}
@@ -8,36 +7,97 @@ body.portada{background:#131514;color:#faf1e2}
 .portada .nav-desktop a[href="/obra/"],.portada .nav-desktop a[href="/conoceme/"],.portada .nav-desktop .nav-point{display:none}
 .portada .nav-toggle{display:grid;place-items:center;width:44px;height:44px;border:0}
 .portada .vestibule{width:100%;max-width:none}
+/* Cartel del museo. Las órbitas quedan detrás de la pintura, sin recortarla. */
 .proscenium{
- position:relative;isolation:isolate;display:grid;align-items:center;text-align:left;
- grid-template-columns:36fr 60fr;gap:4%;grid-template-rows:1fr auto;
- padding:calc(7rem + env(safe-area-inset-top)) 5.5vw max(2.3rem,env(safe-area-inset-bottom));
- min-height:100svh;overflow:hidden;
- background:radial-gradient(ellipse 47% 102% at 66% 0%,#b4a3896b,transparent 88%),
- linear-gradient(91deg,#161917,#252a27 32%,#45463c 65%,#292c26 91%,#121512)
+ --orange:#ff641d;--black:#10100f;--ivory:#fff4e1;
+ position:relative;isolation:isolate;overflow:hidden;display:grid;
+ grid-template-columns:47% 53%;grid-template-rows:1fr auto;align-items:center;
+ min-height:100svh;padding-top:calc(5.25rem + env(safe-area-inset-top));
+ text-align:left;background:var(--black);color:var(--ivory)
 }
-.proscenium:before{content:"";position:absolute;inset:0;z-index:-2;opacity:.26;background:url(/img/grain.webp);mix-blend-mode:overlay}
-.proscenium:after{content:"";position:absolute;inset:83% 0 0;z-index:-1;
- border-top:2px solid #13130f;box-shadow:0 -3px #c3af822b,0 -17px #0808034d,0 -18px #dac89329,0 -26px 45px #0003;
- background:linear-gradient(0deg,#0f110ff5,#0f110f4a),repeating-conic-gradient(from 49deg at 65% -170%,transparent 0deg 9deg,#17161180 9deg 9.24deg),linear-gradient(90deg,#171611,#383328 47%,#766851 67%,#211f19)}
-.proscenium h1{color:inherit;max-width:none;font:400 7.12vw/.94 var(--font-display);letter-spacing:-.073em;margin:0}
-.proscenium h1 em{font-size:.92em;letter-spacing:-.067em}
-.proscenium h1 span,.proscenium nav,.proscenium figcaption span,.directory small{font:400 .71rem/1.4 var(--font-ui);letter-spacing:.21em;text-transform:uppercase}
-.proscenium h1 span{display:flex;align-items:center;gap:1rem;color:#e7c997;letter-spacing:.46em;margin-bottom:1.8rem}
-.proscenium h1 span:before{content:"";height:1px;width:3.2rem;background:currentColor}
+.proscenium:before{
+ content:"";position:absolute;inset:calc(5.25rem + env(safe-area-inset-top)) 50% 0 0;z-index:-2;
+ background:var(--orange) url(/img/grain.webp);background-blend-mode:soft-light
+}
 .proscenium a,.directory a{color:inherit;text-decoration:none}
-.proscenium .admission{font:400 1.13rem var(--font-ui);display:inline-flex;gap:2.3rem;align-items:center;min-height:48px;border-bottom:1px solid #c9af7d;margin-top:clamp(2rem,6vh,5rem)}
-.admission span{color:#ebcc9e;font:1.7em Georgia,serif}
-.proscenium figure{width:min(100%,95svh);margin:3rem auto 0}
-.proscenium figure button{width:100%;padding:clamp(5px,.6vw,12px);display:block;cursor:zoom-in;background:#1a1813;border:1px solid #b39967;
- box-shadow:inset 0 0 0 2px #372918,inset 0 0 0 3px #927a4c,0 -1px 0 #e4d3a4,0 3px 0 2px #14130e,2px 7px 12px #0009,5px 28px 45px #09070499}
-.proscenium img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px #a0895e}
-.proscenium figcaption a{display:flex;justify-content:space-between;gap:.5rem;align-items:center;min-height:48px;margin-top:.85rem;font:italic 1.15rem var(--font-display);text-shadow:0 1px 6px #000}
-.proscenium figcaption span{font-size:.68rem;letter-spacing:.14em}
-.proscenium nav{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;letter-spacing:.16em;font-size:.74rem}
-.proscenium nav a{min-height:48px;display:flex;align-items:center;gap:1rem}
-.proscenium nav i{font:italic 1rem var(--font-display);color:#e4bf86}
-.directory{width:min(87vw,70rem);margin:12svh auto;text-align:left}
+.inscription{padding:4rem 0 4rem 5.5vw;color:var(--black)}
+.proscenium h1{max-width:none;font:900 10.6vw/.83 Outfit,sans-serif;text-transform:uppercase;letter-spacing:-.049em;margin:0;color:var(--ivory)}
+.proscenium h1 em{display:block;color:var(--black);font:inherit;font-size:.566em;letter-spacing:-.047em;line-height:1.23}
+.proscenium h1 br{display:none}
+.proscenium h1 span,.proscenium figcaption span,.directory small{font:500 .74rem/1.4 var(--font-ui);letter-spacing:.17em;text-transform:uppercase}
+.proscenium h1 span{display:flex;align-items:center;gap:1rem;color:var(--black);letter-spacing:.32em;margin-bottom:2rem}
+.proscenium h1 span:before{content:"";width:2.55rem;height:.84rem;background:radial-gradient(circle,currentColor 55%,transparent 59%) left center/.85rem .85rem repeat-x}
+.proscenium .admission{
+ font:500 1.08rem var(--font-ui);display:inline-flex;align-items:center;justify-content:space-between;
+ gap:2.7rem;border-radius:4rem;padding:.6rem 1.65rem;min-height:56px;
+ background:var(--black);color:var(--ivory);margin-top:clamp(2rem,6svh,4rem)
+}
+.admission span{color:var(--orange);font:1.65em Georgia,serif}
+.proscenium figure{margin:0 5.5vw 0 0;padding:4rem 0 3rem;min-width:0;position:relative}
+.poster-art{position:relative;isolation:isolate}
+.poster-art:before{
+ content:"";position:absolute;z-index:-1;top:50%;left:50%;transform:translate(-50%,-50%);
+ width:121%;aspect-ratio:1;border-radius:50%;
+ background:repeating-radial-gradient(circle,var(--orange) 0 .32vw,var(--black) .36vw .89vw,var(--orange) .93vw);
+ pointer-events:none
+}
+.poster-art button{display:block;width:100%;padding:0;border:none;background:var(--black);cursor:zoom-in;box-shadow:0 0 0 .54vw var(--black)}
+.poster-art img{display:block;width:100%;height:auto}
+.proscenium figcaption{position:relative;background:var(--black);color:var(--ivory);box-shadow:0 0 0 .54vw var(--black)}
+.proscenium figcaption a{display:flex;align-items:center;gap:.26em;min-height:54px;padding:0 .6rem;font:1.35rem var(--font-display)}
+.proscenium figcaption span{margin-left:auto;font-size:.68rem}
+.proscenium nav{position:relative;display:grid;grid-column:1/-1;grid-template-columns:repeat(3,1fr);background:var(--black);padding:0 5.5vw env(safe-area-inset-bottom);border-top:1px solid #fff3}
+.proscenium nav a{display:flex;gap:1rem;align-items:center;justify-content:center;min-height:clamp(78px,12svh,128px);font:400 clamp(1rem,1.55vw,1.7rem) var(--font-display)}
+.proscenium nav a+a{border-left:1px solid #fff3}
+.proscenium nav i{font:500 .78rem var(--font-ui);letter-spacing:.1em;color:var(--orange)}
+.proscenium nav a:hover,.proscenium figcaption a:hover{color:#ff955e}
+.proscenium a:focus-visible,.poster-art button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:800px) and (orientation:portrait), (max-width:640px){
+ .proscenium{display:flex;flex-direction:column;padding-top:calc(3.9rem + env(safe-area-inset-top));gap:0}
+ .proscenium:before{inset:calc(3.9rem + env(safe-area-inset-top)) 0 50%}
+ .inscription{display:contents}
+ .proscenium h1{width:100%;padding:clamp(1.4rem,4svh,3rem) 0 1rem;text-align:center;font-size:min(20vw,10svh);margin:auto 0 0;position:relative;z-index:1}
+ .proscenium h1 span{justify-content:center;margin-bottom:1rem;letter-spacing:.3em;font-size:.68rem}
+ .proscenium h1 em{font-size:.675em}
+ .proscenium figure{width:min(89vw,58svh);margin:0;padding:1.5rem 0 0}
+ .poster-art:before{width:145%;top:50%;background:repeating-radial-gradient(circle,var(--orange) 0 .74vw,var(--black) .88vw 2vw,var(--orange) 2.12vw);clip-path:inset(25% 0 30%)}
+ .poster-art button,.proscenium figcaption{box-shadow:0 0 0 1vw var(--black)}
+ .proscenium figcaption a{font-size:1.02rem;padding:0;min-height:48px}
+ .proscenium figcaption span{font-size:.6rem;letter-spacing:.09em}
+ .proscenium .admission{order:2;background:var(--orange);color:var(--black);margin:1rem auto auto;min-height:50px;font-size:1rem}
+ .admission span{color:inherit}
+ .proscenium nav{order:3;width:100%;text-align:center;margin-top:1.8rem;padding-inline:0}
+ .proscenium nav a{padding:1rem .35rem;flex-direction:column;justify-content:flex-start;gap:.5rem;font:400 clamp(.88rem,3.9vw,1.12rem)/1.14 var(--font-display);text-wrap:balance}
+ .proscenium nav i{font-size:.68rem}
+}
+/* Un único trazo para los enlaces, incluso si la fuente no incluye flechas. */
+.proscenium figcaption span:after,.directory>a b:after{
+ content:"";display:inline-block;width:.95em;height:.95em;margin-left:.4em;
+ background:linear-gradient(currentColor 0 0) top right/85% 1.5px,
+ linear-gradient(currentColor 0 0) top right/1.5px 85%,
+ linear-gradient(135deg,transparent 45%,currentColor 46% 54%,transparent 55%);
+ background-repeat:no-repeat
+}
+@media(max-height:755px) and (max-width:640px){
+ .proscenium h1{padding:1.1rem 0 .5rem}
+ .proscenium h1 span{margin-bottom:.6rem}
+ .proscenium .admission{margin-top:.4rem}
+ .proscenium nav{margin-top:1rem}
+ .proscenium nav a{padding:.75rem .3rem}
+}
+@media(min-width:641px) and (max-height:560px) and (orientation:landscape){
+ .portada .site-header .wrap{padding:calc(.25rem + env(safe-area-inset-top)) 0 .25rem}
+ .proscenium{padding-top:calc(3.5rem + env(safe-area-inset-top))}
+ .proscenium:before{top:calc(3.5rem + env(safe-area-inset-top))}
+ .proscenium figure{width:min(47vw,102svh);padding:.7rem 0 .35rem}
+ .proscenium figcaption a{min-height:40px;font-size:.96rem}
+ .proscenium figcaption span{font-size:.58rem}
+ .inscription{padding-block:.7rem}
+ .proscenium h1 span{margin-bottom:.85rem}
+ .proscenium .admission{min-height:44px;margin-top:1rem;padding:.3rem 1.15rem;font-size:.95rem}
+ .proscenium nav a{min-height:54px;gap:.6rem;font-size:.9rem}
+}
+.directory{scroll-margin-top:2rem;width:min(87vw,70rem);margin:12svh auto;text-align:left}
 .directory h2{font:400 clamp(2.25rem,5.5vw,6rem)/1.1 var(--font-display);letter-spacing:-.06em;margin-bottom:.6em}
 .directory>a{display:grid;grid-template-columns:10% 1fr 26% 10%;align-items:center;padding-block:1.6rem;border-top:1px solid #dbbd8947;font:400 clamp(1.5rem,4vw,4rem)/1.1 var(--font-display);letter-spacing:-.035em}
 .directory img{width:100%;height:clamp(5rem,12vw,10rem);object-fit:contain}
@@ -66,23 +126,9 @@ body .museum .lobby{display:flex;justify-content:space-between;gap:1.5rem;flex-w
 @media(max-width:800px){
  .portada .site-header .wrap{padding:calc(.5rem + env(safe-area-inset-top)) 0 .5rem;gap:.5rem}
  .portada .site-header .wordmark{font-size:1.85rem}
- .proscenium{display:flex;flex-direction:column;justify-content:center;gap:clamp(1rem,3svh,3rem);padding:calc(5rem + env(safe-area-inset-top)) 5% calc(1.2rem + env(safe-area-inset-bottom));background:radial-gradient(ellipse 85% 54% at 50% 41%,#706753,#282c27 67%,#141715)}
- .proscenium:after{top:87%}
- .inscription{display:contents}
- .proscenium h1{text-align:center;font-size:clamp(2.1rem,10vw,4rem);line-height:1.05;margin:auto 0 0;letter-spacing:-.055em}
- .proscenium h1 em{font-size:1em}
- .proscenium br{display:none}
- .proscenium h1 span{justify-content:center;margin:0 0 .95rem;font-size:.6rem}
- .proscenium h1 span:after{content:"";height:1px;width:2rem;background:currentColor}
- .proscenium h1 span:before{width:2rem}
- .proscenium figure{width:min(100%,58svh);margin:0}
- .proscenium figcaption a{font-size:.99rem;margin-top:.42rem}
- .proscenium figcaption span{font-size:.61rem}
- .proscenium .admission{order:2;margin:0 0 auto;font-size:1rem;gap:1.6rem}
- .proscenium nav{order:3;width:100%;gap:.7rem;text-align:center;letter-spacing:.07em;font-size:.62rem;align-items:start;padding-top:1.5rem}
- .proscenium nav a{flex-direction:column;gap:.26rem;flex:1}
- .proscenium nav i{font-size:.85rem}
- .directory>a{grid-template-columns:14% 1fr 27% 8%;gap:0;font-size:1.42rem}
+ .directory>a{grid-template-columns:11% 1fr 32% 8%;gap:0;font-size:clamp(1.05rem,5.1vw,1.55rem)}
+ .directory h2{font-size:clamp(1.7rem,7.6vw,3rem)}
+ .directory img{height:auto;max-height:6rem}
  .directory small{font-size:.59rem}
  .museum .arcade{grid-template-columns:repeat(2,1fr);gap:1.6rem .9rem}
  .museum .arcade a div{aspect-ratio:1.35}
@@ -97,8 +143,6 @@ body .museum .lobby{display:flex;justify-content:space-between;gap:1.5rem;flex-w
 }
 
 /* Navegación y márgenes */
-.proscenium figcaption{color:#f5e6cf}
-.proscenium figure{margin-top:0}
 .portada .site-header .nav-desktop a.nav-point{display:none}
 .route-line{display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap;font:400 .85rem/1.2 var(--font-ui);color:inherit}
 .route-line a{display:inline-flex;align-items:center;justify-content:center;color:inherit;text-decoration:none;min-width:44px;min-height:44px;white-space:pre}
@@ -128,9 +172,6 @@ body .permanent figure:not([hidden]){animation-duration:.2s}
 .permanent figcaption nav [aria-label]{min-width:48px;min-height:48px}
 .permanent figcaption nav [data-save]{font-size:1rem}
 @media(max-width:800px){
- .proscenium nav{font-size:.67rem}
- .proscenium h1{font-size:min(11.2vw,4.2rem)}
- .proscenium figcaption span{font-size:.66rem}
  body .site-header:has(.route-line) .wrap{gap:0;width:96%}
  .site-header:has(.route-line) .wordmark{display:none}
  .site-header .route-line{gap:0;font-size:.78rem;flex:1}
@@ -146,11 +187,6 @@ body .permanent figure:not([hidden]){animation-duration:.2s}
  .permanent figure>button{width:100%}
  .permanent figure img{margin:auto}
  .margins{width:94%}
-}
-@media(max-height:740px) and (min-width:801px){
- .proscenium{padding-block:5.5rem 1rem}
- .proscenium figure{width:min(100%,85svh)}
- .proscenium:after{top:87%}
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
