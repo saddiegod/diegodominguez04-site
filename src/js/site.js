@@ -214,3 +214,20 @@
   }
 
 })();
+
+// Keep the approved edition in its own document. Some readers hide their header.
+(() => {
+  const room = new URLSearchParams(location.search).get('visita');
+  if (!room || !/^\/museo\/sala\/(?:[a-z0-9-]+\/)?$/.test(room)) return;
+  const link = document.querySelector('.leave-hall, [data-folio] header a[href^="/museo/"]') ||
+    document.createElement('a');
+  link.href = room + '#regreso';
+  link.textContent = '← Sala';
+  link.setAttribute('aria-label','Volver a la sala');
+  if (!link.isConnected) {
+    link.style.cssText = 'position:fixed;z-index:120;left:max(8px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 13px;background:#100f0def;color:#f3dfb9;border:1px solid #dcb87855;border-radius:24px;text-decoration:none;font:14px Georgia,serif';
+    document.body.append(link);
+    const brand=document.querySelector('.site-header .wordmark');
+    if(brand)brand.style.visibility='hidden';
+  }
+})();

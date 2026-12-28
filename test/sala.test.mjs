@@ -69,3 +69,15 @@ test('Exposiciones en orden, grabados, cuatro escenas del marco y las dos edicio
     assert.equal(all.length,0);
   }
 });
+test('Entrada caminable, miniaturas diferidas y acceso a las ediciones originales',()=>{
+  assert.match(read('dist/index.html'),/class="admission" href="\/museo\/sala\/">Entrar al museo/);
+  for(const html of rooms){
+    const thumbs=[...html.matchAll(/data-thumb="([^"]+)" alt=""><noscript><img loading="lazy" src="([^"]+)"/g)];
+    assert.equal(thumbs.length,articles(html).length);
+    for(const [,file,alternative] of thumbs)assert.equal(file,alternative);
+    for(const {content} of articles(html)){
+      const path=content.match(/class="edition" href="([^?#"]+)/)[1];
+      assert.match(read('dist'+path+'index.html'),/\/js\/site\.js/,path);
+    }
+  }
+});
