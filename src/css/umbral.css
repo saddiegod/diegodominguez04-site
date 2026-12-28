@@ -83,17 +83,26 @@
 .site-footer{position:relative}
 .engraving{position:absolute;bottom:.6rem;right:4vw;font:9px Georgia,serif;letter-spacing:.2em;opacity:.29;pointer-events:none}
 .memory-sign{text-align:center;margin:0 auto 2rem}
-.memory-sign button{width:72px;color:#c6a368}
-.memory-sign svg{width:100%;display:block}
-.remembrance{background:#151612;color:#ebdbb9;border:1px solid #a98e59;padding:0 0 1.6rem;text-align:center;width:min(90vw,44rem);max-height:90svh;margin:auto}
-.remembrance::backdrop{background:#060705e8}
-.remembrance button{position:absolute;right:.65rem;top:.65rem;border:1px solid #ebdbb970;background:#100f0dcc;color:#fff;width:44px;height:44px;cursor:pointer;font-size:22px;border-radius:50%}
-.remembrance img{display:block;width:100%;height:auto;max-height:53svh;object-fit:contain}
-.site-footer .remembrance p{font:400 1rem/1.45 var(--font-display);letter-spacing:0;text-transform:none;color:inherit;margin:1.2rem 0}
-.remembrance em{font-size:clamp(2rem,6vw,3.6rem)}
+
+.memory-sign button{display:inline-grid;justify-items:center;gap:1rem;color:#dcc49a;font:italic 1.35rem var(--font-display)}
+.casement{display:block;width:84px;height:105px;border-radius:50px 50px 0 0;border:3px solid #362718;outline:1px solid #b09561;outline-offset:3px;background:linear-gradient(90deg,transparent 48%,#402510 49% 51%,transparent 52%),linear-gradient(transparent 34%,#422515 35% 37%,transparent 38%),url('/img/ventana.webp') center/cover;box-shadow:0 0 35px #cd8e332b,inset 0 0 14px #130901}
+.memory-sign button:is(:hover,:focus-visible) .casement{box-shadow:0 0 42px #ffbf6366;filter:brightness(1.22)}
+.remembrance{background:#19150f;color:#f7e4bf;border:1px solid #ad8c52;padding:10px 10px 1.7rem;text-align:center;width:min(92vw,62svh,42rem);max-height:92svh;margin:auto;overscroll-behavior:contain}
+.remembrance::backdrop{background:#080603ed}
+.remembrance button{position:absolute;right:1rem;top:1rem;border:1px solid #ebdbb970;background:#100f0dcc;color:#fff;width:44px;height:44px;cursor:pointer;font-size:22px;border-radius:50%}
+.remembrance img{display:block;width:100%;height:auto;outline:1px solid #836638}
+.site-footer .remembrance p{font:400 1.1rem/1.5 var(--font-display);letter-spacing:0;text-transform:none;color:inherit;margin:1.6rem 0 1rem}
+.remembrance em{display:inline-block;font-size:clamp(2.8rem,7vw,4rem);line-height:1.18}
+.remembrance a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:1rem;border-block:1px solid #b198614f;padding-inline:1.3rem}
+@media(max-height:550px) and (orientation:landscape){
+ .remembrance[open]{display:grid;grid-template-columns:auto 1fr;align-items:center;width:min(93vw,46rem);padding:10px}
+ .remembrance img{width:75svh;grid-row:1/3}
+ .site-footer .remembrance p{margin:2.5rem 0 0}
+ .remembrance em{font-size:2.1rem}
+ .remembrance a{justify-self:center}
+}
 @media(prefers-reduced-motion:no-preference){
- .memory-sign .plumage{transform-origin:51px 75px;transition:transform .45s}
- .memory-sign button:is(:hover,:focus-visible) .plumage{transform:rotate(8deg)}
+ .casement{transition:box-shadow .5s,filter .5s}
  .remembrance[open]{animation:open-wing .65s ease-out}
 }
 .retablo>a{position:absolute;left:calc(13.5% + var(--panel)*24.4%);top:6%;width:24%;height:71%}
