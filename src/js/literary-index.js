@@ -10,7 +10,7 @@
   }
   const linkTo = poem => {
     const link = document.createElement("a");
-    link.href = "#" + poem.id;
+    link.href = poem.id==="poema-22" ? "#poema-titulo-22" : "#" + poem.id;
     link.textContent = poem.querySelector("h3").textContent;
     return link;
   };

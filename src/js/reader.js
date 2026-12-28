@@ -3,6 +3,8 @@
   // The calendar is chronological. Existing folio numbers follow manuscript order.
   const byHash = new Map([...document.querySelectorAll("[data-poem-link]")].map(a=>[a.hash,a]));
   const links = poems.map(p=>byHash.get("#"+p.id));
+  const readerHash = p => p.id === "poema-22" ? "#poema-titulo-22" : "#" + p.id;
+  links.forEach((a,i)=>{a.hash=readerHash(poems[i])});
   const indexByHash = new Map(poems.map((poem, index) => ["#" + poem.id, index]));
   const months = [...document.querySelectorAll("[data-month]")];
   const controls = document.querySelector("[data-controls]");
@@ -136,12 +138,12 @@
     progress.value = index + 1;
     position.textContent = (index + 1) + " / " + poems.length;
     captureSelection = notes.attach(poems[index], updateReadingCount);
-    const anchor = "#" + poems[index].id;
+    const anchor = readerHash(poems[index]);
     if (navigate && location.hash !== anchor) history.pushState(null, "", anchor);
     if (remember) {
       showMarker(index);
       try {
-        localStorage.setItem(bookmark, anchor);
+        localStorage.setItem(bookmark, "#" + poems[index].id);
       } catch {
         // Reading remains available when local storage is disabled.
       }
@@ -154,6 +156,9 @@
 
   controls.hidden = search.hidden = random.hidden = false;
   function resolveHash(hash) {
+    // El enlace numérico anterior sigue llevando al folio 022.
+    if (hash === "#poema-22") return 21;
+    if (hash === "#poema-titulo-22") return indexByHash.get("#poema-22");
     if (indexByHash.has(hash)) return indexByHash.get(hash);
     if (!/^#poema-[1-9]\d*$/.test(hash)) return undefined;
     const index = Number(hash.slice(7)) - 1;
@@ -184,7 +189,7 @@
     const i = dates.reduce((best,key,j)=>distance(key)<distance(dates[best])?j:best,0);
     today.hidden = false;
     today.textContent = dates[i]===date ? "Poema de hoy" : "Fecha cercana · "+poems[i].querySelector("time").textContent;
-    today.href = "#" + poems[i].id;
+    today.href = readerHash(poems[i]);
   }
   updateReadingCount();
   refreshToday();
@@ -302,7 +307,7 @@
       const record = notes.entry(poems[index].id);
       const matchesState = !state.value || (state.value==="art" && poems[index].dataset.art) || (state.value === "favorite" && record.favorite) ||
         (state.value === "unread" && record.status !== "read") || record.status === state.value;
-      const match = matchesState && dates[index].startsWith(monthFilter.value) && (!themeFilter.value || poems[index].dataset.themes.split("|").includes(themeFilter.value)) && (number===null?words.every(word => searchable[index].includes(word)||dates[index].includes(word)):number===index+1);
+      const match = matchesState && dates[index].startsWith(monthFilter.value) && (!themeFilter.value || poems[index].dataset.themes.split("|").includes(themeFilter.value)) && (number===null?words.every(word => searchable[index].includes(word)||dates[index].includes(word)):number===index+1 || poems[index].querySelector("h3").textContent===query.value.trim());
       link.closest("li").hidden = !match;
       if (match) count++;
     });
@@ -317,9 +322,10 @@
   query.addEventListener("keydown",event=>{
     if(event.key!=='Enter')return;
     const visible=links.filter(a=>!a.closest('li').hidden);
-    if(visible.length===1){
+    const ordinal=links[Number(query.value.trim())-1];
+    if(visible.length===1 || visible.includes(ordinal)){
       event.preventDefault();
-      visible[0].click();
+      (visible.length===1 ? visible[0] : ordinal).click();
     }
   });
   state.addEventListener("change", filter);
@@ -354,7 +360,7 @@
   }
   function poemLink(i) {
     const a = document.createElement("a");
-    a.href = "#" + poems[i].id;
+    a.href = readerHash(poems[i]);
     a.textContent = poems[i].querySelector("h3").textContent;
     a.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;

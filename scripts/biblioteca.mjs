@@ -1,6 +1,6 @@
 import {roomPages} from './sala.mjs';
 import {additions,visit,epilogue,triptych,fourth} from './lote.mjs';
-import {permanent,permanentOrder,texts} from './permanente.mjs';
+import {permanent,permanentOrder} from './permanente.mjs';
 import {pieces,reading,mainWork} from './piezas.mjs';
 import {readFileSync,writeFileSync,mkdirSync,cpSync} from 'node:fs';
 import {Resvg} from '@resvg/resvg-js';
@@ -40,7 +40,7 @@ const museumRoute='museo';
 const museum={name:'Museo · Recorrido completo',ids:[
  ...collections.flatMap(c=>c.piezas.map(w=>w.poema)),...[...additions].filter(([,w])=>w.act).map(([id])=>id),...permanentIds
 ]};
-const byId=id=>poems.find(p=>p.id===id)||texts.find(p=>p.id===id);
+const byId=id=>poems.find(p=>p.id===id);
 // Sólo se serializan las dos páginas vecinas de cada itinerario disponible.
 
 const tour=(id,key)=>{
@@ -115,18 +115,6 @@ export function library(pages,e){
     <section class="fourth-wing"><h2><small>004</small> Dios ha muerto</h2>
       <a href="${fourth.url}"><img loading="lazy" src="${fourth.portada}" alt="Tríptico de Dios ha muerto"><span>Recorrer los tres actos →</span></a>
     </section></div>`,script("reading-notes"));
-  for(const p of texts){
-    const options=paths(p);
-    const {prev,next,index}=options.permanente;
-    page(p.url,p.titulo,`<article class="museum-poem" id="${p.id}" data-url="${p.url}">
-      <a class="back-collection" href="${index}">← Colección permanente</a>
-      <h1>${e(p.titulo)}</h1>
-      <div class="reader-column">${p.lines.map(e).join('<br>\n')}</div>
-    </article>
-    <nav class="sheet-nav" aria-label="Colección permanente" data-book-id="${p.id}" data-paths="${e(JSON.stringify(options))}">
-      <a href="${prev.url}">← ${e(prev.title)}</a><a href="${index}">Colección</a><a href="${next.url}">${e(next.title)} →</a>
-    </nav>`,script('reading-notes')+script('pagina'),p.titulo+' · Colección permanente');
-  }
   const calendar=[31,dates.has('02-29')?29:28,31,30,31,30,31,31,30,31,30,31].map((n,m)=>{
     const days=Array.from({length:n},(_,i)=>{
       const date=pad(m+1)+'-'+pad(i+1);
@@ -181,7 +169,7 @@ export function library(pages,e){
     works:c.piezas.reduce((n,p)=>n+(p.paginas?.length || (p.escenas?.length||1)+1+(c.estilo==='lunar'?2+Number(!!p.detalle):0)),0)
   }));
   exhibits.push({number:'004',poems:3,works:4});
-  writeFileSync('dist/data/lecturas.json',JSON.stringify({exhibits,routes:[museum],texts:texts.map(({id,url,titulo})=>({id,url,titulo})),poems:poems.map(({article,lines,...p})=>p)}));
+  writeFileSync('dist/data/lecturas.json',JSON.stringify({exhibits,routes:[museum],texts:[],poems:poems.map(({article,lines,...p})=>p)}));
 }
 
 export function bookMarkup(html,e){

@@ -162,7 +162,7 @@ test('Museo 02 · edición, cuatro escenas y ruta guardada',()=>{
 
 test('Recorrido permanente, ediciones y lectura protegida',()=>{
  const page=read('dist/museo/coleccion/index.html');
- assert.equal(new Set([...page.matchAll(/data-work="([^"]+)"/g)].map(m=>m[1])).size,17);
+ assert.equal(new Set([...page.matchAll(/data-work="([^"]+)"/g)].map(m=>m[1])).size,14);
  assert.equal((page.match(/data-paint="/g)||[]).length,13);
  for(const slug of ['luna','dos','absurdo'])assert.match(read('dist/ediciones/'+slug+'/index.html'),/<main .*<\/main>/s);
  for(const track of ['luna','mente','tristeza','sonrisa','novena','sala'])assert.ok(existsSync('dist/audio/'+track+'.mp3'));
@@ -244,22 +244,23 @@ test('El libro y cada recorrido tienen vecinos propios y destinos válidos',()=>
   assert.match(read('dist/ediciones/naranja/index.html'),/Naranja <em>mecánica/);
 });
 
-test('Los poemas de museo no entran en el libro y conservan sus versos',()=>{
+test('Los tres poemas pasan al libro con versos íntegros y Mi vida cierra la colección',()=>{
   const {poems,texts,routes}=JSON.parse(read('dist/data/lecturas.json'));
   const originals=JSON.parse(read('editorial/poemas-museo.json'));
   const book=read('dist/365/index.html');
   const deck=read('dist/museo/coleccion/index.html');
-  assert.deepEqual(texts.map(p=>p.titulo),['sin sentido','ego','22']);
-  assert.deepEqual(routes[0].ids.slice(-5),['poema-hogar',...texts.map(p=>p.id),'poema-mi-vida']);
-  for(const [i,p] of texts.entries()){
-    assert.ok(!poems.some(w=>w.id===p.id));
-    assert.ok(!book.includes('id="'+p.id+'"'));
-    const html=read('dist'+p.url+'index.html');
-    const article=html.split('<article class="museum-poem"')[1].split('</article>')[0];
-    assert.doesNotMatch(article,/<img|<time/);
-    assert.deepEqual(article.split('class="reader-column">')[1].split('</div>')[0].split('<br>\n'),originals[i].lines);
-    assert.doesNotMatch(deck.split('data-work="'+p.id.slice(6)+'"')[1].split('</figure>')[0],/<img|data-study/);
-    assert.ok(html.includes('ruta=museo')&&html.includes('ruta=permanente'));
+  assert.deepEqual(texts,[]);
+  assert.deepEqual(routes[0].ids.slice(-2),['poema-hogar','poema-mi-vida']);
+  for(const [i,original] of originals.entries()){
+    const p=poems[189+i];
+    assert.equal(p.titulo,original.titulo);
+    assert.equal(p.fecha,['04-17','05-11','05-12'][i]);
+    assert.ok(!routes[0].ids.includes(p.id));
+    assert.ok(!deck.includes('data-work="'+p.id.slice(6)+'"'));
+    const article=book.split('id="'+p.id+'"')[1].split('</article>')[0];
+    assert.deepEqual(article.split('<p>')[1].split('</p>')[0].split('<br>\n'),original.lines);
+    const page=read('dist'+p.url+'index.html');
+    for(const line of original.lines)assert.ok(page.includes(line));
   }
   assert.ok(!existsSync('dist/recorridos/index.html'));
   assert.ok(existsSync('dist/cuaderno/index.html'));

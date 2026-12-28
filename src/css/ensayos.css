@@ -1,0 +1,38 @@
+/* Fragmentos · edición continua */
+main.journal{
+ --paper:#f6f0e4;--ink:#27211e;--accent:#884427;--line:#926b4d66;
+ width:100%;max-width:none;margin:0 auto;padding:0;background:var(--paper);
+ color:var(--ink);text-align:center;scroll-margin-top:5rem
+}
+.journal a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.23em}
+.journal a:hover{color:var(--accent)}
+.journal a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.journal>header,.journal .essay{width:min(90%,66rem);margin:auto}
+.journal>header{padding:clamp(2rem,5vw,4.5rem) 0 0;border-bottom:1px solid var(--ink)}
+.journal>header span,.essay time{font:500 clamp(.67rem,2.5vw,.77rem)/1.5 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.journal h1{margin:.1em auto .2em;color:inherit;font:italic 400 min(15vw,10rem)/1.09 var(--font-display);letter-spacing:-.065em}
+.journal nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 clamp(1rem,5vw,3rem);font:.94rem var(--font-ui)}
+.journal nav a{display:flex;align-items:center;min-height:48px;text-decoration:none}
+.journal nav a:hover{text-decoration:underline}
+.journal>header nav{border-top:1px solid var(--line)}
+.journal .essay{scroll-margin-top:4rem;padding-top:clamp(2.3rem,5vw,5rem)}
+.journal .essay h2{margin:.32em auto .55em;max-width:20ch;font:400 clamp(2.45rem,7vw,5.2rem)/1.04 var(--font-display);letter-spacing:-.047em;text-wrap:balance;color:inherit}
+.journal .essay h2 a{text-decoration:none}
+.journal .lead-figure{width:100%;max-width:none;margin:0 auto 2rem}
+.journal .lead-figure img{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain;margin:auto;filter:none;border:0;border-radius:0;aspect-ratio:auto}
+.journal figcaption{font:.77rem/1.4 var(--font-ui);color:#715849;margin:.75rem auto 0}
+.journal .essay-copy{max-width:60ch;margin:auto;font:400 clamp(1.12rem,1.6vw,1.34rem)/1.68 "Source Serif 4",serif}
+.journal .essay-copy p{font:inherit;text-wrap:pretty;color:inherit;margin:1.32em auto}
+.journal .essay-copy h3{color:var(--accent);font:italic 400 1.62em/1.15 var(--font-display);letter-spacing:-.03em;margin:1.7em auto .75em;text-wrap:balance}
+.journal .essay-copy .lyric,.journal .essay-copy .close-line{font:italic 1.18em/1.45 var(--font-display);max-width:39ch;text-wrap:balance;margin:1.6em auto}
+.journal .essay-copy .close-line:before{content:"";display:block;width:3rem;border-top:1px solid var(--accent);margin:2rem auto}
+.journal .essay nav{justify-content:space-between;border-block:1px solid var(--line);color:var(--accent)}
+.journal .fragment-picker{margin:4rem auto 0;background:#211f1d;color:#fff4df;padding:2rem 5vw}
+.journal .fragment-picker a{color:#edcf97}
+.journal-end{padding:1rem 0}
+@media(max-width:600px){
+ .journal nav{font-size:.84rem}
+ .journal .essay-copy{line-height:1.58}
+ .journal .lead-figure{margin-inline:-5vw;width:100vw}
+ .journal .lead-figure img{max-height:none}
+}

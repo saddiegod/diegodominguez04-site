@@ -1,11 +1,6 @@
 import {pieces} from './piezas.mjs';
 
 import {additions,epilogue} from './lote.mjs';
-import {readFileSync} from 'node:fs';
-export const texts=JSON.parse(readFileSync('editorial/poemas-museo.json','utf8')).map(({titulo,lines})=>{
- const key=titulo.replaceAll(' ','-');
- return {titulo,lines,key,id:'poema-'+key,url:'/museo/poemas/'+key+'/'};
-});
 const route=[
  ['antesala-de-mi-muerte','#83512e','bronze'],
  ['soliloquio','#815e49',''],
@@ -22,7 +17,7 @@ const route=[
 ];
 export const order=route.map(([key])=>key);
 
-export const permanentOrder=[...order.slice(0,-1),...texts.map(t=>t.key),epilogue];
+export const permanentOrder=order;
 
 export function foyer(){
  return `<header class="atrium lobby"><div><small>Museo · Diego Domínguez</small><h1>Salas</h1></div>
@@ -35,7 +30,7 @@ export function permanent(poems,e){
    return {...(pieces.get(id)||additions.get(id)),...poems.find(p=>p.id===id),tone,frame};
  });
  if(works.length!==pieces.size+[...additions.values()].filter(w=>!w.act).length || new Set(order).size!==works.length || order.at(-1)!==epilogue || !order.includes('hogar'))throw Error('Revisar recorrido');
- works.splice(-1,0,...texts.map(t=>({...t,frame:'type-work',tone:'#41372b'})));
+
  const labels=works.map((w,i)=>`<div><a href="#${w.key}"><small>${String(i+1).padStart(2,'0')}</small> ${e(w.titulo)}</a><button data-save="${w.id}" aria-pressed="false" aria-label="Favorito · ${e(w.titulo)}">♡</button></div>`).join('');
  return `<section class="permanent" aria-label="Colección permanente">
  <header><a href="/museo/">← Museo</a><a href="#series">Exposiciones</a><details><summary>Índice de obras</summary><nav>${labels}<a href="#series">Exposiciones</a></nav></details></header>

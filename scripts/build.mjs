@@ -1,3 +1,4 @@
+import {ensayos} from './ensayos.mjs';
 import {memoria} from './memoria.mjs';
 import { library, bookMarkup, dates, fragments, social, fonts } from './biblioteca.mjs';
 import { readdirSync, readFileSync, mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
@@ -63,7 +64,7 @@ function writePage(url, destination, html, source) {
   page = page.replace('<!-- editorial-appendix -->', () => appendix(url));
   page = page.replaceAll('{{poem-count}}', String(poemCount));
   page = page.replaceAll('{{date-count}}',String(dates.size));
-  if(url==='/blog/') page=page.replace('</article>\n<article class="blog-card">', '</article>'+fragments()+'<article class="blog-card">');
+  if(url==='/blog/')page=page.replace('<!-- ensayos -->',()=>ensayos()+fragments());
   const title=page.match(/<title>(.*?)<\/title>/)?.[1] || 'Diego Domínguez';
   const canonical=origin+url;
   const desc=page.match(/<meta name="description" content="([^"]+)"/)?.[1] || title;
@@ -91,6 +92,7 @@ function writePage(url, destination, html, source) {
   if (url!=='/conoceme/' && !url.startsWith('/museo/sala/')) {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');
   }
+  if(url==='/blog/')page=page.replace('</head>','<link rel="stylesheet" href="/css/ensayos.css"></head>');
   if(url==='/365/')page=page.replace('</head>','<link rel="stylesheet" href="/css/libro.css"></head>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
     if (!versions.has(path)) versions.set(path,createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12));
