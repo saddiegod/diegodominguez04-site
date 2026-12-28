@@ -61,9 +61,10 @@ export function roomPages(byId,collections,e){
 
 function render(r,i,rooms,e){
   const works=r.items;
-  const label=n=>n?'00'+n+' · '+rooms[n].titulo:'Sala principal';
-  const doors=i?[0,...(i>1?[i-1]:[]),...(i<4?[i+1]:[])]:[1,2,3,4];
+  const label=n=>n?String(n).padStart(3,'0')+' · '+rooms[n].titulo:'Sala principal';
+  const doors=i?[0,...(i>1?[i-1]:[]),...(i<rooms.length-1?[i+1]:[])]:rooms.slice(1).map((_,j)=>j+1);
   const image=(src,alt)=>`<img loading="lazy" src="${src}" alt="${e(alt)}">`;
+  const thumb=src=>`<img loading="lazy" data-thumb="${src}" alt=""><noscript>${image(src,'')}</noscript>`;
   const study=(src,alt)=>`<a class="study" href="${src}" aria-label="Ampliar · ${e(alt)}">${image(src,alt)}</a>`;
   const title=w=>i===4?e(w.caption):e(w.title)+(w.caption?' · '+e(w.caption):'');
   return `<!doctype html>
@@ -74,12 +75,12 @@ function render(r,i,rooms,e){
 <link rel="stylesheet" href="/css/tipos.css"><link rel="stylesheet" href="/css/sala.css">
 <script src="/js/arquitectura.js" defer></script><script src="/js/sala.js" defer></script></head>
 <body data-hall="${i}">
-<header><a href="/museo/">← Salir</a><button hidden data-home>Centrar</button><a href="#plano">Plano</a><a href="#lista">Lista de obras</a></header>
+<header><a href="/museo/">← Salir</a><button hidden data-home>Centrar</button><a href="#plano">Plano</a><a href="#lista">Índice</a></header>
 <main>
 <section id="room" hidden aria-label="${e(label(i))}">
   <div id="viewport" aria-hidden="true"></div>
   <a class="location" href="#lista">${e(label(i))}<span data-count></span></a>
-  <p id="hint">Desliza para mirar · Toca el piso para caminar</p>
+  <p id="hint">Arrastra para explorar · Toca una obra</p>
   <nav class="rail" aria-label="Visita">
     <button data-step="-1" aria-label="Obra anterior">←</button>
     <div><button id="approach" aria-live="polite"></button><button id="zoom" hidden>Ampliar</button></div>
@@ -93,7 +94,7 @@ function render(r,i,rooms,e){
 <section id="lista" class="paper"><small>${e(label(i))}</small><h1>${i===4?'Tríptico':'Lista de obras'}</h1>
 <p data-count></p>
 ${i===4?study(fourth.portada,'Los tres actos en sus marcos dorados'):''}
-${works.map((w,j)=>`<a class="entry" href="#${w.key}"><span>${pad(j+1)}</span>${image(w.cover.replace('.webp','-mini.webp'),'')}<em>${title(w)}</em></a>`).join('')}
+${works.map((w,j)=>`<a class="entry" href="#${w.key}"><span>${pad(j+1)}</span>${thumb(w.cover.replace('.webp','-mini.webp'))}<em>${title(w)}</em></a>`).join('')}
 ${i===0?`<nav class="doors" aria-label="Poemas sin pintura"><h2>Colección permanente</h2>${texts.map(p=>`<a href="${p.url}">${e(p.titulo)}</a>`).join('')}</nav>`:''}
 <nav class="doors" aria-label="Puertas">${doors.map(n=>`<a data-door="${n}" href="${rooms[n].url}">${e(label(n))}</a>`).join('')}</nav>
 </section>

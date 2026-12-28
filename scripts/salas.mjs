@@ -11,7 +11,7 @@ export function home(c, collections, e) {
     <section class="proscenium">
       <div class="inscription">
         <h1><span>Museo</span> Diego <br><em>Domínguez</em></h1>
-        <a class="admission" href="/museo/">Entrar al museo <span aria-hidden="true">⟶</span></a>
+        <a class="admission" href="/museo/sala/">Entrar al museo <span aria-hidden="true">⟶</span></a>
       </div>
       <figure>
         <button data-study aria-label="Contemplar Antesala de mi muerte">
