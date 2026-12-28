@@ -9,7 +9,9 @@ const poems = JSON.parse(read('data/poemas.json'));
 test('Índice del libro: cada folio lleva al poema original y muestra su fecha por separado',()=>{
   const entries = [...html.matchAll(/href="#(poema-[^"]+)" data-poem-link><span class="folio-no">(\d+)<\/span>.*?class="reader-day">(\d+) ([^<]+)</g)];
   assert.equal(entries.length,poems.length);
-  entries.forEach(([,id,n,day,month],i)=>{
+  assert.deepEqual(entries.map(m=>m[1]),poems.toSorted((a,b)=>a.fecha.localeCompare(b.fecha)).map(p=>p.id));
+  entries.forEach(([,id,n,day,month])=>{
+    const i = poems.findIndex(p=>p.id===id);
     const p = poems[i];
     assert.equal(id,p.id);
     assert.equal(Number(n),i+1);

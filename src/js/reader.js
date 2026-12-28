@@ -1,6 +1,8 @@
 (() => {
   const poems = [...document.querySelectorAll("[data-poem]")];
-  const links = [...document.querySelectorAll("[data-poem-link]")];
+  // The calendar is chronological. Existing folio numbers follow manuscript order.
+  const byHash = new Map([...document.querySelectorAll("[data-poem-link]")].map(a=>[a.hash,a]));
+  const links = poems.map(p=>byHash.get("#"+p.id));
   const indexByHash = new Map(poems.map((poem, index) => ["#" + poem.id, index]));
   const months = [...document.querySelectorAll("[data-month]")];
   const controls = document.querySelector("[data-controls]");

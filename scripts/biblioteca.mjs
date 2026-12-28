@@ -192,7 +192,7 @@ export function bookMarkup(html,e){
   }).join(' · ')+'</details>':'';
   const links=choice+'<details class="book-links"><summary>Explorar</summary><nav><a href="/calendario/">Calendario</a><a href="/museo/recorrido/">Recorrido completo</a></nav></details>';
   const months=monthNames.map((month,i)=>{
-    const entries=poems.filter(p=>p.fecha.startsWith(pad(i+1)+'-'));
+    const entries=poems.filter(p=>p.fecha.startsWith(pad(i+1)+'-')).sort((a,b)=>a.fecha.localeCompare(b.fecha));
     if(!entries.length)return '';
     return `<details data-month><summary>${month} <span>${entries.length}</span></summary><ol>${entries.map(p=>
       `<li><a href="#${p.id}" data-poem-link><span class="folio-no">${String(poems.indexOf(p)+1).padStart(3,'0')}</span><span>${e(p.titulo)}${p.art?'<small title="Ilustrado" aria-label="Ilustrado"> ◇</small>':''}</span><span class="reader-day">${p.fecha.slice(3)} ${month.slice(0,3).toLowerCase()}</span></a></li>`).join('')}</ol></details>`;
