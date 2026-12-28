@@ -1,6 +1,6 @@
 (() => {
   // Keep the reading controls in their original DOM and preserve their handlers.
-  for(const bar of document.querySelectorAll('.piece-tools,.fases-controls,.reading-settings')){
+  for(const bar of document.querySelectorAll('.piece-tools,.fases-controls')){
     const keys=[...bar.querySelectorAll('[data-step-size],[data-size]')];
     if(!keys.length)continue;
     const toggle=document.createElement('button');

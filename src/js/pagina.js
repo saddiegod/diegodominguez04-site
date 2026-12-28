@@ -70,10 +70,6 @@
       }
       drawer.querySelector('summary').after(tools);
     }
-    if(one('.sheet.edition'))document.addEventListener('DOMContentLoaded',()=>{
-      const settings=one('.leaf-tools');
-      if(settings)article.querySelector('.margins summary').after(settings);
-    });
   }
   // The manuscript remains available alongside a museum or exhibition route.
   if(!folio&&!exhibition)article.querySelector('.margins').before(line.cloneNode(true));

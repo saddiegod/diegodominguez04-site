@@ -1,0 +1,120 @@
+/* Papel y tinta compartidos por el lector y los enlaces individuales. */
+body.reading-mode .reader-home .reader-book[data-palette],
+body.leaf-page[data-paper]:has(.sheet.edition){
+  --page:#faf6ee;--text:#322c25;--accent:#835631;--muted:#655744;
+  --leading:1.73;--face:"Source Serif 4",Georgia,serif;
+  --rule:color-mix(in srgb,var(--accent) 28%,transparent);
+  background:var(--page);color:var(--text);
+}
+body.reading-mode .reader-home .reader-book[data-palette=oscuro],
+body.leaf-page[data-paper=oscuro]:has(.sheet.edition){
+  --page:#17231f;--text:#eee8d8;--accent:#dfbe85;--muted:#cabfa8;color-scheme:dark;
+}
+body.reading-mode .reader-home .reader-book[data-palette=sepia],
+body.leaf-page[data-paper=sepia]:has(.sheet.edition){
+  --page:#efdfc4;--text:#402c20;--accent:#7a4826;--muted:#6c4f37;
+}
+body.reading-mode .reader-home .reader-book[data-palette]{
+  padding:0 max(6vw,env(safe-area-inset-left)) max(3rem,env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-right));
+  scrollbar-gutter:auto;
+}
+body.leaf-page .sheet.edition{width:88%;margin:0 auto;padding:0 0 3rem}
+body .sheet.edition [data-leaf]:before{content:none}
+body.leaf-page .sheet.edition [data-leaf],
+body.reading-mode .reader-home .reader-book .reader-poem{
+  --foil:var(--accent);--paper-text:var(--text);
+  margin:0 auto;max-width:42rem;padding:0;border:none;color:var(--text)
+}
+body :is(.reader-book,.sheet.edition) .reader-poem .reader-poem-heading{
+  display:block;text-align:center;margin:clamp(1.9rem,6svh,5rem) auto clamp(1.75rem,5svh,3.5rem);
+}
+body :is(.reader-book,.sheet.edition) .reader-poem .reader-poem-heading:before{display:none}
+body :is(.reader-book,.sheet.edition) .reader-poem .reader-poem-heading time{
+  display:block;font:500 .73rem/1.4 var(--font-ui);color:var(--accent);letter-spacing:.2em;text-transform:uppercase;
+}
+body :is(.reader-book,.sheet.edition) .reader-poem .reader-poem-heading :is(h1,h3){
+  font:italic 400 clamp(2.25rem,9.2vw,4.3rem)/1.11 var(--font-display);color:var(--text);
+  margin:.6rem auto 0;letter-spacing:-.037em;max-width:20ch;text-wrap:balance;overflow-wrap:anywhere
+}
+body :is(.reader-book,.sheet.edition) .reader-poem .reader-poem-heading:after{
+  content:"";display:block;background:url(/img/colofon.svg) no-repeat center/contain;
+  width:6rem;height:1.7rem;border:none;margin:1rem auto 0
+}
+body :is(.reader-book,.sheet.edition)[data-leading=close] .reader-poem{--leading:1.48}
+body :is(.reader-book,.sheet.edition)[data-leading=open] .reader-poem{--leading:2}
+body :is(.reader-book,.sheet.edition)[data-typeface=sans] .reader-poem{--face:var(--font-ui)}
+body :is(.reader-book,.sheet.edition)[data-palette] .reader-poem .reader-verses{
+  width:fit-content;max-width:100%;margin:auto;overflow-wrap:anywhere;
+  font:400 var(--reading-size,1.15rem)/var(--leading) var(--face);
+  color:var(--text);text-align:left;letter-spacing:normal;font-kerning:normal;
+}
+body :is(.reader-book,.sheet.edition) .reader-column{min-width:0}
+body :is(.reader-book,.sheet.edition) .reader-column p{margin:0 0 1.28em}
+body :is(.reader-book,.sheet.edition) .reader-column p:last-child{margin-bottom:0}
+@supports(text-indent:1em hanging each-line){
+  :is(.reader-book,.sheet.edition) .reader-poem:not([data-detail]) .reader-column p{text-indent:1.15em hanging each-line}
+}
+body :is(.reader-book,.sheet.edition) .reader-poem .reader-verses:after{
+  margin:2.6rem auto 1.6rem;width:.43rem;height:.43rem;color:var(--accent)
+}
+body.reading-mode .reader-home .reader-book .folio-bar{
+  display:grid;grid-template-columns:1fr 44px auto 44px 1fr;
+  align-items:center;gap:clamp(0px,1vw,1rem);margin:0 auto;
+  width:100%;max-width:47rem;min-height:56px;
+  border:0;border-bottom:1px solid var(--rule);color:var(--muted);
+  font:.88rem/1.2 var(--font-ui);background:var(--page);z-index:5;
+}
+
+body .folio-bar [data-position]{font-size:.81rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+body.reading-mode .reader-home .reader-book .folio-bar>button{
+  background:none;color:inherit;font:inherit;justify-self:start;min-width:44px;min-height:44px;padding:0;border:none;
+}
+body.reading-mode .reader-home .reader-book .folio-bar>button[data-exit]{text-align:left}
+body.reading-mode .reader-home .reader-book .folio-bar>button:is([data-previous],[data-next]){font:1.35rem Georgia,serif}
+.folio-bar progress{position:absolute;bottom:-1px;width:100%;height:2px;border:0;appearance:none;color:var(--accent);background:none}
+.folio-bar progress::-webkit-progress-bar{background:transparent}
+.folio-bar progress::-webkit-progress-value{background:var(--accent)}
+.folio-bar progress::-moz-progress-bar{background:var(--accent)}
+.folio-bar .type-panel{justify-self:end;margin:0;padding:0;border:0}
+.type-panel summary{display:grid;align-items:center;justify-items:end;list-style:none;cursor:pointer;font:1.36rem var(--font-display);min-height:44px;min-width:44px}
+.type-panel summary::-webkit-details-marker{display:none}
+.type-tray{
+  position:absolute;right:0;top:100%;z-index:2;width:min(20rem,100%);padding:1.1rem 1.2rem;
+  background:var(--page);color:var(--text);border:1px solid var(--rule);border-radius:.65rem;
+  box-shadow:0 14px 46px #150e0826;max-height:calc(100dvh - 8rem);overflow:auto;
+  text-align:left;font:.94rem/1.35 var(--font-ui)
+}
+.type-tray strong{font:italic 1.5rem var(--font-display)}
+.type-tray label{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);gap:.5rem;flex-wrap:wrap}
+body .folio-bar .type-tray :is(.leaf-tools,.reading-settings){padding:.55rem 0;opacity:1;gap:0;justify-content:space-between;border:none}
+body .folio-bar .type-tray :is(select,button){color:var(--text);min-height:46px;cursor:pointer;background:none;border:0;font:1rem var(--font-ui)}
+body .folio-bar .type-tray [data-fullscreen]{font-size:.8rem}
+body .folio-bar .type-tray select{color:var(--accent);text-align:right}
+.type-tray option{background:var(--page);color:var(--text)}
+body .reader-book .turn-leaf{
+  display:block;background:transparent;margin:1rem auto 3rem;border:0;border-bottom:1px solid var(--rule);
+  color:var(--accent);font:1rem var(--font-ui);min-height:48px;cursor:pointer
+}
+body .reader-book .reader-epigraph [data-start]{min-height:48px;padding-inline:1.2rem;cursor:pointer}
+@media(max-height:520px){
+  body :is(.reader-book,.sheet.edition) .reader-poem .reader-poem-heading{margin:1.25rem auto}
+  body :is(.reader-book,.sheet.edition) .reader-poem .reader-poem-heading:after{display:none}
+}
+
+/* En los enlaces compartidos, la cabecera ya contiene las flechas del libro. */
+.leaf-page .site-header.folio-bar .type-panel summary{justify-items:center}
+.leaf-page .site-header.folio-bar .type-tray{right:4vw;width:min(20rem,92vw);background:#17231f;color:#f6edd9;--text:#f6edd9;--accent:#dfbe85;--page:#17231f}
+.leaf-page .site-header.folio-bar .leaf-tools button{color:#f6edd9}
+body .reader-book .turn-leaf em{display:block;font:italic 1.5rem/1.25 var(--font-display);margin:.4rem auto .8rem;color:var(--text);text-wrap:balance;overflow-wrap:anywhere}
+body .reader-book .turn-leaf{max-width:100%;font-size:.82rem}
+body .reader-book .reader-epigraph{max-width:32rem;margin:clamp(2rem,8svh,6rem) auto;padding:0;font:var(--reading-size)/1.62 var(--face);color:var(--text)}
+body .reader-book .reader-epigraph h2{font:italic 400 clamp(3.4rem,15vw,5rem)/1 var(--font-display);text-align:center;margin:0 auto .6em;letter-spacing:-.04em}
+body .reader-book .reader-epigraph h2:after{content:"";display:block;background:url(/img/colofon.svg) center/contain no-repeat;width:7rem;height:2rem;margin:1rem auto}
+.reader-epigraph{counter-reset:lemma}
+body .reader-book .reader-epigraph .lemma-dd{position:relative;padding-left:2rem;margin:0 0 1rem}
+.reader-epigraph .lemma-dd:before{counter-increment:lemma;content:counter(lemma,lower-roman);position:absolute;left:0;font-style:italic;color:var(--accent)}
+body .reader-book .reader-epigraph .lemma-sign{margin:1.7rem 0 .4rem}
+body .reader-book .reader-epigraph .cite{font:.8rem/1.45 var(--font-ui);color:var(--muted);text-transform:none;letter-spacing:normal}
+body .reader-book .reader-epigraph [data-start]{display:block;margin:2rem auto;color:var(--page);background:var(--text);font:1rem var(--font-ui);border-radius:2rem}
+body .reader-book .reader-poem{scroll-margin-top:calc(64px + 6svh + env(safe-area-inset-top))}
+body .reader-book .reader-poem-heading>a{display:block;margin-top:1rem;font:.88rem var(--font-ui);color:var(--accent)}
