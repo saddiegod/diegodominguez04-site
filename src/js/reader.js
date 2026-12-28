@@ -24,6 +24,14 @@
   const settings = document.querySelector(".reading-settings");
   const epigraph = document.querySelector("#epigrafe");
   let reading = false;
+  const directory = document.querySelector("#poemas");
+  const marker = document.querySelector("[data-mark]");
+  const progress = book.querySelector("progress");
+  function showMarker(i){
+    openBook.textContent = "Continuar leyendo";
+    marker.textContent = "N.º " + (i+1) + "  ·  " + poems[i].querySelector("h3").textContent;
+    marker.hidden = false;
+  }
   book.dataset.palette = "oscuro";
   let size = Number.isInteger(preferences.size) ? preferences.size : 0;
   function enterReading() {
@@ -43,7 +51,7 @@
     showPoem(active);
     if (!preserveHash) {
       history.replaceState(null, "", "#poemas");
-      openBook.focus();
+      openIndexFromLink();
     }
   }
   settings.querySelector("[data-exit]").onclick = () => exitReading();
@@ -85,9 +93,9 @@
   });
   book.style.setProperty("--reading-size", (1.15 + size * .12) + "rem");
   let touch;
-  book.addEventListener("touchstart", event => { touch = event.changedTouches[0]; },{passive:true});
+  book.addEventListener("touchstart", event => { touch = event.touches.length === 1 ? event.changedTouches[0] : null; },{passive:true});
   book.addEventListener("touchend", event => {
-    if (!reading || !touch || event.target.closest("button,select,a,input,textarea")) return;
+    if (!reading || !touch || event.changedTouches.length !== 1 || !window.getSelection()?.isCollapsed || event.target.closest("button,select,a,input,textarea")) return;
     const end = event.changedTouches[0];
     const dx = end.clientX - touch.clientX;
     if (Math.abs(dx)>65 && Math.abs(end.clientY-touch.clientY)<40) turn(dx<0?1:-1);
@@ -123,12 +131,13 @@
     });
     previous.disabled = index === 0;
     next.disabled = index === poems.length - 1;
+    progress.value = index + 1;
     position.textContent = (index + 1) + " / " + poems.length;
     captureSelection = notes.attach(poems[index], updateReadingCount);
     const anchor = "#" + poems[index].id;
     if (navigate && location.hash !== anchor) history.pushState(null, "", anchor);
     if (remember) {
-      openBook.textContent = "Continuar leyendo";
+      showMarker(index);
       try {
         localStorage.setItem(bookmark, anchor);
       } catch {
@@ -152,6 +161,14 @@
   readingCount.className = "reader-cover-edition";
   document.querySelector(".reader-cover-copy").append(readingCount);
   function updateReadingCount() {
+    links.forEach((link,i)=>{
+      const record = notes.entry(poems[i].id);
+      const read = record.status === "read";
+      link.classList.toggle("finished",read);
+      link.setAttribute("aria-label", [i+1, poems[i].querySelector("h3").textContent,
+        poems[i].querySelector("time").textContent, poems[i].dataset.art && "Ilustrado",
+        read && "Leído"].filter(Boolean).join(" · "));
+    });
     const count = poems.filter(poem => notes.entry(poem.id).status === "read").length;
     readingCount.textContent = count ? count + " de " + poems.length + " leídos" : "";
     readingCount.hidden = !count;
@@ -178,7 +195,7 @@
   }
   const requested = resolveHash(location.hash);
   const saved = savedPoem();
-  if (saved !== undefined) openBook.textContent = "Continuar leyendo";
+  if (saved !== undefined) showMarker(saved);
   showPoem(requested ?? saved ?? 0, { focus: requested !== undefined, remember: requested !== undefined });
 
   const select = (index) => showPoem(index, { navigate: true, focus: true, remember: true });
@@ -189,6 +206,7 @@
     enterReading();
     epigraph.hidden = false;
     poems[active].hidden = true;
+    progress.value = 0;
     position.textContent = "";
     epigraph.querySelector("h2").focus();
   });
@@ -235,7 +253,7 @@
     const index = resolveHash(location.hash);
     if (index !== undefined) {
       showPoem(index, { focus: true, remember: true });
-    } else if (location.hash === "#constelaciones" || location.hash === "#poemas") {
+    } else {
       if (reading) exitReading({ preserveHash: true });
       openIndexFromLink();
     }
@@ -245,7 +263,7 @@
   const searchable = poems.map((poem) => fold(poem.querySelector("h3").textContent + " " + poem.querySelector("time").textContent + " " + poem.querySelector(".reader-verses").textContent));
   const state = document.createElement("select");
   state.setAttribute("aria-label", "Estado de lectura");
-  for (const [value, label] of [["", "Todos"], ["read", "Leídos"], ["pending", "Pendientes"], ["favorite", "Favoritos"], ["unread", "Sin leer"]]) {
+  for (const [value, label] of [["", "Todos"], ["art", "Ilustrados"], ["read", "Leídos"], ["pending", "Pendientes"], ["favorite", "Favoritos"], ["unread", "Sin leer"]]) {
     state.add(new Option(label, value));
   }
   state.add(new Option('Ilustrados','art'));
@@ -259,9 +277,23 @@
   };
   const monthFilter=facet('Todos los meses',Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),new Intl.DateTimeFormat('es',{month:'long'}).format(new Date(2000,i,1))]));
   const themeFilter=facet('Todos los temas',[...new Set(poems.flatMap(p=>p.dataset.themes.split('|')))].filter(Boolean).sort().map(t=>[t,t]));
-  query.after(state,monthFilter,themeFilter);
+  const filters = document.createElement("details");
+  const summary = document.createElement("summary");
+  const clear = document.createElement("button");
+  clear.type = "button";
+  clear.textContent = "Limpiar";
+  clear.onclick = () => {
+    query.value = state.value = monthFilter.value = themeFilter.value = "";
+    filter();
+    query.focus();
+  };
+  filters.append(summary,state,monthFilter,themeFilter);
+  query.after(filters,clear);
   function filter() {
     const number=/^#?\d{1,3}$/.test(query.value.trim())?Number(query.value.trim().replace('#','')):null;
+    const selected = [state,monthFilter,themeFilter].filter(s=>s.value).length;
+    summary.textContent = selected ? "Filtros · " + selected : "Filtros";
+    clear.hidden = !selected && !query.value;
     const words = fold(query.value).split(/\s+/).filter(Boolean);
     let count = 0;
     links.forEach((link, index) => {
@@ -290,11 +322,23 @@
   });
   state.addEventListener("change", filter);
   const panel = document.querySelector("#index-panel");
-  const toggle = document.querySelector(".mobile-index");
-  const mobile = matchMedia("(max-width: 760px)");
   const menu = panel.querySelector(".index-modes");
   const catalog = panel.querySelector("#catalog");
   const all = panel.querySelector("[data-months]");
+  // Use the existing shareable ?texto mode. Do not change stored preferences.
+  const format = document.createElement("label");
+  format.className = "book-format";
+  const plain = document.createElement("input");
+  plain.type = "checkbox";
+  plain.checked = new URL(location.href).searchParams.has("texto");
+  plain.onchange = () => {
+    const url = new URL(location.href);
+    if (plain.checked) url.searchParams.set("texto", "");
+    else url.searchParams.delete("texto");
+    history.replaceState(history.state, "", url);
+  };
+  format.append(plain,"Lectura continua sin ilustraciones");
+  panel.insertBefore(format, catalog);
   let mode = "all";
   let month = Number(poems[active].querySelector("time").dateTime.slice(0, 2));
   let chosenDay = poems[active].querySelector("time").dateTime;
@@ -306,20 +350,6 @@
     el.addEventListener("click", action);
     return el;
   }
-  function setPanel(open) {
-    panel.hidden = mobile.matches && !open;
-    toggle.hidden = !mobile.matches;
-    toggle.setAttribute("aria-expanded", String(!panel.hidden));
-    toggle.textContent = panel.hidden ? "Abrir índice" : "Cerrar índice";
-  }
-  toggle.addEventListener("click", () => setPanel(panel.hidden));
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && mobile.matches && !panel.hidden) { setPanel(false); toggle.focus(); }
-  });
-  mobile.addEventListener("change", () => setPanel(false));
-  document.querySelector("[data-explore]").addEventListener("click", () => setPanel(true));
-  document.querySelectorAll('a[href="#poemas"]:not([data-open-book])').forEach(a => a.addEventListener("click", () => setPanel(true)));
-  all.addEventListener("click", event => { if (event.target.closest("a")) setPanel(false); });
   function poemLink(i) {
     const a = document.createElement("a");
     a.href = "#" + poems[i].id;
@@ -327,7 +357,6 @@
     a.addEventListener("click", event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      setPanel(false);
       select(i);
     });
     return a;
@@ -338,7 +367,6 @@
     for (const b of menu.children) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
     if (mode === "all") {
       filter();
-      months.forEach(group => { group.open = !group.hidden; });
       return;
     }
     if (mode === "theme") {
@@ -368,7 +396,7 @@
     }
     for (let d=1; d<=new Date(2025,month,0).getDate(); d++) {
       const key = [month,d].map(v=>String(v).padStart(2,"0")).join("-");
-      const b = button(String(d), () => { const i = dates.indexOf(key); if (i < 0) return; chosenDay = key; renderIndex(); setPanel(false); select(i); });
+      const b = button(String(d), () => { const i = dates.indexOf(key); if (i < 0) return; chosenDay = key; renderIndex(); select(i); });
       b.disabled = !dates.includes(key); if(b.disabled) b.textContent="";
       b.setAttribute("aria-label", d + " de " + monthNames[month-1]);
       b.setAttribute("aria-pressed", String(key === chosenDay));
@@ -382,11 +410,15 @@
   menu.querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.mode; renderIndex(); });
   function openIndexFromLink() {
     const matching = location.hash === "#constelaciones" || location.hash === "#poemas";
-    setPanel(matching);
-    if (matching) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "nearest" });
+    if (!matching) return;
+    const target = location.hash === "#poemas" ? directory : document.querySelector("#constelaciones");
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"start"});
   }
-  openIndexFromLink();
+  document.body.classList.add("book-ready");
   renderIndex();
+  openIndexFromLink();
 
   const recordings = {
     "Más Normal de lo Normal": "https://music.apple.com/mx/album/1720511880",

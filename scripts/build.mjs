@@ -91,6 +91,7 @@ function writePage(url, destination, html, source) {
   if (url!=='/conoceme/' && !url.startsWith('/museo/sala/')) {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');
   }
+  if(url==='/365/')page=page.replace('</head>','<link rel="stylesheet" href="/css/libro.css"></head>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
     if (!versions.has(path)) versions.set(path,createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12));
     const version = versions.get(path);

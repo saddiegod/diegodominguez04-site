@@ -195,7 +195,7 @@ export function bookMarkup(html,e){
     const entries=poems.filter(p=>p.fecha.startsWith(pad(i+1)+'-'));
     if(!entries.length)return '';
     return `<details data-month><summary>${month} <span>${entries.length}</span></summary><ol>${entries.map(p=>
-      `<li><a href="#${p.id}" data-poem-link><span class="reader-day">${p.fecha.slice(3)}</span><span>${e(p.titulo)}</span>${p.art?'<small title="Ilustrado" aria-label="Ilustrado"> ◇</small>':''}</a></li>`).join('')}</ol></details>`;
+      `<li><a href="#${p.id}" data-poem-link><span class="folio-no">${String(poems.indexOf(p)+1).padStart(3,'0')}</span><span>${e(p.titulo)}${p.art?'<small title="Ilustrado" aria-label="Ilustrado"> ◇</small>':''}</span><span class="reader-day">${p.fecha.slice(3)} ${month.slice(0,3).toLowerCase()}</span></a></li>`).join('')}</ol></details>`;
   }).join('');
   return html.replace(/(<div class="reader-months" data-months>)[\s\S]*?<\/div>/,(_,tag)=>tag+months+'</div>')
     .replace('<details class="constellations"', '<details id="constelaciones" class="constellations"')
@@ -204,7 +204,14 @@ export function bookMarkup(html,e){
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'')
     .replace(/Absurdo · 365 Días, 365 Poemas|365 días, 365 poemas (?=\|)/g,book+' ')
     .replace(/<section class="wrap reader-works">[\s\S]*?<\/section>/,'')
-    .replace('data-explore>Índice</a>','data-explore>Índice</a>'+links)
+    .replace('<aside class="reader-index">','<aside class="reader-index"><div class="book-directory">'+links+'<a href="/cuaderno/">Mi cuaderno</a></div>')
+    .replace(/<button [^>]*class="mobile-index"[^>]*>.*?<\/button>/,'')
+    .replace('<img class="reader-jacket"', '<a class="binding" href="#poemas" aria-label="Ir al índice del libro"><img class="reader-jacket"')
+    .replace('width="400" height="600">','width="400" height="600"></a>')
+    .replace('26vw, (max-width: 760px) 160px, 256px','50vw, (max-width: 760px) 190px, 320px')
+    .replace('<div class="reader-cover-actions">','<p data-mark hidden></p><div class="reader-cover-actions">')
+    .replace('data-exit>Salir','data-exit>Índice')
+    .replace('<div class="reader-book">','<div class="reader-book"><progress aria-label="Posición en el libro" max="'+poems.length+'" value="0"></progress>')
     .replace(/<div class="palette-options"[\s\S]*?<\/div>/,'')
     .replaceAll('Buscar por título o fecha','Título, fecha, verso o número').replace('Buscar título o fecha','Título, fecha o número')
     .replace(/<article class="reader-poem" id="([^"]+)"/g,(tag,id)=>art.has(id)?tag+' data-art="'+byId(id).url+'"':tag+` data-leaf="${String(poems.indexOf(byId(id))+1).padStart(3,'0')}"`);
