@@ -36,16 +36,31 @@
     marker.textContent = "N.º " + (i+1) + "  ·  " + poems[i].querySelector("h3").textContent;
     marker.hidden = false;
   }
-  book.dataset.palette = "oscuro";
+  book.dataset.palette = preferences.palette || "claro";
   let size = Number.isInteger(preferences.size) ? preferences.size : 0;
+  // Only restore a position when the visitor explicitly resumes the book.
+  const placeKey = "365-punto-de-lectura";
+  function rememberPlace(){
+    if(!reading || !epigraph.hidden)return;
+    const text=poems[active].querySelector(".reader-verses");
+    const offset=controls.getBoundingClientRect().bottom-text.getBoundingClientRect().top;
+    try {
+      if(offset>0 && offset<text.offsetHeight){
+        localStorage.setItem(placeKey,JSON.stringify({id:poems[active].id,fraction:offset/text.offsetHeight}));
+      }else localStorage.removeItem(placeKey);
+    } catch {}
+  }
+  window.addEventListener("pagehide",rememberPlace);
   function enterReading() {
     reading = true;
     document.body.classList.add("reading-mode");
     settings.hidden = false;
     book.scrollTop = 0;
+    settings.closest("details")?.removeAttribute("open");
   }
   function exitReading({ preserveHash = false } = {}) {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    rememberPlace();
     reading = false;
     document.body.classList.remove("reading-mode");
     settings.hidden = true;
@@ -86,8 +101,8 @@
       } catch { /* Continue in the viewport-sized reader. */ }
     }
     setFullScreenState(true);
-    enterReading();
-    fullScreen.focus({ preventScroll: true });
+    settings.closest("details")?.removeAttribute("open");
+    controls.querySelector("summary")?.focus({ preventScroll: true });
   };
   settings.querySelectorAll("[data-size]").forEach(button => button.onclick = () => {
     size = Math.max(-2,Math.min(5,size + Number(button.dataset.size)));
@@ -97,9 +112,10 @@
   });
   book.style.setProperty("--reading-size", (1.15 + size * .12) + "rem");
   let touch;
+  book.addEventListener("touchcancel",()=>{touch=null});
   book.addEventListener("touchstart", event => { touch = event.touches.length === 1 ? event.changedTouches[0] : null; },{passive:true});
   book.addEventListener("touchend", event => {
-    if (!reading || !touch || event.changedTouches.length !== 1 || !window.getSelection()?.isCollapsed || event.target.closest("button,select,a,input,textarea")) return;
+    if (window.visualViewport?.scale>1 || !epigraph.hidden || !reading || !touch || event.changedTouches.length !== 1 || !window.getSelection()?.isCollapsed || event.target.closest("button,select,a,input,textarea,.type-panel,audio")) return;
     const end = event.changedTouches[0];
     const dx = end.clientX - touch.clientX;
     if (Math.abs(dx)>65 && Math.abs(end.clientY-touch.clientY)<40) turn(dx<0?1:-1);
@@ -138,6 +154,18 @@
     progress.value = index + 1;
     position.textContent = (index + 1) + " / " + poems.length;
     captureSelection = notes.attach(poems[index], updateReadingCount);
+    // The same destination is reachable without a swipe at the end of a long poem.
+    const more = document.createElement("button");
+    more.className = "turn-leaf";
+    more.textContent = poems[index+1] ? "Siguiente poema  →" : "Volver al índice";
+    if(poems[index+1]){
+      const title=document.createElement("em");
+      title.textContent=poems[index+1].querySelector("h3").textContent;
+      more.append(title);
+    }
+    more.onclick = () => poems[index+1] ? turn(1) : exitReading();
+    book.querySelector(".turn-leaf")?.remove();
+    poems[index].querySelector(".reader-verses").after(more);
     const anchor = readerHash(poems[index]);
     if (navigate && location.hash !== anchor) history.pushState(null, "", anchor);
     if (remember) {
@@ -209,24 +237,38 @@
   openBook.addEventListener("click", (event) => {
     event.preventDefault();
     const last = savedPoem();
-    if (last !== undefined) { select(last); return; }
+    if (last !== undefined) {
+      select(last);
+      document.fonts.ready.then(()=>{
+        if(!reading || last!==active || book.scrollTop>0)return;
+        let saved;
+        try { saved=JSON.parse(localStorage.getItem(placeKey)); } catch { return; }
+        if(saved?.id!==poems[last].id || !(saved.fraction>0 && saved.fraction<1))return;
+        const text=poems[last].querySelector(".reader-verses");
+        book.scrollTop=text.getBoundingClientRect().top-controls.getBoundingClientRect().bottom+saved.fraction*text.offsetHeight-32;
+      });
+      return;
+    }
     enterReading();
     epigraph.hidden = false;
     poems[active].hidden = true;
     progress.value = 0;
-    position.textContent = "";
-    epigraph.querySelector("h2").focus();
+    position.textContent = "Apertura";
+    previous.disabled = true;
+    next.disabled = false;
+    epigraph.querySelector("h2").focus({preventScroll:true});
   });
   epigraph.querySelector("[data-start]").onclick = () => select(0);
   function turn(direction) {
+    if(!epigraph.hidden){ if(direction>0)select(0); return; }
     const target = active + direction;
     if (!poems[target]) return;
     select(target);
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       poems[target].animate([
-        { transformOrigin: direction > 0 ? "left" : "right", transform: "perspective(900px) rotateY(" + (-direction * 12) + "deg)", opacity: 0.72 },
-        { transform: "perspective(900px) rotateY(0)", opacity: 1 }
-      ], { duration: 230, easing: "ease-out" });
+        { opacity: .55, transform: "translateY(4px)" },
+        { opacity: 1, transform: "translateY(0)" }
+      ], { duration: 170, easing: "ease-out" });
     }
   }
   previous.addEventListener("click", () => turn(-1));

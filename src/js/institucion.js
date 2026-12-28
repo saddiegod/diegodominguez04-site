@@ -108,55 +108,68 @@ document.addEventListener('DOMContentLoaded',()=>{
  const sheet=one('.sheet.edition');
  const book=one('.reader-book');
  if(!sheet&&!book)return;
- const prefs=window.readingNotes.preferences;
- const controls=sheet?document.createElement('div'):one('.reading-settings');
+ const page=sheet||book;
+ const {preferences:prefs,savePreferences}=window.readingNotes;
+ const panel=document.createElement('details');
+ panel.className='type-panel';
+ panel.innerHTML='<summary aria-label="Ajustes de lectura">Aa</summary><div class="type-tray"><strong>Lectura</strong></div>';
+ const tray=panel.lastElementChild;
+ const bar=book?one('[data-controls]'):one('.site-header');
+ bar.classList.add('folio-bar');
+ const settings=book?one('.reading-settings'):document.createElement('div');
  if(sheet){
-   controls.className='leaf-tools';
-   controls.innerHTML='<a href="/365/#poemas">Índice</a><button aria-label="A− Disminuir letra">A−</button><button aria-label="A+ Aumentar letra">A+</button>';
-   sheet.append(controls);
-   const resize=d=>{
+   document.body.classList.add('leaf-page');
+   settings.className='leaf-tools';
+   settings.innerHTML='<button aria-label="Reducir letra">A−</button><button aria-label="Aumentar letra">A+</button>';
+   function resize(d){
      prefs.size=Math.max(-2,Math.min(5,(Number(prefs.size)||0)+d));
-     window.readingNotes.savePreferences();
+     savePreferences();
      sheet.style.setProperty('--reading-size',1.15+prefs.size*.12+'rem');
-     fit();
-   };
-   controls.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>resize(i?1:-1));
-   if(prefs.size)sheet.style.setProperty('--reading-size',1.15+prefs.size*.12+'rem');
- }
- const theme=document.createElement('select');
- theme.setAttribute('aria-label','Tema de lectura');
- for(const t of ['oscuro','claro','sepia'])theme.add(new Option(t[0].toUpperCase()+t.slice(1),t));
- controls.append(theme);
- theme.value=prefs.palette||'oscuro';
- function apply(){
-   (sheet||book).dataset.palette=theme.value;
-   if(sheet)document.body.dataset.paper=theme.value;
- }
- theme.onchange=()=>{prefs.palette=theme.value;window.readingNotes.savePreferences();apply()};
- apply();
- function fit(){
-   const leaf=one('[data-leaf]:not([hidden])');
-   if(!leaf)return;
-   leaf.classList.remove('short','compact-leaf','fit-leaf');
-   if(innerWidth>900)return;
-   const text=leaf.querySelector('.reader-verses');
-   const height=window.visualViewport?.height||innerHeight;
-   const reserved=sheet?sheet.getBoundingClientRect().top+scrollY:leaf.getBoundingClientRect().top-book.getBoundingClientRect().top+book.scrollTop;
-   const fits=()=>text.getBoundingClientRect().bottom-leaf.getBoundingClientRect().top<height-reserved-18;
-   if(fits())leaf.classList.add('short');
-   else {
-     leaf.classList.add('compact-leaf');
-     if(!fits()&&!prefs.size){
-       leaf.classList.add('fit-leaf');
-       if(!fits())leaf.classList.remove('fit-leaf');
-     }
-     if(!fits()&&text.offsetHeight>height*1.25)leaf.classList.remove('compact-leaf');
    }
+   settings.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>resize(i?1:-1));
+   if(prefs.size)sheet.style.setProperty('--reading-size',1.15+prefs.size*.12+'rem');
+ }else{
+   bar.prepend(one('[data-exit]'));
+   for(const [selector,arrow] of [['[data-previous]','←'],['[data-next]','→']]){
+     const button=one(selector);
+     button.setAttribute('aria-label',button.textContent);
+     button.textContent=arrow;
+   }
+   const progress=one('.reader-book progress');
+   bar.append(progress);
+   document.addEventListener('poem:changed',()=>{panel.open=false});
  }
- if(sheet)document.body.classList.add('leaf-page');
- if(book)new MutationObserver(fit).observe(book,{subtree:true,attributes:true,attributeFilter:['hidden','style']});
- window.visualViewport?.addEventListener('resize',fit);
- addEventListener('resize',fit);
- document.fonts.ready.then(fit);
- fit();
+ if(book)bar.append(panel);
+ else one('#sound').before(panel);
+ tray.append(settings);
+ function choice(key,label,values,initial,apply){
+   const row=document.createElement('label');
+   row.textContent=label;
+   const select=document.createElement('select');
+   select.setAttribute('aria-label',label);
+   for(const [value,name] of Object.entries(values))select.add(new Option(name,value));
+   select.value=Object.hasOwn(values,prefs[key])?prefs[key]:initial;
+   select.onchange=()=>{
+     prefs[key]=select.value;
+     savePreferences();
+     apply(select.value);
+   };
+   row.append(select);
+   tray.append(row);
+   apply(select.value);
+ }
+ choice('palette','Tema de lectura',{claro:'Marfil',sepia:'Sepia',oscuro:'Noche'},'claro',value=>{
+   page.dataset.palette=value;
+   if(sheet)document.body.dataset.paper=value;
+ });
+ choice('leading','Interlineado',{close:'Compacto',normal:'Natural',open:'Amplio'},'normal',v=>page.dataset.leading=v);
+ choice('typeface','Tipografía',{serif:'Literaria',sans:'Sencilla'},'serif',v=>page.dataset.typeface=v);
+ document.addEventListener('click',e=>{if(!panel.contains(e.target))panel.open=false});
+ document.addEventListener('keydown',e=>{
+   if(panel.open && e.key==='Escape'){
+     e.stopPropagation();
+     panel.open=false;
+     panel.firstElementChild.focus();
+   }
+ },true);
 });

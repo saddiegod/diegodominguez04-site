@@ -94,6 +94,7 @@ function writePage(url, destination, html, source) {
   }
   if(url==='/blog/')page=page.replace('</head>','<link rel="stylesheet" href="/css/ensayos.css"></head>');
   if(url==='/365/')page=page.replace('</head>','<link rel="stylesheet" href="/css/libro.css"></head>');
+  if(url==='/365/'||page.includes('class="sheet edition"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/lectura.css"></head>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
     if (!versions.has(path)) versions.set(path,createHash('sha256').update(read('src'+path)).digest('hex').slice(0,12));
     const version = versions.get(path);
