@@ -9,19 +9,24 @@ function openRoom(){
   const works=[...document.querySelectorAll('article')];
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI,hypot,atan2}=Math;
-  const dialog=$('#study');
+  const dialog=$('#study'),detail=$('#study div button'),full=detail.querySelector('img');
   function study(link){
     if(!dialog.showModal){location.href=link.href;return}
-    const img=dialog.querySelector('img');
-    img.src=link.href;img.alt=link.querySelector('img').alt;
-    img.classList.remove('large');
+    full.src=link.href;full.alt=link.querySelector('img').alt;
+    detail.setAttribute('aria-label','Ver en detalle · '+full.alt);
+    detail.setAttribute('aria-pressed','false');
     dialog.showModal();
     dialog.querySelector('div').scrollTo(0,0);
   }
   dialog.querySelector('button').onclick=()=>dialog.close();
-  dialog.querySelector('img').onclick=e=>{
-    const box=dialog.querySelector('div');
-    if(e.target.classList.toggle('large')){
+  dialog.addEventListener('close',()=>{
+    if(!dialog.open)full.removeAttribute('src');
+  });
+  detail.onclick=()=>{
+    const box=detail.parentElement;
+    const enlarge=detail.getAttribute('aria-pressed')!=='true';
+    detail.setAttribute('aria-pressed',String(enlarge));
+    if(enlarge){
       box.scrollTo((box.scrollWidth-box.clientWidth)/2,(box.scrollHeight-box.clientHeight)/2);
     }
   };
@@ -366,6 +371,7 @@ function openRoom(){
   const rail=room.querySelector('.rail');
   let touch;
   rail.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+  rail.addEventListener('touchcancel',()=>{touch=null},{passive:true});
   rail.addEventListener('touchend',e=>{
     if(!touch)return;
     const t=e.changedTouches[0],dx=t.clientX-touch.clientX;
@@ -437,6 +443,7 @@ function openRoom(){
   addEventListener('hashchange',()=>route());
   addEventListener('resize',()=>{if(!room.hidden)resize()});
   addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.target.closest?.('input,textarea,select,audio,[contenteditable],[role=slider]'))return;
     if(dialog.open||medallion.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
     if(e.key==='Escape'){if(room.hidden)location.hash=failed?'lista':'sala';else home.click();return}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
