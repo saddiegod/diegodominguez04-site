@@ -68,6 +68,7 @@
     setFullScreenState(false);
     epigraph.hidden = true;
     if (!search.hidden) filter();
+    if(mode==="favorites")renderIndex();
     showPoem(active);
     if (!preserveHash) {
       history.replaceState(null, "", "#poemas");
@@ -167,6 +168,7 @@
     more.onclick = () => poems[index+1] ? turn(1) : exitReading();
     book.querySelector(".turn-leaf")?.remove();
     poems[index].querySelector(".reader-verses").after(more);
+    notes.quietEnding(poems[index],more);
     const anchor = readerHash(poems[index]);
     if (navigate && location.hash !== anchor) history.pushState(null, "", anchor);
     if (remember) {
@@ -278,7 +280,11 @@
   next.addEventListener("click", () => turn(1));
   document.addEventListener("keydown", event => {
     if(event.target.closest("[role=radio]"))return;
-    if (event.key === "Escape" && reading) { exitReading(); return; }
+    if (event.key === "Escape" && reading) {
+      const options=book.querySelector(".ending-options[open]");
+      if(options){options.open=false;options.querySelector("summary").focus();return}
+      exitReading();return;
+    }
     if (!reading || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input,select,textarea,audio,[contenteditable],#index-panel")) return;
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
@@ -318,7 +324,6 @@
   for (const [value, label] of [["", "Todos"], ["art", "Ilustrados"], ["read", "Leídos"], ["pending", "Pendientes"], ["favorite", "Favoritos"], ["unread", "Sin leer"]]) {
     state.add(new Option(label, value));
   }
-  state.add(new Option('Ilustrados','art'));
   const facet = (label,options) => {
     const node = document.createElement('select');
     node.setAttribute('aria-label',label);
@@ -343,10 +348,12 @@
   query.after(filters,clear);
   function filter() {
     const number=/^#?\d{1,3}$/.test(query.value.trim())?Number(query.value.trim().replace('#','')):null;
+    const date=query.value.trim().match(/^(\d{1,2})\/(\d{1,2})$/);
+    const normalized=date?date[2].padStart(2,"0")+"-"+date[1].padStart(2,"0"):query.value;
     const selected = [state,monthFilter,themeFilter].filter(s=>s.value).length;
     summary.textContent = selected ? "Filtros · " + selected : "Filtros";
     clear.hidden = !selected && !query.value;
-    const words = fold(query.value).split(/\s+/).filter(Boolean);
+    const words = fold(normalized).split(/\s+/).filter(Boolean);
     let count = 0;
     links.forEach((link, index) => {
       const record = notes.entry(poems[index].id);
@@ -417,9 +424,30 @@
   function renderIndex() {
     catalog.replaceChildren();
     search.hidden = all.hidden = mode !== "all";
+    panel.querySelector(".constellations").hidden=mode!=="all";
+    panel.dataset.view=mode;
     for (const b of menu.children) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
     if (mode === "all") {
       filter();
+      return;
+    }
+    if(mode==="mood"){
+      const selection=document.querySelector("#feelings").content.cloneNode(true);
+      for(const a of selection.querySelectorAll("[data-choice]")){
+        const i=indexByHash.get("#"+a.dataset.choice);
+        a.href=readerHash(poems[i]);
+        a.addEventListener("click",event=>{
+          if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+          event.preventDefault();
+          select(i);
+        });
+      }
+      catalog.append(selection);
+      return;
+    }
+    if(mode==="favorites"){
+      const saved=poems.flatMap((poem,i)=>notes.entry(poem.id).favorite?[poemLink(i)]:[]);
+      catalog.append(...(saved.length?saved:["Todavía no has marcado ningún poema como favorito."]));
       return;
     }
     if (mode === "theme") {
@@ -460,13 +488,25 @@
     dates.forEach((key,i) => { if (key === chosenDay) catalog.append(poemLink(i)); });
   }
   menu.hidden = false;
-  menu.querySelectorAll("button").forEach(b => b.onclick = () => { mode = b.dataset.mode; renderIndex(); });
+  menu.querySelectorAll("button").forEach(b => b.onclick = () => {
+    mode = b.dataset.mode;
+    if(mode==="mood"||location.hash==="#emociones")history.replaceState(history.state,"",mode==="mood"?"#emociones":"#poemas");
+    renderIndex();
+  });
   function openIndexFromLink() {
+    if(location.hash==="#emociones"){
+      if(mode!=="mood"){mode="mood";renderIndex()}
+      menu.querySelector('[data-mode="mood"]').focus({preventScroll:true});
+      directory.scrollIntoView({block:"start"});
+      return;
+    }
     const matching = location.hash === "#constelaciones" || location.hash === "#poemas";
     if (!matching) return;
+    if(location.hash==="#constelaciones"&&mode!=="all"){mode="all";renderIndex()}
     const target = location.hash === "#poemas" ? directory : document.querySelector("#constelaciones");
-    target.tabIndex = -1;
-    target.focus({preventScroll:true});
+    const title=target===directory?document.querySelector('#reader-index-title'):target.querySelector('summary');
+    if(!title.matches("summary"))title.tabIndex=-1;
+    title.focus({preventScroll:true});
     target.scrollIntoView({block:"start"});
   }
   document.body.classList.add("book-ready");
@@ -502,7 +542,7 @@
       link.className = "poem-resource";
       link.href = recordings[poem.dataset.album];
       link.textContent = "Música referenciada · Jósean Log · " + poem.dataset.album;
-      poem.append(link);
+      (poem.querySelector(".ending-options")||poem).append(link);
     }
     if (poem.dataset.authorAudio) {
       const note = document.createElement("section");
@@ -516,7 +556,7 @@
         const summary = document.createElement("summary"); summary.textContent = "Transcripción";
         transcript.append(summary, document.createTextNode(poem.dataset.transcript)); note.append(transcript);
       }
-      poem.append(note);
+      (poem.querySelector(".ending-options")||poem).append(note);
     }
   }
 })();

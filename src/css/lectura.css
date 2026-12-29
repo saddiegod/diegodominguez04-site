@@ -118,3 +118,23 @@ body .reader-book .reader-epigraph .cite{font:.8rem/1.45 var(--font-ui);color:va
 body .reader-book .reader-epigraph [data-start]{display:block;margin:2rem auto;color:var(--page);background:var(--text);font:1rem var(--font-ui);border-radius:2rem}
 body .reader-book .reader-poem{scroll-margin-top:calc(64px + 6svh + env(safe-area-inset-top))}
 body .reader-book .reader-poem-heading>a{display:block;margin-top:1rem;font:.88rem var(--font-ui);color:var(--accent)}
+
+/* Un pliego de lectura, con los márgenes plegados. */
+body :is(.reader-book,.sheet.edition) .ending{display:grid;grid-template-columns:1fr auto;align-items:start;position:relative;max-width:35rem;margin:0 auto;padding:0 0 max(1rem,env(safe-area-inset-bottom));color:inherit;background:none;border:0;border-top:1px solid var(--rule);font:.94rem/1.4 var(--font-ui)}
+body .ending>.favorite,.ending-options>summary{font:inherit;color:inherit;background:none;border:0;padding:.5rem 0;min-height:48px;cursor:pointer;display:flex;align-items:center;gap:.5rem}
+body .ending>.favorite{justify-self:start}
+.ending>.favorite:before{content:"♡";font-size:1.25rem}
+.ending>.favorite[aria-pressed=true]:before{content:"♥";color:var(--accent)}
+.ending-options>summary{justify-content:end;list-style:none}
+.ending-options>summary:after{content:"＋"}
+.ending-options[open]>summary:after{content:"−"}
+.ending-options[open]{grid-column:1/-1}
+.ending:has(.ending-options[open])>.favorite{position:absolute;top:0;left:0}
+.ending .reading-notes,.ending .reader-feedback,.ending .literary-notes{margin:.3rem 0;padding:.6rem 0;border:0;color:inherit}
+.ending .reader-feedback summary,.ending .literary-notes summary{min-height:44px;cursor:pointer;padding-block:.65rem}
+.ending .reading-notes button[aria-pressed=true]{color:var(--text);border-color:currentColor}
+body :is(.reader-book,.sheet.edition) .reader-poem .turn-leaf{margin:1.3rem auto 1.7rem;border:none}
+
+
+body.leaf-page .reader-poem a.turn-leaf{display:block;text-align:center;font:.82rem/1.4 var(--font-ui);color:var(--accent);text-decoration:none}
+body.leaf-page .reader-poem a.turn-leaf em{display:block;font:italic 1.5rem/1.25 var(--font-display);color:var(--text);margin-top:.4rem;text-wrap:balance}

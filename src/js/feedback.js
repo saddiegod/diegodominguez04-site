@@ -116,7 +116,7 @@
     const direct=section.querySelector('[data-mail]');
     direct.href='mailto:dominguezdiego2004@gmail.com?subject='+encodeURIComponent('Comentario · '+poem.querySelector('h1,h3').textContent);
     status.textContent = ''; form.reset(); form.querySelector('[role=status]').textContent = '';
-    section.querySelectorAll('details').forEach(d=>d.open=false); poem.append(section);
+    section.querySelectorAll('details').forEach(d=>d.open=false); (poem.querySelector('.ending-options')||poem).append(section);
   }
   document.addEventListener('poem:changed', event => attach(event.detail));
   attach(document.querySelector('[data-poem]:not([hidden])'));
