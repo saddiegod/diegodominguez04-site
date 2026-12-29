@@ -1,0 +1,38 @@
+body.manifest{background:#101b21;color:#f5eddd}
+body.manifest .codex{width:min(88%,73rem);max-width:none;padding:clamp(1.8rem,6svh,5rem) 0 10svh}
+body.manifest .codex>h1{font:500 .78rem/1.5 var(--font-ui);text-transform:uppercase;letter-spacing:.26em;color:#ebc999;margin:0;padding:0 0 .85rem;border-bottom:1px solid #daba8070}
+.provisional>header{padding:0 0 clamp(1.3rem,4vh,4rem)}
+.provisional>header>div{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .65rem;justify-content:space-between;font:400 .82rem/1.4 var(--font-ui);color:#c2cdda;padding-block:.45rem}
+.provisional>header a,.provisional summary{display:flex;align-items:center;min-height:44px;text-decoration:none;cursor:pointer}
+.manifest .codex #tesis{font:400 clamp(2.45rem,min(11.75vw,12vh),8.6rem)/1 var(--font-display);letter-spacing:-.063em;color:#fff0d8;text-align:left;padding:clamp(1.5rem,6vh,5rem) 0;margin:0}
+#tesis em{font-weight:400;color:#ebc491}
+.provisional details{max-width:32rem;color:#f2d4a5}
+.provisional summary{font:.86rem var(--font-ui);gap:.8rem}
+.provisional summary:before{content:"+";font-size:1.3rem}
+.provisional details[open] summary:before{content:"−"}
+.provisional nav{padding:0 0 1.5rem}
+.provisional nav a{border-bottom:1px solid #e4d4b635;font:italic 1.15rem var(--font-display)}
+.provisional nav a:hover{text-decoration:underline}
+body.manifest .codex :is(section,aside){scroll-margin-top:3rem;padding:clamp(2rem,5.2vw,5rem) 0;border-top:1px solid #b79e7463}
+.provisional h3{margin:0 0 1.3rem;color:#e6c596;font:italic 400 clamp(1.65rem,3vw,2.6rem)/1.08 var(--font-display);letter-spacing:-.04em;text-wrap:balance}
+.provisional h3 span{display:inline-block;font:400 1rem var(--font-display);font-variant-numeric:lining-nums;min-width:2.5em;color:#adc4c7;letter-spacing:.02em}
+body.manifest .codex p{margin:0 0 1.35em;text-align:left;color:inherit;letter-spacing:0;font:400 clamp(1.14rem,1.65vw,1.46rem)/1.62 "Source Serif 4",serif;max-width:57ch;overflow-wrap:anywhere}
+body.manifest .codex p:last-child{margin-bottom:0}
+body.manifest .codex .provisional :is(#enero p:nth-child(2),#salida p:last-child){margin:1.2em 0;color:#e9c18a;font:italic 400 clamp(1.6rem,2.8vw,2.6rem)/1.24 var(--font-display);letter-spacing:-.03em}
+body.manifest .codex #nota-original{padding:clamp(1.5rem,5vw,5rem);margin:3rem auto 0;max-width:58rem;background:#eae1ca;color:#16262b}
+.manifest .codex #nota-original h2{font:500 .75rem/1.55 var(--font-ui);text-transform:uppercase;letter-spacing:.16em;color:#774327;margin:0 0 1rem}
+.manifest .codex #nota-original a{display:inline-flex;min-height:44px;align-items:center;color:inherit}
+@media(min-width:850px){
+ .provisional section{display:grid;grid-template-columns:28% 1fr;gap:7%;align-items:start}
+ .provisional h3{position:sticky;top:6rem}
+ .provisional h3 span{display:block;margin-bottom:1rem}
+ .provisional>header>div{font-size:.96rem}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .manifest .codex #tesis{padding:1rem 0}
+ .provisional h3{position:static}
+}
+@media print{
+ body.manifest,body.manifest .codex *{color:#111!important;background:white!important}
+ .provisional details,.site-header,.site-footer{display:none}
+}
