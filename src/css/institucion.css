@@ -205,3 +205,11 @@ body .permanent details a:focus-visible,body .permanent a:focus-visible{outline:
  .museum-poem h1{margin:.8rem 0 1.4rem}
  .museum-poem .reader-column{font-size:clamp(1.06rem,4.4vw,1.16rem);line-height:1.56}
 }
+
+/* El directorio ocupa dos columnas en el teléfono, con acceso directo a las salas. */
+@media(max-width:760px){
+ body #nav-overlay nav{align-items:stretch;grid-template-columns:1.12fr 1fr;gap:.15rem 1rem}
+ body #nav-overlay nav a{display:flex;align-items:center;font-size:clamp(1rem,4.5vw,1.24rem);border-top:1px solid #ffe6bd21;line-height:1.13}
+ body #nav-overlay nav a:nth-child(-n+5){font-size:clamp(1.2rem,5.4vw,1.6rem)}
+ body #nav-overlay nav a:nth-child(3){color:#efcb90}
+}
