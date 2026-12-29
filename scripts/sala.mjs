@@ -72,7 +72,7 @@ function render(r,i,rooms,e){
   const title=w=>i===4?e(w.caption):e(w.title)+(w.caption?' · '+e(w.caption):'');
   const note=key=>{
     const {titulo,texto,detalle}=notes[key];
-    return `<details class="note"><summary>Mirada curatorial</summary><h3>${e(titulo)}</h3><p>${e(texto)}</p><p>${e(detalle)}</p><small>Lectura curatorial · Provisional</small></details>`;
+    return `<details class="note"><summary>Leer placa</summary><h3>${e(titulo)}</h3><p>${e(texto)}</p><p>${e(detalle)}</p></details>`;
   };
   const wingLinks=wings.map((t,n)=>`<a id="ala-${n}" href="${i?rooms[0].url:''}#ala-${n}"><small>${['I','II','III','IV','V'][n]}</small>${t}</a>`).join('');
   return `<!doctype html>
@@ -89,7 +89,7 @@ function render(r,i,rooms,e){
   <div id="viewport" aria-hidden="true"></div>
   <a class="location" href="#lista">${e(label(i))}<span data-count></span></a>
   <div id="caption" hidden></div>
-  <button id="label" hidden aria-haspopup="dialog">Mirada curatorial</button>
+  <button id="label" hidden aria-haspopup="dialog">Leer placa</button>
   <p id="hint">Arrastra para explorar · Toca una obra</p>
   <nav class="rail" aria-label="Visita">
     <button data-step="-1" aria-label="Obra anterior">←</button>
@@ -126,10 +126,10 @@ ${note(w.key)}
 </nav></article>`).join('')}
 </main>
 <dialog id="medallion" aria-labelledby="noteTitle">
-  <header><small>Mirada curatorial</small><button type="button" autofocus>Cerrar ×</button></header>
-  <section tabindex="0" aria-label="Lectura curatorial">
+  <header><small>La voz del cuadro</small><button type="button" autofocus>Cerrar ×</button></header>
+  <section tabindex="0" aria-label="La voz del cuadro">
     <figure><img alt=""><figcaption></figcaption></figure>
-    <aside aria-live="polite"><h2 id="noteTitle"></h2><p></p><p></p><small>Interpretación provisional</small></aside>
+    <aside aria-live="polite"><h2 id="noteTitle"></h2><p></p><p></p></aside>
   </section>
   <footer><button type="button" aria-label="Cédula anterior">←</button><span></span><button type="button" aria-label="Cédula siguiente">→</button></footer>
 </dialog>

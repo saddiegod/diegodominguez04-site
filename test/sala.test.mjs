@@ -101,6 +101,8 @@ test('Alas, cédulas independientes y relato sin interpolación',()=>{
  assert.equal(new Set(Object.values(notes).map(note=>note.texto)).size,58);
  assert.ok(rooms[4].includes(notes.triptico.titulo));
  for(const [i,html] of rooms.entries()){
+   assert.doesNotMatch(html,/provisional|mirada curatorial/i);
+   assert.equal(html.match(/<summary>Leer placa<\/summary>/g).length,[14,5,7,28,4][i]);
    assert.equal(html.match(/id="ala-/g).length,5);
    assert.ok(html.includes('/js/ambiente.js'));
    for(const {key,content} of articles(html)){
