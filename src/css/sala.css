@@ -57,10 +57,10 @@ background:linear-gradient(var(--night),transparent);font:italic 20px Fraunces;t
 summary{color:var(--gold);cursor:pointer;padding:12px 0}
 dialog{background:#080909;color:var(--ink);width:100%;max-width:none;height:100%;max-height:none;border:none;padding:0}
 dialog button{display:block;margin:var(--top) auto 0;font:16px Outfit}
-dialog div{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);height:calc(100% - 52px - var(--top) - var(--bottom));overflow:auto;display:grid}
+#study div{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);height:calc(100% - 52px - var(--top) - var(--bottom));overflow:auto;display:grid}
 #study div button{margin:0;width:100%;height:100%;min-height:0;outline-offset:-3px}
 #study div button[aria-pressed=true]{width:230vw;height:auto;align-self:start}
-dialog img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;cursor:zoom-in}
+#study img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;cursor:zoom-in}
 #study [aria-pressed=true] img{height:auto;cursor:zoom-out}
 @media(max-height:540px){.location{top:calc(44px + var(--top));padding:6px 0;font-size:15px}.location span{display:none}#room .rail{padding-block:0 var(--bottom)}}
 @media(prefers-reduced-motion:no-preference){#room:not([hidden]){animation:open .32s ease-out}}
@@ -77,11 +77,11 @@ body[data-hall="3"] article .edition{font:14px Outfit}
 #lista .study{margin:1.4em 0}
 #lista .study img{max-height:28svh}
 /* Controls occupy the edges of the view, never the painting. */
-body:has(#room:not([hidden])) header,#room .rail{
+body:has(#room:not([hidden]))>header,#room .rail{
   background:linear-gradient(#0b0b0aed,rgba(12,12,10,.62) 62%,transparent);
   border:0;letter-spacing:.08em;font-size:13px;text-shadow:0 1px 5px #000;
 }
-body:has(#room:not([hidden])) header{padding-bottom:26px;pointer-events:none}
+body:has(#room:not([hidden]))>header{padding-bottom:26px;pointer-events:none}
 header>*{pointer-events:auto}
 #room .rail{background:linear-gradient(transparent,#0d0b09c9 46%,#0a0909f2);padding-top:38px}
 #room .rail>button{font-size:28px;color:#f1dfbc}
@@ -95,37 +95,29 @@ header>*{pointer-events:auto}
 #room .rail{touch-action:pan-y pinch-zoom}
 @media(min-width:860px){
  #room .location{top:calc(10px + var(--top));z-index:3}
- body:has(#room:not([hidden])) header{justify-content:start;gap:2.5rem}
- body:has(#room:not([hidden])) header a:nth-last-child(2){margin-left:auto}
+ body:has(#room:not([hidden]))>header{justify-content:start;gap:2.5rem}
+ body:has(#room:not([hidden]))>header a:nth-last-child(2){margin-left:auto}
  #room .rail{justify-content:center;gap:2.5vw}
  #room .rail>div{flex:0 1 26rem}
 }
 @media(max-height:540px){
  #room .location{display:none}
  #room .rail{padding-block:12px var(--bottom)}
- body:has(#room:not([hidden])) header{padding-bottom:8px}
+ body:has(#room:not([hidden]))>header{padding-bottom:8px}
  #approach{font-size:17px}
  #room .rail small{font-size:10px;margin:1px 0}
 }
-@media(max-width:385px){body:has(#room:not([hidden])) header{letter-spacing:.02em;font-size:12px}#room .rail>div{gap:6px}}
+@media(max-width:385px){body:has(#room:not([hidden]))>header{letter-spacing:.02em;font-size:12px}#room .rail>div{gap:6px}}
 #room .location{z-index:3;color:#fff3d9}
-body:has(#room:not([hidden])) header{background:linear-gradient(#0a0908f5,#0e0b09ab 60%,transparent);padding-bottom:64px}
+body:has(#room:not([hidden]))>header{background:linear-gradient(#0a0908f5,#0e0b09ab 60%,transparent);padding-bottom:64px}
 @media(max-width:859px) and (min-height:541px){
- body:has(#room:not([hidden])) header{padding-bottom:114px;background:linear-gradient(#0c0a08f7,#110f0c9c 55%,transparent)}
+ body:has(#room:not([hidden]))>header{padding-bottom:114px;background:linear-gradient(#0c0a08f7,#110f0c9c 55%,transparent)}
 }
-@media(max-height:540px){body:has(#room:not([hidden])) header{padding-bottom:14px}}
-#room .plaque{
- position:absolute;top:var(--plaque-y);left:50%;transform:translateX(-50%);
- font:italic 15px/1.15 Georgia,serif;color:#2b2114;background:linear-gradient(108deg,#cdb588,#f2e0b8,#c4a472);
- border:1px solid #604827;outline:1px solid #ddbf86;outline-offset:-4px;
- box-shadow:0 4px 8px #0007;padding:8px 19px;max-width:80vw;width:max-content;
- text-align:center;pointer-events:none
-}
+@media(max-height:540px){body:has(#room:not([hidden]))>header{padding-bottom:14px}}
 #room .location{z-index:3}
-body:has(#room:not([hidden])) header{background:none;padding-bottom:8px}
+body:has(#room:not([hidden]))>header{background:none;padding-bottom:8px}
 #room:before{content:'';position:absolute;inset:0 0 auto;height:calc(162px + var(--top));background:linear-gradient(#0b0a08fa,#100c09a3 55%,transparent);z-index:1;pointer-events:none}
 @media(min-width:860px),(max-height:540px){#room:before{height:calc(112px + var(--top))}}
-@media(max-height:540px){#room .plaque{font-size:13px;padding:6px 14px}}
 .entry img:not([src]){display:none}
 
 
@@ -135,21 +127,20 @@ body:has(#room:not([hidden])) header{background:none;padding-bottom:8px}
 #sound[aria-pressed=true]::after{content:"Ⅱ";font:9px Outfit;position:absolute;right:2px}
 .music-volume{position:absolute;top:calc(52px + var(--top));right:5vw;width:84px;height:32px;accent-color:#deb77d;pointer-events:auto}
 #caption,#label{position:absolute;z-index:2;bottom:calc(86px + var(--bottom));left:50%;transform:translateX(-50%);text-align:center}
-#label{font:14px Outfit;color:#f1dbb6;background:#120f0dda;padding:0 16px;border:1px solid #ceac7761;border-radius:24px}
+#label{font:15px Outfit;color:#fae5bf;background:#100f0de6;padding:0 19px;border-block:1px solid #ceac7761;white-space:nowrap}
+#label::before{content:'◇';margin-right:.6rem;color:var(--gold)}
+#label:not([hidden]){display:flex;align-items:center}
+#room #hint{bottom:calc(162px + var(--bottom))}
 #caption{width:min(96%,42rem);font:400 clamp(17px,4.8vw,23px)/1.36 Fraunces,Georgia;padding:16px 10px;background:#0b1212ed;border-block:1px solid #d8c6a044;pointer-events:none}
 #caption p{margin:0}
-#medallion{height:fit-content;max-height:85dvh;margin:auto;max-width:min(90vw,31rem);background:#181714;border:1px solid #ad8855}
-#medallion section{padding:0 8% 6%}
-#medallion h2{font-size:1.8rem}
-#medallion button{margin:0 5% 0 auto}
-#medallion::backdrop{background:#080807b8}
+
 .wings{display:grid;margin-top:1rem}
 .wings a{border-bottom:1px solid #e3bc8044;display:grid;grid-template-columns:45px 1fr;text-align:left;justify-items:start}
 .wings .here{color:var(--gold)}
 #resume{color:var(--gold);font:15px Outfit}
 #room.outside::after{content:"";position:absolute;inset:auto 5% calc(98px + var(--bottom)) auto;width:62px;height:115px;background:url(/img/filosofando/personaje.svg) center bottom/contain no-repeat;pointer-events:none}
 @media(max-width:650px){
- header,body:has(#room:not([hidden])) header{font-size:13px;letter-spacing:0;gap:3px}
+ header,body:has(#room:not([hidden]))>header{font-size:13px;letter-spacing:0;gap:3px}
  #room .location{font-size:16px;max-width:62%;pointer-events:none}
  .music-volume{right:2vw;width:18vw}
 }
@@ -164,7 +155,6 @@ body:has(#room:not([hidden])) header{background:none;padding-bottom:8px}
 @media(max-height:540px){
  [data-hall="3"] #viewport{right:42%}
  [data-hall="3"] #caption{top:46%;transform:translateY(-50%);bottom:auto}
- #room .plaque{display:none}
 }
 #sound[aria-pressed=true]{background:#13111075;border-radius:50%}
 
@@ -172,3 +162,70 @@ body:has(#room:not([hidden])) header{background:none;padding-bottom:8px}
 @media(min-height:541px){#label{bottom:calc(110px + var(--bottom))}}
 
 @media(min-aspect-ratio:1/1) and (min-height:541px){#caption{top:67%;font-size:clamp(16px,2.35vh,22px)}}
+
+.note{margin:1.6rem auto 2rem;text-align:left;border-block:1px solid #e2be803d;padding:.6em 0}
+.note summary{cursor:pointer;color:var(--gold);padding:.3em 0;font:16px Outfit}
+.note h3{font:italic 1.55rem/1.18 Fraunces;margin-bottom:.5em}
+.note p{font:18px/1.5 "Source Serif 4",Georgia,serif}
+#medallion{
+ width:min(94vw,560px);height:fit-content;max-height:calc(96dvh - var(--top) - var(--bottom));
+ margin:auto;background:#f2ebda;color:#2f2922;border:1px solid #b29c78;color-scheme:light;
+ --bronze:#735332;overscroll-behavior:contain
+}
+#medallion[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#medallion::backdrop{background:#080807cb}
+#medallion :is(header,footer){display:flex;position:static;align-items:center;justify-content:space-between;padding:0 6%;gap:4px;color:#352716;background:transparent;font:14px Outfit}
+#medallion header{border-bottom:1px solid #96714144;text-shadow:none}
+#medallion header button{padding:0 10px;margin-right:-10px}
+#medallion footer{border-top:1px solid #96714144;font-variant-numeric:tabular-nums;letter-spacing:.18em}
+#medallion button{margin:0;color:#433423;font:15px Outfit}
+#medallion footer button{font:25px Georgia;width:56px}
+#medallion button:disabled{opacity:.23;cursor:default}
+#medallion :focus-visible{outline:1px solid #80552a;outline-offset:-4px}
+#medallion section:focus-visible{outline-offset:-2px}
+#medallion section{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0}
+#medallion figure{margin:0;background:#181714;padding:18px 6% 14px;color:#efd9b8}
+#medallion img{display:block;width:100%;object-fit:contain;height:clamp(120px,23dvh,244px)}
+#medallion figcaption{font:italic 15px/1.3 Georgia;text-align:center;margin-top:.75em}
+#medallion aside{padding:clamp(18px,3vh,38px) 7%}
+#medallion h2{font:400 clamp(26px,6vw,38px)/1.07 Fraunces,Georgia;margin:0 0 .56em;text-wrap:balance}
+#medallion p{font:clamp(17px,2.1vw,20px)/1.46 "Source Serif 4",Georgia;margin:0 0 .86em;text-wrap:pretty}
+#medallion small{color:var(--bronze);letter-spacing:.13em}
+#medallion aside small{font-size:10px}
+@media(min-width:780px),(orientation:landscape) and (max-height:540px){
+ #medallion{width:min(92vw,1150px)}
+ #medallion section{display:grid;grid-template-columns:1.08fr 1fr;align-items:start}
+ #medallion figure{position:sticky;top:0;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;height:100%;max-height:calc(96dvh - 95px - var(--top) - var(--bottom));padding:6%}
+ #medallion img{height:100%;min-height:0}
+ #medallion :is(header,footer){padding:0 3%}
+ #medallion aside{padding:clamp(19px,4vw,56px) 9%}
+}
+@media(max-height:540px){
+ #medallion h2{font-size:24px}
+ #medallion p{font-size:16px}
+ #medallion aside{padding:18px}
+ #label{bottom:calc(66px + var(--bottom));font-size:13px;padding:0 10px}
+ [data-hall="3"] #label{left:auto;right:9vw}
+}
+@media(max-width:430px) and (min-height:541px){
+ #room:has(#label:not([hidden])) #hint{font-size:12px}
+ #room .location{font-size:15px}
+}
+
+/* The reading rail already names the work. The brass fitting opens its text. */
+@media(min-height:541px){
+ body:not([data-hall="3"]) #room:has(#zoom:not([hidden])) #label{
+   top:min(var(--plaque-y),calc(100% - 178px - var(--bottom)));bottom:auto;
+   background:linear-gradient(108deg,#cdb588,#f2e0b8,#c4a472);
+   color:#312211;border:1px solid #604827;box-shadow:0 4px 8px #0007;
+   font:italic 17px Georgia,serif;outline-offset:3px
+ }
+ #room:has(#zoom:not([hidden])) #label::before{color:inherit}
+}
+@media(min-height:541px) and (max-height:690px){
+ [data-hall="3"] #caption{top:58%;font-size:16px;padding:7px 12px}
+ [data-hall="3"] #label{bottom:calc(90px + var(--bottom))}
+}
+@media(min-height:541px) and (max-height:690px) and (min-aspect-ratio:1/1){
+ [data-hall="3"] #caption{top:62%}
+}

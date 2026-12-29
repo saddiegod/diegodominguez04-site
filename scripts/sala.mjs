@@ -70,7 +70,10 @@ function render(r,i,rooms,e){
   const thumb=src=>`<img loading="lazy" data-thumb="${src}" alt=""><noscript>${image(src,'')}</noscript>`;
   const study=(src,alt)=>`<a class="study" href="${src}" aria-label="Ampliar · ${e(alt)}">${image(src,alt)}</a>`;
   const title=w=>i===4?e(w.caption):e(w.title)+(w.caption?' · '+e(w.caption):'');
-  const note=w=>notes[i===4?'triptico':w.key.replace(/^(filosofando-4)-\d$/,'$1')];
+  const note=key=>{
+    const {titulo,texto,detalle}=notes[key];
+    return `<details class="note"><summary>Mirada curatorial</summary><h3>${e(titulo)}</h3><p>${e(texto)}</p><p>${e(detalle)}</p><small>Lectura curatorial · Provisional</small></details>`;
+  };
   const wingLinks=wings.map((t,n)=>`<a id="ala-${n}" href="${i?rooms[0].url:''}#ala-${n}"><small>${['I','II','III','IV','V'][n]}</small>${t}</a>`).join('');
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
@@ -86,7 +89,7 @@ function render(r,i,rooms,e){
   <div id="viewport" aria-hidden="true"></div>
   <a class="location" href="#lista">${e(label(i))}<span data-count></span></a>
   <div id="caption" hidden></div>
-  <button id="label" hidden>Nota curatorial</button>
+  <button id="label" hidden aria-haspopup="dialog">Mirada curatorial</button>
   <p id="hint">Arrastra para explorar · Toca una obra</p>
   <nav class="rail" aria-label="Visita">
     <button data-step="-1" aria-label="Obra anterior">←</button>
@@ -102,7 +105,7 @@ function render(r,i,rooms,e){
 <a href="#sala" data-back>Volver a la sala</a></section>
 <section id="lista" class="paper"><small>${e(label(i))}</small><h1>${i===4?'Tríptico':'Lista de obras'}</h1>
 <p data-count></p>
-${i===4?study(fourth.portada,'Los tres actos en sus marcos dorados'):''}
+${i===4?study(fourth.portada,'Los tres actos en sus marcos dorados')+note('triptico'):''}
 ${works.map((w,j)=>`<a class="entry" href="#${w.key}"><span>${pad(j+1)}</span>${thumb(w.cover.replace('.webp','-mini.webp'))}<em>${title(w)}</em></a>`).join('')}
 
 <a href="/musica/">Música y créditos ↗</a>
@@ -114,7 +117,7 @@ ${study(w.cover,w.alt)}<h2 tabindex="-1">${i===4?e(w.title):title(w)}</h2>${w.da
 <div class="verses">${w.body}</div>
 ${w.details?`<details><summary>Láminas y detalles</summary>${w.details.map(d=>study(...d)).join('')}</details>`:''}
 ${w.key==='mi-vida'?'<a class="study final-light" href="/img/piezas/ultima-luz.webp">Contemplar la última luz →<img hidden loading="lazy" alt="La última luz" src="/img/piezas/ultima-luz.webp"></a>':''}
-${i===3?'':`<details class="note"><summary>Nota curatorial</summary><p>${e(note(w))}</p></details>`}
+${note(w.key)}
 <a class="edition" href="${w.page}${i?'':'?ruta=permanente'}">Edición ilustrada ↗</a>
 <nav class="rail" aria-label="Lectura">
 <a aria-label="Anterior" href="${j?'#'+works[j-1].key:'#lista'}">←</a>
@@ -122,7 +125,14 @@ ${i===3?'':`<details class="note"><summary>Nota curatorial</summary><p>${e(note(
 <a aria-label="Siguiente" href="${j+1<works.length?'#'+works[j+1].key:'#lista'}">→</a>
 </nav></article>`).join('')}
 </main>
-<dialog id="medallion" aria-labelledby="noteTitle"><button>Cerrar ×</button><section><small>Nota curatorial · Provisional</small><h2 id="noteTitle"></h2><p></p></section></dialog>
+<dialog id="medallion" aria-labelledby="noteTitle">
+  <header><small>Mirada curatorial</small><button type="button" autofocus>Cerrar ×</button></header>
+  <section tabindex="0" aria-label="Lectura curatorial">
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <aside aria-live="polite"><h2 id="noteTitle"></h2><p></p><p></p><small>Interpretación provisional</small></aside>
+  </section>
+  <footer><button type="button" aria-label="Cédula anterior">←</button><span></span><button type="button" aria-label="Cédula siguiente">→</button></footer>
+</dialog>
 <dialog id="study" aria-label="Ampliación"><button>Cerrar ×</button><div><button type="button" aria-pressed="false"><img alt=""></button></div></dialog>
 </body></html>`;
 }

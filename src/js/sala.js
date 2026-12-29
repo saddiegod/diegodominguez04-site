@@ -73,10 +73,51 @@ function openRoom(){
   }
   const hall=Number(document.body.dataset.hall),eye=212;
   const label=$('#label'),medallion=$('#medallion'),captionText=$('#caption');
+  const sheet=medallion.querySelector('section'),illustration=sheet.querySelector('img');
+  const [back,forward]=medallion.querySelectorAll('footer button');
+  const catalogue=hall===4?[list,...works]:works;
+  let page,opened;
+  function displayNote(n){
+    page=Math.min(catalogue.length-1,Math.max(0,n));
+    const source=catalogue[page],art=source.querySelector('.study');
+    const note=source.querySelector('.note');
+    illustration.alt=art.querySelector('img').alt;
+    illustration.src=art.href;
+    illustration.decoding="async";
+    sheet.querySelector('figcaption').textContent=source===list?'Dios ha muerto · Tríptico':
+      hall===4?'Dios ha muerto · '+entries[page-1].querySelector('em').textContent:source.querySelector('h2').textContent;
+    $('#noteTitle').textContent=note.querySelector('h3').textContent;
+    const paragraphs=note.querySelectorAll('p');
+    sheet.querySelectorAll('aside p').forEach((p,j)=>p.textContent=paragraphs[j].textContent);
+    medallion.querySelector('footer span').textContent=(page+1)+' / '+catalogue.length;
+    back.disabled=page===0;forward.disabled=page===catalogue.length-1;
+    sheet.scrollTop=0;
+  }
   medallion.querySelector('button').onclick=()=>medallion.close();
+  medallion.addEventListener('close',()=>{
+    illustration.removeAttribute('src');
+    if(opened===page||room.hidden)return;
+    const index=page-(hall===4?1:0);
+    if(zoneFor(index)!==wing)changeWing(zoneFor(index),index);
+    else approach(index<0?origin:paintings[index]);
+    action.focus({preventScroll:true});
+  });
+  back.onclick=()=>displayNote(page-1);
+  forward.onclick=()=>displayNote(page+1);
+  medallion.addEventListener('click',event=>{
+    if(event.target!==medallion)return;
+    const rect=medallion.getBoundingClientRect();
+    if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)medallion.close();
+  });
+  medallion.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();displayNote(page+(e.key==='ArrowLeft'?-1:1));
+    }
+  };
   label.onclick=()=>{
-    $('#noteTitle').textContent=hall===4?'Dios ha muerto':active.title;
-    medallion.querySelector('p').textContent=works[Math.max(0,active.index)].querySelector('.note p').textContent;
+    opened=active.altar?0:active.index+(hall===4?1:0);
+    displayNote(opened);
     medallion.showModal();
   };
   const resume=$('#resume');
@@ -100,20 +141,24 @@ function openRoom(){
   let cols,rows,X,Z,origin,wing,render;
   function install(zone){
     wing=zone;
-    const gate=n=>({textContent:wings[n].textContent,wing:n});
+    const gate=n=>({textContent:wings[n].firstElementChild.textContent+' · '+wings[n].lastChild.textContent,wing:n});
+    // Each bay is 600 units wide. Hang the works clockwise from the central axis.
     const permanent=[
-      [2,2,[1,2,3,5,6,7],[gate(1),...doors,gate(1)]],
-      [3,1,[3,5,6,7],[gate(2),doors[1],doors[3],gate(0)]],
-      [2,1,[1,3,5],[gate(3),doors[0],gate(1)]],
-      [2,2,[1,3,5,7],[doors[3],doors[2],gate(4),gate(2)]],
-      [1,3,[2,4,6],[gate(3),gate(0),gate(3)]]
+      [5,7,[2,14],[4,0,8,11,16,20],[gate(1),...doors,gate(1)]],
+      [7,5,[3,9,15,21],[6,12,18,0],[gate(2),doors[1],doors[3],gate(0)]],
+      [5,5,[2,8,16],[5,12,19],[gate(3),doors[0],gate(1)]],
+      [5,7,[2,8,14,20],[5,11,17,23],[doors[3],doors[2],gate(4),gate(2)]],
+      [3,9,[1],[7,13,19],[gate(3),gate(0),gate(3)]]
     ];
-    const [w,d,slots,targets=doors]=hall?[
-      null,[4,2,[3,6,9]],[3,2,[3,6,9]],[12,4,[12,26,30,31]],[3,3,[5,7,9,11]]
+    const [w,d,hang,slots,targets=doors]=hall?[
+      null,
+      [7,7,[3,9,14,20,25],[6,17,0]],
+      [5,9,[2,6,10,16,20,23,26],[4,13,18]],
+      [11,19,Array.from({length:28},(_,n)=>5+2*n),[0,16,30,46]],
+      [5,9,[9,16,23],[5,13,19,27]]
     ][hall]:permanent[zone];
     cols=w;rows=d;X=w*300;Z=d*300;
-    let next=hall?0:spans[wing];
-    const limit=hall?entries.length:spans[wing+1];
+    const start=hall?0:spans[wing];
     surfaces.length=0;
     for(let wall=0;wall<4;wall++){
       const a=wall*PI/2,nx=Math.round(sin(a)),nz=-Math.round(cos(a));
@@ -121,10 +166,10 @@ function openRoom(){
       for(let j=0;j<length;j++){
         const slot=surfaces.length;
         const door=targets[slots.indexOf(slot)%targets.length];
-        const altar=hall===4&&slot===0;
+        const altar=hall===4&&slot===2;
         const side=600*(j+.5-length/2);
-        const niche=hall===1&&![0,2,5,8,11].includes(slot);
-        const index=door||altar||niche||next===limit?-1:next++;
+        const position=hang.indexOf(slot);
+        const index=position<0?-1:start+position;
         const image=altar?list.querySelector('.study img'):entries[index]?.querySelector('img');
         const title=altar?'Dios ha muerto':door?.textContent||entries[index]?.querySelector('em').textContent||'';
         const s={a,nx,nz,x:nx*dist-nz*side,z:nz*dist+nx*side,slot,index,image,title,door,altar};
@@ -139,7 +184,7 @@ function openRoom(){
         surfaces.push(s);
       }
     }
-    origin=surfaces[0];
+    origin=surfaces[Math.floor(w/2)];
     if(!hall){
       room.querySelector('.location').firstChild.textContent=wings[wing].lastChild.textContent;
       wings.forEach((a,i)=>a.classList.toggle('here',i===wing));
@@ -161,7 +206,7 @@ function openRoom(){
   let prior;
   function remember(){
     try{
-      const state=JSON.stringify({x,z,yaw,slot:near?.slot,prior,wing});
+      const state=JSON.stringify({x,z,yaw,slot:near?.slot,prior,wing,plan:2});
       sessionStorage.setItem(returnKey,state);
       localStorage.setItem(returnKey,state);
       localStorage.setItem('museo:volver',location.pathname);
@@ -170,7 +215,8 @@ function openRoom(){
   function restore(){
     try{
       const state=JSON.parse(sessionStorage.getItem(returnKey)||localStorage.getItem(returnKey));
-      if(!hall&&wings[state?.wing])install(state.wing);
+      if(!hall&&wings[state?.wing]&&wing!==state.wing)install(state.wing);
+      if(state&&state.plan!==2){[x,z,yaw]=arrival();return}
       if(!state||![state.x,state.z,state.yaw].every(Number.isFinite)||Math.abs(state.x)>X-180||Math.abs(state.z)>Z-180)return;
       ({x,z,yaw,prior}=state);
       near=surfaces[state.slot]?.image?surfaces[state.slot]:null;hint.hidden=true;
@@ -178,8 +224,9 @@ function openRoom(){
   }
   function arrival(){
     const tall=innerWidth<innerHeight;
-    const offset=cols===1?0:tall?155:330,distance=Math.min(2*Z-190,hall===1||hall===4?740:tall?598:714);
-    return [origin.x+offset,-Z+distance,-Math.atan2(offset-30,distance)];
+    const offset=hall===1||hall===4||wing===4?0:tall?124:288;
+    const distance=hall===4?1060:hall===1?960:tall?830:990;
+    return [origin.x+offset,-Z+distance,-Math.atan2(offset,distance)];
   }
   const entrance=arrival();
   let [x,z,yaw]=entrance;
@@ -208,28 +255,28 @@ function openRoom(){
     }catch(error){console.warn(error);fallback()}
   }
 
-  const plaque=document.createElement('span');
-  plaque.className='plaque';
-  plaque.setAttribute('aria-hidden','true');
-  room.append(plaque);
   let caption;
+  function atEntrance(){
+    const [ax,az,angle]=arrival();
+    return hypot(ax-x,az-z)<2&&Math.abs(wrap(yaw-angle))<.01;
+  }
   function draw(){
     active=intersect(0).s;
-    project();
     if(!active.image&&!active.door){
       active=surfaces.reduce((best,s)=>s.image||s.door?(
         Math.abs(wrap(atan2(s.x-x,z-s.z)-yaw))<Math.abs(wrap(atan2(best.x-x,z-best.z)-yaw))?s:best):best,origin);
     }
+    project();
     if(failed)return;
     if(near&&near===active){
       room.style.setProperty('--plaque-y',(horizon*view.clientHeight+(near.h/2+6)*focal/(distance(near)-3))+'px');
     }
     const label=active.door?'Atravesar':near===active?(active.altar?'Comenzar':'Leer'):'Acercarse';
-    const key=wing+":"+active.slot+label+Boolean(pending);
+    const key=wing+":"+active.slot+label+Boolean(pending)+atEntrance();
     if(key===caption)return;
     caption=key;
     zoom.hidden=near!==active;
-    $('#label').hidden=zoom.hidden||hall===3;
+    $('#label').hidden=!active.image||!!pending||!medallion.showModal;
     const story=hall===3&&active.image&&!pending;
     captionText.hidden=!story;
     if(story){
@@ -241,9 +288,7 @@ function openRoom(){
     }
     if(hall===3&&active.image)document.dispatchEvent(new CustomEvent('score',{detail:active.index<15?2:3}));
     if(hall===2)room.classList.toggle('outside',active.index===6);
-    plaque.hidden=zoom.hidden||hall===3;
-    plaque.textContent=active.title;
-    home.textContent=near&&prior?'Retroceder':'Centrar';
+    home.textContent=near&&prior?'Retroceder':atEntrance()?'Panorámica':'Centrar';
     const next=paintings[active.index+1];
     if(next&&zoneFor(next.index)===wing&&canPrefetch())next.request();
     action.textContent=active.title;
@@ -258,7 +303,7 @@ function openRoom(){
     const width=Math.round(view.clientWidth*ratio),height=Math.round(view.clientHeight*ratio);
     if(canvas.width!==width)canvas.width=width;
     if(canvas.height!==height)canvas.height=height;
-    focal=Math.min(view.clientWidth*.925,view.clientHeight*.89);
+    focal=Math.min(view.clientWidth*.84,view.clientHeight*.89);
     if(near){
       const d=distance(near);
       x=near.x-near.nx*d;z=near.z-near.nz*d;
@@ -296,7 +341,10 @@ function openRoom(){
   function distance(s){
     const ar=s.image.naturalWidth/s.image.naturalHeight||1.6;
     const width=Math.min(411,277*ar);
-    return Math.min(2*(s.nx?X:Z)-185,15+Math.max((width+44)*focal/(view.clientWidth*.89),(width/ar+126)*focal/Math.max(145,view.clientHeight-(hall===3&&view.clientHeight>540?260:130)),210));
+    const margin=view.clientHeight<=540?130:hall===3?260:215;
+    const fitWidth=(width+44)*focal/(view.clientWidth*.89);
+    const fitHeight=(width/ar+126)*focal/Math.max(145,view.clientHeight-margin);
+    return Math.min(2*(s.nx?X:Z)-185,15+Math.max(fitWidth,fitHeight,210));
   }
   function approach(s){
     if(s.door){
@@ -354,7 +402,7 @@ function openRoom(){
     hint.hidden=true;
     prior=null;
     yaw=wrap(drag.a-dx*2.25/view.clientWidth);
-    const stride=dy*1.3;
+    const stride=dy*2.35;
     x=Math.max(185-X,Math.min(X-185,drag.ox+stride*sin(drag.a)));
     z=Math.max(185-Z,Math.min(Z-185,drag.oz-stride*cos(drag.a)));
     schedule();
@@ -376,7 +424,10 @@ function openRoom(){
     if(s.image&&Math.abs(side)<=s.w/2+25&&h>=-38-s.h/2-25&&h<=s.h/2+35)approach(s);
     if(s.door&&Math.abs(side)<=166&&h>=-276)approach(s);
   };
-  home.onclick=()=>move(...(near&&prior?prior:arrival()));
+  home.onclick=()=>{
+    if(!near&&atEntrance())move(0,Math.min(Z-290,850),0);
+    else move(...(near&&prior?prior:arrival()));
+  };
   const rail=room.querySelector('.rail');
   let touch;
   rail.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
@@ -411,6 +462,7 @@ function openRoom(){
     const previous=reading;
     reading=works.findIndex(w=>'#'+w.id===location.hash);
     stop();
+    if(medallion.open)medallion.close();
     const map=location.hash==='#plano';
     const menu=!map&&(location.hash==='#lista'||(failed&&reading<0));
     room.hidden=menu||map||reading>=0;
@@ -455,7 +507,7 @@ function openRoom(){
   addEventListener('keydown',e=>{
     if(e.defaultPrevented||e.target.closest?.('input,textarea,select,audio,[contenteditable],[role=slider]'))return;
     if(dialog.open||medallion.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-    if(e.key==='Escape'){if(room.hidden)location.hash=failed?'lista':'sala';else home.click();return}
+    if(e.key==='Escape'){if(room.hidden)location.hash=failed?'lista':'sala';else if(!atEntrance())home.click();return}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       const d=e.key==='ArrowRight'?1:-1;
       if(reading>=0)location.replace('#'+(works[reading+d]?.id||'lista'));
@@ -464,11 +516,11 @@ function openRoom(){
     }
     if(room.hidden)return;
     if(e.key==='ArrowUp'||e.key==='ArrowDown'){
-      e.preventDefault();walk(e.key==='ArrowUp'?160:-160,0);
+      e.preventDefault();walk(e.key==='ArrowUp'?270:-270,0);
     }
     if(['a','d','w','s'].includes(e.key.toLowerCase())){
       const key=e.key.toLowerCase();
-      walk(key==='w'?145:key==='s'?-145:0,key==='a'?-145:key==='d'?145:0);
+      walk(key==='w'?245:key==='s'?-245:0,key==='a'?-245:key==='d'?245:0);
     }
     if(e.key==='Home')home.click();
   });
