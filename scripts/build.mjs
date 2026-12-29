@@ -65,6 +65,9 @@ function writePage(url, destination, html, source) {
   page = page.replaceAll('{{poem-count}}', String(poemCount));
   page = page.replaceAll('{{date-count}}',String(dates.size));
   if(url==='/blog/')page=page.replace('<!-- ensayos -->',()=>ensayos()+fragments());
+  else if(/^\/blog\/[^/]+\/$/.test(url)){
+    page=page.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,()=>ensayos(url));
+  }
   const title=page.match(/<title>(.*?)<\/title>/)?.[1] || 'Diego Domínguez';
   const canonical=origin+url;
   const desc=page.match(/<meta name="description" content="([^"]+)"/)?.[1] || title;
@@ -92,7 +95,7 @@ function writePage(url, destination, html, source) {
   if (url!=='/conoceme/' && !url.startsWith('/museo/sala/')) {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');
   }
-  if(url==='/blog/')page=page.replace('</head>','<link rel="stylesheet" href="/css/ensayos.css"></head>');
+  if(url.startsWith('/blog/'))page=page.replace('</head>','<link rel="stylesheet" href="/css/ensayos.css"></head>');
   if(url==='/365/')page=page.replace('</head>','<link rel="stylesheet" href="/css/libro.css"></head>');
   if(url==='/365/'||page.includes('class="sheet edition"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/lectura.css"></head>');
   page = page.replace(/(href|src)="(\/(?:js|css)\/[^"?]+)"/g, (_,attr,path) => {
