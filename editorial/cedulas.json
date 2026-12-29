@@ -1,26 +1,292 @@
 {
-  "antesala-de-mi-muerte": "Tres pantallas compiten por una mirada. Solo cuando la mujer sale de una de ellas puede el espectador levantarse y correr. El corte transversal de la casa permite ver el salón desde fuera, como una cuarta pantalla. El girasol sí llega a salir del encuadre.",
-  "soliloquio": "Basta que la voz se siente junto a sí misma para que el monólogo tenga dos cuerpos. Entre el cigarro ofrecido y la mano que se rechaza, los verbos se reparten el pasado y el presente. El amor solo encuentra sitio cuando el desconocido ya se ha ido.",
-  "psicopata-americano": "El reloj tiene nombre propio. Las mujeres, una edad. La voz que denuncia esa contabilidad acaba por inscribirse en ella como un número más. En el límite entre el mármol y el vidrio, el perro dormido parece el único capaz de descansar en esta casa.",
-  "perfido-lucido-ludico": "La cadencia de tres esdrújulas prepara el oído para Ludovico. Después, cada palabra que aspira a fundar una certeza encuentra otra que la desarma. La fila de cabezas repite la disciplina de una liturgia mientras el cuerpo central, inmovilizado, queda condenado a mirar.",
-  "funcion-de-circo": "Dos entradas de «Cuando» levantan dos veces el telón. En la segunda estrofa Diego ocupa el puesto del payaso, el tequila sustituye al mezcal y desvestirse pesa tanto como desmaquillarse. En el camerino queda una mochila. Apenas hace falta cruzar la pista para volver a la escuela.",
-  "absurdo": "El poema sorprende a su propia voz haciendo trucos. Cada vez que las palabras empiezan a parecerse demasiado entre sí, alguien interrumpe y pide volver al comienzo. El espejo multiplica los posibles comienzos. Un huevo sobre la mesa espera, con extraordinaria paciencia, la última línea.",
-  "introspeccion": "Durante tres estrofas la i parece bastarse para construir el mundo. Al entrar el poeta con sus lectores, otras iniciales se cuelan en la serie. Los planos de luz se abren como páginas de canto. Importa cuánto se deja ver entre dos de ellas.",
-  "piano": "El Giuoco Piano, apertura de ajedrez, convierte una indicación de intensidad en una forma de anticipar la jugada ajena. El teclado atraviesa el oleaje en diagonal. Una pieza puede tocarse, moverse o perderse en alta mar.",
-  "meliflua-melopea-musitando": "La m obliga a juntar los labios. Ese pequeño cierre, repetido hasta el vértigo, vuelve material el murmullo. Entre «memoria mejora» y «me moría» apenas se desplaza una sílaba. Al final, la misma boca que ha levantado un museo consigue decir mamá.",
-  "a-dios": "De los dados a lo dado, la pregunta por el azar se vuelve pregunta por un don. El altar iluminado está vacío y la figura de piedra permanece a un costado. Basta retirar el espacio del título para que la invocación se convierta en despedida.",
-  "amour-fou": "En esta mesa para dos, el reparto de los papeles cambia con cada plato. Quien protege aparece después sujeto por una correa. El juego entre «atento contra» y «estando atento» ya contenía ese vuelco antes de que el lobo apareciera en la pared.",
-  "volver-volver-volver": "Una partida puede reanudarse en el minuto exacto. La habitación que la rodeaba exige una operación más difícil. La voz ensaya el regreso con cada v, hasta que una petición dirigida a mamá suspende el juego de las iniciales.",
-  "hogar": "La mesa permite una vecindad que un índice de materias difícilmente admitiría. Junto a la filosofía y las partituras hay un plato de pozole. A medida que se acortan las estrofas, las referencias ceden sitio a las personas de quienes se ha aprendido a vivir.",
-  "mi-vida": "La primera palabra pide ser escuchado después de la muerte. Casi todos los verbos que siguen se conjugan en futuro y todavía tienen una vida entera por delante. Al fondo del pasillo, la luz ocupa el lugar que antes correspondía a un cuadro.",
-  "anoxia-mas-normal-de-lo-normal": "La primera pérdida se mide en luz. Cuando se enciende el resto del cielo, la voz descubre que ya no es la única estrella. La grieta del disco lunar se prolonga en el verso que quiebra a Vesta, nombre celeste y nombre del fuego doméstico.",
-  "depresion-el-tiempo-locura-todo": "En el eclipse apenas queda un borde encendido. El poema mantiene el pulso con parejas de palabras que se llaman de un verso al siguiente. Al separar «de presión», el título adquiere un peso físico. Al separar «pasajera», el final deja a alguien solo en el último renglón.",
-  "entropia-el-futuro-no-existe": "Hay perros y peluches por repartir, canciones por borrar y un documento que una sola persona debe firmar por dos. La hoja partida vuelve visible el problema del acuerdo. Hasta el adiós lleva signos de interrogación.",
-  "13-minutos-hablame-de-tu": "Cuatro elementos, tres pasos, dos humanos. Al llegar la hora de nombrar la unidad, el verso pide que no se hable del amor. El triángulo del grabado conserva la cuenta mientras una misma palabra, cuba, separa una bebida de una isla.",
-  "negacion-hablate-de-mi": "El poema vuelve a distribuir los cuerpos de la primera escena. Luna y estrella se convierten en tierra y árbol. Un dato minúsculo de una pantalla, no haber sido bloqueado, basta para que la órbita vuelva a prometer años de espera.",
-  "filosofando-1": "Desde la cama se puede dudar del mundo entero sin que cambie un solo mueble. La planta, casi marginal en el cuarto, se reserva la última pregunta. Es también la primera del poema siguiente. Un objeto acaba de abrir una puerta.",
-  "filosofando-2": "En la avenida cuadriculada la figura de espaldas podría ser quien juega o aquello que alguien mueve. El cambio de lugar del pronombre en las dos preguntas sobre la simulación realiza ese intercambio sin necesidad de resolverlo.",
-  "filosofando-3": "El primer verso responde al anterior y enseguida lo multiplica en cinco destinos. En el museo del futuro, quien ahora especula ya es una pieza de época. El salto del segundo plano al cuarto devuelve la escala del universo a la de un dormitorio.",
-  "filosofando-4": "Cuarto, plano, pared. El mismo dormitorio se repite cuatro veces, pero cada vez hay menos distancia entre el libro que se escribe y la página que tenemos delante. En la última vista queda el mobiliario. Conviene buscar al personaje de este lado del marco.",
-  "triptico": "La mano organiza los tres actos. Primero se le promete al creyente una victoria, después Judas besa la mano de quien lo perdonará y al final una mano humana esculpe a su creador. El razonamiento del segundo acto necesita que la promesa del primero se cumpla al pie de la letra."
+  "antesala-de-mi-muerte": {
+    "titulo": "La cuarta pantalla",
+    "texto": "Hay un sitio reservado para quien mira este cuadro. Está fuera de la casa, a la altura de la pared que falta. Desde ahí vemos a un hombre repartir su atención entre tres pantallas. En una canta ella, en otra pasan videos de seis segundos y en la tercera corren los caballos. ¿Qué tendría que pasar para que también nosotros nos levantáramos del asiento?",
+    "detalle": "Cuando ella sale de la televisión, él se levanta y corre. En la calle, el girasol alcanza a salir de su mano. La última vez que ella cruza un umbral, llega tarde al funeral y viene sin flores."
+  },
+  "soliloquio": {
+    "titulo": "El tiempo de un cigarro",
+    "texto": "Entre los dos hombres hay una mesa lo bastante estrecha para darse la mano. El poema concede a ese gesto tres tiempos distintos. Primero la invitación, luego el desprecio y, cuando la mano ya se ha retirado, el amor.",
+    "detalle": "Al repartir una sola vida entre dos edades, la pintura hace posible algo que el título parecía excluir. Incluso a solas se puede dejar a alguien esperando una respuesta."
+  },
+  "psicopata-americano": {
+    "titulo": "El único que duerme",
+    "texto": "La línea de la terraza conduce hasta un semáforo que sigue regulando una calle vacía. Arriba, a las dos de la mañana, un hombre dispone de una piscina para fiestas ajenas y de una casa preparada para ser vista. ¿Para quién sigue encendida la ciudad?",
+    "detalle": "Junto a sus zapatos duerme el perro. El poema le concede un cansancio muy preciso, el de haber amado. Es el único lujo de la casa al que el dueño parece no tener acceso."
+  },
+  "perfido-lucido-ludico": {
+    "titulo": "La disciplina de mirar",
+    "texto": "La mesa, la cruz y las dos filas de cabezas conducen el ojo al centro. Allí está el único hombre al que podrían obligar a mirar. Basta seguir la simetría del cuadro para obedecer, por un instante, la misma orden.",
+    "detalle": "El poema ensaya la desobediencia por el oído. «Pérfido, lúcido, lúdico» lleva hasta Ludovico con una facilidad inquietante. ¿Cuánto tarda una música que nos gusta en convertirse en una forma de aceptar lo que dice?"
+  },
+  "funcion-de-circo": {
+    "titulo": "El segundo camerino",
+    "texto": "Una camisa cuelga de la silla. Nadie la lleva puesta y ya se siente el peso que acaba de quitarse alguien. La pista iluminada queda lejos, al fondo del espejo. La función más íntima empieza cuando se apagan las sonrisas.",
+    "detalle": "Las dos estrofas se abren con «Cuando». En la segunda, el regreso de Diego desde la escuela cabe en los mismos gestos que la retirada del payaso. El cambio de mezcal a tequila es tan pequeño que duele."
+  },
+  "absurdo": {
+    "titulo": "El huevo y la posteridad",
+    "texto": "El espejo guarda otro espejo, que a su vez guarda otro. El poema ensaya esa misma arquitectura con las generaciones de Diego. Un libro tendría que pasar de mano en mano hasta conseguir, por fin, que un nieto se sintiera orgulloso de su abuelo.",
+    "detalle": "En el borde de la mesa, al alcance de cualquiera, espera el huevo. Al llegar a la última frase dan ganas de volver al cuadro para comprobar cuánto tiempo estuvo ahí la salida."
+  },
+  "introspeccion": {
+    "titulo": "Una letra de perfil",
+    "texto": "Vistas de canto, las láminas de color ciruela parecen trazos de una misma letra. Apenas cambia el ángulo y se abre una habitación entre dos de ellas. Algo parecido sucede al repetir tantas veces la i. Primero oímos la regla, después sus pequeñas infracciones.",
+    "detalle": "La palabra «poeta» entra acompañada del lector cuando el juego ya parecía bastarse a sí mismo. Entre los dos queda una franja encendida, del ancho de una página."
+  },
+  "piano": {
+    "titulo": "Una jugada en alta mar",
+    "texto": "Para encontrar el teclado hay que seguir la ola. Para encontrar la pieza de ajedrez conviene detenerse a la derecha, donde por un instante la superficie parece firme. El ojo alterna entre seguir un movimiento y calcular el próximo.",
+    "detalle": "Giuoco Piano da nombre a una apertura de ajedrez. Leído junto al instrumento, «piano» deja en suspenso una decisión del intérprete. ¿Tocar con suavidad o anticiparse a la respuesta del otro?"
+  },
+  "meliflua-melopea-musitando": {
+    "titulo": "El último movimiento de los labios",
+    "texto": "Prueba a leer en voz baja. Cada m exige cerrar los labios para que la frase pueda continuar. En la pintura, los remolinos lilas vuelven a plegarse sobre sí mismos antes de soltar el color.",
+    "detalle": "Entre «memoria mejora» y «me moría» basta cambiar dónde tomamos aire. Al final de tantos monumentos, misterios y mareas, la misma boca busca una palabra de dos sílabas. Mamá."
+  },
+  "a-dios": {
+    "titulo": "La distancia de un espacio",
+    "texto": "La parte más luminosa del altar está vacía. Para encontrar un cuerpo hay que apartar la mirada del centro y buscar la piedra que aún se trabaja a la derecha. El reclinatorio también está vacío. Desde este lado del cuadro alguien podría ocuparlo.",
+    "detalle": "La voz pregunta si el amor de un artista puede darle rostro a Dios. Al final hace una última operación diminuta. Junta las dos palabras del título y se despide."
+  },
+  "amour-fou": {
+    "titulo": "Lo que proyecta la mesa",
+    "texto": "Hay mantel, vino y dos servicios. Quien espere encontrar a los comensales en sus asientos tendrá que buscarlos en la pared de la caverna. Allí la mano y el lobo están unidos por una línea que admite dos lecturas, protección y dominio.",
+    "detalle": "El menú sirve primero el equívoco verbal. «Atento contra» y «estando atento» suenan casi igual. Para cuando llega la correa, ya se ha probado la diferencia."
+  },
+  "volver-volver-volver": {
+    "titulo": "Lo que la partida no guarda",
+    "texto": "Se podría volver a encender la consola, elegir los mismos equipos y dejar la camiseta de Chivas sobre la cama. Incluso podría llover otro viernes. ¿En qué archivo se guarda la tranquilidad de estar solo aquella noche?",
+    "detalle": "La pantalla conserva el verde del campo. Por la puerta entra una luz que viene de otra parte de la casa. Cuando la voz llama a mamá porque no puede dormir, el camino de regreso pasa por esa puerta."
+  },
+  "hogar": {
+    "titulo": "Una mesa para las influencias",
+    "texto": "En la mesa caben los libros, el tocadiscos y el pozole. La luz que viene del patio alcanza a los tres por igual. Es una manera muy precisa de ordenar una biblioteca en la que una receta de la abuela tiene tanto que enseñar como un tratado de ética.",
+    "detalle": "Los nombres se suceden deprisa hasta que la voz se detiene en mamá. Al volver la vista hacia la mesa, queda una pregunta doméstica. ¿Quién la puso para que todo esto pudiera encontrarse?"
+  },
+  "mi-vida": {
+    "titulo": "El futuro del epitafio",
+    "texto": "En el pasillo, los cuadros que acabamos de visitar se han vuelto pequeños. La puerta del fondo tiene casi las proporciones de otro marco. Por primera vez en el recorrido, nos corresponde atravesarlo.",
+    "detalle": "La voz pide que la escuchen cuando se haya ido y enseguida se pone a conjugar el futuro. Viviré, ayudaré, olvidaré. El último gesto que imagina para después de su muerte es volver a cuidar a alguien."
+  },
+  "anoxia-mas-normal-de-lo-normal": {
+    "titulo": "Cuando se enciende el cielo",
+    "texto": "Una noche llena de estrellas suele ser un regalo. Aquí es la noticia más cruel del ciclo. Solo al encenderse el resto del cielo puede la voz contar cuántas luces comparten el lugar que creía suyo.",
+    "detalle": "Mira la estrella dorada y luego las pequeñas, a los lados. La diferencia de tamaño permite seguir creyéndose excepcional unos segundos después de haber dejado de ser la única."
+  },
+  "depresion-el-tiempo-locura-todo": {
+    "titulo": "La medida de lo que falta",
+    "texto": "Para conocer el tamaño exacto de la luz perdida basta recorrer con la vista el borde del eclipse. Lo que aún brilla dibuja, con una precisión dolorosa, todo lo que ha quedado a oscuras.",
+    "detalle": "El verso hace algo parecido al separar «de presión». La palabra del título adquiere peso sobre el cuerpo. Al final, el espacio blanco alrededor de «pasajera» deja a una persona entera a solas con esa palabra."
+  },
+  "entropia-el-futuro-no-existe": {
+    "titulo": "La firma que falta",
+    "texto": "La rotura del papel avanza entre las dos firmas posibles. De un lado queda un trazo. Del otro, el espacio reservado a una respuesta. Para que el contrato pudiera romperse entre dos, antes tendrían que haberlo firmado los dos.",
+    "detalle": "El poema reparte perros, peluches y canciones con la minucia de quien aún intenta construir un acuerdo. Hasta la despedida se formula como pregunta. Queda un último trámite imposible, obtener del otro la certeza del final."
+  },
+  "13-minutos-hablame-de-tu": {
+    "titulo": "La cuenta se detiene en dos",
+    "texto": "Cuatro elementos, tres pasos, dos humanos. Al oído le resulta muy fácil anticipar el uno. Justo ahí el poema pide que no se hable del amor. En el grabado, el sitio del número que falta lo ocupa una llama.",
+    "detalle": "Los círculos se cruzan sin perder su contorno. Una sola palabra, «cuba», consigue la operación contraria. Cabe en un vaso y de pronto mide toda la distancia hasta una isla."
+  },
+  "negacion-hablate-de-mi": {
+    "titulo": "El cielo corregido",
+    "texto": "Han desaparecido las otras estrellas. También ha cerrado la grieta de la luna. Si se mira únicamente esta última lámina, resulta fácil creer que la historia terminó bien. Para eso hacía falta conservar en la memoria la primera.",
+    "detalle": "La prueba de la reconciliación es mínima, una pantalla que todavía permite el contacto. A partir de ese pequeño permiso, la voz dibuja una órbita tan larga que podría recorrerla durante años."
+  },
+  "filosofando-1": {
+    "titulo": "La pregunta en la maceta",
+    "texto": "La cama obliga a pensar en horizontal. Para mirar el techo basta con tener los ojos abiertos. Desde esa inmovilidad, la voz examina la libertad de hacer lo que quiere con un cuerpo que, entre otras cosas, no puede volar.",
+    "detalle": "En el extremo derecho crece la planta. Durante casi todo el poema parece un detalle del mobiliario. La última pregunta le entrega la palabra y la lleva consigo hasta el comienzo del poema siguiente."
+  },
+  "filosofando-2": {
+    "titulo": "Quién mueve a quién",
+    "texto": "Las palmeras y los peatones se repiten con una regularidad sospechosa. La avenida ofrece al personaje tantas direcciones como le permiten las líneas de la cuadrícula. En lo alto se distingue el dormitorio que acabamos de abandonar.",
+    "detalle": "El giro decisivo ocurre dentro de una pregunta. El yo capaz de crear una simulación pasa a imaginarse contenido en ella. Al mirar esta figura de espaldas, ¿desde qué lado de la pantalla estamos jugando?"
+  },
+  "filosofando-3": {
+    "titulo": "El visitante del futuro",
+    "texto": "La figura con el implante contempla una tumba en un museo. En la pared de la derecha ya cuelga otra pieza de época, la cama donde empezó esta especulación. Quien imaginaba el futuro acaba de convertirse en objeto de estudio para sus habitantes.",
+    "detalle": "El chiste del «cuarto» plano devuelve la filosofía al dormitorio. Antes de salir, vale la pena mirar el espacio que queda detrás del visitante. Es exactamente donde nos hemos colocado nosotros."
+  },
+  "filosofando-4-1": {
+    "titulo": "La primera luz",
+    "texto": "La habitación vuelve casi intacta. Lo que ha cambiado es la ventana. Una franja de amanecer cae sobre la cama mientras el pensamiento se adelanta hasta la muerte.",
+    "detalle": "La cuarta pared empieza a ceder con una pregunta sobre la existencia de un libro. El objeto por el que se pregunta ya está, de alguna manera, en manos de quien lee."
+  },
+  "filosofando-4-2": {
+    "titulo": "Escribir lo ya pensado",
+    "texto": "El cuerpo por fin se incorpora. La acción más pequeña de las cuatro vistas, inclinarse sobre un libro, coincide con la objeción más seria a escribirlo. Todo lo que merece la pena pensar ya se le ocurrió a alguien.",
+    "detalle": "La figura sigue escribiendo. Incluso la frase que declara inútil poner las ideas por escrito necesita una página donde dejar constancia de ello."
+  },
+  "filosofando-4-3": {
+    "titulo": "El lector se descubre",
+    "texto": "En la pantalla del teléfono aparece «Filosofando 1». El hombre que ahora sostiene el aparato puede verse a sí mismo acostado en la primera habitación. Nosotros también hemos visto esa imagen. Durante un instante compartimos su memoria.",
+    "detalle": "La sonrisa burlona del fragmento se vuelve contagiosa si se lee en un celular. La distancia entre las dos pantallas es entonces la que hay entre la mano dibujada y la propia."
+  },
+  "filosofando-4-4": {
+    "titulo": "Por dónde salió",
+    "texto": "Quedan la cama, la lámpara y la planta. El amanecer ha seguido su curso sin esperar al personaje. La pista de su paradero está abajo, en la pequeña interrupción del borde que hasta ahora contenía la habitación.",
+    "detalle": "Al encontrar la figura de este lado, la página entera se vuelve parte del cuadro. Es aquí donde la muerte pasa a último plano y la voz empieza a recoger sus razones para amarse."
+  },
+  "escena-001": {
+    "titulo": "Antes de los personajes",
+    "texto": "El arroyo nace en la parte más iluminada del bosque y se ensancha justo a nuestros pies. La primera invitación de esta historia consiste en seguir una corriente en sentido contrario.",
+    "detalle": "Todavía no sabemos quién recorrerá el camino. La coma al final del verso deja el paisaje abierto."
+  },
+  "escena-002": {
+    "titulo": "Dos y sus dobles",
+    "texto": "Los cisnes inclinan el cuello uno hacia el otro. Bajo ellos, el agua repite el gesto con un pequeño temblor. La pareja aparece dos veces antes de que hayamos visto un solo rostro.",
+    "detalle": "Una de esas parejas depende por completo de que la superficie siga quieta."
+  },
+  "escena-003": {
+    "titulo": "Lo que sobrevive al agua",
+    "texto": "Las dunas conservan la forma ondulada del lago. Se ha retirado el agua y en el lugar de los dos cuellos queda la horquilla de un árbol seco.",
+    "detalle": "Tres paisajes han bastado para ensayar una pérdida. Aún quedan ramas donde el ojo puede reconstruir el encuentro."
+  },
+  "escena-004": {
+    "titulo": "Un recuerdo por venir",
+    "texto": "La pareja llega al museo antes de que sepamos cómo llegó a conocerse. Mira una luna que otra escena todavía tendrá que pintar. ¿En qué tiempo sucede un recuerdo así?",
+    "detalle": "Conviene guardar la posición de los dos cuerpos. Volveremos a este muro cuando las obras de los lados hayan cambiado."
+  },
+  "escena-005": {
+    "titulo": "A un paso del calor",
+    "texto": "La ventana de la cabaña está encendida. El escritor ha elegido sentarse en el lado frío de esa luz. Bastaría dar unos pasos para cambiar de temperatura.",
+    "detalle": "«Taciturno» adquiere aquí una medida. Es la corta distancia que hay entre el banco y la puerta."
+  },
+  "escena-006": {
+    "titulo": "Un lago con telón",
+    "texto": "Los brazos de la bailarina recogen la curva de los cuellos de los cisnes. Al abrirse el telón descubrimos que un paisaje que parecía inmenso cabe al fondo de un escenario.",
+    "detalle": "La bailarina puede traer el lago hasta aquí con un gesto. Esa libertad para cambiar de lugar será también la de quien escribe."
+  },
+  "escena-007": {
+    "titulo": "Escala de un extravío",
+    "texto": "Busca la ventana encendida entre los troncos. La casa sigue ahí, aunque se ha vuelto casi tan pequeña como el hombre.",
+    "detalle": "El cuadro permite al visitante orientarse mejor que al personaje. Vemos desde fuera el camino que él tendría que encontrar a oscuras."
+  },
+  "escena-008": {
+    "titulo": "Dos luces sobre el escritorio",
+    "texto": "La lámpara alumbra el papel. Mucho más arriba, otra luz cae sobre la bailarina. La dirección de ambas hace que el escritorio y el escenario parezcan compartir un techo.",
+    "detalle": "Al sentarse a escribir, el hombre puede habitar por un momento los dos espacios."
+  },
+  "escena-009": {
+    "titulo": "La costura del paisaje",
+    "texto": "Sigue el arroyo hasta el fondo y repite el recorrido por la avenida. Los dos caminos se estrechan hacia un punto parecido. La línea que separa las imágenes impide que lleguen a tocarse.",
+    "detalle": "Es el primer ensayo del puente. El visitante puede cruzar de una vida a otra con un movimiento de ojos."
+  },
+  "escena-010": {
+    "titulo": "Dos maneras de dirigirse a alguien",
+    "texto": "Él escribe los paisajes que acabamos de ver. Ella encabeza una carta. Las puntas de los lápices se inclinan en direcciones contrarias, como si las páginas estuvieran a punto de cerrarse una sobre otra.",
+    "detalle": "El poema necesita varias imágenes para acercarse a alguien. A la carta le basta el saludo."
+  },
+  "escena-011": {
+    "titulo": "El intervalo de releer",
+    "texto": "La misma ventana aparece dos veces. En el tiempo que va de una mitad a la otra, la mano ha levantado la hoja del escritorio.",
+    "detalle": "Antes de que la carta llegue a su destino, la mujer ocupa por un instante el lugar del destinatario. También ella tiene que averiguar a quién ha descrito."
+  },
+  "escena-012": {
+    "titulo": "Un título de dos letras",
+    "texto": "La perspectiva agranda el manuscrito hasta que se pueden leer el título y la fecha. «Tú», 7 de junio. El escritor, a unos centímetros de la hoja, parece mucho más lejos.",
+    "detalle": "La inspiración ya ha dejado una prueba material. Entre tantos paisajes, por fin hay un día al que se puede volver."
+  },
+  "escena-013": {
+    "titulo": "El ruido a lo lejos",
+    "texto": "Cada ventana encendida sugiere una conversación que desde el mirador sería imposible escuchar. Para pintar el silencio de la noche ha hecho falta encender una ciudad entera.",
+    "detalle": "Los dos cuerpos están de espaldas. Tampoco podemos saber si se están diciendo algo."
+  },
+  "escena-014": {
+    "titulo": "La silla que se enfría",
+    "texto": "La lámpara se ha apagado. El escritor sigue en la habitación, pero la mirada tarda en encontrarlo junto a la ventana. El escritorio iluminado por la luna reclama primero nuestra atención.",
+    "detalle": "La silla ensaya el lugar de una ausencia mientras la persona que acaba de dejarla todavía está a la vista."
+  },
+  "escena-015": {
+    "titulo": "El pincel y la grieta",
+    "texto": "La mano de ella se acerca a la luna. En el lienzo ya se reconoce la estrella de la primera exposición, suspendida junto a la fisura.",
+    "detalle": "El verbo «ilustra» le concede una decisión que cambia el museo entero. La imagen que creíamos anterior a esta historia también puede haber nacido dentro de ella."
+  },
+  "escena-016": {
+    "titulo": "Después de pintar",
+    "texto": "El lienzo sigue en su sitio. La mujer se ha vuelto hacia la ventana. Hay ahora dos rectángulos de noche, uno que pudo pintar y otro al que solo puede asomarse.",
+    "detalle": "El cambio de poema sucede con ese giro del cuerpo. Para entrar en la tristeza basta dar la espalda a la obra terminada."
+  },
+  "escena-017": {
+    "titulo": "El tamaño de una mirada",
+    "texto": "El hombre sostiene una fotografía a la orilla del mismo arroyo que antes llenaba el cuadro. En medio de tanta oscuridad, el papel se vuelve una segunda fuente de luz.",
+    "detalle": "La imagen cabe en una mano. El verso le atribuye la fuerza suficiente para sostener a quien la lleva."
+  },
+  "escena-018": {
+    "titulo": "Una flor a su altura",
+    "texto": "El brazo de la mujer desciende hasta encontrar la mano del niño. La flor es tan pequeña que hay que acercarse para distinguir el punto exacto del encuentro.",
+    "detalle": "El verso necesita mil hadas para medir la belleza. A la imagen le alcanza con la distancia entre dos manos."
+  },
+  "escena-019": {
+    "titulo": "El curso de las hojas",
+    "texto": "Los troncos permiten reconocer el primer bosque. Las ramas casi desnudas dejan pasar más luz que al comienzo y, sin embargo, el lugar parece más triste.",
+    "detalle": "El agua aún sabe el camino. Cada hoja que cae le da algo nuevo que llevarse."
+  },
+  "escena-020": {
+    "titulo": "La flor que se quedó",
+    "texto": "Antes vimos pasar una flor de una mano a otra. Esta vez nadie la recoge. El loto permanece abierto sobre el agua y la mujer se detiene a mirarlo desde la orilla.",
+    "detalle": "El tamaño de la flor ha crecido hasta rivalizar con el de la figura. Una comparación del verso se ha vuelto una cuestión de escala."
+  },
+  "escena-021": {
+    "titulo": "Dos maneras de llorar",
+    "texto": "Una gota basta para romper la continuidad del reflejo. Con cada círculo que se abre en el agua resulta más difícil separar el contorno del árbol del vestido de la mujer.",
+    "detalle": "Arriba, los cuerpos siguen enteros. La semejanza entre ambos se completa abajo, en la parte más frágil del cuadro."
+  },
+  "escena-022": {
+    "titulo": "La transparencia del vidrio",
+    "texto": "Las botellas pequeñas se acumulan a los pies de otra enorme. Dentro de su contorno aparece la mujer, de espaldas. El cristal deja verla con una claridad que parece una promesa de cercanía.",
+    "detalle": "El gesto de beber acerca el vidrio a los labios. La figura permanece a la misma distancia."
+  },
+  "escena-024": {
+    "titulo": "La mitad del puente",
+    "texto": "El bosque ha llegado por la izquierda y la ciudad por la derecha. Al fin las dos líneas que habíamos recorrido por separado comparten una superficie.",
+    "detalle": "Las manos se encuentran justo donde el puente empieza a bajar. Para quedarse en el punto más alto, los dos tendrían que detenerse."
+  },
+  "escena-025": {
+    "titulo": "La edad de la sombra",
+    "texto": "La puerta queda abierta a la espalda del adulto. La luz arrastra por el suelo una figura más pequeña que él, como si el cuerpo pudiera proyectar también el tiempo que ha vivido.",
+    "detalle": "Después del encuentro sobre el puente, la mirada se vuelve hacia alguien que llevaba mucho más tiempo esperando."
+  },
+  "escena-026": {
+    "titulo": "El muro entre los dedos",
+    "texto": "Dos arcos casi idénticos. En cada uno cabe una persona, una ciudad o un bosque y hasta un astro entero. Lo único para lo que falta espacio es el último tramo de los brazos.",
+    "detalle": "La distancia más difícil de cruzar en toda la serie mide aquí lo que mide el tabique central."
+  },
+  "escena-027": {
+    "titulo": "La segunda taza",
+    "texto": "La silla vacía ya había aparecido en el cuarto del escritor. Ahora tiene delante una taza servida. Alguien ha preparado la mesa contando con la presencia de otra persona.",
+    "detalle": "La paciencia se puede medir por el tiempo que tarda en enfriarse una bebida que nadie ha probado."
+  },
+  "escena-028": {
+    "titulo": "Una llegada en el borde",
+    "texto": "Desde arriba, las dos tazas parecen dos círculos trazados con compás. La sombra entra oblicua y rompe la regularidad de la mesa antes de que veamos un rostro.",
+    "detalle": "El verbo sigue en subjuntivo. El cuadro se detiene en el instante en que una aparición todavía puede ser un deseo."
+  },
+  "escena-029": {
+    "titulo": "Volver a la pared",
+    "texto": "La pareja ocupa el lugar que había ocupado al comienzo. A los lados de la luna cuelgan ahora las dos páginas que acabamos de recorrer. Hemos leído lo que estas figuras tienen delante de los ojos.",
+    "detalle": "El museo conserva juntas la sonrisa y la tristeza. Desde aquí se pueden ver las dos sin tener que darle la espalda a ninguna."
+  },
+  "dios-ha-muerto-parte-1": {
+    "titulo": "El precio de la promesa",
+    "texto": "La altura de la figura obliga al creyente a levantar la cabeza. Una multitud escucha desde abajo. La distancia que separa al que habla de quienes lo oyen parece garantizar que la palabra llegará intacta hasta el último de ellos.",
+    "detalle": "Conviene escuchar con especial cuidado a quién se le abre el reino y a quién se le niega. Entre la victoria prometida y las condiciones del perdón hay espacio para que alguien haga un cálculo."
+  },
+  "dios-ha-muerto-parte-2": {
+    "titulo": "Las cuentas de Judas",
+    "texto": "El beso ocupa el centro del cuadro. Las monedas se descubren después. A esa distancia, la postura de Judas podría confundirse con la devoción de cualquiera de los fieles del primer acto.",
+    "detalle": "Judas ha escuchado la promesa con una atención extraordinaria. Si la bondad de Dios supera la traición, puede cobrar hoy y ser recibido después. El precio lo pone él. La garantía la acaba de ofrecer Dios."
+  },
+  "dios-ha-muerto-parte-3": {
+    "titulo": "La mano que falta",
+    "texto": "La figura divina ocupa todavía lo alto del lienzo. Solo al bajar la mirada se descubre de quién depende su rostro. El hombre que al comienzo se arrodillaba para escuchar puede inclinarse ahora para trabajar la piedra.",
+    "detalle": "La última frase devuelve el favor. El humano da forma a Dios y ese Dios conserva al humano después de su muerte. La mirada puede recorrer el tríptico en sentido inverso y encontrar en el primer acto la obra de este taller."
+  },
+  "triptico": {
+    "titulo": "Una mano en tres tiempos",
+    "texto": "Primero se alza sobre los fieles. Después recibe un beso. Al final hay que buscarla en el extremo opuesto del cuadro, trabajando la materia de la que saldrá el creador. Seguir la mano permite leer de corrido los tres actos.",
+    "detalle": "La lógica de Judas ocupa el panel central porque necesita de los otros dos. Para que su cálculo funcione hace falta una promesa. Para preguntarse quién inventó esa promesa hay que llegar hasta el escultor."
+  }
 }
