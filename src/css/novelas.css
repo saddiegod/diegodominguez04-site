@@ -1,0 +1,59 @@
+/* La huida · una cubierta que se abre sobre el primer verso. */
+body.forest-edition main{background:#0f241f;padding:0;max-width:none;width:100%}
+body.forest-edition main .editorial-text{padding:0;width:min(100%,74rem);max-width:none;margin:auto;outline:0;box-shadow:none;color:#ede2c9;background:none}
+body.forest-edition main .editorial-text .kicker{padding:clamp(2.5rem,9svh,8rem) 0 1rem;font:500 .76rem var(--font-ui);color:#e3c28d;margin:0 auto}
+body.forest-edition main .editorial-text h1:before,.forest-edition .kicker:before,.forest-edition .kicker:after{display:none}
+body.forest-edition main .editorial-text h1{font:italic 400 min(21vw,18svh,13rem)/1.02 var(--font-display);letter-spacing:-.077em;white-space:normal;margin:0 auto;color:#f6e8ca}
+.forest-edition .forest-leaf{padding:clamp(2.2rem,8svh,7rem) max(7vw,env(safe-area-inset-left)) clamp(2.2rem,8svh,7rem) max(7vw,env(safe-area-inset-right))}
+body.forest-edition main .editorial-text .verse{display:flow-root;font:400 clamp(1.15rem,2.1vw,1.75rem)/1.58 "Source Serif 4",serif;letter-spacing:0;text-align:left;margin:0 auto 1.45em;max-width:20em;white-space:pre-line;text-wrap:pretty}
+body.forest-edition main .editorial-text .verse:last-child{margin-bottom:0}
+body.forest-edition main .editorial-text .verse:first-letter{float:none;color:inherit;font:inherit;padding:0}
+.forest-leaf:first-of-type:before{display:block;content:"";background:url(/img/colofon.svg) center/contain no-repeat;width:7rem;height:1.5rem;margin:0 auto clamp(2rem,6svh,6rem)}
+body.forest-edition main .forest-leaf:first-of-type .verse{text-align:center;font:italic 400 clamp(1.5rem,3.4vw,3rem)/1.46 var(--font-display);letter-spacing:-.02em}
+.forest-leaf:nth-of-type(2),.forest-leaf:nth-of-type(3){background:#f3ecd9;color:#263831;position:relative}
+.forest-leaf:nth-of-type(3){background:#e8dfca}
+body.forest-edition main .forest-leaf:is(:nth-of-type(2),:nth-of-type(3)) .verse:first-child:first-letter{float:left;font:italic 400 3.15em/.97 var(--font-display);padding:0 .1em 0 0;color:#95542f}
+body.forest-edition main .forest-leaf:last-of-type .verse:last-child{font-style:italic;color:#e6c291}
+body.forest-edition main .editorial-text>p:not(.kicker){text-align:center;border-top:1px solid #dac6a14d;margin:0;padding:1.5rem}
+body.forest-edition main .editorial-text>p a{color:inherit;display:inline-flex;align-items:center;min-height:44px;font:1rem var(--font-ui);text-underline-offset:.3em}
+@media(min-width:890px){
+ body.forest-edition main .editorial-text{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+ body.forest-edition main .editorial-text>*{grid-column:1/-1}
+ body.forest-edition main .forest-leaf:is(:nth-of-type(2),:nth-of-type(3)){grid-column:span 1;padding-inline:clamp(2rem,5vw,5rem)}
+ body.forest-edition main .forest-leaf:is(:nth-of-type(2),:nth-of-type(3)) .verse{font-size:clamp(1.24rem,1.6vw,1.52rem)}
+ .forest-leaf:nth-of-type(3){background:#f3ecd9;box-shadow:inset 1px 0 #68593a55,inset 1.5rem 0 2.5rem -2rem #45331138}
+}
+/* Júpiter · carátula, índice y transcripción */
+html:has(body.dossier),body.dossier:not(.nav-open){overflow-x:clip}
+body.dossier main{background:#10171c;padding:0;max-width:none;width:100%}
+body.dossier main .editorial-text{--rule:#a3c4d34d;--blue:#99dbe3;width:min(100%,74rem);max-width:none;padding:clamp(2rem,5vw,4rem) max(6%,env(safe-area-inset-left)) 4rem;border:none;color:#edf1f0;font:400 clamp(1.12rem,1.62vw,1.35rem)/1.66 "Source Serif 4",serif}
+.dossier .case-file{font:500 clamp(.73rem,1.3vw,1rem)/1.4 ui-monospace,monospace;margin:0;padding:0 0 1.25rem;letter-spacing:.1em;color:var(--blue)}
+body.dossier main .editorial-text h1{position:relative;font:800 clamp(3.7rem,15vw,8rem)/.86 var(--font-ui);color:#ebf3f0;letter-spacing:-.038em;padding:.38em 0 .38em;border-top:3px solid var(--blue);border-bottom:1px solid var(--rule);text-wrap:balance}
+body.dossier main .editorial-text h1:before{content:none}
+.dossier main .editorial-text p{margin:1.28em auto;max-width:57ch;color:inherit;font:inherit;text-wrap:pretty;overflow-wrap:anywhere}
+body.dossier main .editorial-text h1+p{margin:1.25rem 0;padding:0;border:0;font:500 .85rem ui-monospace,monospace;letter-spacing:.12em;color:var(--blue)}
+body.dossier main .chapter-index{position:sticky;top:0;z-index:4;background:#10171c;border-block:1px solid var(--rule);margin:0 auto 2rem;padding:env(safe-area-inset-top) 0 0}
+.dossier .chapter-index a{color:#d3e5e9;font:500 .83rem var(--font-ui);text-transform:none}
+.dossier .chapter-index a[aria-current]{color:#071b20;background:var(--blue);box-shadow:none}
+body.dossier main article.editorial-text :is(h2[id],p.witness[id]){border:none;border-top:1px solid var(--blue);padding:1rem 0 .8rem;margin:clamp(3rem,9svh,7rem) 0 1.5rem;font:500 clamp(1.9rem,4vw,3rem)/1.08 var(--font-ui);text-transform:none;letter-spacing:-.035em;color:var(--blue);scroll-margin-top:calc(6.5rem + env(safe-area-inset-top))}
+body.dossier main#contenido article.editorial-text h2[id]{height:1px;overflow:hidden;padding:0;margin-bottom:1rem;text-indent:-200vw}
+body.dossier main article.editorial-text h2[id]+p{font:500 clamp(1.9rem,4vw,3rem)/1.08 var(--font-ui);letter-spacing:-.035em;color:var(--blue);margin:0 0 1.5rem}
+body.dossier main article.editorial-text p#gerard span{margin-top:1.5rem;letter-spacing:0}
+.dossier main .editorial-text span:is(.question,.reply){display:block}
+.dossier main .editorial-text span+span{margin-top:1.35rem}
+.dossier main .editorial-text span.question{color:var(--blue);font:400 1.01rem/1.58 ui-monospace,monospace;border-left:2px solid var(--blue);padding-left:1rem;max-width:50ch}
+.dossier main .editorial-text span.reply{padding-left:1.1rem}
+.dossier main .editorial-text p:last-child{font:italic 2rem/1.25 var(--font-display);padding-top:1.8rem;margin-block:3rem;border-top:1px solid var(--rule)}
+@media(min-width:970px){
+ body.dossier main .editorial-text{display:grid;grid-template-columns:minmax(10rem,23%) 1fr;column-gap:7%;align-items:start}
+ body.dossier main .editorial-text>*{grid-column:2;width:100%}
+ body.dossier main .editorial-text :is(h1,h1+p,.case-file){grid-column:1/-1}
+ body.dossier main .chapter-index{grid-column:1;grid-row:4;display:flex;flex-direction:column;align-items:stretch;top:5rem}
+ .dossier .chapter-index a{display:flex;justify-content:start;align-items:center;font-size:1rem;padding-left:.8rem;min-height:53px;border-bottom:1px solid var(--rule)}
+ .dossier main .editorial-text p{margin:.75em 0}
+ body.dossier main .editorial-text .chapter-index+p{margin-top:0}
+}
+@media(max-height:520px) and (min-width:600px){
+ body.dossier main .chapter-index{grid-template-columns:repeat(6,1fr)}
+ body.dossier main#contenido article.editorial-text [id]{scroll-margin-top:calc(3.7rem + env(safe-area-inset-top))}
+}
