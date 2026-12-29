@@ -172,6 +172,20 @@ export function library(pages,e){
   writeFileSync('dist/data/lecturas.json',JSON.stringify({exhibits,routes:[museum],texts:[],poems:poems.map(({article,lines,...p})=>p)}));
 }
 
+function feelings(e){
+  const routes=JSON.parse(read('editorial/emociones.json'));
+  return '<template id="feelings"><section class="feelings"><h3>¿Cómo te sientes hoy?</h3>'+
+    routes.map(({nombre,nota,poemas})=>{
+      const leaves=poemas.map(key=>{
+        const work=byId('poema-'+key);
+        if(!work)throw Error('Poema ausente en emociones '+key);
+        const number=String(poems.indexOf(work)+1).padStart(3,'0');
+        return `<a href="#${work.id}" data-choice="${work.id}"><small>${number}</small><span>${e(work.titulo)}<em>${work.lines[0]}</em></span></a>`;
+      });
+      return `<details name="sentir"><summary>${e(nombre)}</summary><p>${e(nota)}</p>${leaves.join('')}</details>`;
+    }).join('')+'</section></template>';
+}
+
 export function bookMarkup(html,e){
   const curated=JSON.parse(read('editorial/seleccion.json'));
   const choice=curated.length?'<details><summary>Selección del autor</summary>'+curated.map(id=>{
@@ -186,6 +200,9 @@ export function bookMarkup(html,e){
       `<li><a href="#${p.id}" data-poem-link><span class="folio-no">${String(poems.indexOf(p)+1).padStart(3,'0')}</span><span>${e(p.titulo)}${p.art?'<small title="Ilustrado" aria-label="Ilustrado"> ◇</small>':''}</span><span class="reader-day">${p.fecha.slice(3)} ${month.slice(0,3).toLowerCase()}</span></a></li>`).join('')}</ol></details>`;
   }).join('');
   return html.replace(/(<div class="reader-months" data-months>)[\s\S]*?<\/div>/,(_,tag)=>tag+months+'</div>')
+    .replace('<div id="catalog"></div>',()=>'<div id="catalog"></div>'+feelings(e))
+    .replace('<button data-mode="day">Por día</button><button data-mode="theme">Por tema</button><button data-mode="all">Todos</button>',
+      '<button data-mode="all">Todos</button><button data-mode="mood">Emoción</button><button data-mode="day">Día</button><button data-mode="theme">Tema</button><button data-mode="favorites">Favoritos</button>')
     .replace('<details class="constellations"', '<details id="constelaciones" class="constellations"')
     .replace('aria-label="Reducir letra"','aria-label="A− Reducir letra"')
     .replace('aria-label="Aumentar letra"','aria-label="A+ Aumentar letra"')
@@ -201,7 +218,7 @@ export function bookMarkup(html,e){
     .replace('data-exit>Salir','data-exit>Índice')
     .replace('<div class="reader-book">','<div class="reader-book"><progress aria-label="Posición en el libro" max="'+poems.length+'" value="0"></progress>')
     .replace(/<div class="palette-options"[\s\S]*?<\/div>/,'')
-    .replaceAll('Buscar por título o fecha','Título, fecha, verso o número').replace('Buscar título o fecha','Título, fecha o número')
+    .replaceAll('Buscar por título o fecha','Título, fecha, verso o número').replace('Buscar título o fecha','Título, verso, fecha o número')
     .replace(/<article class="reader-poem" id="([^"]+)"/g,(tag,id)=>art.has(id)?tag+' data-art="'+byId(id).url+'"':tag+` data-leaf="${String(poems.indexOf(byId(id))+1).padStart(3,'0')}"`);
 }
 
