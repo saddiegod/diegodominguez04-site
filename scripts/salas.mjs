@@ -3,10 +3,21 @@ import {pieces,mainWork} from './piezas.mjs';
 import {additions} from './lote.mjs';
 import {order} from './permanente.mjs';
 
-export function home(c, collections, e) {
+export function home(c, collections, e, source) {
   const w=mainWork;
   const titles={album:'Hogar',pared:'Mi vida',pausa:'Volver, volver, volver',carta:'amour fou'};
   const works=order.map(key=>pieces.get('poema-'+key)||additions.get('poema-'+key));
+  // El vestíbulo no adelanta el epílogo ni repite el cartel de entrada.
+  const today=works.flatMap((piece,i)=>{
+    if(['mi-vida','perfido-lucido-ludico'].includes(order[i]))return [];
+    const poem=source.get('poema-'+order[i]);
+    const lines=poem.split('class="reader-column">')[1].split('</p>')[0]
+      .split('<br>').slice(0,2).map(line=>line.replace(/<[^>]+>/g,'').trim());
+    return `<template><a data-permanent href="${piece.page}">
+      <img loading="lazy" src="${piece.cover.replace('.webp','-mini.webp')}" alt="${e(piece.alt||'')}">
+      <div><h2>${e(piece.poema||titles[piece.style])}</h2><blockquote>${lines.join('<br>')}</blockquote>
+      <span>Leer la obra <i aria-hidden="true">↗</i></span></div></a></template>`;
+  }).join('');
   return `<main id="contenido" class="vestibule">
     <section class="proscenium">
       <div class="inscription">
@@ -26,6 +37,7 @@ export function home(c, collections, e) {
         <a href="/museo/recorrido/"><i aria-hidden="true">03</i> Recorrido completo</a>
       </nav>
     </section>
+    <section data-daily hidden><p>Obra del día <time></time></p>${today}</section>
     <section id="salas" class="directory">
       <h2>Exposiciones</h2>
       ${[...collections,fourth].map(room=>`<a href="${room.url}" data-hall="${room.numero}">
@@ -39,10 +51,13 @@ export function home(c, collections, e) {
       ${works.map(w=>`<a data-permanent href="${w.page}"><img width="96" height="64" src="${w.cover.replace('.webp','-mini.webp')}" loading="lazy" alt=""><span>${w.poema==='Naranja mecánica'?'Naranja <em>mecánica</em>':e(w.poema||titles[w.style])}</span></a>`).join('')}
       </details>
     </section>
-    <section class="fases-book"><div><h2>365 días, 365 poemas.</h2>
-    <p>{{poem-count}} poemas · {{date-count}} / 365 días</p>
-    <div class="fases-book-links"><a href="/365/">Abrir el libro</a><a href="/calendario/">Calendario</a><a href="/365/?azar">Al azar</a><a data-resume hidden>Continuar leyendo</a></div>
-    </div><img src="/img/portada-sisifo-400.webp" alt="Sísifo" loading="lazy"></section>
+    <section class="frontispiece">
+      <a href="/365/" aria-label="Abrir 365 días, 365 poemas"><img src="/img/portada-sisifo-400.webp" alt="Sísifo" loading="lazy"></a>
+      <div><p>El libro &nbsp; / &nbsp; {{poem-count}} poemas</p><h2>365 días,<br><em>365 poemas.</em></h2>
+      <a data-resume hidden>Continuar leyendo</a>
+      <nav aria-label="Lectura"><a href="/365/">Abrir el libro</a><a href="/calendario/">Calendario</a><a href="/365/?azar">Al azar</a></nav>
+      </div>
+    </section>
   </main>`;
 }
 

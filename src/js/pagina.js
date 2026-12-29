@@ -120,7 +120,15 @@
   }
   const key='posicion:'+location.pathname+':'+label;
   function remember(){
-    try{sessionStorage.setItem(key,String(scrollY))}catch{}
+    try{
+      sessionStorage.setItem(key,String(scrollY));
+      const text=article?.querySelector('.reader-verses');
+      if(options.libro&&!painting&&!exhibition&&text?.offsetHeight&&localStorage.getItem('365-ultimo-poema')==='#'+id){
+        const fraction=-text.getBoundingClientRect().top/text.offsetHeight;
+        if(fraction>0&&fraction<1)localStorage.setItem('365-punto-de-lectura',JSON.stringify({id,fraction}));
+        else localStorage.removeItem('365-punto-de-lectura');
+      }
+    }catch{}
   }
   addEventListener('pagehide',remember);
   addEventListener('pageshow',async event=>{

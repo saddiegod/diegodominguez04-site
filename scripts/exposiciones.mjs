@@ -115,7 +115,7 @@ export function exhibitionPages(escape) {
     '<main id="contenido" class="vestibule">'+front()+'<p><a href="/ediciones/">Todas las ediciones</a></p></main>',
     {head:'<link rel="stylesheet" href="/css/piezas.css">'});
   page('/', "Museo", "Museo de Diego Domínguez. Exposiciones, poemas ilustrados y 365 días, 365 poemas.", "fases-night fases-home portada",
-    home(current,collections,e), { head: '<script src="/js/lectura-anterior.js"></script>' });
+    home(current,collections,e,source), { head: '<script src="/js/lectura-anterior.js"></script>' });
   page(archive, 'Colecciones', 'Archivo editorial de colecciones ilustradas.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>

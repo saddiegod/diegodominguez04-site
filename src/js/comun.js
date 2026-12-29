@@ -18,12 +18,24 @@
 })();
 (() => {
   const resume=document.querySelector('[data-resume]');
-  try {
-    const id=localStorage.getItem('365-ultimo-poema');
-    if(resume && /^#poema-[a-z0-9-]+$/.test(id)){
-      resume.href='/365/'+id.slice(7)+'/';resume.hidden=false;
-    }
-  } catch {}
+  if(resume){
+    resume.href='/365/?continuar';
+    const refresh=()=>{
+      try {resume.hidden=!/^#poema-[a-z0-9-]+$/.test(localStorage.getItem('365-ultimo-poema'))}catch{}
+    };
+    refresh();
+    addEventListener('pageshow',refresh);
+    addEventListener('storage',refresh);
+  }
+  const daily=document.querySelector('[data-daily]');
+  if(daily){
+    const picks=daily.querySelectorAll('template');
+    const now=new Date();
+    const day=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000;
+    daily.querySelector('time').textContent=now.toLocaleDateString('es-MX',{day:'numeric',month:'long'});
+    daily.append(picks[day%picks.length].content.cloneNode(true));
+    daily.hidden=false;
+  }
   const rail=document.querySelector('.rail');
   document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{
     const width=rail.children[1]?.offsetLeft-rail.children[0].offsetLeft || rail.clientWidth;
