@@ -1,3 +1,4 @@
+import {edition} from './novelas.mjs';
 import {ensayos} from './ensayos.mjs';
 import {memoria} from './memoria.mjs';
 import { library, bookMarkup, dates, fragments, social, fonts } from './biblioteca.mjs';
@@ -96,6 +97,7 @@ function writePage(url, destination, html, source) {
   if (url!=='/conoceme/' && !url.startsWith('/museo/sala/')) {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');
   }
+  if(url==='/la-huida/'||url==='/justicia-justa/')page=edition(url,page);
   if(url==='/manifiesto/')page=page.replace('</head>','<link rel="stylesheet" href="/css/manifiesto.css"></head>');
   if(url.startsWith('/blog/'))page=page.replace('</head>','<link rel="stylesheet" href="/css/ensayos.css"></head>');
   if(url==='/365/')page=page.replace('</head>','<link rel="stylesheet" href="/css/libro.css"></head>');
