@@ -1,0 +1,4 @@
+# Mantener la copia anterior congelada mientras GitHub publica en Pages.
+[build]
+  ignore = "exit 0"
+  publish = "dist"

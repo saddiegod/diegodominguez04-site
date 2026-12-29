@@ -4,6 +4,12 @@ Sitio editorial de Diego Domínguez. El poemario se lee en `/365/`. El sitio inc
 
 Cloudflare Pages aplica las redirecciones de `server/_redirects`. Los originales de trabajo se guardan en `.local/`.
 
+## Publicación
+
+Cada cambio en `main` ejecuta `.github/workflows/pages.yml`. GitHub Actions compila, prueba y publica el sitio y las funciones en el proyecto `museo-diego-2004` de Cloudflare Pages. Para probar una rama del repositorio antes de integrarla, seleccionarla en **Actions → Cloudflare Pages → Run workflow**. Las vistas previas usan una base independiente. El servidor estático de Python solo sirve las páginas locales.
+
+El secreto de Actions `CLOUDFLARE_API_TOKEN` necesita permiso de edición de Pages en la cuenta. Las claves de la aplicación se configuran en Pages. Enlazar `DB` a `museo-lectura` en producción y a `museo-pruebas` en las vistas previas. Aplicar `server/schema.sql` al crear una base nueva. Usar `CONTEXT=production` únicamente en producción. El archivo `netlify.toml` detiene compilaciones automáticas del alojamiento anterior.
+
 ## Arquitectura y desarrollo
 
 Las páginas, imágenes y código del navegador viven en `src/`. El build de Node combina los partials de `src/_partials/`, genera el sitemap y publica `dist/`. Las funciones de Pages están en `functions/api/`, los controladores en `server/functions/`, el esquema de D1 en `server/schema.sql`, la migración en `supabase/migrations/` y el catálogo público de poemas en `data/poemas.json`.
@@ -15,7 +21,7 @@ npm test
 python3 -m http.server 4173 --directory dist
 ```
 
-Mantén el despliegue continuo de Cloudflare Pages vinculado al repositorio de GitHub y usa Node 24. Configura el enlace DB a D1 y en producción las variables de `.env.example` para el entorno de Functions. En local usa una copia ignorada `.env`. Los valores de ejemplo están vacíos. `NOTIFY_FROM` debe ser un remitente de un dominio verificado en Resend. `NOTIFY_EMAIL` es el destinatario. Usa secretos aleatorios distintos para `IP_SALT` y `SESSION_SECRET`. Consulta `NOTAS.md` para preparar Supabase y probar el servicio.
+Usa Node 24. Configura el enlace DB a D1 y en producción las variables de `.env.example` para el entorno de Functions. En local usa una copia ignorada `.env`. Los valores de ejemplo están vacíos. `NOTIFY_FROM` debe ser un remitente de un dominio verificado en Resend. `NOTIFY_EMAIL` es el destinatario. Usa secretos aleatorios distintos para `IP_SALT` y `SESSION_SECRET`. La integración opcional de Supabase se documenta en `NOTAS.md`.
 
 ## Exposiciones y Museo
 
