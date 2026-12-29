@@ -1,7 +1,7 @@
 import {createHmac} from 'node:crypto';
-import {readFileSync} from 'node:fs';
+import catalog from '../../data/poemas.json' with {type:'json'};
 
-export const poems = new Map(JSON.parse(readFileSync(new URL('../../data/poemas.json',import.meta.url),'utf8')).map(poem=>[poem.id,poem]));
+export const poems = new Map(catalog.map(poem=>[poem.id,poem]));
 export function json(payload,status=200,headers={}) {
   return new Response(JSON.stringify(payload),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers}});
 }

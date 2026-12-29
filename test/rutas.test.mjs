@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {join,relative} from 'node:path';
 
-const origin='https://diegodominguez04.com';
+const origin='https://diegodominguez2004.com';
 const files=readdirSync('dist',{recursive:true,withFileTypes:true})
   .filter(entry=>entry.isFile())
   .map(entry=>'/'+relative('dist',join(entry.parentPath,entry.name)).replaceAll('\\','/'));

@@ -7,5 +7,6 @@ notas-internas*
 .env*
 !.env.example
 node_modules/
-.netlify/
+.wrangler/
+.dev.vars*
 dist/

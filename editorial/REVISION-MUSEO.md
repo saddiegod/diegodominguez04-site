@@ -22,7 +22,7 @@ El lector mide el texto compuesto, respeta el tamaño escogido y reduce primero 
 
 ## Música
 
-Fuentes, atribuciones y enlaces a cada licencia en [Música](https://diegodominguez04.com/musica/). Las composiciones son históricas. Como referencia para el plazo patrimonial se consultó el artículo 29 de la [Ley Federal del Derecho de Autor](https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_Federal_del_Derecho_de_Autor.pdf). Los compositores fallecieron en 1827 (Beethoven), 1849 (Chopin), 1886 (Liszt), 1918 (Debussy) y 1925 (Satie). Las interpretaciones tienen licencias independientes. Se conservan los términos de cada grabación al distribuir su transcodificación MP3. No se utiliza audio extraído de películas. Cada visita comienza en silencio.
+Fuentes, atribuciones y enlaces a cada licencia en [Música](https://diegodominguez2004.com/musica/). Las composiciones son históricas. Como referencia para el plazo patrimonial se consultó el artículo 29 de la [Ley Federal del Derecho de Autor](https://www.diputados.gob.mx/LeyesBiblio/pdf_mov/Ley_Federal_del_Derecho_de_Autor.pdf). Los compositores fallecieron en 1827 (Beethoven), 1849 (Chopin), 1886 (Liszt), 1918 (Debussy) y 1925 (Satie). Las interpretaciones tienen licencias independientes. Se conservan los términos de cada grabación al distribuir su transcodificación MP3. No se utiliza audio extraído de películas. Cada visita comienza en silencio.
 
 ## Controles de calidad
 

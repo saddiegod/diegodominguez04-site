@@ -1,4 +1,5 @@
-import {input,json,limit,safe} from '../lib/api.mjs';
+import {allow as limit} from '../lib/store.mjs';
+import {input,json,safe} from '../lib/api.mjs';
 import {cookie,lifetime,passwordMatches,token} from '../lib/session.mjs';
 export const config={path:'/api/unlock',method:'POST'};
 export default safe(async (request,context)=>{

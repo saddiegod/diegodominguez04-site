@@ -1,22 +1,21 @@
-# diegodominguez04.com
+# diegodominguez2004.com
 
 Sitio editorial de Diego Domínguez. El poemario se lee en `/365/`. El sitio incluye `/libro/`, `/blog/` y sus artículos, `/la-huida/`, `/justicia-justa/`, `/glosario/`, `/conoceme/`, el Museo, el calendario y los avisos legales.
 
-Netlify aplica las redirecciones declaradas en `netlify.toml`. Los originales de trabajo se guardan en `.local/`.
+Cloudflare Pages aplica las redirecciones de `server/_redirects`. Los originales de trabajo se guardan en `.local/`.
 
 ## Arquitectura y desarrollo
 
-Las páginas, imágenes y código del navegador viven en `src/`. El build de Node combina los partials de `src/_partials/`, genera el sitemap y publica `dist/`. Las funciones de Netlify están en `netlify/functions/`, la migración en `supabase/migrations/` y el catálogo público de poemas en `data/poemas.json`.
+Las páginas, imágenes y código del navegador viven en `src/`. El build de Node combina los partials de `src/_partials/`, genera el sitemap y publica `dist/`. Las funciones de Pages están en `functions/api/`, los controladores en `server/functions/`, el esquema de D1 en `server/schema.sql`, la migración en `supabase/migrations/` y el catálogo público de poemas en `data/poemas.json`.
 
 ```sh
 npm ci
 npm run build
 npm test
 python3 -m http.server 4173 --directory dist
-npx netlify-cli dev
 ```
 
-Mantén el despliegue continuo de Netlify vinculado al repositorio de GitHub y usa Node 22 o posterior. Configura en Netlify las variables de `.env.example` para el entorno de Functions. En local usa una copia ignorada `.env`. Los valores de ejemplo están vacíos. `NOTIFY_FROM` debe ser un remitente de un dominio verificado en Resend. `NOTIFY_EMAIL` es el destinatario. Usa secretos aleatorios distintos para `IP_SALT` y `SESSION_SECRET`. Consulta `NOTAS.md` para preparar Supabase y probar el servicio.
+Mantén el despliegue continuo de Cloudflare Pages vinculado al repositorio de GitHub y usa Node 24. Configura el enlace DB a D1 y en producción las variables de `.env.example` para el entorno de Functions. En local usa una copia ignorada `.env`. Los valores de ejemplo están vacíos. `NOTIFY_FROM` debe ser un remitente de un dominio verificado en Resend. `NOTIFY_EMAIL` es el destinatario. Usa secretos aleatorios distintos para `IP_SALT` y `SESSION_SECRET`. Consulta `NOTAS.md` para preparar Supabase y probar el servicio.
 
 ## Exposiciones y Museo
 
@@ -26,13 +25,13 @@ Para añadir una exposición, registra una entrada en `editorial/colecciones.jso
 
 Al destacar otra exposición, marca la anterior como `destacada: false`. Sus rutas y sus grabados siguen disponibles. Registra asociaciones a símbolos únicamente cuando estén verificadas en los versos o en las ilustraciones aprobadas. Si añades un mapa de constelación, incluye una coordenada porcentual por pieza, en el mismo orden de lectura.
 
-Ejecuta `node scripts/build.mjs` antes de solicitar el despliegue de prueba. Mientras la rama siga sin integrar, Netlify puede generar una vista previa sin cambiar producción.
+Ejecuta `node scripts/build.mjs` antes de solicitar el despliegue de prueba. Mientras la rama siga sin integrar, Cloudflare Pages puede generar una vista previa sin cambiar producción.
 
 Filosofando es la Exposición 002 y se presenta en Colecciones y Museo. Su índice muestra el cuarto original y las cuatro láminas aprobadas, que enlazan a sus poemas. Para incorporar otra colección sin promocionarla en Inicio, conserva `destacada: false` y no cambies el valor de la colección ya destacada.
 
 En Filosofando, `fragmentos` indica el índice, desde cero, de las líneas donde empiezan los fragmentos posteriores al primero. Los versos, saltos y estrofas siguen procediendo de `src/365/index.html`. Los SVG de las escenas y de las láminas son archivos separados. El personaje de la última escena vive en un elemento hermano de la ilustración. La lectura completa también funciona sin JavaScript.
 
-Antes de integrar un cambio, revisa su Deploy Preview de Netlify. Para retirar esta versión mientras siga en revisión, cierra su pull request. Si se ha integrado y el despliegue necesita revertirse, restaura el despliegue anterior en Netlify y revierte el commit de integración en la rama de producción para que el repositorio y lo publicado vuelvan a coincidir.
+Antes de integrar un cambio, revisa su Deploy Preview de Cloudflare Pages. Para retirar esta versión mientras siga en revisión, cierra su pull request. Si se ha integrado y el despliegue necesita revertirse, restaura el despliegue anterior en Cloudflare Pages y revierte el commit de integración en la rama de producción para que el repositorio y lo publicado vuelvan a coincidir.
 
 ### Museo y Exposición 003
 
