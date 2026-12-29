@@ -42,6 +42,7 @@
   const placeKey = "365-punto-de-lectura";
   function rememberPlace(){
     if(!reading || !epigraph.hidden)return;
+    try{ if(localStorage.getItem(bookmark)!=="#"+poems[active].id)return; }catch{return}
     const text=poems[active].querySelector(".reader-verses");
     const offset=controls.getBoundingClientRect().bottom-text.getBoundingClientRect().top;
     try {
@@ -239,14 +240,16 @@
     const last = savedPoem();
     if (last !== undefined) {
       select(last);
-      document.fonts.ready.then(()=>{
+      // Measure after the chosen poem is visible and the reading font has loaded.
+      poems[last].getBoundingClientRect();
+      document.fonts.ready.then(()=>requestAnimationFrame(()=>{
         if(!reading || last!==active || book.scrollTop>0)return;
         let saved;
         try { saved=JSON.parse(localStorage.getItem(placeKey)); } catch { return; }
         if(saved?.id!==poems[last].id || !(saved.fraction>0 && saved.fraction<1))return;
         const text=poems[last].querySelector(".reader-verses");
-        book.scrollTop=text.getBoundingClientRect().top-controls.getBoundingClientRect().bottom+saved.fraction*text.offsetHeight-32;
-      });
+        book.scrollTop=text.getBoundingClientRect().top-controls.getBoundingClientRect().bottom+saved.fraction*text.offsetHeight;
+      }));
       return;
     }
     enterReading();
@@ -469,6 +472,17 @@
   document.body.classList.add("book-ready");
   renderIndex();
   openIndexFromLink();
+
+  const entry=new URL(location.href);
+  if(!entry.hash&&entry.searchParams.has('continuar')){
+    entry.searchParams.delete('continuar');
+    history.replaceState(history.state,'',entry);
+    if(saved!==undefined){
+      const resume=()=>{if(!reading&&!location.hash)openBook.click()};
+      if(document.readyState==='complete')resume();
+      else window.addEventListener('load',resume,{once:true});
+    }
+  }
 
   const recordings = {
     "Más Normal de lo Normal": "https://music.apple.com/mx/album/1720511880",
