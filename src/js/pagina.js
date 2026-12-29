@@ -11,6 +11,7 @@
     (location.pathname.startsWith('/obra/')&&options.sala)||options.libro||options.permanente;
   const {prev,next,label,index,position,total}=path;
   const painting=options.permanente;
+  const plain=article?.closest('.sheet.edition');
   const folio=one('[data-folio]');
   const chamber=one('[data-chamber]');
   const exhibition=one('[data-exhibition-reader]');
@@ -24,11 +25,25 @@
   }
   if(!exhibition){
     document.addEventListener('selectionchange',window.readingNotes.attach(article,()=>{}));
-    const drawer=document.createElement('details');
-    drawer.className='margins';
-    drawer.innerHTML='<summary>Cuaderno y opciones</summary>';
-    drawer.append(...article.querySelectorAll('.reading-notes,.reader-feedback'));
-    article.append(drawer);
+    if(plain){
+      const more=document.createElement('a');
+      more.className='turn-leaf';
+      more.href=next?.url||index;
+      more.textContent=next?'Siguiente poema  →':'Volver al índice';
+      if(next){
+        const title=document.createElement('em');
+        title.textContent=next.title;
+        more.append(title);
+      }
+      article.querySelector('.reader-verses').after(more);
+      window.readingNotes.quietEnding(article,more);
+    }else{
+      const drawer=document.createElement('details');
+      drawer.className='margins';
+      drawer.innerHTML='<summary>Cuaderno y opciones</summary>';
+      drawer.append(...article.querySelectorAll('.reading-notes,.reader-feedback'));
+      article.append(drawer);
+    }
   }
   const line=document.createElement('nav');
   line.className='route-line';
@@ -72,7 +87,7 @@
     }
   }
   // The manuscript remains available alongside a museum or exhibition route.
-  if(!folio&&!exhibition)article.querySelector('.margins').before(line.cloneNode(true));
+  if(!plain&&!folio&&!exhibition)article.querySelector('.margins').before(line.cloneNode(true));
   if(!options.libro||path===options.libro)nav.hidden=true;
   else{
     const more=document.createElement('details');

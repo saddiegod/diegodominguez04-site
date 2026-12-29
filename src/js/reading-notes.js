@@ -69,6 +69,7 @@
     }
     action("Antología", () => { record.anthology = !record.anthology; persist(); }).className="anthology";
     const favorite = action("Favorito", () => { record.favorite = !record.favorite; persist(); });
+    favorite.className="favorite";
     const read = action("Leído", () => toggleState("read"));
     const pending = action("Pendiente", () => toggleState("pending"));
     action("Compartir", async () => {
@@ -137,5 +138,22 @@
       if (index) selection.column = index;
     };
   }
-  window.readingNotes = { entry, attach, saveEntries:()=>save(key,entries), preferences, savePreferences: () => save(preferenceKey, preferences) };
+  function quietEnding(poem,more){
+    const notes=poem.querySelector(".reading-notes");
+    if(!notes)return;
+    const existing=poem.querySelector(".ending");
+    const extra=poem.querySelectorAll(".literary-notes,.reader-feedback,.poem-resource");
+    existing?.remove();
+    const foot=document.createElement("footer");
+    foot.className="ending";
+    const options=document.createElement("details");
+    options.className="ending-options";
+    const summary=document.createElement("summary");
+    summary.textContent="Opciones";
+    foot.append(notes.querySelector(".favorite"),options);
+    options.append(summary,notes,...extra);
+    more.after(foot);
+  }
+
+  window.readingNotes = { quietEnding, entry, attach, saveEntries:()=>save(key,entries), preferences, savePreferences: () => save(preferenceKey, preferences) };
 })();

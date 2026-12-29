@@ -1,0 +1,83 @@
+[
+  {
+    "nombre": "Melancolía",
+    "nota": "Una sonrisa vuelve en sueños. Al despertar quedan el cansancio y esa distancia que ya no se mide en kilómetros.",
+    "poemas": [
+      "te-vi-sonriendo",
+      "corazon-hastiado",
+      "pasado"
+    ]
+  },
+  {
+    "nombre": "Amor",
+    "nota": "Primero, la mirada. Después, la pregunta de cómo quiere el otro que lo quieran. Al final, la petición de seguir caminando juntos.",
+    "poemas": [
+      "destello-eterno",
+      "lenguaje-del-amor",
+      "mama"
+    ]
+  },
+  {
+    "nombre": "Nostalgia",
+    "nota": "Una noche de lluvia y quesadillas, una conversación con quien fuimos y la mesa de la casa.",
+    "poemas": [
+      "volver-volver-volver",
+      "a-mi-yo-del-pasado",
+      "hogar"
+    ]
+  },
+  {
+    "nombre": "Vacío",
+    "nota": "Del desconcierto de estar en paz sin ser feliz a las pequeñas cosas que caben en la nada.",
+    "poemas": [
+      "estado-mental",
+      "a-dios",
+      "nada"
+    ]
+  },
+  {
+    "nombre": "Enojo",
+    "nota": "La rabia sale a la calle. Entra a trabajar, mira quién toma las decisiones y vuelve a contar las horas de la jornada.",
+    "poemas": [
+      "trabajos-forzados",
+      "politicos-ambizurdos",
+      "alienado"
+    ]
+  },
+  {
+    "nombre": "Confusión",
+    "nota": "El deseo de olvidar se enreda con el de seguir soñando. Hasta el verbo querer pierde su significado.",
+    "poemas": [
+      "odio-el-caos-tu-mirarme",
+      "laberinto",
+      "nadie-sabe"
+    ]
+  },
+  {
+    "nombre": "Esperanza",
+    "nota": "Una apuesta, un nombre de mujer y la posibilidad de elegir un sentido para la propia vida.",
+    "poemas": [
+      "renacimiento",
+      "esperanza",
+      "humanos-que-mueren-sonriendo"
+    ]
+  },
+  {
+    "nombre": "Soledad",
+    "nota": "Una palabra que se repite hasta llenar la habitación. Luego el encierro y el extraño aprendizaje de quererse a solas.",
+    "poemas": [
+      "solo",
+      "loco-enjaulado",
+      "sobre-ser-o-no-ser"
+    ]
+  },
+  {
+    "nombre": "No sé cómo me siento",
+    "nota": "Tres maneras de dejar la pregunta abierta. Contradecirse, mirar hacia dentro y dejar que el lenguaje se desordene.",
+    "poemas": [
+      "perfecta-contradiccion",
+      "introspeccion",
+      "absurdo"
+    ]
+  }
+]
