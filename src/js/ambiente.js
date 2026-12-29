@@ -3,12 +3,13 @@
   if(!button||document.querySelector('.pared'))return;
   const path=location.pathname;
   const tracks=["Clair de lune · Claude Debussy · Laurens Goedhart", "Gnossienne n.º 1 · Erik Satie · La Pianista", "Liebestraum n.º 3 · Franz Liszt · Colección Al Goldstein · Pandora Music", "Preludio en mi menor, op. 28 n.º 4 · Frédéric Chopin · Ivan Ilić", "Gymnopédie n.º 1 · Erik Satie · Teknopazzo", "Novena sinfonía · II. Scherzo (fragmento) · Ludwig van Beethoven · Papalin", "Claro de luna · Beethoven · Paul Pitman"];
-  let index=/ediciones\/naranja|perfido-lucido-ludico/.test(path)?5:
+  const home=path==='/';
+  let index=home||/ediciones\/naranja|perfido-lucido-ludico/.test(path)?5:
     /sonrisa-y-tristeza\/tristeza|\/365\/tristeza/.test(path)?3:
     /sonrisa|ediciones\/dos/.test(path)?2:
     /filosofando/.test(path)?1:
     /las-fases|ediciones\/luna|img\/fases/.test(path)||document.querySelector('.fases-reader-art')?0:
-    path==='/'||path.startsWith('/museo/')||document.querySelector('.painting,.visit:not(:has(.acts))')?4:6;
+    path.startsWith('/museo/')||document.querySelector('.painting,.visit:not(:has(.acts))')?4:6;
   let track=['luna','mente','sonrisa','tristeza','sala','novena','claro-de-luna'][index];
   button.title=tracks[index];
   button.setAttribute('aria-label','Música · '+tracks[index]);
@@ -23,7 +24,7 @@
   const music=new Audio();
   music.preload='none';
   music.loop=true;
-  let context,gain,timer,wanted=false;
+  let context,gain,timer,wanted=false,attempt=0;
   const room=document.body.hasAttribute('data-hall');
   if(room){
     document.addEventListener('score',event=>{
@@ -41,6 +42,11 @@
   }
   const read=key=>{try{return sessionStorage.getItem('musica:'+key)}catch{}};
   const save=(key,value)=>{try{sessionStorage.setItem('musica:'+key,value)}catch{}};
+  const muted=()=>{try{return localStorage.getItem('musica:silencio')==='1'}catch{return false}};
+  function preference(silent){
+    try{localStorage.setItem('musica:silencio',silent?'1':'0')}catch{}
+    save('activa',silent?'0':'1');
+  }
   function fade(level){
     if(!gain){music.volume=level;return}
     gain.gain.setTargetAtTime(level,context.currentTime,.13);
@@ -76,6 +82,7 @@
     music.pause();
   }
   async function play(){
+    const request=++attempt;
     clearTimeout(timer);
     wanted=true;
     if(!music.src||!music.src.endsWith("/"+track+".mp3")){
@@ -84,39 +91,50 @@
     }
     try{
       if(!context && window.AudioContext && navigator.userActivation?.isActive){
+        music.volume=1;
         context=new AudioContext();
         gain=context.createGain();
         gain.gain.value=0;
         context.createMediaElementSource(music).connect(gain).connect(context.destination);
       }
       if(context&&context.state!=='running')await context.resume();
-      if(!wanted||context&&context.state!=='running')return;
+      if(request!==attempt||!wanted||context&&context.state!=='running')return;
       if(!gain)music.volume=Number(volume.value);
       await music.play();
-      if(!wanted)return;
+      if(request!==attempt||!wanted)return;
       fade(Number(volume.value));
       state(true);
       save('activa','1');
     }catch{
+      if(request!==attempt)return;
       state(false);
       button.title='Reintentar · '+tracks[index];
     }
   }
   if(room)window.addEventListener('museum-exit',()=>fade(0));
   button.onclick=()=>{
-    if(music.paused||!wanted)return play();
+    if(music.paused||!wanted){preference(false);return play()}
     wanted=false;
     state(false);
-    save('activa','0');
+    preference(true);
     fade(0);
     timer=setTimeout(pause,550);
   };
-  // Only a same-tab navigation following explicit playback can resume.
+  // El navegador decide si permite sonido. No reintentar tras una pausa voluntaria.
+  const canStart=()=>path!=='/conoceme/'&&!muted()&&(read('activa')==='1'||(home&&read('activa')!=='0'));
   window.addEventListener('pageshow',()=>{
-    if(read('activa')==='1'&&location.pathname!=='/conoceme/')play();
+    state(false);
+    if(canStart())play();
   });
+  function unlock(event){
+    if(!event.isTrusted||event.repeat||event.target.closest?.('#sound,#sound-reading,.music-volume'))return;
+    if(wanted&&music.paused&&canStart())play();
+    else if(wanted&&!music.paused&&!gain&&music.volume!==Number(volume.value))play();
+  }
+  for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlock,{passive:true});
   window.addEventListener('pagehide',()=>{
     clearTimeout(timer);
+    attempt++;
     wanted=false;
     if(music.src&&!music.paused)pause();
     state(false);
