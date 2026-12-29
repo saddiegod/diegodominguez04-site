@@ -182,6 +182,58 @@ function atelier(hall,wing){
       grain(12);
     });
   }
+  // Skylight gallery above the picture rail, with a separate strip of indirect light.
+  function lantern(){
+    return sheet(512,600,280,({c,rect,ramp,pool,bands,grain})=>{
+      if(hall===4){
+        rect('#170f0d',0,0,600,280);
+        for(const x of [167,300,433]){
+          for(const [inset,color] of [[0,'#573c28'],[6,'#1c110c'],[10,'#b89055'],[13,ramp(x,35,0,184,'#ffe8ad','#c88038','#411814')]]){
+            const w=54-inset;
+            c.beginPath();c.moveTo(x-w,240);c.lineTo(x-w,112);
+            c.quadraticCurveTo(x-w,61,x,27+inset);
+            c.quadraticCurveTo(x+w,61,x+w,112);c.lineTo(x+w,240);c.fillStyle=color;c.fill();
+          }
+          for(let y=97;y<240;y+=24)rect('#241511',x-42,y,84,3);
+          for(const u of [-20,0,20])rect('#241511',x+u,75,3,166);
+          pool(x,106,113,167,'#ef992e48','#d6883500');
+        }
+        bands(242,[[3,metal],[11,'#0f0906'],[5,'#6f4329']]);grain(14);return;
+      }
+      const glass=hall===2?'#8297b9':hall===4?'#c18246':hall===3?'#99b49b':wing===2?'#b7a2cc':'#ecd7ac';
+      rect(ramp(0,0,0,280,'#100f0d',shade,'#110f0c'),0,0,600,280);
+      rect('#110f0c',32,38,536,169);
+      rect(ramp(0,48,0,145,'#322e2a',glass,glass+'8a'),42,48,516,147);
+      for(let j=0;j<=12;j++){
+        const x=42+j*43;
+        rect('#ede0ba66',x+4,48,1,147);
+        rect('#151415',x-2,48,j%3?3:7,148);
+      }
+      for(const y of [68,141,176])rect('#191a19',42,y,516,4);
+      pool(300,126,309,151,glass+'75',glass+'00');
+      bands(210,[[3,metal],[11,'#100e0c'],[3,'#786042']]);
+      bands(265,[[3,metal],[9,'#181413'],[3,'#bfaa84']]);
+      grain(10);
+    },256);
+  }
+  function panel(){
+    return sheet(512,600,560,({rect,ramp,pool,bands,grain})=>{
+      const base=hall===2?'#262932':['#253833','#421920','#2e243c','#6e3824','#261913'][wing];
+      rect(base,0,0,600,560);
+      for(const x of [44,317]){
+        for(const y of [57,401]){
+          const h=y===57?298:94;
+          for(const [j,color] of [[0,'#080705'],[5,'#a0875b70'],[7,base],[16,'#0b090758'],[18,base]])
+            rect(color,x+j,y+j,239-j*2,h-j*2);
+          rect(ramp(0,y,0,h,'#07050470','#0000','#fcda9d0f'),x+7,y+7,225,h-14);
+        }
+      }
+      pool(290,38,325,560,lit+'66',lit+'00');
+      rect(ramp(0,0,0,560,'#0007','#0000','#0006'),0,0,600,560);
+      for(const y of [16,373,531])bands(y,[[3,metal],[6,'#18120c'],[3,'#7b6548'],[6,'#0d0c0a']]);
+      grain(12);
+    });
+  }
   function floor(){
     return sheet(1024,1024,1024,({c,rect,grain})=>{
       if(hall===1||hall===4||wing===3){
@@ -215,10 +267,22 @@ function atelier(hall,wing){
     return sheet(512,600,600,({rect,ramp,grain})=>{
       if(hall===1){
         rect('#030613',0,0,600,600);
-        for(let j=0;j<450;j++)rect('#b1d6ed',rnd()*600,rnd()*600,1,1);
+        for(let j=0;j<310;j++){
+          const r=.5+2.3*rnd()**8;
+          rect('#b1d6ed',rnd()*600,rnd()*600,r,r);
+        }
         return;
       }
-      if(hall===4||hall===3||hall===2||wing===1||wing===4){
+      if(hall===3){
+        rect('#0c191b',0,0,600,600);
+        for(let j=0;j<2400;j++){
+          const x=rnd()*600,y=rnd()*600;
+          rect(rnd()<.55?'#39564c62':'#0a100f9c',x,y,6+rnd()*32,8+rnd()*28);
+        }
+        for(let i=0;i<600;i+=120)rect('#0d100f',i,0,9,600);
+        return;
+      }
+      if(hall===4||hall===2||wing===1||wing===4){
         rect(hall===4?'#130d09':hall===3?'#0c1819':'#201b19',0,0,600,600);
         for(let j=0;j<4;j++)rect('#ffffff16',j*150,0,6,600);
         return;
@@ -275,7 +339,7 @@ function atelier(hall,wing){
   const shadow=()=>sheet(256,256,256,({c,rect})=>{
     c.shadowColor='#000';c.shadowBlur=12;c.shadowOffsetY=5;rect('#000',17,17,222,222);
   });
-  return {environment,floor,ceiling,wall,post,plate,frame,portal,shadow};
+  return {environment,lantern,panel,floor,ceiling,wall,post,plate,frame,portal,shadow};
 }
 
 // A single perspective projection for walls, art, reflections and picking.
@@ -303,7 +367,7 @@ function galleryEngine(canvas,hall,X,Z){
    vec2 forward=vec2(sin(pose.z),-cos(pose.z));
    float d=dot(delta,forward);
    float right=dot(delta,vec2(-forward.y,forward.x));
-   gl_Position=vec4(lens.x*right,lens.y*(pos.y*flip-lens.w)+lens.z*d,1.0002*d-2.,d);
+   gl_Position=vec4(lens.x*right,lens.y*(pos.y*flip-lens.w)+lens.z*d,1.0004*d-8.,d);
    coord=uv;
  }`);
  shader(gl.FRAGMENT_SHADER,`
@@ -319,6 +383,8 @@ function galleryEngine(canvas,hall,X,Z){
    vec2 uv=coord;
    if(kind==1.)uv=mat2(.7071,.7071,-.7071,.7071)*pos.xz/430.;
    if(kind==2.)uv=(pos.xz+size)/600.;
+   const bool lunar=${hall===1?'true':'false'};
+   const bool grove=${hall===3?'true':'false'};
    vec4 color=texture2D(surface,uv);
    if(kind==1.){
      float band=smoothstep(0.,3.,abs(wall-42.));
@@ -327,11 +393,27 @@ function galleryEngine(canvas,hall,X,Z){
      float pool=.5+.5*cos((edge.x<edge.y?edge.y:edge.x)*.010472+3.14159);
      color.rgb*=falloff*(.64+.48*pool*exp(-abs(wall-154.)/186.))*(.58+.42*band);
      color.rgb+=vec3(.25,.19,.09)*gold;
+     float lane=abs(pos.x);
+     float border=lunar?abs(mod(length(pos.xz),470.)-216.):abs(lane-276.);
+     float gild=1.-smoothstep(1.,2.8,min(border,abs(border-12.)));
+     color.rgb*=.83+.17*smoothstep(0.,28.,border);
+     color.rgb+=(lunar?vec3(.19,.23,.28):vec3(.31,.22,.105))*gild;
+     if(grove){
+       float shade=sin(pos.z*.024+pos.x*.008)+.5*cos(pos.x*.029+pos.z*.007);
+       color.rgb*=.71+.25*smoothstep(-.6,1.1,shade);
+     }
      color.a=.81+.14*smoothstep(260.,650.,wall);
    }else if(kind==2.){
-     color.rgb*=.55+.45*smoothstep(0.,160.,wall);
+     color.rgb*=(.42+.58*smoothstep(0.,220.,wall))*(.58+.42*(1.-smoothstep(260.,720.,abs(pos.x))));
    }else if(kind==3.)color.rgb*=.62+.38*smoothstep(0.,125.,max(edge.x,edge.y));
    else if(kind==4.)color.a*=.82;
+   if(lunar && (kind==2.||kind==3.&&pos.y>560.)){
+     vec2 p=pos.xz/vec2(1.,.76);
+     float radius=length(p);
+     float ring=min(abs(radius-1630.),abs(radius-1760.));
+     float line=1.-smoothstep(0.,5.,ring);
+     color.rgb+=vec3(.22,.28,.35)*line+vec3(.037,.062,.13)*exp(-abs(radius-1670.)/225.);
+   }
    if(flip<0.)color.rgb*=.78;
    gl_FragColor=vec4(color.rgb*exposure,color.a);
  }`);
@@ -371,7 +453,7 @@ function galleryEngine(canvas,hall,X,Z){
    X=width;Z=depth;wing=area;
    gl.uniform2f(loc.size,X,Z);
    shop=atelier(hall,wing);
-   roof=[560,1040,560,710,960][hall]+(!hall&&wing===4?160:0);
+   roof=[824,1250,756,840,1180][hall]+(!hall&&wing===4?152:0);
    for(const item of cache.values())gl.deleteTexture(item.id);
    cache.clear();
    for(const name of ['floor','ceiling','portal','shadow','post'])tiles[name]=get(name,shop[name],true);
@@ -388,10 +470,16 @@ function galleryEngine(canvas,hall,X,Z){
    const point=(u,y,d)=>[s.x-nz*u-nx*d,y,s.z+nx*u-nz*d];
    const flat=(tex,u,y,d,w,h,kind=0,gain=1)=>quad(tex,point(u,y,d),[-nz*w,0,nx*w],[0,-h,0],kind,gain);
    const reveal=(u,y,d,r,h,gain)=>quad(tiles.post,point(u,y,d),[-nx*r,0,-nz*r],[0,-h,0],0,gain);
-   const part=hall===3?s.index>=22?2:s.index>=15?1:0:hall===4?(s.image?0:-1):hall===1||hall===2?s.index:0;
-   const artWall=()=>get('scene'+part,()=>hall||wing?shop.environment(part):shop.wall());
+   const scene=hall===3&&s.index<0?Math.max(0,(s.slot-5)/2):s.index;
+   const part=hall===3?scene>=22?2:scene>=15?1:0:hall===4?(s.image?0:-1):hall===1||hall===2?s.index:0;
+   const artWall=()=>!s.image&&(hall===0||hall===2)?get('panel',shop.panel):get('scene'+part,()=>hall||wing?shop.environment(part):shop.wall());
    if(roof>560){
-     flat(tiles.ceiling,-300,roof,0,600,roof-560,3,hall===1?1:.55);
+     const roofTile=hall===1?tiles.ceiling:hall===3?tiles.ceiling:get('lantern',shop.lantern);
+     flat(roofTile,-300,roof,0,600,roof-560,3,hall===1?1:hall===2?.52:hall===4?.88:.84);
+     if(hall!==1&&!reflection){
+       flat(tiles.post,-300,574,22,600,22,0,.8);
+       quad(tiles.post,point(-300,552,0),[-nz*600,0,nx*600],[-nx*25,0,-nz*25],0,.4);
+     }
      if(hall!==1)for(const u of [-300,276])flat(tiles.post,u,roof,12,24,roof-560);
    }
    if(s.door){
@@ -406,8 +494,13 @@ function galleryEngine(canvas,hall,X,Z){
      flat(get('door'+s.slot,()=>shop.plate(s.title,true)),-118,480,13,236,59);
    }else flat(artWall(),-300,560,0,600,560,3,light);
    if(!reflection&&hall!==1){
-     flat(tiles.post,-300,560,12,24,560);flat(tiles.post,276,560,12,24,560);
-     reveal(-276,560,0,12,560,.55);reveal(276,560,0,12,560,.6);
+     const projection=hall===4?108:hall===3?26:65;
+     for(const sign of [-1,1]){
+       flat(tiles.post,sign<0?-300:276,560,projection,24,560);
+       reveal(sign*276,560,0,projection,560,sign<0?.52:.65);
+       flat(tiles.post,sign<0?-300:268,72,projection+9,32,72,0,.75);
+       flat(tiles.post,sign<0?-300:265,560,projection+8,35,54,0,.92);
+     }
      quad(tiles.post,point(-300,523,0),[-nz*600,0,nx*600],[-nx*26,0,-nz*26],0,.52);
    }
    if(!s.image)return;
@@ -462,11 +555,17 @@ function galleryEngine(canvas,hall,X,Z){
    quad(tiles.floor,[-X,0,-Z],[2*X,0,0],[0,0,2*Z],1);
    quad(tiles.ceiling,[-X,roof,-Z],[2*X,0,0],[0,0,2*Z],2);
    for(const s of visible)bay(s,false);
+   if(hall===3){
+     for(let z=-Z+600;z<Z;z+=1200){
+       quad(tiles.post,[-X,roof,z],[X*2,0,0],[0,-54,0],0,.39);
+       quad(tiles.post,[-X,roof-54,z],[X*2,0,0],[0,0,41],0,.32);
+     }
+   }
    if(hall===4){
      // Ribbed vaults, extruded from both sides of the nave.
-     for(let z=-Z+200;z<Z;z+=600)for(const sign of [-1,1]){
+     for(let z=-Z+590;z<Z;z+=1200)for(const sign of [-1,1]){
        for(let i=0;i<8;i++){
-         const point=j=>[sign*X*Math.cos(j*Math.PI/16),545+400*Math.sin(j*Math.PI/16),z];
+         const point=j=>[sign*X*Math.cos(j*Math.PI/16),560+597*Math.sin(j*Math.PI/16),z];
          const a=point(i),b=point(i+1);
          quad(tiles.post,a,[b[0]-a[0],b[1]-a[1],0],[0,0,28],0,.68);
        }

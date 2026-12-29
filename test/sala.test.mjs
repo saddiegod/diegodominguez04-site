@@ -96,14 +96,18 @@ test('Portada: obra, entrada caminable y tres accesos independientes',()=>{
 
 test('Alas, cédulas independientes y relato sin interpolación',()=>{
  const notes=JSON.parse(read('editorial/cedulas.json'));
- assert.equal(Object.keys(notes).length,24);
+ assert.equal(Object.keys(notes).length,58);
+ assert.equal(new Set(Object.values(notes).map(note=>note.titulo)).size,58);
+ assert.equal(new Set(Object.values(notes).map(note=>note.texto)).size,58);
+ assert.ok(rooms[4].includes(notes.triptico.titulo));
  for(const [i,html] of rooms.entries()){
    assert.equal(html.match(/id="ala-/g).length,5);
    assert.ok(html.includes('/js/ambiente.js'));
-   for(const {content} of articles(html)){
-     assert.equal(content.includes('class="note"'),i!==3);
+   for(const {key,content} of articles(html)){
+     const {titulo,texto,detalle}=notes[key];
+     for(const field of [titulo,texto,detalle])assert.ok(content.includes(field),key);
      assert.ok(!content.includes('undefined'));
    }
  }
- assert.equal(new Set(articles(rooms[4]).map(a=>a.content.split('class="note"')[1].split('</details>')[0])).size,1);
+ assert.equal(new Set(articles(rooms[4]).map(a=>a.content.split('class="note"')[1].split('</details>')[0])).size,3);
 });
