@@ -99,7 +99,7 @@ function openRoom(){
     if(opened===page||room.hidden)return;
     const index=page-(hall===4?1:0);
     if(zoneFor(index)!==wing)changeWing(zoneFor(index),index);
-    else approach(index<0?origin:paintings[index]);
+    else if(near!==(index<0?origin:paintings[index]))approach(index<0?origin:paintings[index]);
     action.focus({preventScroll:true});
   });
   back.onclick=()=>displayNote(page-1);
@@ -115,8 +115,9 @@ function openRoom(){
       e.preventDefault();displayNote(page+(e.key==='ArrowLeft'?-1:1));
     }
   };
-  label.onclick=()=>{
-    opened=active.altar?0:active.index+(hall===4?1:0);
+  label.onclick=()=>openPlate(active);
+  function openPlate(work){
+    opened=work.altar?0:work.index+(hall===4?1:0);
     displayNote(opened);
     medallion.showModal();
   };
@@ -139,6 +140,14 @@ function openRoom(){
   const zoneFor=i=>hall?0:Math.max(0,spans.findLastIndex(n=>i>=n));
   const surfaces=[],paintings=[];
   let cols,rows,X,Z,origin,wing,render;
+  // Leave room for a tablet inside each bay, clear of the pilasters at ±265.
+  const plate={gap:26,width:70,height:105,top:285};
+  const offsetX=(plate.gap+plate.width-15)/2;
+  function measure(s){
+    const ar=s.image.naturalWidth/s.image.naturalHeight||1.6;
+    s.w=Math.min(330,277*ar);s.h=s.w/ar;
+    s.plate.left=s.w/2+plate.gap;
+  }
   function install(zone){
     wing=zone;
     const gate=n=>({textContent:wings[n].firstElementChild.textContent+' · '+wings[n].lastChild.textContent,wing:n});
@@ -174,12 +183,15 @@ function openRoom(){
         const title=altar?'Dios ha muerto':door?.textContent||entries[index]?.querySelector('em').textContent||'';
         const s={a,nx,nz,x:nx*dist-nz*side,z:nz*dist+nx*side,slot,index,image,title,door,altar};
         if(image){
+          const note=(altar?list:works[index]).querySelector('.note');
+          s.plate={...plate,lines:Array.from(note.querySelectorAll('h3,p'),el=>el.textContent)};
+          measure(s);
           s.request=()=>{
             if(!image.hasAttribute('src'))image.src=image.dataset.thumb;
             image.loading='eager';
           };
           if(!altar)paintings[index]=s;
-          image.onload=()=>{if(!room.hidden){if(s===near)resize();else schedule()}};
+          image.onload=()=>{measure(s);if(!room.hidden){if(s===near)resize();else schedule()}};
         }
         surfaces.push(s);
       }
@@ -306,7 +318,7 @@ function openRoom(){
     focal=Math.min(view.clientWidth*.84,view.clientHeight*.89);
     if(near){
       const d=distance(near);
-      x=near.x-near.nx*d;z=near.z-near.nz*d;
+      [x,z]=position(near,d);
     }
     draw();
   }
@@ -338,12 +350,14 @@ function openRoom(){
     }
     tick(start);
   }
+  function position(s,d){
+    return [s.x-s.nx*d-s.nz*offsetX,s.z-s.nz*d+s.nx*offsetX];
+  }
   function distance(s){
-    const ar=s.image.naturalWidth/s.image.naturalHeight||1.6;
-    const width=Math.min(411,277*ar);
+    measure(s);
     const margin=view.clientHeight<=540?130:hall===3?260:215;
-    const fitWidth=(width+44)*focal/(view.clientWidth*.89);
-    const fitHeight=(width/ar+126)*focal/Math.max(145,view.clientHeight-margin);
+    const fitWidth=(s.w+30+2*offsetX)*focal/(view.clientWidth*.89);
+    const fitHeight=(s.h+126)*focal/Math.max(145,view.clientHeight-margin);
     return Math.min(2*(s.nx?X:Z)-185,15+Math.max(fitWidth,fitHeight,210));
   }
   function approach(s){
@@ -371,7 +385,7 @@ function openRoom(){
         location.assign(url.href);return;
       }
       s.request();
-      move(s.x-s.nx*distance(s),s.z-s.nz*distance(s),s.a,s);
+      move(...position(s,distance(s)),s.a,s);
     }
   }
   function step(d){
@@ -420,6 +434,11 @@ function openRoom(){
     if(h>=eye){
       const stride=Math.min(eye/v,300/hypot(1,u));
       return walk(stride,u*stride);
+    }
+    if(s.plate&&medallion.showModal){
+      const p=s.plate;
+      const y=eye-h;
+      if(side>=p.left-5&&side<=p.left+p.width+8&&y<=p.top+6&&y>=p.top-p.height-6)return openPlate(s);
     }
     if(s.image&&Math.abs(side)<=s.w/2+25&&h>=-38-s.h/2-25&&h<=s.h/2+35)approach(s);
     if(s.door&&Math.abs(side)<=166&&h>=-276)approach(s);

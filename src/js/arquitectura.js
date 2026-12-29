@@ -320,6 +320,35 @@ function atelier(hall,wing){
       c.font='29px Georgia,serif';c.fillText(title,160,40,294);grain(8);
     },128);
   }
+  function inscription([title,...paragraphs]){
+    return sheet(512,480,720,({c,rect,ramp})=>{
+      rect(ramp(0,0,480,720,'#846233','#fff0c3','#ac8349'),0,0,480,720);
+      rect('#593f27',6,6,468,708);
+      rect(ramp(0,0,480,720,'#fff5da','#ead8b7'),9,9,462,702);
+      c.fillStyle=shade;c.font='italic 35px Georgia,serif';
+      c.fillText(title,36,75,408);
+      rect(metal,36,99,408,3);
+      // Fit the complete inscription without truncating a verse or paragraph.
+      for(let size=26;size>=12;size--){
+        c.font=size+'px Georgia,serif';
+        const lines=[];
+        for(const paragraph of paragraphs){
+          let line='';
+          for(const word of paragraph.split(' ')){
+            const next=line?line+' '+word:word;
+            if(line&&c.measureText(next).width>408){lines.push(line);line=word}
+            else line=next;
+          }
+          lines.push(line,'');
+        }
+        if((lines.length-2)*size*1.27>510)continue;
+        c.fillStyle='#241d17';
+        lines.forEach((line,i)=>c.fillText(line,36,148+i*size*1.27));
+        break;
+      }
+      rect(metal,208,676,64,3);
+    });
+  }
   function portal(){
     return sheet(512,300,400,({c,rect,ramp,pool,grain})=>{
       rect('#131311',0,0,300,400);
@@ -339,7 +368,7 @@ function atelier(hall,wing){
   const shadow=()=>sheet(256,256,256,({c,rect})=>{
     c.shadowColor='#000';c.shadowBlur=12;c.shadowOffsetY=5;rect('#000',17,17,222,222);
   });
-  return {environment,lantern,panel,floor,ceiling,wall,post,plate,frame,portal,shadow};
+  return {environment,lantern,panel,floor,ceiling,wall,post,plate,inscription,frame,portal,shadow};
 }
 
 // A single perspective projection for walls, art, reflections and picking.
@@ -524,9 +553,11 @@ function galleryEngine(canvas,hall,X,Z){
        return panel;
      }),-w/2,cy+h/2,14.6,w,h);
    }
-   if(!reflection&&!s.focused&&hall!==3){
-     const plaque=get('label'+s.slot,()=>shop.plate(s.title,false));
-     flat(plaque,-75,cy-H/2-12,3,150,37.5);
+   if(!reflection){
+     const {left,top,width,height,lines}=s.plate;
+     flat(tiles.shadow,left-6,top+5,1,width+14,height+16,4);
+     for(const u of [left,left+width])reveal(u,top,0,5,height,.65);
+     flat(get('label'+s.slot,()=>shop.inscription(lines)),left,top,5,width,height);
    }
  }
  function render({x,z,yaw,horizon,focal,eye,surfaces,near,active}){
@@ -545,9 +576,7 @@ function galleryEngine(canvas,hall,X,Z){
    });
    for(const s of visible){
      if(!s.image)continue;
-     s.request();s.focused=s===near;
-     const aspect=s.image.naturalWidth/s.image.naturalHeight||1.6;
-     s.w=Math.min(411,277*aspect);s.h=s.w/aspect;
+     s.request();
    }
    gl.uniform1f(loc.flip,-1);
    for(const s of visible)bay(s,true);

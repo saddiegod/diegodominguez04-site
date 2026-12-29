@@ -191,7 +191,6 @@ body:has(#room:not([hidden]))>header{background:none;padding-bottom:8px}
 #medallion h2{font:400 clamp(26px,6vw,38px)/1.07 Fraunces,Georgia;margin:0 0 .56em;text-wrap:balance}
 #medallion p{font:clamp(17px,2.1vw,20px)/1.46 "Source Serif 4",Georgia;margin:0 0 .86em;text-wrap:pretty}
 #medallion small{color:var(--bronze);letter-spacing:.13em}
-#medallion aside small{font-size:10px}
 @media(min-width:780px),(orientation:landscape) and (max-height:540px){
  #medallion{width:min(92vw,1150px)}
  #medallion section{display:grid;grid-template-columns:1.08fr 1fr;align-items:start}
