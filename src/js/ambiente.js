@@ -81,13 +81,24 @@
     if(music.src)save('tiempo-'+music.src.split('/').pop().split('.')[0],music.currentTime);
     music.pause();
   }
+  function playing(){
+    if(!wanted||music.paused||!music.src.endsWith("/"+track+".mp3"))return;
+    fade(Number(volume.value));
+    state(true);
+    save('activa','1');
+  }
+  // WebKit puede empezar a reproducir durante una búsqueda de posición.
+  music.addEventListener('playing',playing);
   async function play(){
     const request=++attempt;
     clearTimeout(timer);
     wanted=true;
     if(!music.src||!music.src.endsWith("/"+track+".mp3")){
       music.src='/audio/'+track+'.mp3';
-      music.onloadedmetadata=()=>{music.currentTime=Number(read('tiempo-'+track))||0};
+      music.onloadedmetadata=()=>{
+        const point=Number(read('tiempo-'+track));
+        if(point>0&&point<music.duration)music.currentTime=point;
+      };
     }
     try{
       if(!context && window.AudioContext && navigator.userActivation?.isActive){
@@ -102,11 +113,9 @@
       if(!gain)music.volume=Number(volume.value);
       await music.play();
       if(request!==attempt||!wanted)return;
-      fade(Number(volume.value));
-      state(true);
-      save('activa','1');
+      playing();
     }catch{
-      if(request!==attempt)return;
+      if(request!==attempt||!music.paused)return;
       state(false);
       button.title='Reintentar · '+tracks[index];
     }
