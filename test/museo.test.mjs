@@ -1,15 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
-import {tmpdir} from 'node:os';
-import {join} from 'node:path';
-import {BlobsServer} from '@netlify/blobs/server';
-import {setEnvironmentContext} from '@netlify/blobs';
-import {store} from '../netlify/lib/store.mjs';
-import rate from '../netlify/functions/rate.mjs';
-import report from '../netlify/functions/report.mjs';
-import comment from '../netlify/functions/comment.mjs';
-import alerts from '../netlify/functions/exhibitions.mjs';
+import {readFileSync,existsSync} from 'node:fs';
+import {localDB} from './local-d1.mjs';
+import {databases} from '../server/lib/d1.mjs';
+import {store} from '../server/lib/store.mjs';
+import rate from '../server/functions/rate.mjs';
+import report from '../server/functions/report.mjs';
+import comment from '../server/functions/comment.mjs';
+import alerts from '../server/functions/exhibitions.mjs';
 
 const read=path=>readFileSync(path,'utf8');
 test('Catálogo, versos, enlaces y calendario',()=>{
@@ -29,19 +27,16 @@ test('Catálogo, versos, enlaces y calendario',()=>{
     const original=verses(manuscript.split('id="'+p.id+'"')[1]);
     const reading=p.id==='poema-amour-fou'?page.replace(/<h2 lang="it">.*?<\/h2>|<div class="separator" aria-hidden="true">◆<\/div>/g,''):page;
     assert.ok(verses(reading).startsWith(original),p.id);
-    assert.ok(existsSync('dist'+page.match(/property="og:image" content="https:\/\/diegodominguez04.com([^"]+)"/)[1]));
+    assert.ok(existsSync('dist'+page.match(/property="og:image" content="https:\/\/diegodominguez2004.com([^"]+)"/)[1]));
   }
   assert.doesNotMatch(sitemap,/\/(compra-|tienda|atlas)/);
   assert.doesNotMatch(read('dist/365/index.html'),/buy\.stripe|\/tienda\//);
 });
 
 test('Voto editable, límites, privacidad, doble confirmación y baja sin correo externo',async t=>{
-  const directory=mkdtempSync(join(tmpdir(),'museo-'));
-  const server=new BlobsServer({directory,token:'local'});
-  const {address}=await server.start();
-  t.after(async()=>{await server.stop();rmSync(directory,{recursive:true,force:true})});
-  const apiURL=new URL(address).origin;
-  setEnvironmentContext({apiURL,edgeURL:apiURL,uncachedEdgeURL:apiURL,siteID:'local',token:'local'});
+  const db=localDB();
+  t.after(()=>db.close());
+  databases.enterWith(db);
   for(const k of ['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','IP_SALT','NOTIFY_EMAIL'])delete process.env[k];
   Object.assign(process.env,{NOTIFY_FROM:'test@example.invalid',RESEND_API_KEY:'test',CONTEXT:'production'});
   const origin='https://example.invalid';
@@ -52,8 +47,7 @@ test('Voto editable, límites, privacidad, doble confirmación y baja sin correo
       messages.push(JSON.parse(opts.body).text);
       return Promise.resolve(new Response('{}'));
     }
-    if(!String(url).startsWith(apiURL))throw Error('Solo localhost');
-    return fetchLocal(url,opts);
+    throw Error('Sin conexiones externas');
   };
   t.after(()=>{globalThis.fetch=fetchLocal});
   await store().get('check');
@@ -222,7 +216,7 @@ test('El libro y cada recorrido tienen vecinos propios y destinos válidos',()=>
     assert.equal(list.libro.next?.url,poems[i+1]?.url);
     for(const path of Object.values(list)){
       for(const item of [path.prev,path.next].filter(Boolean)){
-        const url=new URL(item.url,'https://diegodominguez04.com');
+        const url=new URL(item.url,'https://diegodominguez2004.com');
         const file='dist'+url.pathname+'index.html';
         assert.ok(existsSync(file),file);
         if(url.hash)assert.ok(read(file).includes('id="'+url.hash.slice(1)+'"'));

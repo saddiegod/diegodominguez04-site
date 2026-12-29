@@ -160,8 +160,8 @@ export function library(pages,e){
       .replace('<figure id="'+p.id+'">','<figure>')
       .replace('</body>',(folio ? extras : script('pagina'))+'</body>')
       .replace('</head>',(folio ? readerCSS : '')+'</head>');
-    pages.set(p.art.page,content.replace('https://diegodominguez04.com'+p.art.page,'https://diegodominguez04.com'+p.url));
-    pages.set(p.url,content.replace('https://diegodominguez04.com'+p.art.page,'https://diegodominguez04.com'+p.url));
+    pages.set(p.art.page,content.replace('https://diegodominguez2004.com'+p.art.page,'https://diegodominguez2004.com'+p.url));
+    pages.set(p.url,content.replace('https://diegodominguez2004.com'+p.art.page,'https://diegodominguez2004.com'+p.url));
     images.set(p.url,p.art.cover);
   }
   const exhibits=collections.map(c=>({

@@ -17,7 +17,7 @@ const asset = (collection, file) => `/img/${collection.estilo === 'lunar' ? 'fas
 const book = '/365/';
 const archive = '/obra/colecciones/';
 const atlas = '/museo/';
-const origin = 'https://diegodominguez04.com';
+const origin = 'https://diegodominguez2004.com';
 const position = new Intl.NumberFormat('es-MX', { minimumIntegerDigits: 2 });
 const monthName = new Intl.DateTimeFormat('es-MX', { month: 'long', timeZone: 'UTC' });
 

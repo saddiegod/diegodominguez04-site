@@ -3,7 +3,7 @@ import {input,json,safe,validSubmission} from '../lib/api.mjs';
 import {allow,digest,store,update} from '../lib/store.mjs';
 import {configured,mail} from '../lib/mail.mjs';
 export const config={path:'/api/exhibitions'};
-const site='https://diegodominguez04.com';
+const site='https://diegodominguez2004.com';
 export default safe(async(request,context)=>{
   if(request.method==='GET')return json({available:configured() && process.env.CONTEXT==='production'});
   if(request.method!=='POST'||request.headers.get('origin')!==new URL(request.url).origin)return json({},403);

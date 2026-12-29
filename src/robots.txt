@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /api/punto
 Allow: /
 
-Sitemap: https://diegodominguez04.com/sitemap.xml
+Sitemap: https://diegodominguez2004.com/sitemap.xml

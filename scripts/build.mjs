@@ -28,7 +28,7 @@ function appendix(url) {
   return '<aside' + visibility + '><details><summary>' + heading + '</summary><ul>' + list + '</ul></details></aside>';
 }
 const poemCount = JSON.parse(read('data/poemas.json')).length;
-const origin = 'https://diegodominguez04.com';
+const origin = 'https://diegodominguez2004.com';
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist');
 await fonts();
@@ -43,7 +43,7 @@ function build(dir = '') {
       const url = '/' + name.replace(/index\.html$/,'');
       let page = read(source);
       if (url === '/365/') {
-        page = bookMarkup(page,escape).replaceAll('https://diegodominguez04.com/"', 'https://diegodominguez04.com/365/"');
+        page = bookMarkup(page,escape).replaceAll('https://diegodominguez2004.com/"', 'https://diegodominguez2004.com/365/"');
       }
       writePage(url, destination, page, source);
     } else {
@@ -141,3 +141,5 @@ const associations = JSON.parse(read('editorial/constelaciones.json'))
   .filter(entry => entry.estado === 'confirmada' && publishedPoems.has(entry.poema) && typeof entry.tema === 'string' && entry.tema.trim())
   .map(({ poema, tema }) => ({ poema, tema }));
 writeFileSync('dist/data/constelaciones.json', JSON.stringify(associations));
+
+for(const file of ['_headers','_redirects','_routes.json'])cpSync('server/'+file,'dist/'+file);
