@@ -9,7 +9,7 @@ function openRoom(){
   const works=[...document.querySelectorAll('article')];
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI,hypot,atan2}=Math;
-  const dialog=$('dialog');
+  const dialog=$('#study');
   function study(link){
     if(!dialog.showModal){location.href=link.href;return}
     const img=dialog.querySelector('img');
@@ -61,70 +61,114 @@ function openRoom(){
   function revealList(){
     for(const img of previews)if(!img.hasAttribute('src'))img.src=img.dataset.thumb;
   }
+  const hall=Number(document.body.dataset.hall),eye=212;
+  const label=$('#label'),medallion=$('#medallion'),captionText=$('#caption');
+  medallion.querySelector('button').onclick=()=>medallion.close();
+  label.onclick=()=>{
+    $('#noteTitle').textContent=hall===4?'Dios ha muerto':active.title;
+    medallion.querySelector('p').textContent=works[Math.max(0,active.index)].querySelector('.note p').textContent;
+    medallion.showModal();
+  };
+  const resume=$('#resume');
+  try{
+    const last=localStorage.getItem('museo:volver');
+    if([...plan.querySelectorAll('[data-total]')].some(l=>l.pathname===last)){
+      resume.href=last+'#regreso';resume.hidden=false;
+    }
+  }catch{}
   const canvas=document.createElement('canvas');
   if(!window.PointerEvent||typeof galleryEngine!=='function')return revealList();
   view.append(canvas);
-  const hall=Number(document.body.dataset.hall),eye=212;
   const wrap=a=>atan2(sin(a),cos(a));
   const entries=[...list.querySelectorAll('.entry')];
   const doors=[...list.querySelectorAll('[data-door]')];
-  // Clockwise bays, starting on the north wall. Door indices never enter the poem sequence.
-  const [width,rows,doorSlots]=[
-    [6,3,[5,8,14,17]],[2,2,[3,6,7]],[3,2,[3,6,9]],
-    [12,4,[12,26,30,31]],[3,2,[4,6,8,9]]
-  ][hall]||[4,3,doors.map((_,i)=>3+i*3)];
-  const portals=doorSlots.slice();
-  while(portals.length<doors.length)portals.push(portals.at(-1)+1);
-  const cols=Math.max(width,Math.ceil((entries.length+portals.length+(hall===4?1:0))/2)-rows);
-  const X=cols*300,Z=rows*300;
-  let render;
+  // Each room owns its geometry. Work indices remain global to preserve saved links.
+  const wings=[...plan.querySelectorAll('.wings a')];
+  const spans=[0,2,6,9,13,entries.length];
+  const zoneFor=i=>hall?0:Math.max(0,spans.findLastIndex(n=>i>=n));
+  const surfaces=[],paintings=[];
+  let cols,rows,X,Z,origin,wing,render;
+  function install(zone){
+    wing=zone;
+    const gate=n=>({textContent:wings[n].textContent,wing:n});
+    const permanent=[
+      [2,2,[1,2,3,5,6,7],[gate(1),...doors,gate(1)]],
+      [3,1,[3,5,6,7],[gate(2),doors[1],doors[3],gate(0)]],
+      [2,1,[1,3,5],[gate(3),doors[0],gate(1)]],
+      [2,2,[1,3,5,7],[doors[3],doors[2],gate(4),gate(2)]],
+      [1,3,[2,4,6],[gate(3),gate(0),gate(3)]]
+    ];
+    const [w,d,slots,targets=doors]=hall?[
+      null,[4,2,[3,6,9]],[3,2,[3,6,9]],[12,4,[12,26,30,31]],[3,3,[5,7,9,11]]
+    ][hall]:permanent[zone];
+    cols=w;rows=d;X=w*300;Z=d*300;
+    let next=hall?0:spans[wing];
+    const limit=hall?entries.length:spans[wing+1];
+    surfaces.length=0;
+    for(let wall=0;wall<4;wall++){
+      const a=wall*PI/2,nx=Math.round(sin(a)),nz=-Math.round(cos(a));
+      const length=wall%2?rows:cols,dist=wall%2?X:Z;
+      for(let j=0;j<length;j++){
+        const slot=surfaces.length;
+        const door=targets[slots.indexOf(slot)%targets.length];
+        const altar=hall===4&&slot===0;
+        const side=600*(j+.5-length/2);
+        const niche=hall===1&&![0,2,5,8,11].includes(slot);
+        const index=door||altar||niche||next===limit?-1:next++;
+        const image=altar?list.querySelector('.study img'):entries[index]?.querySelector('img');
+        const title=altar?'Dios ha muerto':door?.textContent||entries[index]?.querySelector('em').textContent||'';
+        const s={a,nx,nz,x:nx*dist-nz*side,z:nz*dist+nx*side,slot,index,image,title,door,altar};
+        if(image){
+          s.request=()=>{
+            if(!image.hasAttribute('src'))image.src=image.dataset.thumb;
+            image.loading='eager';
+          };
+          if(!altar)paintings[index]=s;
+          image.onload=()=>{if(!room.hidden){if(s===near)resize();else schedule()}};
+        }
+        surfaces.push(s);
+      }
+    }
+    origin=surfaces[0];
+    if(!hall){
+      room.querySelector('.location').firstChild.textContent=wings[wing].lastChild.textContent;
+      wings.forEach((a,i)=>a.classList.toggle('here',i===wing));
+      document.body.dataset.wing=wing;
+    }
+    if(render)render.configure(X,Z,wing);
+  }
+  install(0);
   try{render=galleryEngine(canvas,hall,X,Z)}catch(err){console.warn(err);return revealList()}
   if(!render)return revealList();
-  const surfaces=[],paintings=[];
-  let next=0;
-  for(let wall=0;wall<4;wall++){
-    const a=wall*PI/2,nx=Math.round(sin(a)),nz=-Math.round(cos(a));
-    const length=wall%2?rows:cols,dist=wall%2?X:Z;
-    for(let j=0;j<length;j++){
-      const slot=surfaces.length;
-      const door=doors[portals.indexOf(slot)%doors.length];
-      const altar=hall===4&&slot===0;
-      const index=door||altar||next===entries.length?-1:next++;
-      const side=600*(j+.5-length/2);
-      const image=altar?list.querySelector('.study img'):entries[index]?.querySelector('img');
-      const title=altar?'Dios ha muerto':door?.textContent||entries[index]?.querySelector('em').textContent||'';
-      const s={a,nx,nz,x:nx*dist-nz*side,z:nz*dist+nx*side,slot,index,image,title,door,altar};
-      if(image){
-        s.request=()=>{
-          if(!image.hasAttribute('src'))image.src=image.dataset.thumb;
-          image.loading='eager';
-        };
-        if(!altar)paintings.push(s);
-        image.addEventListener('load',()=>{
-          if(!room.hidden){if(s===near)resize();else schedule()}
-        });
-
-      }
-      surfaces.push(s);
-    }
+  function changeWing(zone,index){
+    stop();install(zone);caption=null;prior=null;near=null;
+    [x,z,yaw]=arrival();
+    if(index!=null){near=paintings[index];yaw=near.a;near.request()}
+    resize();remember();
+    if(!motion.matches)canvas.animate([{opacity:.05},{opacity:1}],{duration:380});
   }
-  const origin=surfaces[0];
   const returnKey='sala:camara:'+location.pathname;
   let prior;
   function remember(){
-    try{sessionStorage.setItem(returnKey,JSON.stringify({x,z,yaw,slot:near?.slot,prior}))}catch{}
+    try{
+      const state=JSON.stringify({x,z,yaw,slot:near?.slot,prior,wing});
+      sessionStorage.setItem(returnKey,state);
+      localStorage.setItem(returnKey,state);
+      localStorage.setItem('museo:volver',location.pathname);
+    }catch{}
   }
   function restore(){
     try{
-      const state=JSON.parse(sessionStorage.getItem(returnKey));
+      const state=JSON.parse(sessionStorage.getItem(returnKey)||localStorage.getItem(returnKey));
+      if(!hall&&wings[state?.wing])install(state.wing);
       if(!state||![state.x,state.z,state.yaw].every(Number.isFinite)||Math.abs(state.x)>X-180||Math.abs(state.z)>Z-180)return;
       ({x,z,yaw,prior}=state);
-      near=surfaces[state.slot];hint.hidden=true;
+      near=surfaces[state.slot]?.image?surfaces[state.slot]:null;hint.hidden=true;
     }catch{}
   }
   function arrival(){
     const tall=innerWidth<innerHeight;
-    const offset=tall?172:365,distance=tall?540:665;
+    const offset=cols===1?0:tall?155:330,distance=Math.min(2*Z-190,hall===1||hall===4?740:tall?598:714);
     return [origin.x+offset,-Z+distance,-Math.atan2(offset-30,distance)];
   }
   const entrance=arrival();
@@ -146,11 +190,11 @@ function openRoom(){
     return {s:surfaces[offset+j],depth,side:side-600*j-300};
   }
 
-  const horizon=.485;
+  let horizon=hall===3?.417:hall===1||hall===4?.555:.485;
   function project(){
     if(!canvas.width||!canvas.height||failed)return;
     try{
-      render({x,z,yaw,horizon,focal:focal*canvas.width/view.clientWidth,eye,surfaces,near});
+      render({x,z,yaw,horizon,focal:focal*canvas.width/view.clientWidth,eye,surfaces,near,active});
     }catch(error){console.warn(error);fallback()}
   }
 
@@ -171,15 +215,27 @@ function openRoom(){
       room.style.setProperty('--plaque-y',(horizon*view.clientHeight+(near.h/2+6)*focal/(distance(near)-3))+'px');
     }
     const label=active.door?'Atravesar':near===active?(active.altar?'Comenzar':'Leer'):'Acercarse';
-    const key=active.slot+label;
+    const key=wing+":"+active.slot+label+Boolean(pending);
     if(key===caption)return;
     caption=key;
     zoom.hidden=near!==active;
-    plaque.hidden=zoom.hidden;
+    $('#label').hidden=zoom.hidden||hall===3;
+    const story=hall===3&&active.image&&!pending;
+    captionText.hidden=!story;
+    if(story){
+      captionText.replaceChildren(...works[active.index].querySelector('.verses').cloneNode(true).childNodes);
+      seen.add('#'+works[active.index].id);
+      try{sessionStorage.setItem(storage,JSON.stringify([...seen]))}catch{}
+      progress();
+      hint.hidden=true;
+    }
+    if(hall===3&&active.image)document.dispatchEvent(new CustomEvent('score',{detail:active.index<15?2:3}));
+    if(hall===2)room.classList.toggle('outside',active.index===6);
+    plaque.hidden=zoom.hidden||hall===3;
     plaque.textContent=active.title;
     home.textContent=near&&prior?'Retroceder':'Centrar';
     const next=paintings[active.index+1];
-    if(next&&!navigator.connection?.saveData)next.request();
+    if(next&&zoneFor(next.index)===wing&&!navigator.connection?.saveData)next.request();
     action.textContent=active.title;
     const sub=document.createElement('small');
     sub.textContent=(active.altar?'Tríptico · ':active.door?'':(active.index+1)+' / '+works.length+' · ')+label;
@@ -187,6 +243,7 @@ function openRoom(){
   }
   function resize(){
     if(!view.clientWidth||!view.clientHeight)return;
+    if(hall===3)horizon=view.clientWidth>view.clientHeight?.47:.417;
     const ratio=Math.min(2,devicePixelRatio,1800/Math.max(view.clientHeight,view.clientWidth));
     canvas.width=Math.round(view.clientWidth*ratio);
     canvas.height=Math.round(view.clientHeight*ratio);
@@ -228,10 +285,12 @@ function openRoom(){
   function distance(s){
     const ar=s.image.naturalWidth/s.image.naturalHeight||1.6;
     const width=Math.min(411,277*ar);
-    return 15+Math.max((width+44)*focal/(view.clientWidth*.89),(width/ar+126)*focal/Math.max(145,view.clientHeight-130),210);
+    return Math.min(2*(s.nx?X:Z)-185,15+Math.max((width+44)*focal/(view.clientWidth*.89),(width/ar+126)*focal/Math.max(145,view.clientHeight-(hall===3&&view.clientHeight>540?260:130)),210));
   }
   function approach(s){
     if(s.door){
+      if(s.door.wing!=null){changeWing(s.door.wing);return}
+      dispatchEvent(new Event('museum-exit'));
       remember();
       const preload=document.createElement('link');
       preload.rel='prefetch';preload.href=s.door.href;document.head.append(preload);
@@ -257,6 +316,8 @@ function openRoom(){
     const from=pending||active;
     if(hall===4&&((from.index===2&&d===1)||(from.index===0&&d===-1))){approach(origin);return}
     const i=from.index<0?(d>0?0:works.length-1):(from.index+d+works.length)%works.length;
+    if(hall===3&&i===0&&from.index===works.length-1){location.hash='lista';return}
+    if(zoneFor(i)!==wing)return changeWing(zoneFor(i),i);
     approach(paintings[i]);
   }
   function walk(forward,right){
@@ -327,7 +388,7 @@ function openRoom(){
   entries.forEach((link,i)=>link.addEventListener('click',e=>{
     if(failed||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;
     e.preventDefault();
-    selection=paintings[i];
+    selection=i;
     location.hash='sala';
   }));
   function route(initial=false){
@@ -348,6 +409,7 @@ function openRoom(){
       a.href=failed?'#lista':'#sala';a.textContent=failed?'Lista de obras':'Volver a la sala';
     }
     if(reading>=0){
+      if(zoneFor(reading)!==wing){install(zoneFor(reading));prior=null;near=null}
       const w=works[reading];
       if(previous<0&&!(near?.altar&&reading===0)&&near!==paintings[reading]){
         const s=paintings[reading];
@@ -357,9 +419,12 @@ function openRoom(){
     }else if(menu||map){
       (map?plan:list).querySelector('a').focus({preventScroll:true});
     }else{
-      resize();
-      if(selection){
-        if(selection!==near)approach(selection);
+      const jump=location.hash.match(/^#ala-([0-4])$/);
+      if(jump&&!hall)changeWing(+jump[1]);
+      else resize();
+      if(selection!=null){
+        if(zoneFor(selection)!==wing)changeWing(zoneFor(selection),selection);
+        else if(paintings[selection]!==near)approach(paintings[selection]);
         selection=null;
       }
       if(!initial)action.focus({preventScroll:true});
@@ -372,7 +437,7 @@ function openRoom(){
   addEventListener('hashchange',()=>route());
   addEventListener('resize',()=>{if(!room.hidden)resize()});
   addEventListener('keydown',e=>{
-    if(dialog.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    if(dialog.open||medallion.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
     if(e.key==='Escape'){if(room.hidden)location.hash=failed?'lista':'sala';else home.click();return}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
       const d=e.key==='ArrowRight'?1:-1;

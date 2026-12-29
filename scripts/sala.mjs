@@ -1,3 +1,6 @@
+import {readFileSync} from 'node:fs';
+const notes=JSON.parse(readFileSync('editorial/cedulas.json','utf8'));
+const wings=['La doble mirada','Teatro de máscaras','Cámara de resonancia','La mesa y el altar','Última luz'];
 import {pieces} from './piezas.mjs';
 import {order} from './permanente.mjs';
 import {additions,fourth} from './lote.mjs';
@@ -67,19 +70,23 @@ function render(r,i,rooms,e){
   const thumb=src=>`<img loading="lazy" data-thumb="${src}" alt=""><noscript>${image(src,'')}</noscript>`;
   const study=(src,alt)=>`<a class="study" href="${src}" aria-label="Ampliar · ${e(alt)}">${image(src,alt)}</a>`;
   const title=w=>i===4?e(w.caption):e(w.title)+(w.caption?' · '+e(w.caption):'');
+  const note=w=>notes[i===4?'triptico':w.key.replace(/^(filosofando-4)-\d$/,'$1')];
+  const wingLinks=wings.map((t,n)=>`<a id="ala-${n}" href="${i?rooms[0].url:''}#ala-${n}"><small>${['I','II','III','IV','V'][n]}</small>${t}</a>`).join('');
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${e(r.titulo)} | Museo Diego Domínguez</title>
 <link rel="icon" href="/img/favicon.svg">
 <link rel="stylesheet" href="/css/tipos.css"><link rel="stylesheet" href="/css/sala.css">
-<script src="/js/arquitectura.js" defer></script><script src="/js/sala.js" defer></script></head>
+<script src="/js/arquitectura.js" defer></script><script src="/js/ambiente.js" defer></script><script src="/js/sala.js" defer></script></head>
 <body data-hall="${i}">
-<header><a href="/museo/">← Salir</a><button hidden data-home>Centrar</button><a href="#plano">Plano</a><a href="#lista">Índice</a></header>
+<header><a href="/museo/">← Salir</a><button hidden data-home>Centrar</button><button id="sound" hidden aria-label="Música">♫</button><a href="#plano">Plano</a><a href="#lista">Índice</a></header>
 <main>
 <section id="room" hidden aria-label="${e(label(i))}">
   <div id="viewport" aria-hidden="true"></div>
   <a class="location" href="#lista">${e(label(i))}<span data-count></span></a>
+  <div id="caption" hidden></div>
+  <button id="label" hidden>Nota curatorial</button>
   <p id="hint">Arrastra para explorar · Toca una obra</p>
   <nav class="rail" aria-label="Visita">
     <button data-step="-1" aria-label="Obra anterior">←</button>
@@ -89,6 +96,8 @@ function render(r,i,rooms,e){
 </section>
 <section id="plano" class="paper">
 <small>Museo Diego Domínguez</small><h1>Plano del museo</h1>
+<a id="resume" hidden>Retomar visita →</a>
+<nav class="wings" aria-label="Colección permanente">${wingLinks}</nav>
 <nav class="plan" aria-label="Salas">${rooms.map((s,j)=>`<a href="${i===j?'#sala':s.url}" ${i===j?'aria-current="location"':''} data-total="${s.items.length}"><small>${j?'00'+j:'Museo'}</small>${e(s.titulo)}<span>${i===j?'Estás aquí':''}</span></a>`).join('')}</nav>
 <a href="#sala" data-back>Volver a la sala</a></section>
 <section id="lista" class="paper"><small>${e(label(i))}</small><h1>${i===4?'Tríptico':'Lista de obras'}</h1>
@@ -96,6 +105,7 @@ function render(r,i,rooms,e){
 ${i===4?study(fourth.portada,'Los tres actos en sus marcos dorados'):''}
 ${works.map((w,j)=>`<a class="entry" href="#${w.key}"><span>${pad(j+1)}</span>${thumb(w.cover.replace('.webp','-mini.webp'))}<em>${title(w)}</em></a>`).join('')}
 
+<a href="/musica/">Música y créditos ↗</a>
 <nav class="doors" aria-label="Puertas">${doors.map(n=>`<a data-door="${n}" href="${rooms[n].url}">${e(label(n))}</a>`).join('')}</nav>
 </section>
 ${works.map((w,j)=>`<article class="paper" id="${w.key}">
@@ -104,6 +114,7 @@ ${study(w.cover,w.alt)}<h2 tabindex="-1">${i===4?e(w.title):title(w)}</h2>${w.da
 <div class="verses">${w.body}</div>
 ${w.details?`<details><summary>Láminas y detalles</summary>${w.details.map(d=>study(...d)).join('')}</details>`:''}
 ${w.key==='mi-vida'?'<a class="study final-light" href="/img/piezas/ultima-luz.webp">Contemplar la última luz →<img hidden loading="lazy" alt="La última luz" src="/img/piezas/ultima-luz.webp"></a>':''}
+${i===3?'':`<details class="note"><summary>Nota curatorial</summary><p>${e(note(w))}</p></details>`}
 <a class="edition" href="${w.page}${i?'':'?ruta=permanente'}">Edición ilustrada ↗</a>
 <nav class="rail" aria-label="Lectura">
 <a aria-label="Anterior" href="${j?'#'+works[j-1].key:'#lista'}">←</a>
@@ -111,6 +122,7 @@ ${w.key==='mi-vida'?'<a class="study final-light" href="/img/piezas/ultima-luz.w
 <a aria-label="Siguiente" href="${j+1<works.length?'#'+works[j+1].key:'#lista'}">→</a>
 </nav></article>`).join('')}
 </main>
-<dialog aria-label="Ampliación"><button>Cerrar ×</button><div><img alt=""></div></dialog>
+<dialog id="medallion" aria-labelledby="noteTitle"><button>Cerrar ×</button><section><small>Nota curatorial · Provisional</small><h2 id="noteTitle"></h2><p></p></section></dialog>
+<dialog id="study" aria-label="Ampliación"><button>Cerrar ×</button><div><img alt=""></div></dialog>
 </body></html>`;
 }
