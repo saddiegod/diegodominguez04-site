@@ -7,6 +7,11 @@ function openRoom(){
   }
   const home=$('[data-home]'), action=$('#approach'), hint=$('#hint'),zoom=$('#zoom');
   const works=[...document.querySelectorAll('article')];
+  const prefetched=new Set();
+  function canPrefetch(){
+    const connection=navigator.connection;
+    return !connection?.saveData&&!['slow-2g','2g'].includes(connection?.effectiveType);
+  }
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI,hypot,atan2}=Math;
   const dialog=$('#study'),detail=$('#study div button'),full=detail.querySelector('img');
@@ -240,7 +245,7 @@ function openRoom(){
     plaque.textContent=active.title;
     home.textContent=near&&prior?'Retroceder':'Centrar';
     const next=paintings[active.index+1];
-    if(next&&zoneFor(next.index)===wing&&!navigator.connection?.saveData)next.request();
+    if(next&&zoneFor(next.index)===wing&&canPrefetch())next.request();
     action.textContent=active.title;
     const sub=document.createElement('small');
     sub.textContent=(active.altar?'Tríptico · ':active.door?'':(active.index+1)+' / '+works.length+' · ')+label;
@@ -250,8 +255,9 @@ function openRoom(){
     if(!view.clientWidth||!view.clientHeight)return;
     if(hall===3)horizon=view.clientWidth>view.clientHeight?.47:.417;
     const ratio=Math.min(2,devicePixelRatio,1800/Math.max(view.clientHeight,view.clientWidth));
-    canvas.width=Math.round(view.clientWidth*ratio);
-    canvas.height=Math.round(view.clientHeight*ratio);
+    const width=Math.round(view.clientWidth*ratio),height=Math.round(view.clientHeight*ratio);
+    if(canvas.width!==width)canvas.width=width;
+    if(canvas.height!==height)canvas.height=height;
     focal=Math.min(view.clientWidth*.925,view.clientHeight*.89);
     if(near){
       const d=distance(near);
@@ -297,8 +303,11 @@ function openRoom(){
       if(s.door.wing!=null){changeWing(s.door.wing);return}
       dispatchEvent(new Event('museum-exit'));
       remember();
-      const preload=document.createElement('link');
-      preload.rel='prefetch';preload.href=s.door.href;document.head.append(preload);
+      if(canPrefetch()&&!prefetched.has(s.door.href)){
+        prefetched.add(s.door.href);
+        const preload=document.createElement('link');
+        preload.rel='prefetch';preload.href=s.door.href;document.head.append(preload);
+      }
       move(s.x-s.nx*255,s.z-s.nz*255,s.a,null,s.door);
     }else if(s.image){
       if(near===s){
