@@ -72,6 +72,7 @@
  last.addEventListener('keydown',()=>last.classList.remove('quiet'));
  window.addEventListener('hashchange',()=>sync(true));
  addEventListener('keydown',e=>{
+   if(e.defaultPrevented||e.target.closest?.('input,textarea,select,audio,[contenteditable],[role=slider]'))return;
    if(e.altKey||e.ctrlKey||e.metaKey||one('dialog[open],.nav-open')||!getSelection().isCollapsed)return;
    if(e.key==='ArrowRight')location.hash=hall.hidden?'ultima-luz':'epitafio';
    if(e.key==='ArrowLeft'&&hall.hidden)location.hash='pasillo';

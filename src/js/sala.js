@@ -7,21 +7,31 @@ function openRoom(){
   }
   const home=$('[data-home]'), action=$('#approach'), hint=$('#hint'),zoom=$('#zoom');
   const works=[...document.querySelectorAll('article')];
+  const prefetched=new Set();
+  function canPrefetch(){
+    const connection=navigator.connection;
+    return !connection?.saveData&&!['slow-2g','2g'].includes(connection?.effectiveType);
+  }
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const {sin,cos,PI,hypot,atan2}=Math;
-  const dialog=$('#study');
+  const dialog=$('#study'),detail=$('#study div button'),full=detail.querySelector('img');
   function study(link){
     if(!dialog.showModal){location.href=link.href;return}
-    const img=dialog.querySelector('img');
-    img.src=link.href;img.alt=link.querySelector('img').alt;
-    img.classList.remove('large');
+    full.src=link.href;full.alt=link.querySelector('img').alt;
+    detail.setAttribute('aria-label','Ver en detalle · '+full.alt);
+    detail.setAttribute('aria-pressed','false');
     dialog.showModal();
     dialog.querySelector('div').scrollTo(0,0);
   }
   dialog.querySelector('button').onclick=()=>dialog.close();
-  dialog.querySelector('img').onclick=e=>{
-    const box=dialog.querySelector('div');
-    if(e.target.classList.toggle('large')){
+  dialog.addEventListener('close',()=>{
+    if(!dialog.open)full.removeAttribute('src');
+  });
+  detail.onclick=()=>{
+    const box=detail.parentElement;
+    const enlarge=detail.getAttribute('aria-pressed')!=='true';
+    detail.setAttribute('aria-pressed',String(enlarge));
+    if(enlarge){
       box.scrollTo((box.scrollWidth-box.clientWidth)/2,(box.scrollHeight-box.clientHeight)/2);
     }
   };
@@ -235,7 +245,7 @@ function openRoom(){
     plaque.textContent=active.title;
     home.textContent=near&&prior?'Retroceder':'Centrar';
     const next=paintings[active.index+1];
-    if(next&&zoneFor(next.index)===wing&&!navigator.connection?.saveData)next.request();
+    if(next&&zoneFor(next.index)===wing&&canPrefetch())next.request();
     action.textContent=active.title;
     const sub=document.createElement('small');
     sub.textContent=(active.altar?'Tríptico · ':active.door?'':(active.index+1)+' / '+works.length+' · ')+label;
@@ -245,8 +255,9 @@ function openRoom(){
     if(!view.clientWidth||!view.clientHeight)return;
     if(hall===3)horizon=view.clientWidth>view.clientHeight?.47:.417;
     const ratio=Math.min(2,devicePixelRatio,1800/Math.max(view.clientHeight,view.clientWidth));
-    canvas.width=Math.round(view.clientWidth*ratio);
-    canvas.height=Math.round(view.clientHeight*ratio);
+    const width=Math.round(view.clientWidth*ratio),height=Math.round(view.clientHeight*ratio);
+    if(canvas.width!==width)canvas.width=width;
+    if(canvas.height!==height)canvas.height=height;
     focal=Math.min(view.clientWidth*.925,view.clientHeight*.89);
     if(near){
       const d=distance(near);
@@ -292,8 +303,11 @@ function openRoom(){
       if(s.door.wing!=null){changeWing(s.door.wing);return}
       dispatchEvent(new Event('museum-exit'));
       remember();
-      const preload=document.createElement('link');
-      preload.rel='prefetch';preload.href=s.door.href;document.head.append(preload);
+      if(canPrefetch()&&!prefetched.has(s.door.href)){
+        prefetched.add(s.door.href);
+        const preload=document.createElement('link');
+        preload.rel='prefetch';preload.href=s.door.href;document.head.append(preload);
+      }
       move(s.x-s.nx*255,s.z-s.nz*255,s.a,null,s.door);
     }else if(s.image){
       if(near===s){
@@ -366,11 +380,13 @@ function openRoom(){
   const rail=room.querySelector('.rail');
   let touch;
   rail.addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+  rail.addEventListener('touchcancel',()=>{touch=null},{passive:true});
   rail.addEventListener('touchend',e=>{
     if(!touch)return;
     const t=e.changedTouches[0],dx=t.clientX-touch.clientX;
     if(Math.abs(dx)>Math.max(43,2*Math.abs(t.clientY-touch.clientY))){
-      e.preventDefault();step(dx<0?1:-1);
+      if(e.cancelable)e.preventDefault();
+      step(dx<0?1:-1);
     }
     touch=null;
   },{passive:false});
@@ -437,6 +453,7 @@ function openRoom(){
   addEventListener('hashchange',()=>route());
   addEventListener('resize',()=>{if(!room.hidden)resize()});
   addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.target.closest?.('input,textarea,select,audio,[contenteditable],[role=slider]'))return;
     if(dialog.open||medallion.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
     if(e.key==='Escape'){if(room.hidden)location.hash=failed?'lista':'sala';else home.click();return}
     if(e.key==='ArrowRight'||e.key==='ArrowLeft'){

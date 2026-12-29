@@ -392,3 +392,4 @@ body .chapel .nave .study-all{min-height:44px}
  .proscenium figure{animation:matinee .5s ease-out}
  @keyframes matinee{from{opacity:.72;transform:translateY(.45rem)}}
 }
+.site-footer .engraving{opacity:1;color:#928779}

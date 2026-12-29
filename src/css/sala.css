@@ -58,8 +58,10 @@ summary{color:var(--gold);cursor:pointer;padding:12px 0}
 dialog{background:#080909;color:var(--ink);width:100%;max-width:none;height:100%;max-height:none;border:none;padding:0}
 dialog button{display:block;margin:var(--top) auto 0;font:16px Outfit}
 dialog div{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);height:calc(100% - 52px - var(--top) - var(--bottom));overflow:auto;display:grid}
-dialog img{width:100%;height:100%;min-height:0;object-fit:contain;cursor:zoom-in}
-dialog img.large{width:230vw;height:auto;align-self:start;cursor:zoom-out}
+#study div button{margin:0;width:100%;height:100%;min-height:0;outline-offset:-3px}
+#study div button[aria-pressed=true]{width:230vw;height:auto;align-self:start}
+dialog img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;cursor:zoom-in}
+#study [aria-pressed=true] img{height:auto;cursor:zoom-out}
 @media(max-height:540px){.location{top:calc(44px + var(--top));padding:6px 0;font-size:15px}.location span{display:none}#room .rail{padding-block:0 var(--bottom)}}
 @media(prefers-reduced-motion:no-preference){#room:not([hidden]){animation:open .32s ease-out}}
 
@@ -90,7 +92,7 @@ header>*{pointer-events:auto}
 #room .location{width:max-content;max-width:95%;left:50%;transform:translateX(-50%);top:calc(54px + var(--top));padding:0 1rem;background:none;font:italic 19px Fraunces,serif;text-align:center;text-shadow:0 1px 6px #000,0 0 16px #000}
 #room .location span{font:10px Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff2d7}
 #hint{bottom:calc(92px + var(--bottom));font:13px Outfit,sans-serif;color:#fff5dc}
-#room .rail{touch-action:pan-y}
+#room .rail{touch-action:pan-y pinch-zoom}
 @media(min-width:860px){
  #room .location{top:calc(10px + var(--top));z-index:3}
  body:has(#room:not([hidden])) header{justify-content:start;gap:2.5rem}

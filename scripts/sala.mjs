@@ -123,6 +123,6 @@ ${i===3?'':`<details class="note"><summary>Nota curatorial</summary><p>${e(note(
 </nav></article>`).join('')}
 </main>
 <dialog id="medallion" aria-labelledby="noteTitle"><button>Cerrar ×</button><section><small>Nota curatorial · Provisional</small><h2 id="noteTitle"></h2><p></p></section></dialog>
-<dialog id="study" aria-label="Ampliación"><button>Cerrar ×</button><div><img alt=""></div></dialog>
+<dialog id="study" aria-label="Ampliación"><button>Cerrar ×</button><div><button type="button" aria-pressed="false"><img alt=""></button></div></dialog>
 </body></html>`;
 }
