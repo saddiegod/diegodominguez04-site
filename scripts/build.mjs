@@ -64,6 +64,7 @@ function writePage(url, destination, html, source) {
   page = page.replace('<!-- editorial-appendix -->', () => appendix(url));
   page = page.replaceAll('{{poem-count}}', String(poemCount));
   page = page.replaceAll('{{date-count}}',String(dates.size));
+  if(url==='/manifiesto/')page=page.replace('<!-- propuesta -->',()=>read('editorial/manifiesto-provisional.html'));
   if(url==='/blog/')page=page.replace('<!-- ensayos -->',()=>ensayos()+fragments());
   else if(/^\/blog\/[^/]+\/$/.test(url)){
     page=page.replace(/<main\b[^>]*>[\s\S]*?<\/main>/,()=>ensayos(url));
@@ -95,6 +96,7 @@ function writePage(url, destination, html, source) {
   if (url!=='/conoceme/' && !url.startsWith('/museo/sala/')) {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');
   }
+  if(url==='/manifiesto/')page=page.replace('</head>','<link rel="stylesheet" href="/css/manifiesto.css"></head>');
   if(url.startsWith('/blog/'))page=page.replace('</head>','<link rel="stylesheet" href="/css/ensayos.css"></head>');
   if(url==='/365/')page=page.replace('</head>','<link rel="stylesheet" href="/css/libro.css"></head>');
   if(url==='/365/'||page.includes('class="sheet edition"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/lectura.css"></head>');
