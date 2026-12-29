@@ -92,7 +92,7 @@ header>*{pointer-events:auto}
 #room .location{width:max-content;max-width:95%;left:50%;transform:translateX(-50%);top:calc(54px + var(--top));padding:0 1rem;background:none;font:italic 19px Fraunces,serif;text-align:center;text-shadow:0 1px 6px #000,0 0 16px #000}
 #room .location span{font:10px Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#fff2d7}
 #hint{bottom:calc(92px + var(--bottom));font:13px Outfit,sans-serif;color:#fff5dc}
-#room .rail{touch-action:pan-y}
+#room .rail{touch-action:pan-y pinch-zoom}
 @media(min-width:860px){
  #room .location{top:calc(10px + var(--top));z-index:3}
  body:has(#room:not([hidden])) header{justify-content:start;gap:2.5rem}

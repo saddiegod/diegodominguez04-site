@@ -385,7 +385,8 @@ function openRoom(){
     if(!touch)return;
     const t=e.changedTouches[0],dx=t.clientX-touch.clientX;
     if(Math.abs(dx)>Math.max(43,2*Math.abs(t.clientY-touch.clientY))){
-      e.preventDefault();step(dx<0?1:-1);
+      if(e.cancelable)e.preventDefault();
+      step(dx<0?1:-1);
     }
     touch=null;
   },{passive:false});
