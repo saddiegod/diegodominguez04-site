@@ -14,7 +14,7 @@ const text=html=>html.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
 const rooms=['',...collections.map(c=>c.slug+'/'),'dios-ha-muerto/'].map(path=>read('dist'+root+path+'index.html'));
 const articles=html=>[...html.matchAll(/<article class="paper" id="([^"]+)">([\s\S]*?)<\/article>/g)].map(([,key,content])=>({
   key,content,src:content.match(/class="study" href="([^"]+)"/)[1],
-  verses:text(content.split('class="verses">')[1].split(/<details>|<a class="(?:edition|study)/)[0])
+  verses:text(content.split('class="verses">')[1].split(/<details\b|<a class="(?:edition|study)/)[0])
 }));
 function compare(id,group){
   const original=source(id);
@@ -92,4 +92,18 @@ test('Portada: obra, entrada caminable y tres accesos independientes',()=>{
   assert.deepEqual(paths,['#salas','/museo/coleccion/','/museo/recorrido/']);
   for(const path of paths.slice(1))assert.ok(existsSync('dist'+path+'index.html'));
   assert.deepEqual([...front.split('id="salas"')[1].split('</section>')[0].matchAll(/data-hall="(\d+)"/g)].map(m=>m[1]),['001','002','003','004']);
+});
+
+test('Alas, cédulas independientes y relato sin interpolación',()=>{
+ const notes=JSON.parse(read('editorial/cedulas.json'));
+ assert.equal(Object.keys(notes).length,24);
+ for(const [i,html] of rooms.entries()){
+   assert.equal(html.match(/id="ala-/g).length,5);
+   assert.ok(html.includes('/js/ambiente.js'));
+   for(const {content} of articles(html)){
+     assert.equal(content.includes('class="note"'),i!==3);
+     assert.ok(!content.includes('undefined'));
+   }
+ }
+ assert.equal(new Set(articles(rooms[4]).map(a=>a.content.split('class="note"')[1].split('</details>')[0])).size,1);
 });
