@@ -73,6 +73,7 @@ export function entrance(rooms,e,notes){
         <form method="dialog"><button aria-label="Volver al recorrido">×</button></form>
         <div class="art-scroll"><a class="enlarge" target="_blank" rel="noopener"><img alt=""></a>
           <h2 id="art-name"></h2><p class="art-part"></p>
+          <p class="dedication" hidden>En memoria de mi abuelita<br><em>Dora María</em></p>
           <details><summary>Leer en la sala</summary><div class="art-body"></div></details>
           <details class="critique"><summary>Mirada crítica editorial</summary>
             <section><h3></h3><p></p><p></p></section>

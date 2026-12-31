@@ -1,3 +1,4 @@
+import {score} from './sonido.mjs';
 import {memory,finalSpace} from './memoria.mjs';
 import {farewell,ending} from './despedida.js';
 import * as T from 'three';
@@ -14,7 +15,7 @@ export function galleries(root,t,scene,camera,building){
   const materials=motifs(),ray=new T.Raycaster();
   const lens=$('[data-cross]'),directory=$('.directory');
   const letter=$('.letter');
-  let active,near,show,player,finale,volume=-1,storage;
+  let active,near,show,player,finale,sound,volume=-1,storage;
   try{storage=localStorage}catch{}
   const history=memory(rooms,storage),last=rooms.at(-1),read={};
   function unlock(){
@@ -57,6 +58,11 @@ export function galleries(root,t,scene,camera,building){
     let moving=finale.update(last.final?last:null,depth,dt,instant);
     building.visible=p.z>rooms[0].start-7;
     active=rooms.find(r=>p.z<r.start&&p.z>=r.end);
+    const track=score(active,p.z);
+    if(sound!==track){
+      sound=track;
+      document.dispatchEvent(new CustomEvent('museum-score',{detail:track}));
+    }
     let target=null,best=Infinity;
     for(const r of rooms){
       const visible=p.z<r.start+7&&p.z>r.end-7;

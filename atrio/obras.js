@@ -56,7 +56,11 @@ export function hang(t,room,w,index,group){
     c.fillText(room.i===3?w.caption:String(index+1).padStart(2,'0'),59,H/2);
     c.fillRect(110,24,2,H-48);
     c.fillStyle='#302113';c.font='40px Georgia, serif';
-    c.fillText(room.i===3?w.title:w.caption||w.title,370,H/2,W-160);
+    if(w.key==='hogar'){
+      c.fillText(w.title,370,37);
+      c.font='italic 28px Georgia, serif';
+      c.fillText('En memoria de mi abuelita Dora María',370,80,W-160);
+    }else c.fillText(room.i===3?w.title:w.caption||w.title,370,H/2,W-160);
   });
   label.anisotropy=4;
   const plaque=new T.Mesh(new T.PlaneGeometry(1.4,.245),new T.MeshBasicMaterial({map:label}));
@@ -126,6 +130,7 @@ export function viewer(root,stop){
     $('img').src=$('.enlarge').href=w.cover;
     $('#art-name').textContent=w.title;
     $('.art-part').textContent=w.caption||'';
+    $('.dedication').hidden=w.key!=='hogar';
     $('.read-art').href=w.page;
     for(const panel of modal.querySelectorAll('details'))panel.open=false;
     const {titulo,texto,detalle}=w.critique;

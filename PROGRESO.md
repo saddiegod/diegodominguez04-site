@@ -127,3 +127,11 @@ El título del 14 de febrero es Valentine. Se retiró el poema indicado del manu
 ### Entrega para evaluación
 
 [Vista previa de Mi vida](https://f3994aa7.museo-diego-2004.pages.dev/museo/sala/) · código be62792 · [Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52926761159). Compilación y 51 pruebas superadas en local y GitHub. En WebKit se recorrieron las cinco salas de forma continua, se probó la salida desde la banca y se verificaron las 28 posiciones del itinerario editorial. Inspección de escritorio y móvil emulado. En Pages se probaron Valentine, Días y Mi vida a 375, 390, 400 y 430 px, además del enlace directo a la última luz sin recorrido. El motor y los HTML de la sala y el libro coincidieron con la compilación local. Sin iPhone físico. El progreso es local a cada navegador y dirección de la vista previa. Exposiciones de visitantes desactivadas en la vista previa. Producción intacta en f79fb380. Pendiente de evaluación del autor.
+
+El autor aprobó La última luz. Pidió omitir la fase 7 y autorizó las fases 8 y 9 y su publicación oficial.
+
+## Fase 8 · Música, ambientación y memoria
+
+Rama fase8-ambientes desde 3540b1e. Se conserva Umbral para la entrada y la despedida. El paseo reutiliza las grabaciones locales acreditadas en /musica/ para la colección permanente, la sala lunar, Filosofando, las dos mitades de las escenas y el tríptico. El mismo reproductor baja el volumen antes del cambio y recupera la posición por pieza durante la sesión. El lector atenúa el sonido y el epitafio conserva su silencio. El navegador puede exigir un primer gesto para iniciar el audio.
+
+La placa de Hogar y su visor muestran la dedicatoria existente a Dora María. Se conservaron la pintura, el homenaje, los accesos ocultos y sus pistas. Compilación y 53 pruebas correctas en local. Inspección en WebKit móvil de la entrada y las salas.

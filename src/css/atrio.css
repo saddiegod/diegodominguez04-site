@@ -160,3 +160,5 @@ body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,
 @media(max-width:600px){#atrio [data-rest]{bottom:calc(var(--bottom) + 122px);font-size:14px;width:max-content}}
 #atrio [data-rest]:hover{color:#fff8de;background:#493321}
 #atrio .last-view a:hover{color:#ffe0a0}
+#atrio .art-scroll .dedication{margin:1.1rem auto;text-align:center;font:italic 1rem/1.45 "Source Serif 4",Georgia,serif;color:#69482a}
+#atrio .dedication em{font:italic 1.45rem Fraunces,serif}

@@ -10,7 +10,8 @@
     /filosofando/.test(path)?1:
     /las-fases|ediciones\/luna|img\/fases/.test(path)||document.querySelector('.fases-reader-art')?0:
     path.startsWith('/museo/')||document.querySelector('.painting,.visit:not(:has(.acts))')?4:6;
-  let track=['luna','mente','sonrisa','tristeza','sala','novena','claro-de-luna'][index];
+  const files=['luna','mente','sonrisa','tristeza','sala','novena','claro-de-luna','umbral'];
+  let track=files[index];
   const atrium=!!button.closest('.music-park');
   if(atrium){
     index=tracks.push('Umbral · Nocturno del museo')-1;
@@ -31,20 +32,26 @@
   music.loop=true;
   let context,gain,timer,wanted=false,attempt=0;
   const room=document.body.hasAttribute('data-hall');
-  if(room&&!atrium){
-    document.addEventListener('score',event=>{
-      const target=event.detail===3?'tristeza':'sonrisa';
-      if(target===track)return;
-      clearTimeout(timer);
-      if(music.src){save('tiempo-'+music.src.split('/').pop().split('.')[0],music.currentTime);fade(0)}
-      index=event.detail;track=target;
-      button.setAttribute('aria-label','Música · '+tracks[index]);
-      timer=setTimeout(()=>{
-        music.pause();music.removeAttribute('src');music.load();
-        if(wanted)play();
-      },wanted?390:0);
-    });
+  let changing=false,reading=false;
+  function transition(target){
+    if(target===track||!files.includes(target))return;
+    clearTimeout(timer);
+    attempt++;
+    const audible=wanted&&!music.paused;
+    changing=true;
+    if(audible)fade(0);
+    track=target;
+    index=files.indexOf(track);
+    button.setAttribute('aria-label','Música · '+tracks[index]);
+    button.title=tracks[index];
+    timer=setTimeout(()=>{
+      changing=false;
+      pause();
+      if(wanted&&!document.hidden)play();
+    },audible?850:0);
   }
+  if(atrium)document.addEventListener('museum-score',e=>transition(e.detail));
+  else if(room)document.addEventListener('score',e=>transition(e.detail===3?'tristeza':'sonrisa'));
   const read=key=>{try{return sessionStorage.getItem('musica:'+key)}catch{}};
   const save=(key,value)=>{try{sessionStorage.setItem('musica:'+key,value)}catch{}};
   const muted=()=>{try{return localStorage.getItem('musica:silencio')==='1'}catch{return false}};
@@ -58,10 +65,10 @@
     if(wanted)fade(Number(volume.value));
   });
   function fade(level){
-    level*=distance;
+    level=changing?0:level*distance*(reading?.42:1);
     if(atrium)music.muted=distance===0;
     if(!gain){music.volume=level;return}
-    gain.gain.setTargetAtTime(level,context.currentTime,.13);
+    gain.gain.setTargetAtTime(level,context.currentTime,atrium?.19:.13);
   }
   const volume=document.createElement('input');
   volume.type='range';
@@ -104,6 +111,7 @@
   async function play(){
     const request=++attempt;
     clearTimeout(timer);
+    changing=false;
     wanted=true;
     if(!music.src||!music.src.endsWith("/"+track+".mp3")){
       music.src='/audio/'+track+'.mp3';
@@ -125,7 +133,7 @@
         await Promise.all([context.resume(),music.play()]);
       }else if(context&&context.state!=='running')await context.resume();
       if(request!==attempt||!wanted||context&&context.state!=='running')return;
-      if(!gain)music.volume=Number(volume.value);
+      if(!gain)fade(Number(volume.value));
       await music.play();
       if(request!==attempt||!wanted)return;
       playing();
@@ -145,7 +153,10 @@
       }else if(wanted&&canStart())play();
     });
     const root=button.closest('#atrio');
-    const soften=()=>{if(wanted)fade(Number(volume.value)*(root.querySelector('.view-art[open],.letter[open]')?.5:1))};
+    const soften=()=>{
+      reading=!!root.querySelector('.view-art[open],.letter[open]');
+      if(wanted)fade(Number(volume.value));
+    };
     for(const dialog of root.querySelectorAll('.view-art,.letter')){
       new MutationObserver(soften).observe(dialog,{attributes:true,attributeFilter:['open']});
     }
@@ -153,6 +164,7 @@
   if(room)window.addEventListener('museum-exit',()=>fade(0));
   button.onclick=()=>{
     if(music.paused||!wanted){preference(false);return play()}
+    clearTimeout(timer);changing=false;
     wanted=false;
     state(false);
     preference(true);
@@ -166,9 +178,9 @@
     if(canStart())play();
   });
   function unlock(event){
-    if(!event.isTrusted||event.repeat||event.target.closest?.('#sound,#sound-reading,.music-volume'))return;
+    if((changing&&!music.paused)||!event.isTrusted||event.repeat||event.target.closest?.('#sound,#sound-reading,.music-volume'))return;
     if(wanted&&(music.paused||context?.state==='suspended')&&canStart())play();
-    else if(wanted&&!music.paused&&!gain&&music.volume!==Number(volume.value))play();
+    else if(wanted&&!music.paused&&!gain&&window.AudioContext&&navigator.userActivation?.isActive)play();
   }
   for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlock,{passive:true});
   window.addEventListener('pagehide',()=>{
