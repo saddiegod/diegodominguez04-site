@@ -32,7 +32,7 @@ export function walk(root,render,open,wing){
   jump.onclick=e=>{if(!e.detail)leap()};
   const door=createDoor(0);
   let frame=0,idle=0,last=0,drag,joystick,side=0,forward=0,bob=0,steps=0,initial=true,manualPitch=false;
-  const allowed=(x,z)=>wing.allows(x,z)??lobby(x,z,door);
+  const allowed=(x,z)=>wing.allows(x,z)??lobby(x,z,door,p.jump);
   function wake(){
     clearTimeout(idle);
     if(!frame&&!document.hidden)frame=requestAnimationFrame(tick);
@@ -52,7 +52,7 @@ export function walk(root,render,open,wing){
     const amount=Math.hypot(strafe,along);
     const speed=(sprint||down('shift'))?runSpeed:walkSpeed;
     const stride=speed*dt/Math.max(1,amount);
-    if(advanceJump(p,dt)){
+    if(!root.classList.contains("seated")&&advanceJump(p,dt,wing.support(p))){
       jump.classList.remove('airborne');
       effect('land');footfall=0;
     }
@@ -60,6 +60,7 @@ export function walk(root,render,open,wing){
     const {x,z}=p;
     move(p,(strafe*cos-along*sin)*stride,(-along*cos-strafe*sin)*stride,allowed);
     const distance=Math.hypot(x-p.x,z-p.z);
+    if(distance&&p.grounded&&p.jump>wing.support(p)+.001)p.grounded=false;
     p.running=distance>0&&speed===runSpeed;
     if(distance){
       initial=false;
@@ -92,7 +93,7 @@ export function walk(root,render,open,wing){
   }
   function stop(){
     keys.clear();release();drag=null;last=0;
-    resetJump(p);p.running=false;footfall=bob=0;
+    resetJump(p);p.jump=wing.support(p);p.running=false;footfall=bob=0;
     jump.classList.remove('airborne');
     clearTimeout(idle);cancelAnimationFrame(frame);frame=0;
   }

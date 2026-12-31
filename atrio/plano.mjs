@@ -32,7 +32,7 @@ export function layout(catalogue){
     return room;
   });
 }
-export function gallerySpace(rooms,x,z){
+export function gallerySpace(rooms,x,z,height=0){
   if(z>firstGate+1.2)return undefined;
   const u=Math.abs(x);
   for(const room of rooms){
@@ -40,7 +40,7 @@ export function gallerySpace(rooms,x,z){
     if(Math.abs(z-start)<1.2)
       return u<1.28&&(Math.abs(z-start)>.54||gate.progress>.91);
     if(z<=start&&z>=end+1.2){
-      return sideSpace(room,x,z)??!room.seats.some(s=>Math.abs(x-s.x)<.65&&Math.abs(z-s.z)<1.6);
+      return sideSpace(room,x,z,height)??(height>=.535||!room.seats.some(s=>Math.abs(x-s.x)<.65&&Math.abs(z-s.z)<1.6));
     }
   }
   return false;

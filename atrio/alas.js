@@ -1,3 +1,4 @@
+import {benches,support} from './bancas.mjs';
 import {diary} from './diario.js';
 import {portal,chamber} from './camaras.js';
 import {inWing} from './anexos.mjs';
@@ -19,6 +20,7 @@ export function galleries(root,t,scene,camera,building){
   const lens=$('[data-cross]'),directory=$('.directory');
   const letter=$('.letter');
   let active,side,near,show,player,finale,sound,volume=-1,storage,book,air='';
+  const seating=benches(rooms);
   const wings=rooms.flatMap(r=>r.annexes);
   const lamp=new T.PointLight(0xffdf96,0,8,1.8);
   scene.add(lamp);
@@ -109,7 +111,11 @@ export function galleries(root,t,scene,camera,building){
         a.animate(time,a.trigger,instant||a.since==null?Infinity:time-a.since);
         if(a.since!=null&&(instant||time-a.since>3))a.trigger=a.since=null;
       }
-      if(visible&&r.orbit)r.orbit.rotation.z=instant?0:performance.now()*.00038;
+      if(visible&&r.orbit){
+        const time=instant?0:performance.now()*.001;
+        r.orbit.rotation.z=time*.14;
+        r.rings.forEach((h,j)=>h.rotation.y=.25+time*(j%2?-.046:.038));
+      }
       for(const f of r.frames){
         const dz=p.z-f.work.z,dx=p.x-f.x;
         if(preload)f.load(Math.abs(dz));
@@ -128,7 +134,7 @@ export function galleries(root,t,scene,camera,building){
       target=findLeaf(p,side.points);
     }
     if(!active)target=findLeaf(p);
-    if(target?.id&&book.mode(target)==='jump'&&p.jump>.48){
+    if(target?.id&&book.mode(target)==='jump'&&!p.grounded&&p.jump>.48){
       book.openAfterJump(target);
       return false;
     }
@@ -140,7 +146,7 @@ export function galleries(root,t,scene,camera,building){
     return moving;
   }
   function connect(context){
-    player=context;finale=ending(root,player);
+    player=context;finale=ending(root,player,seating);
     const {stop,wake,p}=context;
     show=viewer(root,stop);
     lens.onclick=()=>{if(near===read)finale.open();else if(near?.id)readLeaf(near);else if(near)show(near)};
@@ -167,7 +173,7 @@ export function galleries(root,t,scene,camera,building){
       const link=document.createElement('button');
       link.textContent=target.name;link.dataset.place=key;
       const enter=()=>{
-        context.stop();finale.reset();p.night=false;
+        context.stop();finale.reset();p.night=false;p.jump=0;
         if(directory.open)directory.close();
         Object.assign(p,{x:target.x??0,z:target.z??target.start-1.62,yaw:target.yaw??0,pitch:target.pitch??(i===0?.245:.11)});
         context.started();wake();
@@ -196,9 +202,9 @@ export function galleries(root,t,scene,camera,building){
     if(hit)show(active.frames.find(f=>f.image===hit.object));
   }
   return {get alive(){return !!(active?.orbit||side||active?.i===0||player.p.z>-13)},get name(){return side?side.title:player.p.twilight?'La última luz':player.p.night&&player.p.z>0?'La hora azul':active?.final?(finale.openDoor?'Camina hacia la luz':last.start-player.p.z>=17?'El epitafio':'Mi vida'):active?.name},
-    get drop(){return finale.drop},connect,pick,update,allows:(x,z)=>{
+    get drop(){return finale.drop},support:p=>finale.seated?0:support(seating,p.x,p.z),connect,pick,update,allows:(x,z)=>{
       if(finale.seated)return false;
-      if(last.final&&last.start-z>=1.2)return finalSpace(x,last.start-z,finale.openDoor);
-      return gallerySpace(rooms,x,z);
+      if(last.final&&last.start-z>=1.2)return finalSpace(x,last.start-z,finale.openDoor,player.p.jump);
+      return gallerySpace(rooms,x,z,player.p.jump);
     }};
 }

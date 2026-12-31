@@ -25,12 +25,12 @@ export function memory(rooms,store){
   return {update,complete};
 }
 
-export function finalSpace(x,d,open){
+export function finalSpace(x,d,open,height=0){
   const u=Math.abs(x);
   if(d<1.2)return undefined;
   if(d>29.65)return false;
   if(d>28.35)return open&&u<1.22;
   if(Math.abs(d-17)<.73)return u<1.21;
   if(d<17)return u<3.1;
-  return u<3.53&&!(Math.abs(x+1.9)<1.57&&Math.abs(d-23.6)<.7);
+  return u<3.53&&(height>=.601||!(Math.abs(x+1.9)<1.57&&Math.abs(d-23.6)<.7));
 }

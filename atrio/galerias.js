@@ -1,3 +1,4 @@
+import {linen,vitral} from './tejidos.js';
 import * as T from 'three';
 import {floor} from './plano.mjs';
 import {canvasMap} from './taller.js';
@@ -15,6 +16,23 @@ export function threshold(t,r,front,back,glassMap){
   const z=r.start;
   const wood=material(dadoColors[r.i]);
   const surround=material(0xe0d1b5,grain);
+  // The end of one gallery and the entrance to the next have different finishes.
+  for(const side of [-1,1]){
+    const i=side>0?r.i-1:r.i;
+    if(i<0||!t.grain)continue;
+    const panel=i===0?linen(t):material(wallColors[i]),skirt=material(dadoColors[i]);
+    const face=z+side*(r.i?.351:.286),w=6.22,start=1.7;
+    const height=i===1?11.3:9.27;
+    for(const s of [-1,1]){
+      const x=(w+start)*.5*s;
+      box(panel,x,(height+1.23)/2,face,w-start,height-1.23,.027,1.27);
+      box(skirt,x,1.91,face+side*.025,w-start,1.36,.054);
+      for(const y of [1.52,2.49,spring[i]-.18])box(brass,x,y,face+side*.062,w-start,.04,.044);
+      box(skirt,x,2.58,face+side*.052,w-start,.103,.09);
+      if(i===0)for(const u of [2.8,4.8])box(brass,s*u,4.41,face+side*.023,.03,3.55,.05);
+    }
+    box(panel,0,(height+4.9)/2,face,3.4,height-4.9,.027,1.27);
+  }
   const leaves=[];
   for(const side of [-1,1]){
     const piece=new T.Group();
@@ -46,7 +64,7 @@ export function threshold(t,r,front,back,glassMap){
     label(r.name.toUpperCase(),0,5.36,z+.41,3.5,.37,'#ffeac2');
     for(const s of [-1,1])t.column(s*2.13,z+.48,floor,4.63,.29);
     arch(0,5.86,z+.43,1.86,.27,.31,trim);
-    put(new T.CircleGeometry(1.86,40,0,pi),green,0,5.86,z+.36);
+    put(new T.CircleGeometry(1.86,40,0,pi),green,0,5.86,z+.386);
     for(let i=0;i<=12;i++){
       const g=new T.BoxGeometry(1.84,.027,.045).translate(.92,0,0).rotateZ(i*pi/12);
       put(g,brass,0,5.86,z+.43);
@@ -75,7 +93,8 @@ export function buildRoom(t,r,m,group){
   const wall=material(wallColors[i]),dado=material(dadoColors[i]);
   const night=material(0x425969),blue=material(0x889fae);
   const dark=material(0x392921,grain);
-  const tile=material([0xfff0dd,0x7086af,0xdebd99,0xcb9c75,0xb68461,0xe7e2d8][i],i===1?paving:marble);
+  const cast=i===4?vitral():null;
+  const tile=material([0xfff0dd,0x7086af,0xdebd99,0xcb9c75,0xb68461,0xe7e2d8][i],i===1?paving:marble,{roughness:i===1?.44:.29});
   box(tile,0,floor-.105,center,2*w,.21,length+.01,3.4);
   for(const s of [-1,1]){
     for(const x of [.99,1.17,w-.58]){
@@ -185,10 +204,13 @@ export function buildRoom(t,r,m,group){
       }
       globe.setAttribute('color',new T.Float32BufferAttribute(colors,3));
       put(globe,new T.MeshBasicMaterial({map:grain,vertexColors:true}),0,6.99,mid,1.6);
+      const armature=new T.Group();
       for(const d of [-1,1]){
         const g=new T.TorusGeometry(radius+.42,.024,5,56).rotateX(d*.96);
-        put(g,m.glow,0,6.99,mid,0,.25);
+        armature.add(new T.Mesh(g,m.glow));
       }
+      armature.position.set(0,6.99,mid);group.add(armature);
+      (r.rings??=[]).push(armature);
       if(b===count-1){
         const star=new T.Group();
         star.position.set(0,6.99,mid);
@@ -218,6 +240,8 @@ export function buildRoom(t,r,m,group){
       t.disc(cool?basic(0xd9f6ff):m.glow,0,4.93,mid,.4,.34,.21);
     }
     if(i===4){
+      const rays=new T.PlaneGeometry(4.35,7.54).rotateX(-pi/2).rotateY(-pi*.43);
+      put(rays,cast,.91,floor+.026,mid+.15);
       for(const offset of [-1.55,1.55]){
         t.disc(brass,-w+.47,3.65,mid+offset,.045,3.5);
         t.disc(m.glow,-w+.47,5.52,mid+offset,.08,.35);

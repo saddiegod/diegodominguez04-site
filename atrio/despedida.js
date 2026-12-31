@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {canvasMap} from './taller.js';
+import {nearestSeat} from './bancas.mjs';
 import {hang} from './obras.js';
 import {clamp,ease} from './recorrido.mjs';
 
@@ -66,9 +67,10 @@ export function farewell(t,room,rooms,m){
     {...w,side:j%2?1:-1,z:z-3.5-Math.floor(j/2)*5,origin:rooms.find(r=>r.works.includes(w))},j,room.space));
 }
 
-export function ending(root,player){
+export function ending(root,player,seating){
   const bench=root.querySelector('[data-rest]'),poem=root.querySelector('.epitaph');
   const {p,wake,stop}=player;
+  let selected;
   let sitting=false,read=false,progress=0,place,stage='',seat=0;
   const hide=()=>{bench.hidden=true;root.classList.remove('last-room','seated')};
   function stand(){
@@ -78,7 +80,8 @@ export function ending(root,player){
   bench.onclick=()=>{
     if(stage==='outside'){root.querySelector('.last-view').showModal();return}
     if(sitting){stand();return}
-    stop();place={x:p.x,z:p.z,yaw:p.yaw,pitch:p.pitch};sitting=true;
+    if(!selected)return;
+    stop();place={x:p.x,z:p.z,yaw:p.yaw,pitch:p.pitch,jump:p.jump};p.jump=0;sitting=true;
     root.classList.add('seated');wake();
   };
   const finish=poem.querySelector('[data-finish]');
@@ -97,21 +100,23 @@ export function ending(root,player){
       stage='outside';bench.hidden=false;bench.textContent='Contemplar la última luz';
       return false;
     }
-    if(!room||d<17){hide();return false}
-    root.classList.add('last-room');
+    const final=!!room&&d>=17;
+    if(!sitting)selected=nearestSeat(seating,p);
+    if(!selected&&!final){hide();return false}
+    root.classList.toggle('last-room',final);
     stage='room';
-    bench.hidden=!sitting&&Math.hypot(p.x+1.9,d-23.6)>3.8;
+    bench.hidden=!selected;
     bench.textContent=sitting?'Levantarse':'Sentarse';
-    if(sitting){
+    if(sitting&&seat<1){
       seat=instant?1:clamp(seat+dt/1.1,0,1);
       const k=ease(seat);
-      p.x=place.x+(-1.9-place.x)*k;
-      p.z=place.z+(room.start-23.65-place.z)*k;
+      p.x=place.x+(selected.x-place.x)*k;
+      p.z=place.z+(selected.z-place.z)*k;
       p.pitch=place.pitch*(1-k)+.079*k;
-      const a=-.34-place.yaw;
+      const a=selected.yaw-place.yaw;
       p.yaw=place.yaw+Math.atan2(Math.sin(a),Math.cos(a))*k;
     }
-    if(read){
+    if(final&&read){
       progress=instant?1:clamp(progress+dt/2,0,1);room.slideLight(progress);
       if(d>29.22){
         Object.assign(p,{twilight:true,x:0,z:26,yaw:0,pitch:.21});
@@ -119,7 +124,7 @@ export function ending(root,player){
         stop();wake();
       }
     }
-    return (sitting&&seat<1)||(read&&progress<1);
+    return (sitting&&seat<1)||(final&&read&&progress<1);
   }
-  return {update,open,reset,get openDoor(){return progress>.96},get seated(){return sitting},get drop(){return ease(seat)*.49}};
+  return {update,open,reset,get openDoor(){return progress>.96},get seated(){return sitting},get drop(){return ease(seat)*.49-(place?.jump||0)*(sitting?1-ease(seat):0)}};
 }
