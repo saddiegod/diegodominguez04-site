@@ -33,6 +33,12 @@
   let context,gain,timer,wanted=false,attempt=0;
   const room=document.body.hasAttribute('data-hall');
   let changing=false,reading=false;
+  const ranges=new Map();
+  function canResume(url){
+    if(!ranges.has(url))ranges.set(url,fetch(url,{method:'HEAD'})
+      .then(r=>r.ok&&r.headers.get('Accept-Ranges')==='bytes').catch(()=>false));
+    return ranges.get(url);
+  }
   function transition(target){
     if(target===track||!files.includes(target))return;
     clearTimeout(timer);
@@ -120,17 +126,12 @@
     wanted=true;
     if(music.error||!music.src||!music.src.endsWith("/"+track+".mp3")){
       music.src='/audio/'+track+'.mp3';
-      music.oncanplay=()=>{
-        music.oncanplay=null;
-        // Some preview servers ignore Range requests. Never seek beyond the buffer.
-        const point=Number(read('tiempo-'+track));
-        if(point>0&&point<music.duration){
-          for(let i=0;i<music.buffered.length;i++){
-            if(music.buffered.start(i)<=point&&point<music.buffered.end(i)){
-              music.currentTime=point;
-              break;
-            }
-          }
+      // Safari can issue a second Range request even inside a buffered segment.
+      const point=Number(read('tiempo-'+track)),source=music.src;
+      const resume=point>0&&canResume(source);
+      music.onloadedmetadata=async()=>{
+        if(await resume&&music.src===source&&wanted&&!changing&&music.currentTime<1&&point<music.duration){
+          music.currentTime=point;
         }
       };
     }
