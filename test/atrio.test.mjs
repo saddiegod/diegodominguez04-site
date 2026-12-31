@@ -1,22 +1,30 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
-import {approach,exterior,rotunda} from '../atrio/recorrido.mjs';
+import {animateDoor,createDoor,eyeHeight,lobby,move} from '../atrio/recorrido.mjs';
 
-test('Escalinata y umbral: ojos a escala humana, paso libre y apertura anticipada',()=>{
-  for(const aspect of [375/812,390/844,400/820,430/932,16/9]){
-    let before=approach(exterior,aspect);
-    assert.equal(before.door,0);
-    for(let z=exterior;z>=rotunda;z-=.05){
-      const point=approach(z,aspect);
-      assert.ok(point.eye>=before.eye&&point.eye-before.eye<.02);
-      assert.ok(point.door>=before.door&&point.door<=1);
-      if(z<3.5)assert.equal(point.x,0);
-      if(z<=1.6)assert.equal(point.door,1);
-      before=point;
-    }
-    assert.ok(Math.abs(before.eye-2.89)<.001);
-  }
+test('El umbral permanece cerrado hasta que se abren las hojas y permite regresar',()=>{
+  const door=createDoor(0),p={x:0,z:23};
+  const step=(x,z)=>move(p,x,z,(u,v)=>lobby(u,v,door));
+  step(0,-30);
+  assert.ok(p.z>0);
+  animateDoor(door,p,.12);
+  assert.ok(door.progress>0&&door.progress<1);
+  for(let i=0;i<90;i++)animateDoor(door,p,.02);
+  step(0,-8);
+  assert.ok(p.z< -6);
+  assert.equal(eyeHeight(p.z).toFixed(2),'2.89');
+  animateDoor(door,p,1,true);
+  assert.equal(door.progress,0);
+  step(0,18);
+  assert.ok(p.z<0);
+  animateDoor(door,p,1,true);
+  step(0,16);
+  assert.ok(p.z>7);
+  step(100,0);
+  assert.ok(p.x<5.15);
+  assert.equal(lobby(1.6,2.92,door),false);
+  assert.equal(lobby(5.6,-10.7,door),false);
 });
 
 test('Entrada independiente y cinco capítulos disponibles sin cargar el motor',()=>{

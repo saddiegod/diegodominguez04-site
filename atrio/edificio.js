@@ -70,7 +70,7 @@ export function palace(scene,t){
     function cut(m,u,y,w,h,d){
       const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),m);
       mesh.position.set(-s*u,y,0);
-      mesh.castShadow=mesh.receiveShadow=true;
+      mesh.receiveShadow=true;
       hinge.add(mesh);
     }
     cut(honey,.9,2.27,1.8,4.54,.16);

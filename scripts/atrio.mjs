@@ -15,11 +15,12 @@ export function entrance(rooms,e){
   return `<section id="atrio" aria-label="Entrada al museo">
     <div class="portada"><a href="/museo/">← Salir</a><button hidden data-edition>Visita editorial</button></div>
     <div class="paseo" hidden>
-      <canvas tabindex="0" aria-label="Exterior y vestíbulo. Arrastra para mirar. Usa las flechas para caminar o pulsa Entrar."></canvas>
+      <canvas tabindex="0" aria-label="Exterior y vestíbulo. Arrastra para mirar. Usa las flechas o el control circular para caminar."></canvas>
       <div class="paso"><p aria-live="polite">Museo Diego Domínguez</p>
-      <button data-cross>Entrar al museo <span>→</span></button>
+      <button hidden data-cross>Explorar las salas <span>→</span></button>
       <small>Arrastra para mirar</small></div>
-      <button data-out hidden>Volver al exterior</button>
+      <div class="brujula" aria-label="Control de movimiento" role="group"><span></span></div>
+      <button data-north aria-label="Mirar al frente" title="Mirar al frente">↑</button>
     </div>
     <section class="guia">
       <div class="frontispicio"><small>Museo literario</small><h1>Diego<br><i>Domínguez</i></h1></div>

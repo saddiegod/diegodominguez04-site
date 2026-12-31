@@ -44,3 +44,9 @@ Límites de la fase. La entrada sigue un eje guiado y permite girar la mirada. L
 [Entrada en Pages](https://cfc37ebe.museo-diego-2004.pages.dev/museo/sala/) · [Edición editorial](https://cfc37ebe.museo-diego-2004.pages.dev/museo/sala/?editorial) · [Ejecución de Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52875454713). Código 3c9712a, registro posterior exclusivamente documental. Respuesta HTTP 200 y motor idéntico al compilado local. Entrada y paso a #sala comprobados en Chromium sobre la vista publicada. Capturas de escritorio y móvil entregadas en la conversación. Cloudflare confirmó entorno preview, D1 separada y producción f6df0fb7 en main. Sin cambios en los datos de visitantes.
 
 **Pendiente de evaluación del autor.** Fase 3 sin iniciar. La aprobación de la Fase 1 no incluye publicar en el dominio oficial.
+
+### Fase 2 · Segunda versión, paseo libre
+
+El autor aprobó el aspecto del edificio y pidió caminar a su ritmo, con animación de puertas. Autorizó expresamente continuar después con la Fase 3 sin una nueva consulta. Rama fase2-paseo desde 6cc4b32. Reemplazado el trayecto automático por movimiento local relativo a la cámara, palanca táctil independiente del giro, teclado, paso rápido, ligera oscilación opcional y centrado. Límites físicos en escalinata, columnas, bancas y paredes. Puertas de dos hojas con tiempo de apertura propio y separación entre umbral de apertura y cierre.
+
+Compilación y 36 pruebas correctas. Verificado en WebKit emulado a 390 px el avance desde el exterior hasta la rotonda y la continuidad a la sala anterior. Prueba de ida y vuelta con puerta cerrada y colisiones en Node. La conexión directa con las salas nuevas corresponde a la siguiente rama. No se ha autorizado producción.
