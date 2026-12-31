@@ -81,11 +81,18 @@ export function buildRoom(t,r,m,group){
     for(const x of [.99,1.17,w-.58]){
       box(x===.99?brass:dado,s*x,floor+.005,center,x===1.17?.16:.043,.009,length);
     }
-    box(wall,s*(w+.14),5.75,center,.28,9.18,length);
-    for(const [y,d,h] of [[1.41,.17,.36],[2.05,.09,1],[2.55,.16,.09],[ceiling,.26,.28]]){
-      box(dado,s*(w-d/2),y,center,d,h,length);
+    // Split all the way through the wall, including the wainscot and brass.
+    const portal=r.annexes.find(a=>a.side===s);
+    const spans=portal?[[start,portal.mid+1.72],[portal.mid-1.72,end]]:[[start,end]];
+    if(portal)box(wall,s*(w+.14),8.02,portal.mid,.28,4.64,3.44);
+    for(const [from,to] of spans){
+      const middle=(from+to)/2,span=from-to;
+      box(wall,s*(w+.14),5.75,middle,.28,9.18,span);
+      for(const [y,d,h] of [[1.41,.17,.36],[2.05,.09,1],[2.55,.16,.09],[ceiling,.26,.28]]){
+        box(dado,s*(w-d/2),y,middle,d,h,span);
+      }
+      for(const y of [1.52,2.49,ceiling-.18])box(brass,s*(w-.14),y,middle,.08,.04,span);
     }
-    for(const y of [1.52,2.49,ceiling-.18])box(brass,s*(w-.14),y,center,.08,.04,length);
   }
   for(const {x,z} of r.seats){
     put(new T.PlaneGeometry(1.74,4.45).rotateX(-pi/2),m.shade,x,floor+.018,z);

@@ -113,7 +113,7 @@ export function garden(t,group){
   t.finish(group);
   let lastTime;
   return (time,p)=>{
-    group.visible=p.z> -7;
+    group.visible=p.z> -16;
     if(!group.visible||time===lastTime)return;
     lastTime=clock.value=time;
     water(time);breeze(time);flight(time);

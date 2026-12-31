@@ -1,3 +1,6 @@
+import {diary} from './diario.js';
+import {portal,chamber} from './camaras.js';
+import {inWing} from './anexos.mjs';
 import {score} from './sonido.mjs';
 import {memory,finalSpace} from './memoria.mjs';
 import {farewell,ending} from './despedida.js';
@@ -15,7 +18,10 @@ export function galleries(root,t,scene,camera,building){
   const materials=motifs(),ray=new T.Raycaster();
   const lens=$('[data-cross]'),directory=$('.directory');
   const letter=$('.letter');
-  let active,near,show,player,finale,sound,volume=-1,storage;
+  let active,side,near,show,player,finale,sound,volume=-1,storage,book,air='';
+  const wings=rooms.flatMap(r=>r.annexes);
+  const lamp=new T.PointLight(0xffdf96,0,8,1.8);
+  scene.add(lamp);
   try{storage=localStorage}catch{}
   const history=memory(rooms,storage),last=rooms.at(-1),read={};
   function unlock(){
@@ -26,9 +32,8 @@ export function galleries(root,t,scene,camera,building){
     last.end=last.start-30;last.final=true;
   }
   function readLeaf(item){
-    player.stop();
-    for(const page of letter.querySelectorAll('section'))page.hidden=page.dataset.leaf!==item.id;
-    letter.showModal();letter.scrollTop=0;
+    if(side&&book.mode(item)==='read')side.trigger=item.id;
+    book.open(item);
   }
   const group=()=>{const g=new T.Group();scene.add(g);return g};
   // A gate belongs to both adjacent rooms, even when one room is culled.
@@ -45,6 +50,7 @@ export function galleries(root,t,scene,camera,building){
       return;
     }
     buildRoom(t,r,materials,r.space);
+    for(const a of r.annexes)portal(t,a,r.space);
     r.frames=r.works.map((w,i)=>hang(t,r,w,i,r.space));
     r.redraw=player.wake;
   }
@@ -55,40 +61,81 @@ export function galleries(root,t,scene,camera,building){
     if(level!==volume){
       volume=level;document.dispatchEvent(new CustomEvent('museum-volume',{detail:level}));
     }
+    if(player.door.opening!==player.wasOpen){
+      player.wasOpen=player.door.opening;
+      if(player.wasOpen)document.dispatchEvent(new CustomEvent('museum-effect',{detail:'door'}));
+    }
     let moving=finale.update(last.final?last:null,depth,dt,instant);
-    building.visible=p.z>rooms[0].start-7;
+    // Retain both neighbours until the last moving leaf seals the opening.
+    for(const r of rooms){
+      const before=r.gate.opening;
+      if(animateDoor(r.gate,p,dt,instant)){
+        if(!before&&r.gate.opening&&!instant)document.dispatchEvent(new CustomEvent('museum-effect',{detail:'door'}));
+        r.slide(ease(r.gate.progress));moving=true;
+      }
+    }
+    building.visible=p.z>rooms[0].start-7||rooms[0].gate.progress>0;
+    const wind=p.z>0&&!p.twilight?Math.min(1,p.z/8):0;
+    const water=wind*Math.max(0,1-Math.hypot(p.x+13,p.z-20)/14);
+    const field=Math.round(wind*16)+'/'+Math.round(water*24);
+    if(air!==field){
+      air=field;
+      document.dispatchEvent(new CustomEvent('museum-air',{detail:{wind,water}}));
+    }
     active=rooms.find(r=>p.z<r.start&&p.z>=r.end);
-    const track=score(active,p.z);
+    side=active?.annexes.find(a=>inWing(a,p));
+    const track=p.night&&p.z>0&&!p.twilight?'luna':side?.score||score(active,p.z);
     if(sound!==track){
       sound=track;
       document.dispatchEvent(new CustomEvent('museum-score',{detail:track}));
     }
     let target=null,best=Infinity;
     for(const r of rooms){
-      const visible=p.z<r.start+7&&p.z>r.end-7;
+      const visible=(p.z<r.start+7||r.gate.progress>0)&&(p.z>r.end-7||rooms[r.i+1]?.gate.progress>0);
       r.entry.visible=Math.abs(p.z-r.start)<Math.max(42,r.length+8)||visible||r.i===active?.i+1;
-      if(animateDoor(r.gate,p,dt,instant)){
-        r.slide(ease(r.gate.progress));moving=true;
-      }
       if(visible)prepare(r);
       if(!r.space)continue;
       r.space.visible=visible;
+      for(const a of r.annexes){
+        // Populate before the line of sight through the near jamb opens.
+        const distance=Math.abs(p.z-a.mid);
+        const seen=visible&&distance<Math.max(10,(a.wall-p.x*a.side)*1.7+4);
+        a.backing.visible=!seen;
+        if(seen&&!a.space)chamber(t,a,materials,r.space);
+        if(!a.space)continue;
+        a.space.visible=seen;
+        if(!seen)continue;
+        const time=instant?0:performance.now()*.001;
+        a.animate(time,a.trigger,instant||a.since==null?Infinity:time-a.since);
+        if(a.since!=null&&(instant||time-a.since>3))a.trigger=a.since=null;
+      }
       if(visible&&r.orbit)r.orbit.rotation.z=instant?0:performance.now()*.00038;
       for(const f of r.frames){
         const dz=p.z-f.work.z,dx=p.x-f.x;
         if(visible)f.load(Math.abs(dz));
         else f.unload();
-        if(r!==active)continue;
+        if(r!==active||side)continue;
         const d=Math.hypot(dx,dz);
         const facing=(dx*Math.sin(p.yaw)+dz*Math.cos(p.yaw))/d;
         if(d<7.5&&facing>.76&&d*(2-facing)<best){best=d*(2-facing);target=f}
       }
     }
+    lamp.visible=!!side;
+    if(side){
+      lamp.intensity=side.key==='temazcal'?14:22;
+      lamp.color.setHex(({hogar:0xffedbf,tenampa:0xffbc69,circo:0xff9670,temazcal:0x70cfee})[side.key]);
+      lamp.position.set(side.side*(side.wall+4.7),4.8,side.mid);
+      target=findLeaf(p,side.points);
+    }
     if(!active)target=findLeaf(p);
+    if(target?.id&&book.mode(target)==='jump'&&p.jump>.48){
+      book.openAfterJump(target);
+      return false;
+    }
     if(active?.final&&depth>=17)target=!finale.openDoor&&(depth>21||finale.seated)?read:null;
     if(target!==near){
       near=target;lens.hidden=!near;
-      if(near)lens.textContent=near===read?'Leer el epitafio':near.id?'Leer fragmento':'Contemplar · '+(near.work.caption||near.work.title);
+      if(near)lens.textContent=near===read?'Leer el epitafio':near.id?book.label(near):'Contemplar · '+(near.work.caption||near.work.title);
     }
     return moving;
   }
@@ -97,34 +144,49 @@ export function galleries(root,t,scene,camera,building){
     const {stop,wake,p}=context;
     show=viewer(root,stop);
     lens.onclick=()=>{if(near===read)finale.open();else if(near?.id)readLeaf(near);else if(near)show(near)};
-    letter.onclose=wake;
+    letter.onclose=()=>{
+      if(side&&side.trigger)side.since=performance.now()*.001;
+      near=undefined;wake();
+    };
     $('[data-map]').onclick=()=>{stop();directory.showModal()};
     directory.onclose=wake;
     $('.view-art').onclose=wake;
+    book=diary(root,player,storage,()=>{
+      const night=!p.night;
+      $('button[data-place=exterior]').click();p.night=night;wake();
+    });
     const requested=new URLSearchParams(location.search).get('sala');
     const places=[{name:'Exterior',z:exterior},{name:'La rotonda',z:-3.4},...rooms,
       {key:'estanque',name:'Estanque',x:-4.58,z:20,yaw:Math.PI/2,pitch:.022},
       {key:'pabellon',name:'Pabellón',x:3.48,z:20,yaw:-Math.PI/2,pitch:.16},
       {key:'mirador',name:'Mirador',x:0,z:30,yaw:Math.PI,pitch:.06}];
+    for(const a of wings)places.push({annex:true,key:a.key,name:a.title,x:-a.side*1.08,z:a.mid,yaw:-a.side*Math.PI/2,pitch:.135});
     for(const [i,target] of places.entries()){
       const slug=target.url?.split('/').at(-2);
       const key=target.key||['exterior','rotonda','permanente'][i]||(target.i===5?'mi-vida':slug);
       const link=document.createElement('button');
       link.textContent=target.name;link.dataset.place=key;
       const enter=()=>{
-        finale.reset();
+        context.stop();finale.reset();p.night=false;
         if(directory.open)directory.close();
         Object.assign(p,{x:target.x??0,z:target.z??target.start-1.62,yaw:target.yaw??0,pitch:target.pitch??(i===0?.245:.11)});
         context.started();wake();
       };
       link.onclick=enter;
-      directory.querySelector(target.key?'.destinations':'nav').append(link);
+      directory.querySelector(target.annex?'.annexes':target.key?'.destinations':'nav').append(link);
       if(key===requested)enter();
     }
   }
   function pick(e){
     const bounds=$('canvas').getBoundingClientRect();
     ray.setFromCamera({x:(e.clientX-bounds.left)/bounds.width*2-1,y:1-(e.clientY-bounds.top)/bounds.height*2},camera);
+    if(side){
+      const hit=side.points.filter(q=>Math.hypot(q.x-player.p.x,q.z-player.p.z)<q.r&&q.id!=='pretemazcal')
+        .map(q=>[q,ray.ray.distanceToPoint(new T.Vector3(q.x,q.y,q.z))]).sort((a,b)=>a[1]-b[1])[0];
+      if(hit?.[1]<1.28)readLeaf(hit[0]);
+      else if(near?.id==='pretemazcal')readLeaf(near);
+      return;
+    }
     if(!active){
       if(near&&ray.ray.distanceToPoint(new T.Vector3(near.x,near.y,near.z))<.93)readLeaf(near);
       return;
@@ -133,7 +195,7 @@ export function galleries(root,t,scene,camera,building){
     const hit=ray.intersectObjects(active.frames.map(f=>f.image),false)[0];
     if(hit)show(active.frames.find(f=>f.image===hit.object));
   }
-  return {get alive(){return !!active?.orbit},get name(){return player.p.twilight?'La última luz':active?.final?(finale.openDoor?'Camina hacia la luz':last.start-player.p.z>=17?'El epitafio':'Mi vida'):active?.name},
+  return {get alive(){return !!(active?.orbit||side||active?.i===0||player.p.z>-13)},get name(){return side?side.title:player.p.twilight?'La última luz':player.p.night&&player.p.z>0?'La hora azul':active?.final?(finale.openDoor?'Camina hacia la luz':last.start-player.p.z>=17?'El epitafio':'Mi vida'):active?.name},
     get drop(){return finale.drop},connect,pick,update,allows:(x,z)=>{
       if(finale.seated)return false;
       if(last.final&&last.start-z>=1.2)return finalSpace(x,last.start-z,finale.openDoor);

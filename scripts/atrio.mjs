@@ -49,9 +49,17 @@ export function entrance(rooms,e,notes){
     <div class="music-park"></div>
     <div class="paseo" hidden data-gallery="${e(JSON.stringify(collection))}">
       <button data-map>Salas</button>
+      <button data-log aria-haspopup="dialog" aria-label="Secretos encontrados"><span aria-hidden="true">✦</span> <b></b></button>
+      <dialog class="album" aria-label="Secretos del museo">
+        <form method="dialog"><button aria-label="Cerrar secretos">×</button></form>
+        <div class="album-top"><small>CUADERNO DE VISITA</small><h2>Secretos del museo</h2><p></p><progress aria-label="Secretos encontrados"></progress></div>
+        <button data-night hidden>La hora azul · Visitar el jardín</button>
+        <div class="stamps"></div>
+      </dialog>
       <dialog class="directory" aria-label="Salas del museo">
         <form method="dialog"><button aria-label="Cerrar salas">×</button></form>
         <h2>Recorrido</h2><div class="destinations" aria-label="Jardines"></div><nav></nav>
+        <h3>Salas laterales</h3><div class="annexes"></div>
       </dialog>
       <button data-rest hidden>Sentarse</button>
       <dialog class="epitaph" aria-labelledby="final-title">
@@ -67,7 +75,9 @@ export function entrance(rooms,e,notes){
       </dialog>
       <dialog class="letter" aria-label="Un fragmento del libro">
         <form method="dialog"><button aria-label="Volver al paseo">×</button></form>
+        <div class="seal" aria-live="polite"></div>
         ${keepsakes(e)}
+        <button data-night hidden>La hora azul · Visitar el jardín</button>
       </dialog>
       <dialog class="view-art" aria-labelledby="art-name">
         <form method="dialog"><button aria-label="Volver al recorrido">×</button></form>
