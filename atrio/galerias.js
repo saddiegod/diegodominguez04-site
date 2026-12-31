@@ -27,7 +27,16 @@ export function threshold(t,r,front,back,glassMap){
     box(brass,side*.15,2.8,z,.048,.78,.4);
     t.finish(piece);leaves.push(piece);
   }
-  if(r.i){
+  if(!r.i){
+    // Shared wall belongs to the always-visible threshold, never the scenery.
+    for(const s of [-1,1]){
+      box(t.stone,s*5.4,5.2,z,7.4,8,.55);
+      box(wood,s*3.68,1.91,z-.30,3.26,1.36,.08);
+      for(const y of [1.52,2.49])box(brass,s*3.68,y,z-.35,3.26,.04,.045);
+      box(trim,s*3.68,2.62,z-.33,3.26,.11,.15);
+    }
+    box(t.stone,0,7.05,z,3.4,4.3,.55);
+  }else{
     for(const s of [-1,1]){
       box(surround,s*4.45,6.5,z,5.5,10.6,.68);
       box(bronze,s*1.84,3.07,z,.27,3.7,.89);
