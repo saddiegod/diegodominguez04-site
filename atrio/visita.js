@@ -1,3 +1,4 @@
+import {galleries} from './alas.js';
 import {walk} from './paseo.js';
 import * as T from 'three';
 import {atelier} from './taller.js';
@@ -15,9 +16,11 @@ export async function visit(root){
   const compact=matchMedia('(pointer:coarse)').matches;
 
   const t=await atelier(scene);
-  const open=palace(scene,t);
+  const building=new T.Group();
+  scene.add(building);
+  const open=palace(building,t);
   garden(t);
-  t.finish();
+  t.finish(building);
   const sun=new T.DirectionalLight(0xffe4bb,3.1);
   sun.position.set(-12,18,14);
   sun.castShadow=true;
@@ -33,7 +36,7 @@ export async function visit(root){
     camera.position.set(p.x,eye,p.z);
     camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
     renderer.render(scene,camera);
-  },open);
+  },open,galleries(root,t,scene,camera,building));
   function resize(){
     const w=root.clientWidth,h=root.clientHeight;
     if(!w||!h)return;

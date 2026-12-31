@@ -54,11 +54,11 @@ export async function atelier(scene){
   function disc(m,x,y,z,r,h,top=r,n=48){
     put(new T.CylinderGeometry(top,r,h,n),m,x,y,z,3);
   }
-  function finish(){
+  function finish(target=scene){
     for(const [m,cuts] of batches){
       const mesh=new T.Mesh(mergeGeometries(cuts),m);
       mesh.castShadow=mesh.receiveShadow=!m.isMeshBasicMaterial;
-      scene.add(mesh);
+      target.add(mesh);
     }
     batches.clear();
   }

@@ -106,7 +106,8 @@ export function palace(scene,t){
     }
   }
   // Interior back wall, deep central portal and two tall windows.
-  box(stone,0,5.2,-12.88,18.2,8,.55);
+  for(const side of [-1,1])box(stone,side*5.4,5.2,-12.88,7.4,8,.55);
+  box(stone,0,7.05,-12.88,3.4,4.3,.55);
   for(const s of [-1,1]){
     const x=s*5.64;
     box(base,x,4.79,-12.52,3.66,6.7,.14);
@@ -124,8 +125,8 @@ export function palace(scene,t){
     }
     for(const y of [1.47,2.31,7.73,8.22])box(trim,s*8.54,y,-6.54,.35,.19,12);
   }
-  box(green,0,3.71,-12.43,4.34,5,.31);
-  put(new T.CircleGeometry(2.17,48),green,0,6.21,-12.25);
+  box(green,0,5.55,-12.43,4.34,1.31,.31);
+  put(new T.CircleGeometry(2.17,48,0,pi),green,0,6.21,-12.25);
   arch(0,6.21,-12.24,2.17,.46,.36);
   for(const s of [-1,1]){
     column(s*2.36,-12.15,1.2,5.01,.31);
@@ -133,17 +134,6 @@ export function palace(scene,t){
   }
   box(brass,0,5.9,-12.22,3.4,.05,.06);
   label('COLECCIÓN PERMANENTE',0,5.29,-12.127,3.18,.37,'#ffedb6');
-  for(const side of [-1,1])put(new T.TorusGeometry(.11,.018,8,24),brass,side*.24,2.72,-12.095);
-  // Recessed panels and gilded borders of the inner doors.
-  for(const side of [-1,1]){
-    const mid=side*.823;
-    for(const y of [2.81,3.64,4.47]){
-      box(bronze,mid,y,-12.243,1.45,.72,.07);
-      box(green,mid,y,-12.212,1.36,.63,.055);
-    }
-    box(brass,side*.101,2.78,-12.11,.038,.68,.06);
-    box(bronze,side*.026,3.62,-12.203,.052,4.58,.13);
-  }
   // Annular roof leaves an actual light well. Drum and dome share a centre.
   for(let i=0;i<17;i++){
     const a=i*pi/16;
@@ -153,7 +143,7 @@ export function palace(scene,t){
   put(new T.TorusGeometry(.87,.053,6,48,pi),brass,0,6.21,-12.19);
   for(const side of [-1,1]){
     for(const x of [1.98,1.82])box(bronze,side*x,3.6,-12.2,.08,4.78,.1);
-    for(const y of [1.65,2.35,5.73])box(brass,side*.82,y,-12.18,1.55,.04,.06);
+    box(green,side*1.91,3.08,-12.43,.42,3.82,.31);
   }
   const zc=-6.45;
   const roof=new T.Shape();

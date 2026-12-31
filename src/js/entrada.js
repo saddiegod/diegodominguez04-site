@@ -16,14 +16,17 @@
     root.scrollTop=0;
   }
   function fallback(){
+    root.removeAttribute("aria-busy");
     mode(true);
     switcher.hidden=true;
   }
   const canvas=walk.querySelector('canvas');
   canvas.addEventListener('webglcontextlost',fallback);
   if(new URLSearchParams(location.search).has('editorial')||!window.WebGL2RenderingContext)return;
+  root.setAttribute('aria-busy','true');
   import(root.dataset.engine).then(async({visit})=>{
     const redraw=await visit(root);
+    root.removeAttribute('aria-busy');
     switcher.hidden=false;
     switcher.onclick=()=>{
       mode(guide.hidden);

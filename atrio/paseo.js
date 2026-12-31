@@ -8,8 +8,8 @@ export function walk(root,render,open,wing){
   const keys=new Set();
   const p={x:0,z:exterior,yaw:0,pitch:.245};
   const door=createDoor(0);
-  let frame=0,last=0,drag,joystick,side=0,forward=0,bob=0,steps=0,initial=true;
-  const allowed=(x,z)=>wing?.allows(x,z)??lobby(x,z,door);
+  let frame=0,last=0,drag,joystick,side=0,forward=0,bob=0,steps=0,initial=true,manualPitch=false;
+  const allowed=(x,z)=>wing.allows(x,z)??lobby(x,z,door);
   function wake(){
     if(!frame)frame=requestAnimationFrame(tick);
   }
@@ -34,16 +34,15 @@ export function walk(root,render,open,wing){
     if(distance){
       initial=false;
       steps+=distance*7;
-      if(!drag&&p.pitch>.09&&p.z>5)p.pitch=Math.max(.09,p.pitch-distance*.011);
+      if(!manualPitch&&!drag&&p.pitch>.09&&p.z>5)p.pitch=Math.max(.09,p.pitch-distance*.011);
     }
     bob=reduced.matches?0:distance?Math.sin(steps)*.019:bob*.5;
     const moving=animateDoor(door,p,dt,reduced.matches);
     open(ease(door.progress));
-    const changing=wing?.update(p,dt,reduced.matches);
-    const name=wing?.name|| (p.z<0?'La rotonda':'Museo Diego Domínguez');
+    const changing=wing.update(p,dt,reduced.matches);
+    const name=wing.name|| (p.z<0?'La rotonda':'Museo Diego Domínguez');
     if(title.textContent!==name)title.textContent=name;
     root.classList.toggle('walking',!initial);
-    if(!wing)action.hidden=p.z> -1;
     render(p,eyeHeight(p.z)+bob);
     if(moving||changing||amount||turn||lift||Math.abs(bob)>.001)wake();
     else last=0;
@@ -82,12 +81,13 @@ export function walk(root,render,open,wing){
     if(e.pointerId!==drag?.id)return;
     const scale=3/Math.max(470,Math.min(950,canvas.clientWidth));
     p.yaw=drag.yaw+(e.clientX-drag.x)*scale;
+    manualPitch=true;
     p.pitch=clamp(drag.pitch+(e.clientY-drag.y)*scale,-1.18,1.46);
     wake();
   };
   canvas.onpointerup=e=>{
     if(e.pointerId!==drag?.id)return;
-    if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<7)wing?.pick(e);
+    if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<7)wing.pick(e);
     drag=null;
   };
   canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
@@ -101,11 +101,11 @@ export function walk(root,render,open,wing){
   });
   addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   addEventListener('blur',stop);
+  addEventListener('focus',wake);
   document.addEventListener('visibilitychange',stop);
   $('[data-edition]').addEventListener('click',stop);
   $('[data-north]').onclick=()=>{p.yaw=0;p.pitch=.07;wake()};
-  if(!wing)action.onclick=()=>location.hash='sala';
   hint.textContent=matchMedia('(pointer:coarse)').matches?'Mueve el círculo para caminar · Arrastra para mirar':'WASD o flechas para caminar · Arrastra para mirar';
-  wing?.connect({p,stop,wake,door});
+  wing.connect({p,stop,wake,door,started:()=>{initial=false}});
   return wake;
 }

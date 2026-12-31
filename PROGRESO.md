@@ -52,3 +52,20 @@ El autor aprobó el aspecto del edificio y pidió caminar a su ritmo, con animac
 Compilación y 36 pruebas correctas. Verificado en WebKit emulado a 390 px el avance desde el exterior hasta la rotonda y la continuidad a la sala anterior. Prueba de ida y vuelta con puerta cerrada y colisiones en Node. La conexión directa con las salas nuevas corresponde a la siguiente rama. No se ha autorizado producción.
 
 [Vista de paseo libre](https://8d67b094.museo-diego-2004.pages.dev/museo/sala/) · código 937fa3e · [Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52877106831). Despliegue preview verificado. Movimiento y giro comprobados en WebKit. Se continúa con la Fase 3 según instrucción del autor.
+
+## Fase 3 · Las salas
+
+El autor autorizó continuar tras el paseo libre. Rama fase3-salas desde 79cc78f. La versión anterior cambiaba de documento al entrar en la colección. La nueva secuencia atraviesa el muro de la rotonda con puertas correderas de dos hojas. En el mismo espacio se puede girar, detenerse, caminar de vuelta y tomar un acceso directo con Salas. Los accesos antiguos a cuadros, planos e índices mantienen la vista de lectura original.
+
+### Decisiones de montaje
+
+- Colección permanente con lucernarios, piedra, bancos y zócalos verdes. Hogar permanece aquí.
+- Las fases de la luna bajo una bóveda celeste con arcos, esferas y órbitas.
+- Filosofando con escaleras suspendidas, iluminación diagonal y perspectivas cruzadas.
+- :) y :( ocupa una galería de madera que cambia de tonos cálidos a fríos. Se conservan las 28 escenas ordenadas.
+- Dios ha muerto en una nave abovedada con vitrales, lámparas y tres actos, en su orden original.
+- Mi vida queda físicamente al final, en un espacio propio. Se conserva la pintura. La despedida interactiva de la fase 6 queda pendiente.
+
+El catálogo de scripts/sala.mjs alimenta ambas versiones. atrio/plano.mjs distribuye los 57 montajes y define los límites de paso. Las salas y sus recursos se preparan según la proximidad. Los lienzos distantes usan texturas ligeras y al acercarse aumenta la resolución. Se puede tocar la obra, abrir el texto original y volver exactamente al lugar desde el que se abrió. No se editaron pinturas, versos ni bases de datos.
+
+Controles de escritorio con WASD o flechas, Mayús para acelerar y arrastre para mirar. En pantalla táctil se usa el círculo izquierdo y se arrastra sobre el resto de la escena. La flecha vertical vuelve a orientar la mirada. Las puertas se abren por proximidad. El acceso Salas permite elegir destino. La visita editorial sigue disponible sin WebGL 2.

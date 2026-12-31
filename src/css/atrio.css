@@ -48,3 +48,42 @@ body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,
   .walking .paso{padding-bottom:calc(144px + var(--bottom))}
 }
 @media(max-height:520px){.paso{padding:0 0 1rem}.brujula{width:100px;height:100px}}
+#atrio [data-map]{position:absolute;z-index:1;top:calc(18px + var(--top));left:50%;transform:translateX(-50%);border:1px solid #fff8;border-radius:40px;background:#172c26ed;color:#fff8e7;padding:0 1.35rem}
+#atrio dialog{margin:auto;border:1px solid #ad8d53;border-radius:5px;background:#f6f1e5;color:#201c16;padding:0;overflow:auto;max-height:90dvh;overscroll-behavior:contain;user-select:text}
+#atrio dialog::backdrop{background:#0a1211bf}
+#atrio dialog form{position:sticky;top:0;height:0;z-index:2}
+#atrio dialog form button{background:#fff9e9;color:#433524;float:right;margin:10px;font-size:24px;border-radius:50%;box-shadow:0 2px 10px #19151230}
+#atrio .directory{width:min(90vw,390px)}
+#atrio .directory h2{font-size:2rem;margin:1.5rem}
+#atrio .directory nav{display:grid;margin:0 1.5rem 1.5rem}
+#atrio .directory nav button{text-align:left;display:flex;justify-content:space-between;border-top:1px solid #a992683f;font:1.12rem "Source Serif 4",serif}
+#atrio .directory nav button:after{content:'→';color:#9b6f32}
+#atrio .view-art{width:min(92vw,64rem)}
+.art-scroll{max-height:88dvh;overflow:auto;overscroll-behavior:contain;text-align:center;padding-bottom:1rem}
+#atrio .enlarge{width:100%;display:block;background:#171711}
+.enlarge img{display:block;max-height:60dvh;width:100%;object-fit:contain}
+#atrio .art-scroll h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:1rem 1rem .5rem}
+.art-part{margin:0;color:#81602c}
+.art-scroll summary{cursor:pointer;padding:.65rem}
+.art-scroll .verses{margin:1rem auto;width:fit-content;max-width:90%;text-align:left}
+#atrio .read-art{color:#724510}
+#atrio [data-cross]{max-width:65vw;line-height:1.2}
+@media(max-width:540px){
+ .portada>*{padding-inline:.85rem}
+ #atrio [data-map]{left:44%;padding:0 .95rem}
+ .walking .paso{padding:1rem .5rem calc(14px + var(--bottom)) 5.5rem}
+ #atrio [data-cross]{max-width:49vw;padding:.5rem .8rem;font-size:14px}
+ .walking .paso p{margin:0 15% .45rem;font-size:1rem}
+ .brujula{width:98px;height:98px}
+}
+#atrio .art-scroll summary{color:#75401c;list-style:none;font:1rem Outfit,sans-serif}
+#atrio .art-scroll summary::after{content:' ＋'}
+#atrio .art-scroll details[open] summary::after{content:' −'}
+#atrio .art-scroll summary::-webkit-details-marker{display:none}
+#atrio .art-scroll .verses{overflow-wrap:anywhere}
+#atrio .view-art form button{min-width:44px}
+#atrio[aria-busy=true] .frontispicio:after{content:'Preparando la visita 3D…';font:15px Outfit,sans-serif;color:#fff4dd;margin-top:.7rem}
+@media(max-width:390px){
+  #atrio .portada>*{font-size:13px;padding-inline:.73rem}
+  #atrio [data-map]{font-size:13px;padding-inline:.82rem;left:43%}
+}
