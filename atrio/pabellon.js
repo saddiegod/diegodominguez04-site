@@ -56,7 +56,7 @@ export function belvedere(t){
   }
 }
 
-export function fountain(t){
+export function fountain(t,parent){
   const {put,disc,bronze,brass,stone,trim,green,material}=t;
   const {x,z,r}=pool;
   disc(stone,x,.22,z,r,.48,r,80);
@@ -77,17 +77,27 @@ export function fountain(t){
       void main(){
         vec2 p=pos.xz-vec2(-13.,20.);
         float d=length(p);
-        vec2 slope=vec2(sin(p.x*14.+p.y*5.+seconds*2.),sin(p.y*21.-p.x*7.-seconds*2.7))*.045
-          +p/(d+.01)*sin(27.*d-4.*seconds)*.065;
+        vec2 crossed=sin(vec2(p.x*14.+p.y*5.+seconds*2.,p.y*21.-p.x*7.-seconds*2.7));
+        vec2 small=sin(p.yx*42.+crossed*2.3+seconds*1.7);
+        vec2 slope=.036*crossed+.014*small
+          +p/(d+.01)*sin(21.*d+crossed.x-4.*seconds)*.016;
+        // Fold twelve points of impact into one repeating sector.
+        float a=floor(atan(p.y,p.x)*1.909859+.5)*.52359878;
+        vec2 off=p-2.4*vec2(cos(a),sin(a));
+        float radius=length(off);
+        float rings=sin(54.*radius-11.*seconds+3.*a+.18*small.y)*exp(-5.5*radius);
+        slope+=off/(.015+radius)*rings*.34;
         vec3 n=normalize(vec3(slope.x,1.,slope.y));
         vec3 eye=normalize(pos-cameraPosition);
         vec3 ref=reflect(eye,n);
         vec2 st=vec2(.5+atan(ref.z,ref.x)/6.283185+.103, .5+asin(ref.y)/3.14159);
         vec3 light=texture2D(sky,st).rgb;
-        vec3 bed=mix(vec3(.018,.11,.12),vec3(.06,.36,.32),.5+.5*cos(46.*d-2.*seconds+p.x*5.));
-        vec3 color=mix(bed,light,.21+.62*pow(1.-abs(eye.y),3.));
+        float caustics=1.-smoothstep(.02,.4,abs(crossed.x-crossed.y+.17*small.x));
+        vec3 bed=mix(vec3(.018,.105,.11),vec3(.09,.36,.29),.26+.34*caustics+.07*small.y);
+        vec3 color=mix(bed,light,.16+.59*pow(1.-abs(eye.y),3.));
         float glint=pow(max(dot(ref,normalize(vec3(-.51,.72,.56))),0.),340.);
-        gl_FragColor=vec4(color+glint*1.85,1.);
+        float foam=.74*exp(-19.*radius)+max(0.,rings)*.48;
+        gl_FragColor=vec4(mix(color,vec3(.78,.96,1.),foam)+glint*1.85,1.);
         #include <colorspace_fragment>
       }`
   });
@@ -95,17 +105,61 @@ export function fountain(t){
   put(lathe([[.9,0],[.89,.2],[.52,.35],[.39,.66],[.66,.75],[.46,.91],[.42,1.29],[1.16,1.58],[1.2,1.69],[.52,1.69]],40),trim,x,.53,z);
   put(hoop(1.18,.045),brass,x,2.215,z);
   disc(bronze,x,2.28,z,.44,.28,.36);
-  const aqua=new T.MeshBasicMaterial({color:0xd3f7ff,transparent:true,opacity:.32,depthWrite:false,side:T.DoubleSide});
+  // Flow highlights move along each parabolic jet. The spray uses a shared
+  // clock and trajectories on the GPU, so no particles are allocated per frame.
+  const aqua=new T.ShaderMaterial({
+    uniforms:{seconds},transparent:true,depthWrite:false,
+    vertexShader:`uniform float seconds;
+      varying float glow;
+      void main(){
+        float pulse=sin(uv.x*38.-seconds*41.+position.z);
+        glow=.5+.5*cos(uv.y*12.566+uv.x*10.-pulse*.8);
+        vec3 pt=position+normal*.007*pulse;
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(pt,1.);
+      }`,
+    fragmentShader:`varying float glow;
+      void main(){
+        gl_FragColor=vec4(mix(vec3(.12,.44,.56),vec3(.84,.97,1.),glow),.29+glow*.47);
+        #include <colorspace_fragment>
+      }`
+  });
+  const spray=[];
+  const drops=matchMedia('(pointer:coarse)').matches?13:24;
   for(let i=0;i<12;i++){
     const a=i*pi/6;
     const path=Array.from({length:18},(_,j)=>{
       const u=j/17;
       return new T.Vector3(.92+1.48*u,2.21+.8*u-2.49*u*u,0);
     });
-    put(new T.TubeGeometry(new T.CatmullRomCurve3(path),20,.017,5),aqua,x,0,z,0,a);
+    put(new T.TubeGeometry(new T.CatmullRomCurve3(path),30,.032,6),aqua,x,0,z,0,a);
     const X=x+2.4*Math.cos(a),Z=z-2.4*Math.sin(a);
-    for(const d of [.14,.23,.33])put(hoop(d,.008),aqua,X,.555,Z);
+    for(let j=0;j<drops;j++)spray.push(X,j+i*drops,Z);
   }
+  const particles=new T.BufferGeometry();
+  particles.setAttribute('position',new T.Float32BufferAttribute(spray,3));
+  particles.boundingSphere=new T.Sphere(new T.Vector3(x,.72,z),3.4);
+  parent.add(new T.Points(particles,new T.ShaderMaterial({
+    uniforms:{seconds},transparent:true,depthWrite:false,
+    vertexShader:`uniform float seconds;
+      varying float alpha;
+      void main(){
+        float seed=position.y;
+        float a=seed*2.39996;
+        float duration=.18+.28*fract(seed*.73833);
+        float t=duration*fract(seconds/duration+seed*.17411);
+        vec3 pt=vec3(position.x+cos(a)*t,.54+4.9*t*(duration-t),position.z+sin(a)*t);
+        vec4 v=modelViewMatrix*vec4(pt,1.);
+        gl_Position=projectionMatrix*v;
+        gl_PointSize=clamp((8.+6.*sin(seed))/max(.2,-v.z),1.2,5.);
+        alpha=.85*(1.-smoothstep(.65,1.,t/duration));
+      }`,
+    fragmentShader:`varying float alpha;
+      void main(){
+        float mask=1.-smoothstep(.29,.5,length(gl_PointCoord-.5));
+        gl_FragColor=vec4(.84,.96,1.,alpha*mask);
+        #include <colorspace_fragment>
+      }`
+  })));
   // A small armillary sphere above the cascade.
   for(const a of [-.83,0,1.16])put(new T.TorusGeometry(.84,.027,7,48).rotateX(a),brass,x,3.26,z,0,a);
   put(new T.SphereGeometry(.29,24,16),brass,x,3.26,z);

@@ -3,7 +3,8 @@ import {canvasMap} from './taller.js';
 import {terrace,beds,seats} from './terreno.mjs';
 import {fountain,belvedere} from './pabellon.js';
 import {souvenirs} from './detalles.js';
-import {botanics} from './flores.js';
+import {botanics,inWind} from './flores.js';
+import {swallows} from './golondrinas.js';
 
 export function garden(t,group){
   const {put,box,material,turf,grain,paving,trim,bronze,brass,stone,green,disc}=t;
@@ -82,9 +83,11 @@ export function garden(t,group){
     box(bronze,x,.93,back-.14,.022,.049,.018);
   }
   const foliage=new T.MeshLambertMaterial({map:t.pine,side:T.DoubleSide,alphaTest:.36});
+  const clock={value:0};
+  inWind(foliage,clock,.34);
   function pine(x,z,h){
     for(const a of [0,Math.PI/2]){
-      const g=new T.PlaneGeometry(h*900/1536,h);
+      const g=new T.PlaneGeometry(h*900/1536,h,1,4);
       if(random()>.5)g.scale(-1,1,1);
       put(g,foliage,x,h*.47,z,0,a+random()*.28);
     }
@@ -104,12 +107,15 @@ export function garden(t,group){
   for(const {x,z} of seats)put(new T.PlaneGeometry(5.5,1.7).rotateX(-Math.PI/2),shade,x,.018,z);
   souvenirs(t);
   belvedere(t);
-  const water=fountain(t);
-  const breeze=botanics(t,group,random);
+  const water=fountain(t,group);
+  const flight=swallows(group);
+  const breeze=botanics(t,group,random,clock);
   t.finish(group);
+  let lastTime;
   return (time,p)=>{
     group.visible=p.z> -7;
-    if(!group.visible)return;
-    water(time);breeze(time);
+    if(!group.visible||time===lastTime)return;
+    lastTime=clock.value=time;
+    water(time);breeze(time);flight(time);
   };
 }
