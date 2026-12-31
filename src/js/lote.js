@@ -49,11 +49,16 @@
  const epitaph=one('#epitafio');
  const hall=one('.corridor');
  const tools=one('.visit-tools');
+ let complete=false;
+ try{complete=localStorage.getItem('museo:lectura-completa')==='1'}catch{}
+ const link=one('.farewell-link');
+ link.hidden=!complete;
  const sync=(focus=false)=>{
-   const outside=location.hash==='#ultima-luz';
+   const outside=complete&&location.hash==='#ultima-luz';
    const reading=outside||location.hash==='#epitafio';
    hall.hidden=reading;
-   epitaph.hidden=open.hidden=tools.hidden=!reading;
+   epitaph.hidden=tools.hidden=!reading;
+   open.hidden=!complete||!reading;
    if(outside){
      if(!last.open)last.showModal();
    }else{
@@ -74,7 +79,7 @@
  addEventListener('keydown',e=>{
    if(e.defaultPrevented||e.target.closest?.('input,textarea,select,audio,[contenteditable],[role=slider]'))return;
    if(e.altKey||e.ctrlKey||e.metaKey||one('dialog[open],.nav-open')||!getSelection().isCollapsed)return;
-   if(e.key==='ArrowRight')location.hash=hall.hidden?'ultima-luz':'epitafio';
+   if(e.key==='ArrowRight'&&(complete||!hall.hidden))location.hash=hall.hidden?'ultima-luz':'epitafio';
    if(e.key==='ArrowLeft'&&hall.hidden)location.hash='pasillo';
  });
  sync();

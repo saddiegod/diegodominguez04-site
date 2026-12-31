@@ -12,7 +12,7 @@ function keepsakes(e){
     const lines=poem.split('class="reader-verses">')[1].split(/<br\s*\/?>|<\/p>/)
       .map(line=>line.replace(/<[^>]*>/g,'').trim()).slice(start,start+count);
     if(lines.length!==count||lines.some(line=>!line))throw Error('Fragmento incompleto en '+id);
-    return `<section hidden data-leaf="${key}"><small>365 días, 365 poemas · ${String(n+1).padStart(3,'0')}</small>
+    return `<section hidden data-leaf="${key}"><small>365 días, 365 poemas · ${String(entries[n].folio??n+1).padStart(3,'0')}</small>
       <h2>${e(entries[n].titulo)}</h2><blockquote>${lines.join('<br>')}</blockquote>
       <a target="_blank" rel="noopener" href="/365/#${id}">Leer en el libro ↗</a></section>`;
   }).join('');
@@ -52,6 +52,18 @@ export function entrance(rooms,e,notes){
       <dialog class="directory" aria-label="Salas del museo">
         <form method="dialog"><button aria-label="Cerrar salas">×</button></form>
         <h2>Recorrido</h2><div class="destinations" aria-label="Jardines"></div><nav></nav>
+      </dialog>
+      <button data-rest hidden>Sentarse</button>
+      <dialog class="epitaph" aria-labelledby="final-title">
+        <form method="dialog"><button aria-label="Volver a la habitación">×</button></form>
+        <div><small>Epitafio</small><h2 id="final-title">Mi vida</h2>
+        ${rooms[0].items.find(w=>w.key==='mi-vida').body}
+        <button data-finish>Dejar entrar la luz</button></div>
+      </dialog>
+      <dialog class="last-view" aria-label="La última luz">
+        <form method="dialog"><button aria-label="Volver al jardín">×</button></form>
+        <img src="/img/piezas/ultima-luz.webp" loading="lazy" alt="El museo al atardecer">
+        <a href="/">Volver al inicio →</a>
       </dialog>
       <dialog class="letter" aria-label="Un fragmento del libro">
         <form method="dialog"><button aria-label="Volver al paseo">×</button></form>

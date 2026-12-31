@@ -144,3 +144,19 @@ body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,
  #atrio .view-art:has(.critique[open]) h2{margin:3.5rem 2rem .75rem;font-size:2rem}
  #atrio .view-art:has(.critique[open]) .read-art{align-self:start;margin-bottom:1rem}
 }
+
+#atrio [data-rest]{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--bottom) + 152px);border-radius:30px;background:#2b211be8;color:#ffefd1;border:1px solid #efcf97;padding:.5rem 1.4rem;z-index:1}
+#atrio.seated .brujula,#atrio.seated [data-north],#atrio.twilight .music-park,#atrio.last-room .music-park{display:none}
+#atrio .epitaph{width:min(94vw,44rem);background:linear-gradient(120deg,#fffae9,#f5ecdb 50%,#e0c8a5);color:#4c3323}
+.epitaph>div{text-align:center;margin:.7rem;padding:3.2rem 4% 2rem;border:1px solid #ac8859;font:clamp(17px,2.1vw,21px)/1.52 "Source Serif 4",Georgia,serif;text-wrap:balance}
+.epitaph h2{font:italic 3.3rem Fraunces,serif}
+.epitaph small{color:#795331;letter-spacing:.4em}
+#atrio [data-finish]{border-bottom:1px solid #996635;margin:1rem auto}
+#atrio .last-view{width:min(94vw,1100px);background:#160f0b;text-align:center;color:#ffebc4}
+.last-view img{width:100%;max-height:77dvh;object-fit:contain;display:block}
+#atrio.twilight .paseo:after{content:'';position:absolute;pointer-events:none;inset:0;background:linear-gradient(#6f324199,#ff914a8a 42%,#fa983828 68%,#190c2740);mix-blend-mode:hard-light}
+#atrio.twilight .paseo canvas{filter:sepia(.42) contrast(1.1)}
+@media(prefers-reduced-motion:no-preference){#atrio.twilight canvas{animation:afterglow 2.2s both}@keyframes afterglow{from{filter:brightness(4) sepia(.9)}to{filter:sepia(.42) contrast(1.1)}}}
+@media(max-width:600px){#atrio [data-rest]{bottom:calc(var(--bottom) + 122px);font-size:14px;width:max-content}}
+#atrio [data-rest]:hover{color:#fff8de;background:#493321}
+#atrio .last-view a:hover{color:#ffe0a0}

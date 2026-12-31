@@ -52,7 +52,14 @@
     try{localStorage.setItem('musica:silencio',silent?'1':'0')}catch{}
     save('activa',silent?'0':'1');
   }
+  let distance=1;
+  if(atrium)document.addEventListener('museum-volume',event=>{
+    distance=event.detail;
+    if(wanted)fade(Number(volume.value));
+  });
   function fade(level){
+    level*=distance;
+    if(atrium)music.muted=distance===0;
     if(!gain){music.volume=level;return}
     gain.gain.setTargetAtTime(level,context.currentTime,.13);
   }

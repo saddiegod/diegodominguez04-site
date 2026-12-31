@@ -19,6 +19,13 @@
     if(options.libro)localStorage.setItem('365-ultimo-poema','#'+id);
     if(painting)localStorage.setItem('museo:pintura',id.slice(6));
   } catch {}
+  if(requested==='museo'&&options.museo&&window===window.top){
+    try{
+      const previous=Number(localStorage.getItem('museo:lectura'));
+      if(position===previous+1)localStorage.setItem('museo:lectura',String(position));
+      if(finale&&previous>=total-1)localStorage.setItem('museo:lectura-completa','1');
+    }catch{}
+  }
   if(finale){
     nav.hidden=true;
     return;

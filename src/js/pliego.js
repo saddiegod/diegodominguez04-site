@@ -65,7 +65,7 @@ window.createLeaf = (book, turn, exit) => {
         .diptych .sheet{padding:2rem 6vw;margin:0 auto}
         .diptych .sheet header{display:none}
         .diptych .folio dialog nav{display:none}
-        .piece-tools,.visit-tools,.sheet-nav,.fases-toolbar,.fases-pager,.corridor,.last-light,
+        .piece-tools,.visit-tools,.sheet-nav,.fases-toolbar,.fases-pager,.corridor,.last-light,.farewell-link,
         .fases-controls>:not([data-filo-full],[data-filo-portal]),.folio>header>a,.acts,.leave-hall{display:none!important}
         .reader-verses,.reader-verses :is(p,.reader-column),.folio figcaption{
           font-size:var(--size)!important;line-height:var(--spacing)!important;overflow-wrap:anywhere}

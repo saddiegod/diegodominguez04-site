@@ -76,7 +76,7 @@ export function hang(t,room,w,index,group){
       const W=Math.round(limit*Math.min(1,width/h)),H=Math.round(limit*Math.min(1,h/width));
       const map=canvasMap(W,H,c=>{
         // Only transparent areas (e.g. the lunar drawings) reveal the ground.
-        c.fillStyle=room.i===1?'#101930':room.i===2?'#1b1c22':'#f3e9d5';c.fillRect(0,0,W,H);
+        c.fillStyle=(w.origin||room).i===1?'#101930':(w.origin||room).i===2?'#1b1c22':'#f3e9d5';c.fillRect(0,0,W,H);
         c.drawImage(art,0,0,W,H);
       });
       map.anisotropy=4;
@@ -108,7 +108,7 @@ export function viewer(root,stop){
     const frame=current;
     $('.art-body').textContent='Abriendo…';
     try{
-      const response=await fetch(frame.room.url);
+      const response=await fetch(frame.work.origin?.url||frame.room.url);
       if(!response.ok)throw Error();
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');
       const verses=doc.getElementById(frame.work.key).querySelector('.verses');
@@ -121,7 +121,7 @@ export function viewer(root,stop){
   return frame=>{
     stop();current=frame;
     const w=frame.work;
-    $('.enlarge').style.background=frame.room.i===1?'#101930':'#171711';
+    $('.enlarge').style.background=(w.origin||frame.room).i===1?'#101930':'#171711';
     $('img').alt=w.alt||w.title;
     $('img').src=$('.enlarge').href=w.cover;
     $('#art-name').textContent=w.title;
@@ -132,7 +132,7 @@ export function viewer(root,stop){
     $('.critique h3').textContent=titulo;
     $('.critique p').textContent=texto;
     $('.critique p + p').textContent=detalle;
-    $('.ensemble').hidden=frame.room.i!==4;
+    $('.ensemble').hidden=(w.origin||frame.room).i!==4;
     $('.art-body').replaceChildren();
     modal.showModal();
     $('.art-scroll').scrollTop=0;

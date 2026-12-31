@@ -3,6 +3,7 @@
   // The calendar is chronological. Existing folio numbers follow manuscript order.
   const byHash = new Map([...document.querySelectorAll("[data-poem-link]")].map(a=>[a.hash,a]));
   const links = poems.map(p=>byHash.get("#"+p.id));
+  const folios=links.map((a,i)=>Number(a?.querySelector('.folio-no')?.textContent)||i+1);
   const readerHash = p => p.id === "poema-22" ? "#poema-titulo-22" : "#" + p.id;
   links.forEach((a,i)=>{a.hash=readerHash(poems[i])});
   const indexByHash = new Map(poems.map((poem, index) => ["#" + poem.id, index]));
@@ -56,12 +57,12 @@
       const title=poems[i].querySelector('h3').textContent;
       const time=poems[i].querySelector('time').textContent;
       const match=date?dates[i]===date[2].padStart(2,'0')+'-'+date[1].padStart(2,'0'):
-        numeric?Number(term.replace('#',''))===i+1||title===term:
+        numeric?Number(term.replace('#',''))===folios[i]||title===term:
         fold(title).includes(term)||fold(time).replace(' de ',' ').includes(term.replace(' de ',' ').replace(/^0/,''));
       if(!dates[i].startsWith(chosen)||!match)continue;
       const row=document.createElement('button');
       row.innerHTML='<small></small><span></span><small></small>';
-      row.firstChild.textContent=String(i+1).padStart(3,'0');
+      row.firstChild.textContent=String(folios[i]).padStart(3,'0');
       row.children[1].textContent=title+(poems[i].dataset.art?' ◇':'');
       row.lastChild.textContent=links[i].querySelector('.reader-day').textContent;
       if(i===active)row.setAttribute('aria-current','page');
@@ -102,7 +103,7 @@
   }
   function showMarker(i){
     openBook.textContent = "Continuar leyendo";
-    marker.textContent = "N.º " + (i+1) + "  ·  " + poems[i].querySelector("h3").textContent;
+    marker.textContent = "N.º " + folios[i] + "  ·  " + poems[i].querySelector("h3").textContent;
     marker.hidden = false;
   }
   book.dataset.palette = preferences.palette || "claro";
@@ -235,7 +236,7 @@
     previous.disabled = page === 0;
     next.disabled = !following;
     progress.value = page + 1;
-    position.textContent = "N.º " + String(index+1).padStart(3,"0");
+    position.textContent = "N.º " + String(folios[index]).padStart(3,"0");
     position.title = "Posición cronológica " + (page+1) + " de " + poems.length;
     captureSelection = notes.attach(poems[index], updateReadingCount);
     // The same destination is reachable without a swipe at the end of a long poem.
@@ -280,7 +281,7 @@
     if (hash === "#poema-titulo-22") return indexByHash.get("#poema-22");
     if (indexByHash.has(hash)) return indexByHash.get(hash);
     if (!/^#poema-[1-9]\d*$/.test(hash)) return undefined;
-    const index = Number(hash.slice(7)) - 1;
+    const index = folios.indexOf(Number(hash.slice(7)));
     return poems[index] ? index : undefined;
   }
   const readingCount = document.createElement("p");
@@ -291,7 +292,7 @@
       const record = notes.entry(poems[i].id);
       const read = record.status === "read";
       link.classList.toggle("finished",read);
-      link.setAttribute("aria-label", [i+1, poems[i].querySelector("h3").textContent,
+      link.setAttribute("aria-label", [folios[i], poems[i].querySelector("h3").textContent,
         poems[i].querySelector("time").textContent, poems[i].dataset.art && "Ilustrado",
         read && "Leído"].filter(Boolean).join(" · "));
     });
@@ -435,7 +436,7 @@
       const record = notes.entry(poems[index].id);
       const matchesState = !state.value || (state.value==="art" && poems[index].dataset.art) || (state.value === "favorite" && record.favorite) ||
         (state.value === "unread" && record.status !== "read") || record.status === state.value;
-      const match = matchesState && dates[index].startsWith(monthFilter.value) && (!themeFilter.value || poems[index].dataset.themes.split("|").includes(themeFilter.value)) && (number===null?words.every(word => searchable[index].includes(word)||dates[index].includes(word)):number===index+1 || poems[index].querySelector("h3").textContent===query.value.trim());
+      const match = matchesState && dates[index].startsWith(monthFilter.value) && (!themeFilter.value || poems[index].dataset.themes.split("|").includes(themeFilter.value)) && (number===null?words.every(word => searchable[index].includes(word)||dates[index].includes(word)):number===folios[index] || poems[index].querySelector("h3").textContent===query.value.trim());
       link.closest("li").hidden = !match;
       if (match) count++;
     });

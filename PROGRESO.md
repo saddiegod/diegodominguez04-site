@@ -113,3 +113,13 @@ La lectura crítica se abre por elección del visitante. El poema se puede leer 
 ### Entrega para evaluación
 
 [Vista previa de las cédulas](https://5717cec3.museo-diego-2004.pages.dev/museo/sala/?sala=permanente) · código 10b1870 · [Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52892860087). Compilación correcta y 47 pruebas superadas. Se verificó que cada pieza reciba su propia lectura y que el tríptico tenga una cédula adicional. Inspección visual de escritorio y móvil en WebKit. En Pages se comprobaron la apertura y cierre, el acceso al poema, la cédula de conjunto y la vista editorial a 375, 390, 400 y 430 px. Sin iPhone físico. Se entregó un cuaderno de revisión con las 58 lecturas. Producción sin cambios en f79fb380. Pendiente de aprobación del autor.
+
+El autor aprobó la fase 5 y pidió continuar con la despedida.
+
+## Fase 6 · Mi vida
+
+Rama fase6-mi-vida desde 8cf3862. Antes, el acceso directo al cuadro permitía adelantar la despedida y el exterior era una imagen aislada. Se conserva la lectura libre de Mi vida y se reserva el espacio final para quien haya recorrido las cinco salas o completado el itinerario editorial. Se recuerda el paso por cada sala en el navegador, sin cuentas, puntuaciones ni escrituras en el servidor. Sin almacenamiento local el paseo 3D sigue funcionando durante la sesión abierta.
+
+El pasillo reúne pinturas de las cinco salas y la pintura original de Mi vida. La música se atenúa con la distancia hasta dejar el epitafio en silencio. La banca permite bajar la mirada y detenerse. Al terminar la lectura se puede abrir el muro y caminar hacia el jardín de entrada al atardecer. Allí se conserva la vista pintada de la última luz. El movimiento reducido evita las animaciones de cámara. Se mantuvo el paso central libre al desplazar la banca después de probar el recorrido móvil.
+
+El título del 14 de febrero es Valentine. Se retiró el poema indicado del manuscrito y los índices. El libro conserva 191 poemas y el folio 175 queda sin asignar para mantener las referencias posteriores. Las anotaciones locales asociadas a identificadores retirados no se borran del dispositivo del lector.

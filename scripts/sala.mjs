@@ -119,7 +119,6 @@ ${works.map((w,j)=>`<article class="paper" id="${w.key}">
 ${study(w.cover,w.alt)}<h2 tabindex="-1">${i===4?e(w.title):title(w)}</h2>${w.date}
 <div class="verses">${w.body}</div>
 ${w.details?`<details><summary>Láminas y detalles</summary>${w.details.map(d=>study(...d)).join('')}</details>`:''}
-${w.key==='mi-vida'?'<a class="study final-light" href="/img/piezas/ultima-luz.webp">Contemplar la última luz →<img hidden loading="lazy" alt="La última luz" src="/img/piezas/ultima-luz.webp"></a>':''}
 ${note(w.key)}
 <a class="edition" href="${w.page}${i?'':'?ruta=permanente'}">Edición ilustrada ↗</a>
 <nav class="rail" aria-label="Lectura">

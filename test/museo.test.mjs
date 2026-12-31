@@ -128,7 +128,7 @@ test('La edición de lectura conserva el número del manuscrito y distingue las 
   const {poems}=JSON.parse(read('dist/data/lecturas.json'));
   const book=read('dist/365/index.html');
   poems.forEach((p,index)=>{
-    const leaf='data-leaf="'+String(index+1).padStart(3,'0')+'"';
+    const leaf='data-leaf="'+String(p.folio??index+1).padStart(3,'0')+'"';
     const page=read('dist'+p.url+'index.html');
     assert.equal(page.includes(leaf),!p.art,p.id);
     assert.equal(book.includes(leaf),!p.art,p.id);
@@ -247,7 +247,7 @@ test('Los tres poemas pasan al libro con versos íntegros y Mi vida cierra la co
   assert.deepEqual(texts,[]);
   assert.deepEqual(routes[0].ids.slice(-2),['poema-hogar','poema-mi-vida']);
   for(const [i,original] of originals.entries()){
-    const p=poems[189+i];
+    const p=poems.at(i-originals.length);
     assert.equal(p.titulo,original.titulo);
     assert.equal(p.fecha,['04-17','05-11','07-09'][i]);
     assert.ok(!routes[0].ids.includes(p.id));

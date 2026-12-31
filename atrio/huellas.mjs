@@ -2,7 +2,7 @@
 // from the corresponding poem, keeping the gallery and book in sync.
 export const leaves=[
   ['amarillo',4,4],['piano',4,4],['tristeza',4,2],['si-supieras',0,4],
-  ['objetos',4,5],['esperanza',9,3],['laberinto',6,3],['vanentine-s-day',4,4],
+  ['objetos',4,5],['esperanza',9,3],['laberinto',6,3],['valentine',4,4],
   ['meliflua',8,3],['absurdo',33,4],['el-mito-de-sisifo',43,3]
 ];
 
@@ -15,7 +15,7 @@ export const objects=[
   ['objetos',-1.72,1,35,2.56],
   ['esperanza',12.4,.85,30.6,3.25],
   ['laberinto',12.4,.67,9.6,3],
-  ['vanentine-s-day',6.6,1.9,27,3.5],
+  ['valentine',6.6,1.9,27,3.5],
   ['meliflua',-6.6,1.61,27,3.5],
   ['absurdo',-8.41,3.4,-4.6,4],
   ['el-mito-de-sisifo',8.28,3.7,-6.5,4]

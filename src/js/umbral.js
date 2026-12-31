@@ -68,6 +68,10 @@
      pages[current].focus({preventScroll:true});
      window.scrollTo({top:0,behavior:'instant'});
    }
+   if(touring&&current)try{
+     const n=Number(room.dataset.firstAct)+current-1;
+     if(Number(localStorage.getItem('museo:lectura'))===n-1)localStorage.setItem('museo:lectura',String(n));
+   }catch{}
    if(current)try{localStorage.setItem('365-ultimo-poema','#poema-dios-ha-muerto-parte-'+current)}catch{}
    const next=pages[current+1]?.querySelector('img');
    if(next&&!navigator.connection?.saveData){next.fetchPriority='low';next.loading='eager'}

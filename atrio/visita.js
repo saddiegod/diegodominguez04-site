@@ -36,10 +36,21 @@ export async function visit(root){
   scene.add(sun,new T.HemisphereLight(0xfff9f3,0xf1d4b7,1.98),skylight);
   renderer.shadowMap.needsUpdate=true;
   let shadowsBaked=false;
+  const hemisphere=scene.children.find(o=>o.isHemisphereLight);
+  const daylight=hemisphere.color.clone();
+  let sunset=false;
   const wake=walk(root,(p,eye,time)=>{
     if(!shadowsBaked&&p.z> -7){
       renderer.shadowMap.needsUpdate=true;
       shadowsBaked=true;
+    }
+    if(!!p.twilight!==sunset){
+      sunset=!!p.twilight;
+      sun.color.setHex(sunset?0xff9d4c:0xffe4bb);
+      hemisphere.color.copy(sunset?new T.Color(0xbf8b84):daylight);
+      scene.backgroundIntensity=sunset?.5:1;
+      sun.position.set(...(sunset?[-24,8,26]:[-16,27,29]));
+      renderer.shadowMap.needsUpdate=true;
     }
     breeze(time,p);
     camera.position.set(p.x,eye,p.z);

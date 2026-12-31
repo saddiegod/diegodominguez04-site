@@ -2,7 +2,7 @@
 
 ## Lectura y edición
 
-El manuscrito vive en `src/365/index.html`. IDs, títulos y fechas de `data/poemas.json` deben coincidir con sus artículos y su orden. El calendario y el índice se generan al compilar. Las cifras anteriores de 179 y 289 eran textos estáticos. La revisión encontró 188 artículos en 188 fechas distintas. Se mantiene «Vanentine's Day» como se publicó. El cierre del 4 de abril difiere entre libro y exposición, como explica README.
+El manuscrito vive en `src/365/index.html`. IDs, títulos y fechas de `data/poemas.json` deben coincidir con sus artículos y su orden. El calendario y el índice se generan al compilar. Las cifras anteriores de 179 y 289 eran textos estáticos. La revisión encontró 188 artículos en 188 fechas distintas. El título del 14 de febrero es «Valentine». Se reserva el folio 175 para mantener los enlaces históricos. El cierre del 4 de abril difiere entre libro y exposición, como explica README.
 
 Las URL individuales son `/365/<id sin poema->/`. Se conservan los enlaces antiguos y `/365/?texto#poema-tristeza` para la lectura continua. Abrir una página actualiza el marcador. Solo el lector marca Leído. La importación local fusiona fragmentos, favoritos y antología por ID, sin reenviar votos ni copiar identificadores anónimos o cartas.
 

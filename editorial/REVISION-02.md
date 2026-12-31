@@ -22,7 +22,6 @@ Fuente previa recuperable en [278f0e7](https://github.com/saddiegod/diegodomingu
 | Prohibido | 3807 | mictlan | mictlán | Acentuación léxica |
 | Abogado de casos perdidos | 3843 | dominguez | domínguez | Acentuación léxica |
 | 21 | 3919 | Perdon | Perdón | Acentuación léxica |
-| Lattice | 4607 | Sofocles | Sófocles | Acentuación léxica |
 | Días | 4622 | entropico | entrópico | Acentuación léxica |
 | Días | 4626 | atavico | atávico | Acentuación léxica |
 | Días | 4627 | dias | días | Acentuación léxica |
@@ -48,12 +47,11 @@ Fuente previa recuperable en [278f0e7](https://github.com/saddiegod/diegodomingu
 | El mito de Sísifo | 4994 | à su mente | a su mente | Preposición sin acento |
 | Antesala de mi muerte | 3952 | floresy | flores y | Separación de la conjunción |
 | Temazcal | 4321 | cunclillas | cuclillas | Grafía de cuclillas |
-| Lattice | 4607 | tiriteros | titiriteros | Sílaba omitida, cotejo con el mismo verso en línea 1740 |
 | Naranja mecánica | 275, 4069 y catálogo | Pérfido, lucido, lúdico | Naranja mecánica | Título aprobado. Sigue intacto el primer verso |
 
 ## Lecturas conservadas para consulta
 
-- Títulos y posibles juegos deliberados como Vanentine’s Day, reminisciencias, Bacios, Háblame de tu., Muivo, malvangloriosa y Budaismo.
+- Títulos y posibles juegos deliberados como reminisciencias, Bacios, Háblame de tu., Muivo, malvangloriosa y Budaismo.
 - Mse, fougaz, diecidio, palabranse, inlimites y otras aliteraciones. En el pasaje de Sísifo quedan Fermí/Fermi, «fias» y «el perseguirla» por su ambigüedad.
 - «su ciervo», «el a dominado», «llego tarde», «ma estrías», «resbaló» y «mis estocástico» podrían implicar otra voz, otro significado o concordancia. Se conserva el vocabulario.
 - Las preguntas «¿porque sobreviví?» y «¿porque pronto he de morir?» pueden leerse como respuestas causales a la pregunta anterior. Se conserva esa lectura.
