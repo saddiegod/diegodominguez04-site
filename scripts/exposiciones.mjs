@@ -1,8 +1,7 @@
-import {room,entrance as fourthEntrance,fourth} from './lote.mjs';
-import {foyer} from './permanente.mjs';
+import {entrance as fourthEntrance} from './lote.mjs';
 import {front,wall} from './piezas.mjs';
-import {home,architecture} from './salas.mjs';
-import { preparePages, entrance, diptych, reader, correspondence, rooms, museumStyle, museumScript } from './museo.mjs';
+import {home} from './salas.mjs';
+import { preparePages, entrance, diptych, reader, rooms, museumStyle, museumScript } from './museo.mjs';
 import { existsSync, readFileSync } from 'node:fs';
 import { estilosFilosofando, isFilosofando, readerFilosofando } from './filosofando.mjs';
 
@@ -107,7 +106,7 @@ export function exhibitionPages(escape) {
         <div class="fases-book-links">${link(book, 'Abrir el libro')} ${link(book + '?azar', 'Dejarlo al azar')}</div>
       </div>
       ${picture('/img/portada-sisifo-240.webp','Portada del libro con Sísifo empujando una roca','width="240" height="360" loading="lazy"')}
-    </section>` : `<p class="fases-collection-links">${link(atlas+'#exposicion-001','Museo')} · ${link(archive,'Todas las colecciones')}</p>`}
+    </section>` : `<p class="fases-collection-links">${link(atlas+'sala/','Museo')} · ${link(archive,'Todas las colecciones')} · ${link(atlas+'constelaciones/#grabados-'+collection.numero,'Ver los grabados')}</p>`}
   </main>`;
 
   const current = featured[0];
@@ -119,7 +118,7 @@ export function exhibitionPages(escape) {
   page(archive, 'Colecciones', 'Archivo editorial de colecciones ilustradas.', 'fases-ivory',
     `<main class="fases-shell atlas-shell" id="contenido">
       <header class="atlas-heading archive-heading"><p class="fases-kicker">Archivo editorial</p>
-        <h1>Colecciones.</h1><p>Del libro al <a href="/museo/">Museo</a>.</p></header>
+        <h1>Colecciones.</h1><p>Del libro al <a href="/museo/sala/">Museo</a>.</p></header>
       <a class="catalogue-link" href="/museo/coleccion/">Colección completa →</a>${wall()}<div class="fases-archive">${fourthEntrance}${[...collections].reverse().map(collection => collection.estilo === "jade" ? `<article class="fases-archive-entry jade-entry"><div><p class="fases-kicker">Exposición 003</p><h2>:) y :(</h2></div>${diptych(collection,e)}<div>${link(collection.url,"Explorar colección")}</div></article>` : `<article class="fases-archive-entry${isFilosofando(collection) ? ' filo-archive-entry' : ''}">
         ${collection.archivo || collection.portada ? picture(collection.archivo || collection.portada, isFilosofando(collection) ? collection.portadaAlt : '') : ''}
         <div><p class="fases-kicker">${e(collection.label)}</p><h2>${e(collection.titulo)}</h2>
@@ -155,7 +154,8 @@ export function exhibitionPages(escape) {
               </a>
             </li>`).join('')}</ol>
           </section>
-          <p class="fases-collection-links">${link(atlas + '#exposicion-' + collection.numero, 'Láminas en el Museo')}</p>
+          <section class="room estilo-terrestre">${rooms(collection,e)}</section>
+          <p class="fases-collection-links">${link(atlas+'constelaciones/#grabados-'+collection.numero, 'Ver las láminas')}</p>
         </main>`, { head: estilosFilosofando });
     } else {
       page(collection.url, collection.titulo, collection.descripcion, `fases-night estilo-${collection.estilo}`, cover(collection, false));
@@ -206,7 +206,7 @@ export function exhibitionPages(escape) {
   }
 
   const atlasHeader = (section) => {
-    const menu = [['Salas', atlas], ['Colección completa',atlas+'coleccion/'], ['Atlas', atlas + 'constelaciones/'], ['Símbolos', atlas + 'simbolos/']];
+    const menu = [['Museo', atlas+'sala/'], ['Colección completa',atlas+'coleccion/'], ['Atlas', atlas + 'constelaciones/'], ['Símbolos', atlas + 'simbolos/']];
     return `<header class="atlas-heading"><p class="fases-kicker">Diego Domínguez</p>
       <h1>Museo.</h1>
       <nav class="atlas-nav" aria-label="Vistas del Museo">${menu.map(([name, url]) => link(url, name,
@@ -223,24 +223,12 @@ export function exhibitionPages(escape) {
   const gallery = pieces => `<ul class="atlas-grid">${pieces.map(piece => `<li><a href="${piece.figureUrl}">${frame(piece)}
         <span>${e(piece.lamina ?? piece.name)}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></a></li>`).join('')}</ul>`;
 
-  page(atlas, 'Museo · Salas', `${collections.length+1} salas`, 'fases-ivory',
-    `<main class="museum" id="contenido">${foyer()}<div id="salas">${atlasHeader('Salas').replace('<h1>Museo.</h1>','<h2>Exposiciones</h2>')}
-      ${architecture([...collections,fourth],e)}</div>${room}
-      ${[...collections].reverse().map(c=>`<section class="room estilo-${c.estilo}" id="exposicion-${c.numero}">
-        <p class="plate">${c.label}</p><h2>${link(c.url,c.titulo)}</h2>
-        ${c.estilo==='jade' ? diptych(c,e)+correspondence(c,e) :
-          (isFilosofando(c) ? rooms(c,e) : `<a href="/museo/constelaciones/" class="orbit">${picture(c.portada,c.portadaAlt)}Recorrer la constelación →</a>`) +
-          gallery(allPieces.filter(p=>p.collection===c))}
-        <p>${link(c.url,'Abrir colección →')}</p>
-      </section>`).join('')}
-      <details id="pinturas" class="reserve"><summary>Índice de la colección permanente</summary>${wall().replace('id="pinturas"','')}</details><p class="atlas-figure-links">${link(archive,'Colecciones')} · ${link('/obra/','Obra')}</p>
-    </main>`, { head: estilosFilosofando });
   for (const piece of allPieces.filter(p=>!p.pages)) {
     const siblings = piece.collection.pieces;
     const after = siblings[(siblings.findIndex(p=>p.figura===piece.figura)+1)%siblings.length];
     page(piece.figureUrl, (piece.lamina ?? piece.name) + ' · Grabado', piece.descripcionLamina ?? piece.descripcion, 'fases-ivory',
       `<main class="fases-shell atlas-shell" id="contenido">
-        <p class="atlas-return">${link(atlas+'#exposicion-'+piece.collection.numero, 'Museo / Sala '+piece.collection.numero)}</p>
+        <p class="atlas-return">${link(atlas+'sala/', 'Museo')} · ${link(atlas+'constelaciones/#grabados-'+piece.collection.numero,'Grabados')}</p>
         <header class="atlas-heading"><h1>${e(piece.lamina ?? piece.name)}</h1></header>
         <div class="atlas-enlarged">${frame(piece)}<button data-zoom>Ampliar cuadro</button></div>
         <p class="atlas-figure-links">${link(piece.url, 'Leer el poema')} · ${link(piece.collection.url, piece.collection.titulo)} · ${link(after.figureUrl,'Siguiente grabado →')}</p>
@@ -262,6 +250,9 @@ export function exhibitionPages(escape) {
         </div>
         <p>${link(collection.url, 'Ver colección')}</p>
       </section>`).join('')}
+      ${collections.filter(c=>c.pieces.some(p=>!p.pages)).map(c=>`<section id="grabados-${c.numero}" class="room estilo-${c.estilo}">
+        <h2>${link(c.url,c.titulo)}</h2>${gallery(c.pieces.filter(p=>!p.pages))}
+      </section>`).join('')}
       <p class="atlas-figure-links">${link(book + '#constelaciones', 'Explorar constelaciones de 365 poemas')}</p>
     </main>`);
 
@@ -271,7 +262,7 @@ export function exhibitionPages(escape) {
       <div class="atlas-symbols">${symbols.map(symbol => `<details><summary>${e(symbol)}</summary><ul>
         ${allPieces.filter(piece => piece.simbolos.includes(symbol)).map(piece => `<li>${link(piece.url, piece.name)}</li>`).join('')}
       </ul></details>`).join('')}</div>
-      <p class="atlas-figure-links">${link('/glosario/', 'Glosario de la obra')} · ${link('/museo/recorrido/', 'Recorrido completo')}</p>
+      <p class="atlas-figure-links">${link('/glosario/', 'Glosario de la obra')}</p>
     </main>`);
   return pages;
 }

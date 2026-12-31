@@ -100,8 +100,6 @@ function writePage(url, destination, html, source) {
   if(page.includes('class="site-footer"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/umbral.css"><script src="/js/umbral.js" defer></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
   if (url==='/') page=page
-    .replaceAll('<a href="/museo/">Museo</a>','<a href="/museo/sala/">Museo</a>')
-    .replace('<a href="/museo/sala/">Recorrer las salas</a>','<a href="/museo/">Índice del museo</a>')
     .replace(/<a class="wordmark"[^>]*>[\s\S]*?<\/a>/,'<a class="wordmark" href="/" aria-label="Diego Domínguez · Inicio">dd.</a>');
   if (url!=='/conoceme/' && !url.startsWith('/museo/sala/')) {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');

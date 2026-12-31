@@ -50,7 +50,6 @@ export function home(c, collections, e, source) {
       <nav aria-label="Accesos del vestíbulo">
         <a href="#salas"><i aria-hidden="true">01</i> Exposiciones</a>
         <a href="/museo/coleccion/"><i aria-hidden="true">02</i> Colección permanente</a>
-        <a href="/museo/recorrido/"><i aria-hidden="true">03</i> Recorrido completo</a>
       </nav>
     </section>
     <section data-daily hidden><p>Obra del día <time></time></p>${today}</section>
@@ -75,12 +74,4 @@ export function home(c, collections, e, source) {
       </div>
     </section>
   </main>`;
-}
-
-export function architecture(collections,e) {
-  const colors=['#1b2036','#30362e','#233f3d','#44271b'];
-  return `<nav class="arcade" aria-label="Salas">${collections.map((c,i)=>`
-    <a href="${c.url}" style="--wall:${colors[i]||'#25201e'}">
-      <div><img src="${c.portada}" alt=""></div><small>${c.numero}</small> ${e(c.titulo)}
-    </a>`).join('')}</nav>`;
 }

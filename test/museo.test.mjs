@@ -88,7 +88,7 @@ test('Diez pinturas íntegras y ecos de absurdo',async()=>{
     const path='/365/'+key+'/';
     const master=readFileSync('editorial/piezas/'+key+'.png');
     assert.equal(createHash('sha256').update(master).digest('hex'),sha256_portada);
-    for(const page of [front,read('dist/museo/index.html'),read('dist/obra/colecciones/index.html')]){
+    for(const page of [front,read('dist/museo/coleccion/index.html'),read('dist/obra/colecciones/index.html')]){
       assert.ok(page.includes('href="'+path+'"'));
       assert.ok(page.includes('/img/piezas/'+key));
     }
@@ -166,12 +166,13 @@ test('Recorrido permanente, ediciones y lectura protegida',()=>{
  assert.doesNotMatch(read('src/punto/index.html'),/name="password"/);
 });
 
-test('004, homenaje y epílogo del recorrido completo',()=>{
+test('004, homenaje y epílogo del museo',()=>{
  const {poems,routes,texts}=JSON.parse(read('dist/data/lecturas.json'));
- const ids=routes.find(r=>r.name==='Museo · Recorrido completo').ids;
- assert.deepEqual(ids.toSorted(),poems.filter(p=>p.art).concat(texts).map(p=>p.id).sort());
- assert.equal(ids.at(-1),'poema-mi-vida');
- assert.ok(ids.includes('poema-hogar'));
+ assert.deepEqual(routes,[]);
+ assert.deepEqual(texts,[]);
+ const illustrated=poems.filter(p=>p.art);
+ const fragments=read('dist/blog/index.html');
+ for(const p of illustrated)assert.ok(fragments.includes('data-quote="'+p.id+'"'));
  const deck=read('dist/museo/coleccion/index.html');
  assert.equal([...deck.matchAll(/data-work="([^"]+)"/g)].at(-1)[1],'mi-vida');
  const book=read('dist/365/index.html');
@@ -208,8 +209,7 @@ test('El libro y cada recorrido tienen vecinos propios y destinos válidos',()=>
   const {poems,routes}=JSON.parse(read('dist/data/lecturas.json'));
   const paths=p=>JSON.parse(read('dist'+p.url+'index.html').match(/data-paths="([^"]+)"/)[1]
     .replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&'));
-  assert.deepEqual(routes.map(r=>r.name),['Museo · Recorrido completo']);
-  const museum='museo';
+  assert.deepEqual(routes,[]);
   const calendar=poems.toSorted((a,b)=>a.fecha.localeCompare(b.fecha));
   for(const [i,p] of poems.entries()){
     const list=paths(p);
@@ -225,14 +225,12 @@ test('El libro y cada recorrido tienen vecinos propios y destinos válidos',()=>
       }
     }
     if(p.art){
-      assert.ok(list[museum]);
-      assert.equal(list[museum].next===null,p.id==='poema-mi-vida');
+      assert.ok(!list.museo);
+      if(['001','002','003'].includes(p.art.collection))assert.ok(list.sala);
       if(!p.art.collection)assert.equal(list.permanente.next===null,p.id==='poema-mi-vida');
     }
   }
-  const route=read('dist/museo/recorrido/index.html').split('id="museo"')[1];
-  assert.match(route,/Dios ha muerto · I – III/);
-  assert.doesNotMatch(route,/dios-ha-muerto-parte-/);
+  assert.ok(!existsSync('dist/museo/recorrido/index.html'));
   const end=read('dist/365/mi-vida/index.html');
   assert.match(end,/class="corridor"[\s\S]*id="epitafio"[\s\S]*class="last-light"[\s\S]*class="sunset"/);
   assert.doesNotMatch(end,/src="\/js\/feedback\.js/);
@@ -245,12 +243,13 @@ test('Los tres poemas pasan al libro con versos íntegros y Mi vida cierra la co
   const book=read('dist/365/index.html');
   const deck=read('dist/museo/coleccion/index.html');
   assert.deepEqual(texts,[]);
-  assert.deepEqual(routes[0].ids.slice(-2),['poema-hogar','poema-mi-vida']);
+  assert.deepEqual(routes,[]);
+  assert.deepEqual([...deck.matchAll(/data-work="([^"]+)"/g)].slice(-2).map(m=>m[1]),['hogar','mi-vida']);
   for(const [i,original] of originals.entries()){
     const p=poems.at(i-originals.length);
     assert.equal(p.titulo,original.titulo);
     assert.equal(p.fecha,['04-17','05-11','07-09'][i]);
-    assert.ok(!routes[0].ids.includes(p.id));
+    assert.ok(!p.art);
     assert.ok(!deck.includes('data-work="'+p.id.slice(6)+'"'));
     const article=book.split('id="'+p.id+'"')[1].split('</article>')[0];
     assert.deepEqual(article.split('<p>')[1].split('</p>')[0].split('<br>\n'),original.lines);

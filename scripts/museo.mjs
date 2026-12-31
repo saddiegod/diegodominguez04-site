@@ -41,14 +41,15 @@ export function diptych(c, e) {
 
 export function entrance(c,e,home) {
   return `<main class="vestibule" id="contenido">
-    <header><a class="plate" href="/museo/#exposicion-003">Museo &nbsp; / &nbsp; Exposición 003</a>
+    <header><a class="plate" href="/museo/sala/">Museo &nbsp; / &nbsp; Exposición 003</a>
       <h1>:) <i>y</i> :(</h1>
     </header>
     ${diptych(c,e)}
     <nav class="doorways" aria-label="Visita">
       <a href="${home ? c.url : c.pieces[0].url+'#001'}">${home ? 'Explorar la exposición' : 'Leer desde el inicio'} →</a>
-      <a href="/museo/${home ? '' : '#exposicion-003'}">${home ? 'Entrar al Museo' : 'Correspondencias en el Museo'}</a>
+      <a href="${home ? '/museo/sala/' : '#ecos'}">${home ? 'Entrar al Museo' : 'Correspondencias'}</a>
     </nav>
+    ${home ? '' : `<section id="ecos" class="room estilo-jade">${correspondence(c,e)}</section>`}
     ${home ? `<section class="fases-book">
       <div><p class="fases-kicker">La obra completa</p><h2>365 días, 365 poemas.</h2>
       <div class="fases-book-links"><a href="/365/">Abrir el libro</a><a href="/365/?azar">Dejarlo al azar</a></div></div>
@@ -61,7 +62,7 @@ export function reader(c,p,index,e) {
   const first = p.pages[0];
   const next = c.pieces[index+1];
   return `<main class="folio" id="contenido" data-folio="${p.poema}" data-end="${next ? next.url+'#016' : c.url}">
-    <header><a href="/museo/#exposicion-003">← Sala 003</a>
+    <header><a class="leave-hall" href="${c.url}">← Sala 003</a>
       <h1>${p.name} <time datetime="${p.fecha}">${dates[index]}</time></h1>
       <button data-index>Índice</button>
     </header>

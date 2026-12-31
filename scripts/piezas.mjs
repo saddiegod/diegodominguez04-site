@@ -31,7 +31,7 @@ export function wall(home=false){
 export function front(){
  const w=mainWork;
  return `<section class="mechanic">
- <div class="edition"><a href="/museo/">Museo</a><i></i><span>Diego Domínguez</span></div>
+ <div class="edition"><a href="/museo/sala/">Museo</a><i></i><span>Diego Domínguez</span></div>
  <h1>Naranja <em>mecánica</em></h1>
  <div class="cinema"><button data-study aria-label="Contemplar Naranja mecánica">${painting(w)}</button></div>
  <nav aria-label="Accesos principales"><a href="/museo/coleccion/">Colección</a><a href="${w.page}">Leer el poema →</a><a href="/365/">365 poemas</a></nav>
@@ -48,7 +48,7 @@ function interior(k,lines,title,date){
    const parts=scenes.map((_,i)=>`<p>${lines.slice(cuts[i],cuts[i+1]).join('<br>\n')}</p>`).join('\n');
    return `<div class="chamber" data-chamber>${images}<div><header><h1 tabindex="-1">${title}</h1>${date}</header>
    <div class="reader-verses"><div class="reader-column" aria-live="polite">${parts}</div></div>
-   <nav aria-label="Escenas" hidden><button>← Anterior</button><button>Continuar →</button><a href="/museo/#pinturas">Museo →</a></nav></div></div>`;
+   <nav aria-label="Escenas" hidden><button>← Anterior</button><button>Continuar →</button><a href="/museo/sala/">Museo →</a></nav></div></div>`;
  }
  const template=readFileSync('editorial/piezas/'+k+'.html','utf8');
  let count=0;
@@ -101,7 +101,7 @@ export function reading(p,lookup,e){
  }
  const custom=works.slice(5).some(w=>w.id_editorial===p.id);
  const text=`<div class="reader-verses"><div class="reader-column">${body}</div></div>`;
- return `<div class="piece-tools"><a href="/museo/#pinturas">← Museo</a><a href="/365/?texto#${p.id}">Libro</a>
+ return `<div class="piece-tools"><a href="/museo/sala/">← Museo</a><a href="/365/?texto#${p.id}">Libro</a>
  <button data-step-size="-1" aria-label="A− Reducir letra">A−</button><button data-step-size="1" aria-label="A+ Aumentar letra">A+</button>
  <button data-expand aria-pressed="false">Pantalla completa</button></div>
  <article id="${p.id}" data-poem><div id="original" class="painting ${k}"><div class="canvas">${custom?interior(k,lines,e(p.titulo),date):k==='soliloquio'?`<div>${title}${text}</div>`:aside+text}${after}</div></div></article>

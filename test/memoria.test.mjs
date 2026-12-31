@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 
 test('La ventana de Dora María enlaza con Hogar y el epílogo',()=>{
- for(const path of ['/','/museo/','/365/hogar/']){
+ for(const path of ['/','/obra/colecciones/','/365/hogar/']){
   const page=readFileSync('dist'+path+'index.html','utf8');
   const panel=page.split('<dialog class="remembrance"')[1].split('</dialog>')[0];
   assert.ok(panel.includes('En memoria de mi abuelita<br><em>Dora María</em>'));

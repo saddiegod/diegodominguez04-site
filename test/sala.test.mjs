@@ -23,7 +23,7 @@ function compare(id,group){
 }
 
 test('Plano, accesos, imágenes y lectura estática de las cinco salas',()=>{
-  assert.ok(read('dist/museo/index.html').includes('href="'+root+'"'));
+  assert.ok(read('dist/index.html').includes('href="'+root+'"'));
   assert.deepEqual(rooms.map(html=>articles(html).length),[14,5,7,28,3]);
   for(const html of rooms){
     assert.equal(html.match(/data-total=/g).length,5);
@@ -82,14 +82,14 @@ test('Entrada caminable, miniaturas diferidas y acceso a las ediciones originale
   }
 });
 
-test('Portada: obra, entrada caminable y tres accesos independientes',()=>{
+test('Portada: obra, entrada caminable y dos accesos independientes',()=>{
   const front=read('dist/index.html');
   const poster=front.split('class="proscenium">')[1].split('</section>')[0];
   assert.match(poster,/class="admission" href="\/museo\/sala\/"/);
   assert.match(poster,/data-study[\s\S]*?src="\/img\/piezas\/perfido-lucido-ludico\.webp"/);
   assert.match(poster,/<figcaption><a href="\/365\/perfido-lucido-ludico\/"/);
   const paths=[...poster.split('<nav')[1].matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(paths,['#salas','/museo/coleccion/','/museo/recorrido/']);
+  assert.deepEqual(paths,['#salas','/museo/coleccion/']);
   for(const path of paths.slice(1))assert.ok(existsSync('dist'+path+'index.html'));
   assert.deepEqual([...front.split('id="salas"')[1].split('</section>')[0].matchAll(/data-hall="(\d+)"/g)].map(m=>m[1]),['001','002','003','004']);
 });

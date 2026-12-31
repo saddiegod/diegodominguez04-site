@@ -5,8 +5,7 @@
   const article=document.getElementById(id);
   const finale=id==='poema-mi-vida';
   const options=JSON.parse(nav.dataset.paths);
-  const route=new URLSearchParams(location.search).get('ruta');
-  const requested=route==='6'?'museo':route;
+  const requested=new URLSearchParams(location.search).get('ruta');
   const path=Object.hasOwn(options,requested)?options[requested]:
     (location.pathname.startsWith('/obra/')&&options.sala)||options.libro||options.permanente;
   const {prev,next,label,index,position,total}=path;
@@ -19,13 +18,6 @@
     if(options.libro)localStorage.setItem('365-ultimo-poema','#'+id);
     if(painting)localStorage.setItem('museo:pintura',id.slice(6));
   } catch {}
-  if(requested==='museo'&&options.museo&&window===window.top){
-    try{
-      const previous=Number(localStorage.getItem('museo:lectura'));
-      if(position===previous+1)localStorage.setItem('museo:lectura',String(position));
-      if(finale&&previous>=total-1)localStorage.setItem('museo:lectura-completa','1');
-    }catch{}
-  }
   if(finale){
     nav.hidden=true;
     return;

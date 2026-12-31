@@ -9,7 +9,7 @@ const crossReferences=new Map([
  ['/365/renacimiento/',[2,'/365/estado-mental/','estado mental']]
 ]);
 export function memoria(url){
- const main=['/','/museo/','/museo/coleccion/','/obra/colecciones/dios-ha-muerto/','/365/hogar/','/ediciones/'];
+ const main=['/','/obra/colecciones/','/museo/coleccion/','/obra/colecciones/dios-ha-muerto/','/365/hogar/','/ediciones/'];
  const idx=main.indexOf(url);
  const mark=marks[idx<0?[...url].reduce((v,c)=>v+c.charCodeAt(0),0)%marks.length:idx];
  const trace=`<span aria-hidden="true" class="engraving">${mark}</span>`;
