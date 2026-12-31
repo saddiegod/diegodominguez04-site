@@ -69,3 +69,16 @@ El autor autorizó continuar tras el paseo libre. Rama fase3-salas desde 79cc78f
 El catálogo de scripts/sala.mjs alimenta ambas versiones. atrio/plano.mjs distribuye los 57 montajes y define los límites de paso. Las salas y sus recursos se preparan según la proximidad. Los lienzos distantes usan texturas ligeras y al acercarse aumenta la resolución. Se puede tocar la obra, abrir el texto original y volver exactamente al lugar desde el que se abrió. No se editaron pinturas, versos ni bases de datos.
 
 Controles de escritorio con WASD o flechas, Mayús para acelerar y arrastre para mirar. En pantalla táctil se usa el círculo izquierdo y se arrastra sobre el resto de la escena. La flecha vertical vuelve a orientar la mirada. Las puertas se abren por proximidad. El acceso Salas permite elegir destino. La visita editorial sigue disponible sin WebGL 2.
+
+### Fase 3 · Entrega para evaluación
+
+[Recorrido desde la entrada](https://d34382e5.museo-diego-2004.pages.dev/museo/sala/) · [Acceso a la sala lunar](https://d34382e5.museo-diego-2004.pages.dev/museo/sala/?sala=las-fases-de-la-luna) · [Compilación y despliegue](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52887013198). Código 7f0d6ce en fase3-salas. Este registro posterior solo documenta la entrega.
+
+- npm run build, npm test (39 de 39) y git diff --check correctos. Se probó el paso en ambos sentidos por el pórtico y las seis puertas, la presencia y el orden de las 57 piezas y los recursos de las obras distantes.
+- Inspección en WebKit a 1280 × 820 y 390 × 844 de las salas, el exterior y la lectura. Comprobación adicional del acceso directo a la sala lunar y del menú táctil a 375, 390, 400 y 430 px. En Chromium sin WebGL se verificaron los accesos editoriales. Se corrigieron la altura libre de los arcos, el contraste de las ilustraciones lunares y la carga de cuadros al fondo de las galerías.
+- Pages respondió con HTTP 200. Se verificaron el motor publicado contra el archivo compilado y los 57 identificadores de lectura en los cinco documentos de sala. Cloudflare confirmó el entorno de vista previa y la separación de D1. La API de participación está inactiva en esta vista. Producción sigue en f6df0fb7 y main en 6e1ffb8.
+- En la vista publicada se hizo una caminata continua con teclado en WebKit desde el exterior, cruzando la rotonda y las cinco salas hasta Mi vida, y se retrocedió hasta Dios ha muerto. La visita transcurrió sin recargar la página.
+
+La prueba móvil fue emulada. Queda por medir la fluidez en un iPhone físico. Los enlaces históricos a obras siguen abriendo su lector anterior. La despedida interactiva de Mi vida se reserva para la fase 6.
+
+**Pendiente de evaluación del autor.** Fase 4 sin iniciar. Sin integración en main ni publicación en el dominio oficial.
