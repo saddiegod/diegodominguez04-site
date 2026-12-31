@@ -19,7 +19,7 @@ function keepsakes(e){
 }
 
 // One catalogue supplies both the rotunda and the non-WebGL edition.
-export function entrance(rooms,e){
+export function entrance(rooms,e,notes){
   const collection=rooms.map((room,i)=>({
     name:i?room.titulo:'Colección permanente',url:room.url,
     works:room.items.map(({key,cover,alt,title,caption,page,dimensiones})=>{
@@ -29,7 +29,7 @@ export function entrance(rooms,e){
       const size=dimensiones??readFileSync('src'+cover,'utf8')
         .match(/\bviewBox\s*=\s*["']([^"']+)["']/)?.[1].trim().split(/[\s,]+/).slice(2).map(Number);
       if(size?.length!==2||!size.every(n=>Number.isFinite(n)&&n>0))throw Error('Dimensiones inválidas en '+cover);
-      return {key,cover,alt,title,caption,page,size};
+      return {key,cover,alt,title,caption,page,size,critique:notes[key]};
     })
   }));
   const links=rooms.map((room,i)=>{
@@ -62,6 +62,12 @@ export function entrance(rooms,e){
         <div class="art-scroll"><a class="enlarge" target="_blank" rel="noopener"><img alt=""></a>
           <h2 id="art-name"></h2><p class="art-part"></p>
           <details><summary>Leer en la sala</summary><div class="art-body"></div></details>
+          <details class="critique"><summary>Mirada crítica editorial</summary>
+            <section><h3></h3><p></p><p></p></section>
+          </details>
+          <details class="critique ensemble" hidden><summary>Lectura del tríptico</summary>
+            <section><small>Mirada crítica editorial</small><h3>${e(notes.triptico.titulo)}</h3><p>${e(notes.triptico.texto)}</p><p>${e(notes.triptico.detalle)}</p></section>
+          </details>
           <a class="read-art">Edición ilustrada ↗</a>
         </div>
       </dialog>

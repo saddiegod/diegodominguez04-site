@@ -127,3 +127,20 @@ body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,
  #atrio[aria-busy=true] .frontispicio:before{animation:brass-turn 1s linear infinite}
  @keyframes brass-turn{to{transform:rotate(1turn)}}
 }
+#atrio .art-scroll details{margin:auto;width:min(100% - 2rem,36rem);border-bottom:1px solid #ad8d5352}
+#atrio .art-scroll summary{display:flex;align-items:center;justify-content:space-between;text-align:left;min-height:48px}
+#atrio .critique summary{color:#214d40}
+#atrio .critique[open] summary:after{content:'−'}
+#atrio .critique section{text-align:left;padding:.75rem .65rem 1.3rem}
+.critique h3{font:italic 400 clamp(1.65rem,4vw,2.15rem)/1.1 Fraunces,serif;letter-spacing:-.02em;text-wrap:balance;margin:.25rem 0 1rem}
+.critique p{margin:.75rem 0;font:clamp(17px,2vw,20px)/1.52 "Source Serif 4",serif;text-wrap:pretty}
+.critique small{color:#795632}
+#atrio .read-art{margin-top:.6rem}
+#atrio .view-art form button{float:none;position:absolute;right:0;top:0}
+@media(min-width:920px){
+ #atrio .view-art:has(.critique[open]) .art-scroll{display:grid;grid-template-columns:1.14fr 1fr;grid-template-rows:auto auto auto auto auto 1fr;height:82dvh;padding-bottom:0}
+ #atrio .view-art:has(.critique[open]) .enlarge{grid-area:1/1/7/2;position:sticky;top:0;align-self:start;height:82dvh;display:grid;align-items:center}
+ #atrio .view-art:has(.critique[open]) .enlarge img{max-height:82dvh}
+ #atrio .view-art:has(.critique[open]) h2{margin:3.5rem 2rem .75rem;font-size:2rem}
+ #atrio .view-art:has(.critique[open]) .read-art{align-self:start;margin-bottom:1rem}
+}

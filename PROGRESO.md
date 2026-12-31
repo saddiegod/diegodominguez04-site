@@ -99,3 +99,13 @@ El autor aprobó la Fase 3, pidió una revisión sobre esa base y posteriormente
 - Compilación y 46 pruebas superadas localmente y en GitHub. Inspección de Inicio y recorrido en escritorio y WebKit móvil emulado. Verificación del menú y de la sala lunar a 375, 390, 400 y 430 px. En Chromium sin WebGL se comprobaron los diez accesos de la visita editorial.
 - Se caminó desde el exterior hasta Mi vida de forma continua y se retrocedió a Dios ha muerto. En la vista previa se comprobaron el paso desde Inicio al 3D, la música al interactuar, el silencio y la reanudación, el fragmento del pabellón, la lectura de Antesala de mi muerte y el acceso al epílogo. Las copias desplegadas de la fachada, el motor y la grabación coincidieron con los archivos locales.
 - **Aprobación y publicación oficial autorizadas.** La [integración 37](https://github.com/saddiegod/diegodominguez04-site/pull/37) lleva esta versión a [Inicio](https://diegodominguez2004.com/) y al [recorrido](https://diegodominguez2004.com/museo/sala/). El historial de [Cloudflare Pages en main](https://github.com/saddiegod/diegodominguez04-site/actions/workflows/pages.yml?query=branch%3Amain) identifica el despliegue de producción. Sin pruebas en un iPhone físico ni escrituras de prueba en datos reales. La Fase 4 sigue pendiente de autorización.
+
+## Fase 4 · Cubierta
+
+El autor considera cubierta la exploración y pidió omitir esta fase como entrega independiente.
+
+## Fase 5 · Mirada crítica editorial
+
+Rama fase5-mirada desde main 36e57db. Las placas anteriores daban voz a las pinturas. En el recorrido continuo faltaba acceso a sus textos. Se revisaron los versos y las imágenes de cada montaje y se reescribieron las 58 cédulas de editorial/cedulas.json. Hay 57 lecturas de piezas y escenas, además de una lectura conjunta del tríptico Dios ha muerto. No se atribuyen a críticos reales ni a Diego.
+
+La lectura crítica se abre por elección del visitante. El poema se puede leer por separado. El visor recupera el estado cerrado al cambiar de cuadro. Se conserva la alternativa sin WebGL con cédulas desplegables y se identifica la voz editorial también en la galería anterior. Sin cambios en pinturas, manuscrito, orden, datos de visitantes o música. No se inicia la fase 6.

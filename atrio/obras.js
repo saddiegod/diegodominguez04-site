@@ -127,7 +127,12 @@ export function viewer(root,stop){
     $('#art-name').textContent=w.title;
     $('.art-part').textContent=w.caption||'';
     $('.read-art').href=w.page;
-    $('details').open=false;
+    for(const panel of modal.querySelectorAll('details'))panel.open=false;
+    const {titulo,texto,detalle}=w.critique;
+    $('.critique h3').textContent=titulo;
+    $('.critique p').textContent=texto;
+    $('.critique p + p').textContent=detalle;
+    $('.ensemble').hidden=frame.room.i!==4;
     $('.art-body').replaceChildren();
     modal.showModal();
     $('.art-scroll').scrollTop=0;

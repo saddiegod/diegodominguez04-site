@@ -73,7 +73,7 @@ function render(r,i,rooms,e){
   const title=w=>i===4?e(w.caption):e(w.title)+(w.caption?' · '+e(w.caption):'');
   const note=key=>{
     const {titulo,texto,detalle}=notes[key];
-    return `<details class="note"><summary>Leer placa</summary><h3>${e(titulo)}</h3><p>${e(texto)}</p><p>${e(detalle)}</p></details>`;
+    return `<details class="note"><summary>Mirada crítica editorial</summary><h3>${e(titulo)}</h3><p>${e(texto)}</p><p>${e(detalle)}</p></details>`;
   };
   const wingLinks=wings.map((t,n)=>`<a id="ala-${n}" href="${i?rooms[0].url:''}#ala-${n}"><small>${['I','II','III','IV','V'][n]}</small>${t}</a>`).join('');
   return `<!doctype html>
@@ -85,14 +85,14 @@ function render(r,i,rooms,e){
 ${i?'':'<link rel="stylesheet" href="/css/atrio.css"><script defer src="/js/entrada.js"></script>'}
 <script src="/js/arquitectura.js" defer></script><script src="/js/ambiente.js" defer></script><script src="/js/sala.js" defer></script></head>
 <body data-hall="${i}">
-${i?'':entrance(rooms,e)}
+${i?'':entrance(rooms,e,notes)}
 <header><a href="/museo/">← Salir</a><button hidden data-home>Centrar</button><button id="sound" hidden aria-label="Música">♫</button><a href="#plano">Plano</a><a href="#lista">Índice</a></header>
 <main>
 <section id="room" hidden aria-label="${e(label(i))}">
   <div id="viewport" aria-hidden="true"></div>
   <a class="location" href="#lista">${e(label(i))}<span data-count></span></a>
   <div id="caption" hidden></div>
-  <button id="label" hidden aria-haspopup="dialog">Leer placa</button>
+  <button id="label" hidden aria-haspopup="dialog">Leer crítica</button>
   <p id="hint">Arrastra para explorar · Toca una obra</p>
   <nav class="rail" aria-label="Visita">
     <button data-step="-1" aria-label="Obra anterior">←</button>
@@ -129,8 +129,8 @@ ${note(w.key)}
 </nav></article>`).join('')}
 </main>
 <dialog id="medallion" aria-labelledby="noteTitle">
-  <header><small>La voz del cuadro</small><button type="button" autofocus>Cerrar ×</button></header>
-  <section tabindex="0" aria-label="La voz del cuadro">
+  <header><small>Mirada crítica editorial</small><button type="button" autofocus>Cerrar ×</button></header>
+  <section tabindex="0" aria-label="Mirada crítica editorial">
     <figure><img alt=""><figcaption></figcaption></figure>
     <aside aria-live="polite"><h2 id="noteTitle"></h2><p></p><p></p></aside>
   </section>

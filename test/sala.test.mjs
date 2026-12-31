@@ -102,7 +102,7 @@ test('Alas, cédulas independientes y relato sin interpolación',()=>{
  assert.ok(rooms[4].includes(notes.triptico.titulo));
  for(const [i,html] of rooms.entries()){
    assert.doesNotMatch(html,/provisional|mirada curatorial/i);
-   assert.equal(html.match(/<summary>Leer placa<\/summary>/g).length,[14,5,7,28,4][i]);
+   assert.equal(html.match(/<details class="note"><summary>Mirada crítica editorial<\/summary>/g).length,[14,5,7,28,4][i]);
    assert.equal(html.match(/id="ala-/g).length,5);
    assert.ok(html.includes('/js/ambiente.js'));
    for(const {key,content} of articles(html)){
@@ -112,4 +112,21 @@ test('Alas, cédulas independientes y relato sin interpolación',()=>{
    }
  }
  assert.equal(new Set(articles(rooms[4]).map(a=>a.content.split('class="note"')[1].split('</details>')[0])).size,3);
+});
+
+test('La crítica editorial es opcional y corresponde a la pieza del visor',()=>{
+ const html=rooms[0];
+ const catalogue=JSON.parse(html.match(/data-gallery="([^"]+)"/)[1].replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&'));
+ const notes=JSON.parse(read('editorial/cedulas.json'));
+ const works=catalogue.flatMap(r=>r.works);
+ assert.equal(works.length,57);
+ for(const w of works)assert.deepEqual(w.critique,notes[w.key]);
+ for(const room of rooms){
+   assert.doesNotMatch(room,/La voz del cuadro|Leer placa/i);
+   assert.match(room,/Mirada crítica editorial/);
+ }
+ assert.match(html,/<details class="critique"><summary>Mirada crítica editorial/);
+ assert.match(html,/<details class="critique ensemble" hidden>/);
+ assert.ok(html.includes(notes.triptico.detalle));
+ assert.equal(new Set(Object.values(notes).map(n=>n.detalle)).size,58);
 });
