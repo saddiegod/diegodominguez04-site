@@ -23,11 +23,11 @@ test('Los límites físicos se mantienen en las cuatro direcciones y con pasos l
     assert.ok(allowed(p.x,p.z));
   }
 });
-test('Once alusiones accesibles desde el paseo usan los versos del manuscrito y sus destinos',()=>{
+test('Los secretos del paseo usan versos del manuscrito y sus destinos',()=>{
   const hall=readFileSync('dist/museo/sala/index.html','utf8');
   const book=readFileSync('dist/365/index.html','utf8');
   const gate=createDoor(0);
-  assert.equal(leaves.length,11);
+  assert.equal(leaves.length,23);
   assert.equal(findLeaf({x:0,z:23,yaw:0}),undefined);
   for(const [id] of leaves){
     const leaf=hall.split('data-leaf="'+id+'">')[1].split('</section>')[0];
@@ -35,6 +35,7 @@ test('Once alusiones accesibles desde el paseo usan los versos del manuscrito y 
     const source=book.split('id="poema-'+id+'"')[1].split('</article>')[0].replace(/<[^>]*>/g,'');
     for(const line of leaf.split('<blockquote>')[1].split('</blockquote>')[0].split('<br>'))assert.ok(source.includes(line),id);
     const obj=objects.find(it=>it.id===id);
+    if(!obj)continue; // The annex positions use gallerySpace in exploracion.test.mjs.
     assert.ok(Array.from({length:16},(_,j)=>{
       const yaw=j*Math.PI/8;
       const p={x:obj.x+Math.sin(yaw)*2.24,z:obj.z+Math.cos(yaw)*2.24,yaw};

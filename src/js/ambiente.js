@@ -70,7 +70,123 @@
     distance=event.detail;
     if(wanted)fade(Number(volume.value));
   });
+  // Share the single gesture-unlocked Web Audio context with the music.
+  // The keyboard gets its own gain path so opening a folio only softens the score.
+  let effects,activeAudio=false,air={wind:0,water:0};
+  function soundscape(ctx){
+    const master=ctx.createGain();
+    master.gain.value=0;
+    master.connect(ctx.destination);
+    const noise=ctx.createBuffer(1,2*ctx.sampleRate,ctx.sampleRate);
+    const samples=noise.getChannelData(0);
+    for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+    function filtered(type,hz,q){
+      const voice=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),level=ctx.createGain();
+      voice.buffer=noise;
+      filter.type=type;
+      filter.frequency.value=hz;
+      filter.Q.value=q;
+      level.gain.value=0;
+      voice.connect(filter).connect(level).connect(master);
+      return {voice,filter,level};
+    }
+    // Stop both loops when the visitor goes inside or turns off the sound.
+    const beds=new Map();
+    function loop(name,value,hz,speed){
+      let layer=beds.get(name);
+      const now=ctx.currentTime;
+      if(!layer){
+        if(!value)return;
+        layer=filtered('bandpass',hz,.67);
+        layer.voice.loop=true;
+        layer.voice.playbackRate.value=speed;
+        layer.voice.start(now);
+        beds.set(name,layer);
+      }
+      if(value===layer.value)return;
+      layer.value=value;
+      layer.level.gain.setTargetAtTime(value,now,.105);
+      if(!value){
+        layer.voice.stop(now+.55);
+        beds.delete(name);
+      }
+    }
+    let previousVolume=0;
+    function mix(volume){
+      // Movement can change the fountain level every frame, independently of the master.
+      if(previousVolume!==volume){
+        previousVolume=volume;
+        const now=ctx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        if(!volume)master.gain.setValueAtTime(0,now);
+        else master.gain.setTargetAtTime(volume,now,.035);
+      }
+      const amount=volume?(reading?.36:1):0;
+      loop('wind',air.wind*.117*amount,335,.78);
+      loop('water',air.water*.098*amount,1870,1.06);
+    }
+    function envelope(node,peak,attack,duration){
+      const t=ctx.currentTime;
+      node.gain.setValueAtTime(0,t);
+      node.gain.linearRampToValueAtTime(peak,t+attack);
+      node.gain.exponentialRampToValueAtTime(.00001,t+duration);
+    }
+    function rustle(start,end,peak,attack,duration,q=.8){
+      const {voice,filter,level}=filtered('bandpass',start,q);
+      filter.frequency.exponentialRampToValueAtTime(end,ctx.currentTime+duration);
+      envelope(level,peak,attack,duration);
+      voice.start(ctx.currentTime,Math.random()*.65);
+      voice.stop(ctx.currentTime+duration);
+    }
+    function playEffect(kind){
+      switch(kind){
+        case 'step':
+          rustle(270+Math.random()*70,105,.61,.008,.19);
+          rustle(2250,650,.071,.005,.095);
+          break;
+        case 'jump':rustle(355,1730,.25,.055,.31);break;
+        case 'land':
+          rustle(244,87,.87,.012,.36);
+          rustle(1250,560,.15,.006,.16);
+          break;
+        case 'door':
+          rustle(186,307,.43,.22,1.2,2.4);
+          rustle(860,270,.14,.026,.56);
+          break;
+        case 'secret':rustle(1800,5600,.093,.04,.44);break;
+        default:{
+          if(!/^key:[0-7]$/.test(kind))return;
+          // A single manual keystroke. The hammer dies before the strings.
+          const semitones=[0,2,4,5,7,9,11,12][Number(kind[4])];
+          const hz=261.6256*2**(semitones/12);
+          rustle(3100,640,.066,.003,.052);
+          for(const [partial,amplitude,decay] of [[1,.26,1.94],[2.002,.135,1.16],[3.006,.069,.78],[5.027,.045,.35]]){
+            const string=ctx.createOscillator(),level=ctx.createGain();
+            string.frequency.value=hz*partial;
+            envelope(level,amplitude,.005,decay);
+            string.connect(level).connect(master);
+            string.start();
+            string.stop(ctx.currentTime+decay);
+          }
+        }
+      }
+    }
+    return {mix,playEffect};
+  }
+  function effectLevel(){
+    return wanted&&activeAudio&&!document.hidden?Number(volume.value)*distance:0;
+  }
+  if(atrium){
+    document.addEventListener('museum-air',event=>{
+      air=event.detail;
+      effects?.mix(effectLevel());
+    });
+    document.addEventListener('museum-effect',event=>{
+      if(effects&&effectLevel()>0&&context.state==='running')effects.playEffect(event.detail);
+    });
+  }
   function fade(level){
+    effects?.mix(effectLevel());
     level=changing?0:level*distance*(reading?.42:1);
     if(atrium)music.muted=distance===0;
     if(!gain){music.volume=level;return}
@@ -96,6 +212,11 @@
     };
   }
   function state(active){
+    if(atrium){
+      activeAudio=active;
+      if(active&&context&&!effects)effects=soundscape(context);
+      effects?.mix(effectLevel());
+    }
     volume.hidden=!active;
     if(second)second.hidden=!active;
     button.setAttribute('aria-pressed',String(active));
@@ -107,6 +228,7 @@
     music.pause();
   }
   function playing(){
+    if(atrium&&document.hidden){pause();state(false);return}
     if(!wanted||music.paused||!music.src.endsWith("/"+track+".mp3"))return;
     fade(Number(volume.value));
     state(true);
@@ -124,6 +246,8 @@
     clearTimeout(timer);
     changing=false;
     wanted=true;
+    // A background tab can receive pageshow before its first visibilitychange.
+    if(atrium&&document.hidden)return;
     if(music.error||!music.src||!music.src.endsWith("/"+track+".mp3")){
       music.src='/audio/'+track+'.mp3';
       // Safari can issue a second Range request even inside a buffered segment.

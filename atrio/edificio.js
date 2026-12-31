@@ -107,9 +107,7 @@ export function palace(scene,t){
       box(trim,0,y,-6.54+sign*(depth-.54)/2,w+6,h,.54);
     }
   }
-  // Interior back wall, deep central portal and two tall windows.
-  for(const side of [-1,1])box(stone,side*5.4,5.2,-12.88,7.4,8,.55);
-  box(stone,0,7.05,-12.88,3.4,4.3,.55);
+  // The portal owns its masonry so it survives rotunda culling.
   for(const s of [-1,1]){
     const x=s*5.64;
     box(base,x,4.79,-12.52,3.66,6.7,.14);
@@ -221,6 +219,7 @@ export function palace(scene,t){
     for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)+p.getZ(i)*.41);
     put(g,patch,x+1.62,1.241,-8.46);
   }
-  rotunda(t);
+  scene.userData.relief=rotunda(t,scene);
+  scene.userData.windows=windowPane;
   return openness=>doors.forEach((door,i)=>door.rotation.y=(i?-1:1)*openness*1.55);
 }

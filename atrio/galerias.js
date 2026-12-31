@@ -27,7 +27,16 @@ export function threshold(t,r,front,back,glassMap){
     box(brass,side*.15,2.8,z,.048,.78,.4);
     t.finish(piece);leaves.push(piece);
   }
-  if(r.i){
+  if(!r.i){
+    // Shared wall belongs to the always-visible threshold, never the scenery.
+    for(const s of [-1,1]){
+      box(t.stone,s*5.4,5.2,z,7.4,8,.55);
+      box(wood,s*3.68,1.91,z-.30,3.26,1.36,.08);
+      for(const y of [1.52,2.49])box(brass,s*3.68,y,z-.35,3.26,.04,.045);
+      box(trim,s*3.68,2.62,z-.33,3.26,.11,.15);
+    }
+    box(t.stone,0,7.05,z,3.4,4.3,.55);
+  }else{
     for(const s of [-1,1]){
       box(surround,s*4.45,6.5,z,5.5,10.6,.68);
       box(bronze,s*1.84,3.07,z,.27,3.7,.89);
@@ -72,11 +81,18 @@ export function buildRoom(t,r,m,group){
     for(const x of [.99,1.17,w-.58]){
       box(x===.99?brass:dado,s*x,floor+.005,center,x===1.17?.16:.043,.009,length);
     }
-    box(wall,s*(w+.14),5.75,center,.28,9.18,length);
-    for(const [y,d,h] of [[1.41,.17,.36],[2.05,.09,1],[2.55,.16,.09],[ceiling,.26,.28]]){
-      box(dado,s*(w-d/2),y,center,d,h,length);
+    // Split all the way through the wall, including the wainscot and brass.
+    const portal=r.annexes.find(a=>a.side===s);
+    const spans=portal?[[start,portal.mid+1.72],[portal.mid-1.72,end]]:[[start,end]];
+    if(portal)box(wall,s*(w+.14),8.02,portal.mid,.28,4.64,3.44);
+    for(const [from,to] of spans){
+      const middle=(from+to)/2,span=from-to;
+      box(wall,s*(w+.14),5.75,middle,.28,9.18,span);
+      for(const [y,d,h] of [[1.41,.17,.36],[2.05,.09,1],[2.55,.16,.09],[ceiling,.26,.28]]){
+        box(dado,s*(w-d/2),y,middle,d,h,span);
+      }
+      for(const y of [1.52,2.49,ceiling-.18])box(brass,s*(w-.14),y,middle,.08,.04,span);
     }
-    for(const y of [1.52,2.49,ceiling-.18])box(brass,s*(w-.14),y,center,.08,.04,length);
   }
   for(const {x,z} of r.seats){
     put(new T.PlaneGeometry(1.74,4.45).rotateX(-pi/2),m.shade,x,floor+.018,z);

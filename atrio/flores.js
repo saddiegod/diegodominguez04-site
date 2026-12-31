@@ -46,15 +46,32 @@ function bouquet(random,type){
   return new T.MeshLambertMaterial({map,alphaTest:.42,side:T.DoubleSide});
 }
 
-export function botanics(t,group,random){
+// After batching the positions are world coordinates, but v still measures
+// the height above each individual root. One shared breeze passes down the beds.
+export function inWind(material,clock,strength){
+  material.onBeforeCompile=shader=>{
+    shader.uniforms.windTime=clock;
+    shader.uniforms.flex={value:strength};
+    shader.vertexShader='uniform float windTime, flex;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      float phase=windTime*1.65-position.x*.43-position.z*.31;
+      float gust=.63*sin(phase)+.26*sin(phase*2.1+position.z)+.11*cos(phase*3.7);
+      float sway=uv.y*uv.y*flex;
+      transformed.x+=sway*gust;
+      transformed.z+=sway*(.34*cos(phase*.63)+.24*gust);`);
+  };
+}
+
+export function botanics(t,group,random,clock){
   const flowers=[0,1,2].map(i=>bouquet(random,i));
+  for(const mat of flowers)inWind(mat,clock,.102);
   for(const b of beds){
     const type=Math.abs(b.x)>10?2:b.z<20?0:1;
     for(let j=0;j<24;j++){
       const h=(type===0?1.18:.81)*(.62+random()*.55);
       const x=b.x+(j%3-1)*.59+(random()-.5)*.24,z=b.z+((j/3|0)-3.5)*b.dz/4;
       const a=random()*pi;
-      for(const dir of [a,a+pi/2])t.put(new T.PlaneGeometry(h,h),flowers[type],x,.42+.48*h,z,0,dir);
+      for(const dir of [a,a+pi/2])t.put(new T.PlaneGeometry(h,h,1,2),flowers[type],x,.42+.48*h,z,0,dir);
     }
   }
   const wingMap=canvasMap(128,128,c=>{

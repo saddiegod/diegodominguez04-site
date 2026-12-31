@@ -5,15 +5,37 @@ export const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
 export const eyeHeight=z=>1.66+1.23*clamp((7.15-z)/3.36,0,1);
 export const ease=x=>x*x*(3-2*x);
 
+// Ballistic motion relative to the local floor, including the approach stairs.
+// Horizontal collision never depends on height: jumping cannot bypass scenery.
+export const walkSpeed=4.4,runSpeed=7.6;
+const gravity=16.2;
+export function resetJump(p){
+  p.jump=0;p.vertical=0;p.grounded=true;
+}
+export function takeoff(p){
+  if(!p.grounded)return false;
+  p.grounded=false;p.vertical=5.4;
+  return true;
+}
+export function advanceJump(p,dt){
+  if(p.grounded)return false;
+  p.jump+=(p.vertical-gravity*dt/2)*dt;
+  p.vertical-=gravity*dt;
+  if(p.vertical<0&&p.jump<1e-6){
+    resetJump(p);
+    return true;
+  }
+  return false;
+}
 export function createDoor(z){
   return {z,progress:0,opening:false};
 }
 export function animateDoor(door,visitor,dt,instant=false){
   const distance=Math.hypot(Math.max(0,Math.abs(visitor.x)-1.3),visitor.z-door.z);
-  if(distance<4.8)door.opening=true;
-  if(distance>6)door.opening=false;
+  if(distance<5.85)door.opening=true;
+  if(distance>6.6)door.opening=false;
   const old=door.progress;
-  door.progress=clamp(old+(door.opening?1:-1)*(instant?1:dt/1.18),0,1);
+  door.progress=clamp(old+(door.opening?1:-1)*(instant?1:dt/(door.opening?.71:1.1)),0,1);
   return old!==door.progress;
 }
 
@@ -25,17 +47,21 @@ export function lobby(x,z,door){
   const u=Math.abs(x);
   if(z< -11.78)return false;
   if(z>7.35)return grounds(x,z);
-  if(z>3.71)return u<5.03;
-  if(z>.43){
-    return u<4.41&&![1.6,4.8].some(cx=>Math.hypot(u-cx,z-2.92)<.78);
+  if(z>3.8)return u<5.03;
+  if(z>.53){
+    // The square plinths extend slightly beyond the round column shafts.
+    if(u>=4.41)return false;
+    return Math.abs(z-2.92)>.79||Math.abs(u-1.6)>.79&&u<4.01;
   }
-  if(z> -2.1){
-    if(z>-.92&&door.progress<.85)return false;
+  if(z> -2.21){
+    if(door.progress<.88)return false;
     // Keep clear of the sweep and handles of the two open leaves.
     return u<1.13;
   }
   if(u>8.03||z< -10.08&&u>3.56&&u<7.58)return false;
-  if(x>7.53&&Math.abs(z+5.9)<.76)return false;
+  if(z< -11.35&&Math.abs(u-2.36)<.8)return false;
+  // Full sweep of the rolling stone in the east relief, including its radius.
+  if(x>7.38&&Math.abs(z+6.5)<1.52)return false;
   return !pillars.some(([cx,cz])=>Math.hypot(x-cx,z-cz)<.93);
 }
 
@@ -44,7 +70,7 @@ export function lobby(x,z,door){
 export function move(p,dx,dz,allowed){
   const steps=Math.ceil(Math.hypot(dx,dz)/.075);
   for(let i=0;i<steps;i++){
-    if(allowed(p.x+dx/steps,p.z))p.x+=dx/steps;
-    if(allowed(p.x,p.z+dz/steps))p.z+=dz/steps;
+    if(dx&&allowed(p.x+dx/steps,p.z))p.x+=dx/steps;
+    if(dz&&allowed(p.x,p.z+dz/steps))p.z+=dz/steps;
   }
 }

@@ -55,5 +55,10 @@ export function motifs(){
     c.fillStyle=g;c.fillRect(0,0,w,h);
   }),transparent:true,depthWrite:false});
   const glow=new T.MeshBasicMaterial({color:0xffedb8});
-  return {heavens,glass,sky,sunlight,shade,glow};
+  const pool=new T.MeshBasicMaterial({map:canvasMap(128,128,c=>{
+    const g=c.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'#ffd89160');g.addColorStop(1,'#ffb95700');
+    c.fillStyle=g;c.fillRect(0,0,128,128);
+  }),transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+  return {pool,heavens,glass,sky,sunlight,shade,glow};
 }

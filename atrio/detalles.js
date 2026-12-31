@@ -43,7 +43,7 @@ export function souvenirs(t){
   }
 }
 
-export function rotunda(t){
+export function rotunda(t,scene){
   const {put,box,brass,bronze}=t;
   const text=canvasMap(768,768,c=>{
     c.textAlign='center';c.fillStyle='#ffe6ab';
@@ -54,11 +54,20 @@ export function rotunda(t){
   });
   put(new T.PlaneGeometry(2.43,2.43),new T.MeshBasicMaterial({map:text,transparent:true}),-8.565,4.1,-4.6,0,pi/2);
   // A bronze relief of Sisyphus at the other end of the rotunda.
-  const x=8.52;
+  // The pilaster is proud of the wall. Carry the entire medallion in front.
+  const x=8.18;
+  put(new T.CylinderGeometry(1.48,1.48,.18,56).rotateZ(pi/2),t.green,8.31,3.9,-6.5);
   for(let j=0;j<7;j++){
     const h=.17+j*.15;
-    box(brass,x,2.67+h/2,-7.53+j*.34,.18,h,.317);
+    box(brass,x,3.01+h/2,-7.38+j*.29,.16,h,.274);
   }
-  put(new T.IcosahedronGeometry(.499,2),bronze,8.435,4.04,-5.9);
-  put(new T.TorusGeometry(1.29,.025,6,64),brass,x,3.92,-6.5,0,-pi/2);
+  for(const r of [1.39,1.47])put(new T.TorusGeometry(r,.024,6,64),brass,x,3.9,-6.5,0,-pi/2);
+  const rock=new T.Mesh(new T.IcosahedronGeometry(.34,1),t.material(0xa87944,t.grain,{flatShading:true}));
+  scene.add(rock);
+  return time=>{
+    const phase=time?time*.14%1:.75;
+    const f=phase<.78?phase/.78:1-((phase-.78)/.22)**2;
+    rock.position.set(8.04,3.54+.9*f+.045*Math.sin(12*pi*f),-7.38+1.74*f);
+    rock.rotation.x=5.8*f;
+  };
 }

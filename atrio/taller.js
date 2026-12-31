@@ -10,21 +10,37 @@ export function canvasMap(w,h,draw){
   return texture;
 }
 
-export async function atelier(scene){
+export async function atelier(scene,compact){
   const loader=new T.TextureLoader();
   const [sky,ashlar,grain,paving,marble,turf,pine,grass]=await Promise.all(
     ['alps_field','sandstone_blocks_05','grey_plaster_02','stone_tiles_02','marble_01','rocky_terrain_02','pino','leafy_grass'].map(async name=>{
       const map=await loader.loadAsync('/img/atrio/'+name+'.webp');
+      // Constrain resident texture memory on phones. Never resize a literary work.
+      if(compact){
+        const source=map.image;
+        const ratio=Math.min(1,(name==='alps_field'?2048:768)/Math.max(source.width,source.height));
+        if(ratio<1){
+          const small=document.createElement('canvas');
+          small.width=Math.round(source.width*ratio);small.height=Math.round(source.height*ratio);
+          small.getContext('2d').drawImage(source,0,0,small.width,small.height);
+          map.image=small;
+        }
+      }
       map.colorSpace=T.SRGBColorSpace;
       map.wrapS=map.wrapT=T.RepeatWrapping;
-      map.anisotropy=2;
+      map.anisotropy=compact?1:2;
       return map;
     }));
   sky.mapping=T.EquirectangularReflectionMapping;
   scene.background=sky;
   scene.backgroundRotation.y=.65;
   scene.fog=new T.FogExp2(0xe4dac4,.009);
-  const material=(color,map=null,options={})=>new T.MeshStandardMaterial({color,map,...options});
+  // On small screens, reserve specular lighting for polished or metallic surfaces.
+  function material(color,map=null,options={}){
+    const matte=compact&&options.metalness==null&&options.roughness==null;
+    const Surface=matte?T.MeshLambertMaterial:T.MeshStandardMaterial;
+    return new Surface({color,map,...options});
+  }
   const stone=material(0xffefda,ashlar);
   const trim=material(0xffefd4,grain);
   const plaster=material(0xffefda);

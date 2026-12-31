@@ -1,0 +1,69 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {advanceJump,animateDoor,createDoor,lobby,move,resetJump,runSpeed,takeoff,walkSpeed} from '../atrio/recorrido.mjs';
+
+test('La parábola del salto es estable a 30, 60 y 120 cuadros y solo permite un impulso',()=>{
+  for(const fps of [30,60,120]){
+    const p={};
+    resetJump(p);
+    assert.ok(takeoff(p));
+    for(let i=0;i<fps/3;i++)assert.equal(advanceJump(p,1/fps),false);
+    assert.ok(Math.abs(p.jump-.9)<1e-6);
+    assert.equal(takeoff(p),false);
+    let landed=0;
+    for(let i=0;i<fps/3;i++)if(advanceJump(p,1/fps))landed++;
+    assert.equal(landed,1);
+    assert.equal(p.jump,0);
+    assert.ok(p.grounded);
+    assert.ok(takeoff(p));
+    resetJump(p);
+    assert.equal(p.vertical,0);
+    assert.equal(advanceJump(p,.1),false);
+  }
+});
+
+test('Ni la carrera ni el salto anulan la colisión con columnas, mesas, bancas o puertas',()=>{
+  const door=createDoor(0);
+  const can=(x,z)=>lobby(x,z,door);
+  for(const [x,z,dx,dz] of [[1.6,5.2,0,-5],[0,2,0,-4],[6.5,-8.5,0,-5],[13,23,0,-6],[12.4,12,0,-5]]){
+    const p={x,z};
+    assert.ok(can(x,z));
+    resetJump(p);takeoff(p);advanceJump(p,.24);
+    assert.ok(p.jump>0);
+    move(p,dx,dz,can);
+    assert.ok(Math.hypot(p.x-x,p.z-z)<Math.hypot(dx,dz)-.5);
+    assert.ok(can(p.x,p.z));
+    const before=p.z;
+    move(p,0,1,can);
+    assert.ok(p.z>before+.9);
+  }
+});
+
+test('Se puede cruzar el pórtico y regresar corriendo sin quedar atrapado',()=>{
+  assert.ok(runSpeed>walkSpeed&&walkSpeed>3.1);
+  for(const dt of [1/60,1/30,.12]){
+    const door=createDoor(0);
+    const p={x:0,z:11};
+    for(const sign of [-1,1]){
+      for(let n=0;n<Math.ceil(3.1/dt);n++){
+        move(p,0,sign*runSpeed*dt,(x,z)=>lobby(x,z,door));
+        animateDoor(door,p,dt);
+      }
+      assert.ok(sign<0?p.z< -10:p.z>9);
+    }
+  }
+});
+
+test('La cámara no entra en la roca de Sísifo durante el salto',()=>{
+  const door=createDoor(0);
+  for(let i=0;i<=40;i++){
+    const z=-7.38+1.74*i/40;
+    const p={x:6.5,z};
+    assert.ok(lobby(p.x,p.z,door));
+    resetJump(p);takeoff(p);advanceJump(p,.32);
+    move(p,1.5,0,(x,z)=>lobby(x,z,door));
+    assert.ok(p.x>7.2&&p.x<=7.38);
+    move(p,-1,0,(x,z)=>lobby(x,z,door));
+    assert.ok(p.x<6.4);
+  }
+});
