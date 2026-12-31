@@ -77,7 +77,7 @@ function interior(p,w,date){
  ${w.act===3?'<hr>':''}<p class="poem-text">${p.lines.slice(1).join(' ')}</p></div></div></article></div>`;
  }
 }
-const light=`<button class="last-light" aria-haspopup="dialog">Contemplar la última luz →</button>
+const light=`<a class="farewell-link" hidden href="/museo/sala/?sala=mi-vida">Caminar por el último pasillo →</a><button class="last-light" hidden aria-haspopup="dialog">Contemplar la última luz →</button>
  <dialog class="sunset" aria-label="La última luz"><img src="/img/piezas/ultima-luz.webp" fetchpriority="low" alt="La cúpula del Museo entre árboles al atardecer">
  <nav><button>← Mi vida</button><a download href="/img/piezas/ultima-luz.png">Descargar</a><a href="/museo/">Volver al Museo</a></nav></dialog>`;
 const bench=`<a class="bench" href="/museo/coleccion/#mi-vida" aria-label="Banca dedicada a la abuelita de Diego · Ir al epílogo"><svg width="144" height="46" viewBox="0 0 144 46" aria-hidden="true"><ellipse cx="72" cy="39" rx="71" ry="5" fill="#372412" opacity=".3"/><path fill="#87613f" d="M22 18h100l12 7H10z"/><path fill="#bc986b" d="M10 25h124v4H10zM21 29h5v10h-5zM118 29h5v10h-5z"/><path stroke="#ecc27c" d="M64 27h16"/></svg>En memoria de Dora María · Mi vida →</a>`;

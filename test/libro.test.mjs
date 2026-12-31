@@ -14,7 +14,7 @@ test('Índice del libro: cada folio lleva al poema original y muestra su fecha p
     const i = poems.findIndex(p=>p.id===id);
     const p = poems[i];
     assert.equal(id,p.id);
-    assert.equal(Number(n),i+1);
+    assert.equal(Number(n),p.folio??i+1);
     assert.equal(day,p.fecha.slice(3));
     assert.equal(month,'ene feb mar abr may jun jul ago sep oct nov dic'.split(' ')[Number(p.fecha.slice(0,2))-1]);
   });
@@ -25,7 +25,7 @@ test('Índice del libro: cada folio lleva al poema original y muestra su fecha p
 
 test('Calendario de lectura, folios recientes y láminas del lector',()=>{
   assert.equal(new Set(poems.map(p=>p.fecha)).size,poems.length);
-  assert.deepEqual(poems.slice(188,192).map(p=>[p.titulo,p.fecha]),[
+  assert.deepEqual(poems.slice(-4).map(p=>[p.titulo,p.fecha]),[
     ['Cuando te vayas','02-17'],['sin sentido','04-17'],['ego','05-11'],['22','07-09']
   ]);
   assert.match(html,/data-exit>Salir</);

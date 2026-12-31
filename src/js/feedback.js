@@ -33,7 +33,7 @@
       average.textContent=row?Number(row.avg).toFixed(2)+' / 5 · '+row.count+(Number(row.count)===1?' voto':' votos'):'Sin valoraciones';
     }catch{
       results=null;
-      average.textContent='Promedio no disponible.';
+      if(section.closest('[data-poem]')?.id===id)average.textContent='Promedio no disponible.';
     }
   }
   const stars = [];
@@ -65,8 +65,9 @@
         status.textContent='Gracias';stats(id,true);
       }
     } catch {
+      selections.set(id,previous);
       if (attempt === sequence && section.closest('[data-poem]')?.id === id) {
-        selected = previous; selections.set(id, previous); paint();
+        selected = previous; paint();
         status.textContent = 'No pudimos guardar tu calificación. Inténtalo de nuevo.';
       }
     } finally { group.removeAttribute('aria-busy'); }
@@ -104,7 +105,7 @@
       if (!response.ok) throw new Error();
       if(section.closest('[data-poem]')!==original)return;
       form.reset(); message.textContent = 'Comentario recibido.';
-    } catch { message.textContent = 'No pudimos enviar tu comentario. Inténtalo de nuevo.'; }
+    } catch { if(section.closest('[data-poem]')===original)message.textContent = 'No pudimos enviar tu comentario. Inténtalo de nuevo.'; }
     finally { submit.disabled = false; }
   });
   function attach(poem) {

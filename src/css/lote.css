@@ -366,3 +366,4 @@ html:has(.sunset[open]){overflow:hidden}
  .visit .lienzo .verse{line-height:1.27}
  .visit .lienzo.evangelio .interior img{height:23svh}
 }
+.visit .farewell-link:not([hidden]){display:block;padding:1.5rem;text-align:center;color:#ffe2ac;background:#362619}

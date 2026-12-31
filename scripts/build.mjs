@@ -89,6 +89,8 @@ function writePage(url, destination, html, source) {
   const work=page.match(/class="painting ([\w-]+)"/)?.[1];
   if(work && ['piano','psicopata-americano','perfido-lucido-ludico','meliflua-melopea-musitando'].includes(work))
     add.push(`<link rel="stylesheet" href="/css/${work}.css">`);
+  if(['/365/','/365/valentine/','/cuaderno/','/404.html'].includes(url))
+    page=page.replace('<head>','<head><script defer src="/js/folios.js"></script>');
   const poetry=url.startsWith('/365/') || page.includes('data-exhibition-reader') ? '<link rel="stylesheet" href="/css/poesia.css"><script defer src="/js/poesia.js"></script>' : '';
   if(!url.startsWith('/museo/sala/')&&!page.includes('class="point-page"')){
     page=page.replace('</head>','<link rel="stylesheet" href="/css/institucion.css"><script defer src="/js/institucion.js"></script></head>');

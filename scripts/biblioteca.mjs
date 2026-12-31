@@ -76,6 +76,7 @@ function itinerary(e){
   const stops=museum.ids.filter(id=>!(additions.get(id)?.act>1));
   return `<section id="museo" class="museum-tour">
     <a href="/museo/">← Museo</a><h1>Recorrido completo</h1>
+    <a href="/museo/sala/">Caminar por las salas →</a>
     <a class="begin-route" href="${tour(stops[0],museumRoute)}">Comenzar recorrido →</a>
     ${[...collections,fourth,{titulo:'Colección permanente'}].map(c=>{
       const ids=stops.filter(id=>byId(id).art?.collection===c.numero);
@@ -102,7 +103,7 @@ export function library(pages,e){
   }
   const link=(p,label)=>p ? `<a href="${p.url}">${e(label||p.titulo)}</a>`:'';
   const illustrated=poems.filter(p=>p.art);
-  page(fourth.url,fourth.titulo,triptych(byId).replace('class="chapel"',`class="chapel" data-tour="${museumRoute}" data-prev="${tour(museum.ids[collections.flatMap(c=>c.piezas).length-1],museumRoute)}" data-next="${tour(permanentIds[0],museumRoute)}"`),script('reading-notes'));
+  page(fourth.url,fourth.titulo,triptych(byId).replace('class="chapel"',`class="chapel" data-tour="${museumRoute}" data-first-act="${museum.ids.indexOf('poema-dios-ha-muerto-parte-1')+1}" data-prev="${tour(museum.ids[collections.flatMap(c=>c.piezas).length-1],museumRoute)}" data-next="${tour(permanentIds[0],museumRoute)}"`),script('reading-notes'));
   images.set(fourth.url,fourth.portada);
   const sections=[['Obras individuales',undefined],...collections.map(c=>[c.titulo,c.numero])];
   page('/museo/coleccion/','Colección completa',`${permanent(poems,e)}<div id="series" class="promenade wrap">
@@ -150,7 +151,7 @@ export function library(pages,e){
       continue;
     }
     if(!p.art) {
-      page(p.url,p.titulo,sheet.replace('class="sheet"','class="sheet edition"').replace('<article ',`<article data-leaf="${String(i+1).padStart(3,'0')}" `)+nav,extras,p.titulo+' · '+p.article.match(/<time[^>]*>(.*?)</)[1]+' · '+book);
+      page(p.url,p.titulo,sheet.replace('class="sheet"','class="sheet edition"').replace('<article ',`<article data-leaf="${String(p.folio??i+1).padStart(3,'0')}" `)+nav,extras,p.titulo+' · '+p.article.match(/<time[^>]*>(.*?)</)[1]+' · '+book);
       images.set(p.url,p);
       continue;
     }
@@ -197,7 +198,7 @@ export function bookMarkup(html,e){
     const entries=poems.filter(p=>p.fecha.startsWith(pad(i+1)+'-')).sort((a,b)=>a.fecha.localeCompare(b.fecha));
     if(!entries.length)return '';
     return `<details data-month><summary>${month} <span>${entries.length}</span></summary><ol>${entries.map(p=>
-      `<li><a href="#${p.id}" data-poem-link><span class="folio-no">${String(poems.indexOf(p)+1).padStart(3,'0')}</span><span>${e(p.titulo)}${p.art?'<small title="Ilustrado" aria-label="Ilustrado"> ◇</small>':''}</span><span class="reader-day">${p.fecha.slice(3)} ${month.slice(0,3).toLowerCase()}</span></a></li>`).join('')}</ol></details>`;
+      `<li><a href="#${p.id}" data-poem-link><span class="folio-no">${String(p.folio??poems.indexOf(p)+1).padStart(3,'0')}</span><span>${e(p.titulo)}${p.art?'<small title="Ilustrado" aria-label="Ilustrado"> ◇</small>':''}</span><span class="reader-day">${p.fecha.slice(3)} ${month.slice(0,3).toLowerCase()}</span></a></li>`).join('')}</ol></details>`;
   }).join('');
   return html.replace(/(<div class="reader-months" data-months>)[\s\S]*?<\/div>/,(_,tag)=>tag+months+'</div>')
     .replace('<div id="catalog"></div>',()=>'<div id="catalog"></div>'+feelings(e))
@@ -218,7 +219,7 @@ export function bookMarkup(html,e){
     .replace('<div class="reader-book">','<div class="reader-book"><progress aria-label="Posición en el libro" max="'+poems.length+'" value="0"></progress>')
     .replace(/<div class="palette-options"[\s\S]*?<\/div>/,'')
     .replaceAll('Buscar por título o fecha','Título, fecha, verso o número').replace('Buscar título o fecha','Título, verso, fecha o número')
-    .replace(/<article class="reader-poem" id="([^"]+)"/g,(tag,id)=>art.has(id)?tag+' data-art="'+byId(id).url+'"':tag+` data-leaf="${String(poems.indexOf(byId(id))+1).padStart(3,'0')}"`);
+    .replace(/<article class="reader-poem" id="([^"]+)"/g,(tag,id)=>art.has(id)?tag+' data-art="'+byId(id).url+'"':tag+` data-leaf="${String(byId(id).folio??poems.indexOf(byId(id))+1).padStart(3,'0')}"`);
 }
 
 export function fragments(){

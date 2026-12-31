@@ -55,6 +55,12 @@ export async function report(){
     return {total,average,poems,distribution};
   }
   const votes=await store().get('ratings',{type:'json'})||{};
+  // Read legacy folio 045 ratings without writing to the store or counting a reader twice.
+  for(const id of Object.keys(votes)){
+    if(!/^poema-va[ln]entine-s-day$/.test(id))continue;
+    votes['poema-valentine']={...votes[id],...votes['poema-valentine']};
+    delete votes[id];
+  }
   const distribution={};
   let sum=0,total=0;
   const poems=Object.entries(votes).map(([poem_id,ratings])=>{

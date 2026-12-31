@@ -22,7 +22,13 @@
     switcher.hidden=true;
   }
   const canvas=walk.querySelector('canvas');
-  canvas.addEventListener('webglcontextlost',fallback);
+  canvas.addEventListener('webglcontextlost',()=>{
+    for(const dialog of walk.querySelectorAll('dialog[open]'))dialog.close();
+    fallback();
+    document.dispatchEvent(new CustomEvent('museum-volume',{detail:1}));
+    document.dispatchEvent(new CustomEvent('museum-score',{detail:'umbral'}));
+    guide.querySelector('a')?.focus({preventScroll:true});
+  });
   if(new URLSearchParams(location.search).has('editorial')||!window.WebGL2RenderingContext)return;
   root.setAttribute('aria-busy','true');
   // Let a slow connection opt out of WebGL without waiting for the panorama.

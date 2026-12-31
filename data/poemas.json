@@ -264,10 +264,10 @@
     "titulo": "ecos de pasión y nostalgia"
   },
   {
-    "id": "poema-vanentine-s-day",
-    "slug": "poema-vanentine-s-day",
+    "id": "poema-valentine",
+    "slug": "poema-valentine",
     "fecha": "02-14",
-    "titulo": "Vanentine's Day"
+    "titulo": "Valentine"
   },
   {
     "id": "poema-pulp",
@@ -1044,111 +1044,122 @@
     "titulo": "Interno al demonio"
   },
   {
-    "id": "poema-lattice",
-    "slug": "poema-lattice",
-    "fecha": "12-01",
-    "titulo": "Lattice"
-  },
-  {
     "id": "poema-dias",
     "slug": "poema-dias",
     "fecha": "12-03",
-    "titulo": "Días"
+    "titulo": "Días",
+    "folio": 176
   },
   {
     "id": "poema-anoxia-mas-normal-de-lo-normal",
     "slug": "poema-anoxia-mas-normal-de-lo-normal",
     "fecha": "12-16",
-    "titulo": "Anoxia/ más normal de lo normal"
+    "titulo": "Anoxia/ más normal de lo normal",
+    "folio": 177
   },
   {
     "id": "poema-depresion-el-tiempo-locura-todo",
     "slug": "poema-depresion-el-tiempo-locura-todo",
     "fecha": "12-17",
-    "titulo": "Depresión/El tiempo locura todo."
+    "titulo": "Depresión/El tiempo locura todo.",
+    "folio": 178
   },
   {
     "id": "poema-entropia-el-futuro-no-existe",
     "slug": "poema-entropia-el-futuro-no-existe",
     "fecha": "12-18",
-    "titulo": "entropía/el futuro no existe"
+    "titulo": "entropía/el futuro no existe",
+    "folio": 179
   },
   {
     "id": "poema-13-minutos-hablame-de-tu",
     "slug": "poema-13-minutos-hablame-de-tu",
     "fecha": "12-19",
-    "titulo": "13 minutos/Háblame de tu."
+    "titulo": "13 minutos/Háblame de tu.",
+    "folio": 180
   },
   {
     "id": "poema-negacion-hablate-de-mi",
     "slug": "poema-negacion-hablate-de-mi",
     "fecha": "12-20",
-    "titulo": "Negación/ Háblate de mí."
+    "titulo": "Negación/ Háblate de mí.",
+    "folio": 181
   },
   {
     "id": "poema-javier",
     "slug": "poema-javier",
     "fecha": "12-21",
-    "titulo": "Javier"
+    "titulo": "Javier",
+    "folio": 182
   },
   {
     "id": "poema-alexa",
     "slug": "poema-alexa",
     "fecha": "12-22",
-    "titulo": "Alexa"
+    "titulo": "Alexa",
+    "folio": 183
   },
   {
     "id": "poema-dylan",
     "slug": "poema-dylan",
     "fecha": "12-23",
-    "titulo": "Dylan"
+    "titulo": "Dylan",
+    "folio": 184
   },
   {
     "id": "poema-carlos",
     "slug": "poema-carlos",
     "fecha": "12-24",
-    "titulo": "Carlos"
+    "titulo": "Carlos",
+    "folio": 185
   },
   {
     "id": "poema-significado-de-la-obra",
     "slug": "poema-significado-de-la-obra",
     "fecha": "12-25",
-    "titulo": "Significado de la obra."
+    "titulo": "Significado de la obra.",
+    "folio": 186
   },
   {
     "id": "poema-el-mito-de-sisifo",
     "slug": "poema-el-mito-de-sisifo",
     "fecha": "12-26",
-    "titulo": "El mito de Sísifo"
+    "titulo": "El mito de Sísifo",
+    "folio": 187
   },
   {
     "id": "poema-manifiesto-del-absurdo",
     "slug": "poema-manifiesto-del-absurdo",
     "fecha": "12-27",
-    "titulo": "Manifiesto del absurdo."
+    "titulo": "Manifiesto del absurdo.",
+    "folio": 188
   },
   {
     "id": "poema-cuando-te-vayas",
     "slug": "poema-cuando-te-vayas",
     "fecha": "02-17",
-    "titulo": "Cuando te vayas"
+    "titulo": "Cuando te vayas",
+    "folio": 189
   },
   {
     "id": "poema-sin-sentido",
     "slug": "poema-sin-sentido",
     "fecha": "04-17",
-    "titulo": "sin sentido"
+    "titulo": "sin sentido",
+    "folio": 190
   },
   {
     "id": "poema-ego",
     "slug": "poema-ego",
     "fecha": "05-11",
-    "titulo": "ego"
+    "titulo": "ego",
+    "folio": 191
   },
   {
     "id": "poema-22",
     "slug": "poema-22",
     "fecha": "07-09",
-    "titulo": "22"
+    "titulo": "22",
+    "folio": 192
   }
 ]

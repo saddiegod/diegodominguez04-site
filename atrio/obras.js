@@ -56,27 +56,33 @@ export function hang(t,room,w,index,group){
     c.fillText(room.i===3?w.caption:String(index+1).padStart(2,'0'),59,H/2);
     c.fillRect(110,24,2,H-48);
     c.fillStyle='#302113';c.font='40px Georgia, serif';
-    c.fillText(room.i===3?w.title:w.caption||w.title,370,H/2,W-160);
+    if(w.key==='hogar'){
+      c.fillText(w.title,370,37);
+      c.font='italic 28px Georgia, serif';
+      c.fillText('En memoria de mi abuelita Dora María',370,80,W-160);
+    }else c.fillText(room.i===3?w.title:w.caption||w.title,370,H/2,W-160);
   });
   label.anisotropy=4;
   const plaque=new T.Mesh(new T.PlaneGeometry(1.4,.245),new T.MeshBasicMaterial({map:label}));
   plaque.position.set(plateX,plateY,.012);stand.add(plaque);
   group.add(stand);
-  let pending,loaded=0;
+  let pending,loaded=0,retryAfter=0;
   function load(distance){
     const quality=distance<13?2:1;
-    if(pending||loaded===quality||(loaded===2&&distance<18))return;
+    if(retryAfter>Date.now()||pending||loaded===quality||(loaded===2&&distance<18))return;
     const art=pending=new Image();
     art.decoding='async';
     art.fetchPriority=quality===1?'low':'auto';
     art.onload=()=>{
       if(art!==pending)return;
-      pending=null;loaded=quality;
-      const limit=quality===1?256:room.i===3?720:1024;
+      pending=null;
+      loaded=art.src.endsWith('-mini.webp')?1:quality;
+      if(loaded<quality)retryAfter=Date.now()+15000;
+      const limit=loaded===1?256:room.i===3?720:1024;
       const W=Math.round(limit*Math.min(1,width/h)),H=Math.round(limit*Math.min(1,h/width));
       const map=canvasMap(W,H,c=>{
         // Only transparent areas (e.g. the lunar drawings) reveal the ground.
-        c.fillStyle=room.i===1?'#101930':room.i===2?'#1b1c22':'#f3e9d5';c.fillRect(0,0,W,H);
+        c.fillStyle=(w.origin||room).i===1?'#101930':(w.origin||room).i===2?'#1b1c22':'#f3e9d5';c.fillRect(0,0,W,H);
         c.drawImage(art,0,0,W,H);
       });
       map.anisotropy=4;
@@ -85,8 +91,14 @@ export function hang(t,room,w,index,group){
       room.redraw();
     };
     art.onerror=()=>{
-      if(art.src.endsWith('-mini.webp')){art.src=w.cover;return}
-      pending=null;loaded=quality;
+      if(art!==pending)return;
+      if(!art.dataset.retry){
+        art.dataset.retry='1';
+        if(art.src.endsWith('-mini.webp')){art.src=w.cover;return}
+        if(!loaded&&w.cover.endsWith('.webp')){art.src=w.cover.replace('.webp','-mini.webp');return}
+      }
+      pending=null;
+      retryAfter=Date.now()+15000;
     };
     art.src=quality===1?w.cover.replace('.webp','-mini.webp'):w.cover;
   }
@@ -108,7 +120,7 @@ export function viewer(root,stop){
     const frame=current;
     $('.art-body').textContent='Abriendo…';
     try{
-      const response=await fetch(frame.room.url);
+      const response=await fetch(frame.work.origin?.url||frame.room.url);
       if(!response.ok)throw Error();
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');
       const verses=doc.getElementById(frame.work.key).querySelector('.verses');
@@ -121,13 +133,19 @@ export function viewer(root,stop){
   return frame=>{
     stop();current=frame;
     const w=frame.work;
-    $('.enlarge').style.background=frame.room.i===1?'#101930':'#171711';
+    $('.enlarge').style.background=(w.origin||frame.room).i===1?'#101930':'#171711';
     $('img').alt=w.alt||w.title;
     $('img').src=$('.enlarge').href=w.cover;
     $('#art-name').textContent=w.title;
     $('.art-part').textContent=w.caption||'';
+    $('.dedication').hidden=w.key!=='hogar';
     $('.read-art').href=w.page;
-    $('details').open=false;
+    for(const panel of modal.querySelectorAll('details'))panel.open=false;
+    const {titulo,texto,detalle}=w.critique;
+    $('.critique h3').textContent=titulo;
+    $('.critique p').textContent=texto;
+    $('.critique p + p').textContent=detalle;
+    $('.ensemble').hidden=(w.origin||frame.room).i!==4;
     $('.art-body').replaceChildren();
     modal.showModal();
     $('.art-scroll').scrollTop=0;

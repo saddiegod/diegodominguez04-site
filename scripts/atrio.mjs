@@ -12,14 +12,14 @@ function keepsakes(e){
     const lines=poem.split('class="reader-verses">')[1].split(/<br\s*\/?>|<\/p>/)
       .map(line=>line.replace(/<[^>]*>/g,'').trim()).slice(start,start+count);
     if(lines.length!==count||lines.some(line=>!line))throw Error('Fragmento incompleto en '+id);
-    return `<section hidden data-leaf="${key}"><small>365 días, 365 poemas · ${String(n+1).padStart(3,'0')}</small>
+    return `<section hidden data-leaf="${key}"><small>365 días, 365 poemas · ${String(entries[n].folio??n+1).padStart(3,'0')}</small>
       <h2>${e(entries[n].titulo)}</h2><blockquote>${lines.join('<br>')}</blockquote>
       <a target="_blank" rel="noopener" href="/365/#${id}">Leer en el libro ↗</a></section>`;
   }).join('');
 }
 
 // One catalogue supplies both the rotunda and the non-WebGL edition.
-export function entrance(rooms,e){
+export function entrance(rooms,e,notes){
   const collection=rooms.map((room,i)=>({
     name:i?room.titulo:'Colección permanente',url:room.url,
     works:room.items.map(({key,cover,alt,title,caption,page,dimensiones})=>{
@@ -29,7 +29,7 @@ export function entrance(rooms,e){
       const size=dimensiones??readFileSync('src'+cover,'utf8')
         .match(/\bviewBox\s*=\s*["']([^"']+)["']/)?.[1].trim().split(/[\s,]+/).slice(2).map(Number);
       if(size?.length!==2||!size.every(n=>Number.isFinite(n)&&n>0))throw Error('Dimensiones inválidas en '+cover);
-      return {key,cover,alt,title,caption,page,size};
+      return {key,cover,alt,title,caption,page,size,critique:notes[key]};
     })
   }));
   const links=rooms.map((room,i)=>{
@@ -53,6 +53,18 @@ export function entrance(rooms,e){
         <form method="dialog"><button aria-label="Cerrar salas">×</button></form>
         <h2>Recorrido</h2><div class="destinations" aria-label="Jardines"></div><nav></nav>
       </dialog>
+      <button data-rest hidden>Sentarse</button>
+      <dialog class="epitaph" aria-labelledby="final-title">
+        <form method="dialog"><button aria-label="Volver a la habitación">×</button></form>
+        <div><small>Epitafio</small><h2 id="final-title">Mi vida</h2>
+        ${rooms[0].items.find(w=>w.key==='mi-vida').body}
+        <button data-finish>Dejar entrar la luz</button></div>
+      </dialog>
+      <dialog class="last-view" aria-label="La última luz">
+        <form method="dialog"><button aria-label="Volver al jardín">×</button></form>
+        <img src="/img/piezas/ultima-luz.webp" loading="lazy" alt="El museo al atardecer">
+        <a href="/">Volver al inicio →</a>
+      </dialog>
       <dialog class="letter" aria-label="Un fragmento del libro">
         <form method="dialog"><button aria-label="Volver al paseo">×</button></form>
         ${keepsakes(e)}
@@ -61,7 +73,14 @@ export function entrance(rooms,e){
         <form method="dialog"><button aria-label="Volver al recorrido">×</button></form>
         <div class="art-scroll"><a class="enlarge" target="_blank" rel="noopener"><img alt=""></a>
           <h2 id="art-name"></h2><p class="art-part"></p>
+          <p class="dedication" hidden>En memoria de mi abuelita<br><em>Dora María</em></p>
           <details><summary>Leer en la sala</summary><div class="art-body"></div></details>
+          <details class="critique"><summary>Mirada crítica editorial</summary>
+            <section><h3></h3><p></p><p></p></section>
+          </details>
+          <details class="critique ensemble" hidden><summary>Lectura del tríptico</summary>
+            <section><small>Mirada crítica editorial</small><h3>${e(notes.triptico.titulo)}</h3><p>${e(notes.triptico.texto)}</p><p>${e(notes.triptico.detalle)}</p></section>
+          </details>
           <a class="read-art">Edición ilustrada ↗</a>
         </div>
       </dialog>

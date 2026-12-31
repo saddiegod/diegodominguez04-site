@@ -184,7 +184,7 @@ function openRoom(){
         const s={a,nx,nz,x:nx*dist-nz*side,z:nz*dist+nx*side,slot,index,image,title,door,altar};
         if(image){
           const note=(altar?list:works[index]).querySelector('.note');
-          s.plate={...plate,lines:Array.from(note.querySelectorAll('h3,p'),el=>el.textContent)};
+          s.plate={...plate,lines:['Mirada crítica editorial',note.querySelector('h3').textContent,'Leer crítica ↗']};
           measure(s);
           s.request=()=>{
             if(!image.hasAttribute('src'))image.src=image.dataset.thumb;

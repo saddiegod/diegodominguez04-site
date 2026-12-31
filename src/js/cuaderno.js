@@ -38,6 +38,7 @@
         const f=event.target.files[0];if(!f||f.size>5000000)throw Error();
         const incoming=JSON.parse(await f.text());
         if(incoming.version!==1||!incoming.entries||typeof incoming.entries!=='object'||Array.isArray(incoming.entries))throw Error();
+        window.restoreFolio045?.(incoming);
         const merged=load(key),stars=load(ratings);
         for(const {id} of poems){
           const v=incoming.entries[id],score=incoming.votes?.[id];

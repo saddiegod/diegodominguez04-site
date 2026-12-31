@@ -99,3 +99,56 @@ El autor aprobó la Fase 3, pidió una revisión sobre esa base y posteriormente
 - Compilación y 46 pruebas superadas localmente y en GitHub. Inspección de Inicio y recorrido en escritorio y WebKit móvil emulado. Verificación del menú y de la sala lunar a 375, 390, 400 y 430 px. En Chromium sin WebGL se comprobaron los diez accesos de la visita editorial.
 - Se caminó desde el exterior hasta Mi vida de forma continua y se retrocedió a Dios ha muerto. En la vista previa se comprobaron el paso desde Inicio al 3D, la música al interactuar, el silencio y la reanudación, el fragmento del pabellón, la lectura de Antesala de mi muerte y el acceso al epílogo. Las copias desplegadas de la fachada, el motor y la grabación coincidieron con los archivos locales.
 - **Aprobación y publicación oficial autorizadas.** La [integración 37](https://github.com/saddiegod/diegodominguez04-site/pull/37) lleva esta versión a [Inicio](https://diegodominguez2004.com/) y al [recorrido](https://diegodominguez2004.com/museo/sala/). El historial de [Cloudflare Pages en main](https://github.com/saddiegod/diegodominguez04-site/actions/workflows/pages.yml?query=branch%3Amain) identifica el despliegue de producción. Sin pruebas en un iPhone físico ni escrituras de prueba en datos reales. La Fase 4 sigue pendiente de autorización.
+
+## Fase 4 · Cubierta
+
+El autor considera cubierta la exploración y pidió omitir esta fase como entrega independiente.
+
+## Fase 5 · Mirada crítica editorial
+
+Rama fase5-mirada desde main 36e57db. Las placas anteriores daban voz a las pinturas. En el recorrido continuo faltaba acceso a sus textos. Se revisaron los versos y las imágenes de cada montaje y se reescribieron las 58 cédulas de editorial/cedulas.json. Hay 57 lecturas de piezas y escenas, además de una lectura conjunta del tríptico Dios ha muerto. No se atribuyen a críticos reales ni a Diego.
+
+La lectura crítica se abre por elección del visitante. El poema se puede leer por separado. El visor recupera el estado cerrado al cambiar de cuadro. Se conserva la alternativa sin WebGL con cédulas desplegables y se identifica la voz editorial también en la galería anterior. Sin cambios en pinturas, manuscrito, orden, datos de visitantes o música. No se inicia la fase 6.
+
+### Entrega para evaluación
+
+[Vista previa de las cédulas](https://5717cec3.museo-diego-2004.pages.dev/museo/sala/?sala=permanente) · código 10b1870 · [Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52892860087). Compilación correcta y 47 pruebas superadas. Se verificó que cada pieza reciba su propia lectura y que el tríptico tenga una cédula adicional. Inspección visual de escritorio y móvil en WebKit. En Pages se comprobaron la apertura y cierre, el acceso al poema, la cédula de conjunto y la vista editorial a 375, 390, 400 y 430 px. Sin iPhone físico. Se entregó un cuaderno de revisión con las 58 lecturas. Producción sin cambios en f79fb380. Pendiente de aprobación del autor.
+
+El autor aprobó la fase 5 y pidió continuar con la despedida.
+
+## Fase 6 · Mi vida
+
+Rama fase6-mi-vida desde 8cf3862. Antes, el acceso directo al cuadro permitía adelantar la despedida y el exterior era una imagen aislada. Se conserva la lectura libre de Mi vida y se reserva el espacio final para quien haya recorrido las cinco salas o completado el itinerario editorial. Se recuerda el paso por cada sala en el navegador, sin cuentas, puntuaciones ni escrituras en el servidor. Sin almacenamiento local el paseo 3D sigue funcionando durante la sesión abierta.
+
+El pasillo reúne pinturas de las cinco salas y la pintura original de Mi vida. La música se atenúa con la distancia hasta dejar el epitafio en silencio. La banca permite bajar la mirada y detenerse. Al terminar la lectura se puede abrir el muro y caminar hacia el jardín de entrada al atardecer. Allí se conserva la vista pintada de la última luz. El movimiento reducido evita las animaciones de cámara. Se mantuvo el paso central libre al desplazar la banca después de probar el recorrido móvil.
+
+El título del 14 de febrero es Valentine. Se retiró el poema indicado del manuscrito y los índices. El libro conserva 191 poemas y el folio 175 queda sin asignar para mantener las referencias posteriores. Las anotaciones locales asociadas a identificadores retirados no se borran del dispositivo del lector.
+
+### Entrega para evaluación
+
+[Vista previa de Mi vida](https://f3994aa7.museo-diego-2004.pages.dev/museo/sala/) · código be62792 · [Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52926761159). Compilación y 51 pruebas superadas en local y GitHub. En WebKit se recorrieron las cinco salas de forma continua, se probó la salida desde la banca y se verificaron las 28 posiciones del itinerario editorial. Inspección de escritorio y móvil emulado. En Pages se probaron Valentine, Días y Mi vida a 375, 390, 400 y 430 px, además del enlace directo a la última luz sin recorrido. El motor y los HTML de la sala y el libro coincidieron con la compilación local. Sin iPhone físico. El progreso es local a cada navegador y dirección de la vista previa. Exposiciones de visitantes desactivadas en la vista previa. Producción intacta en f79fb380. Pendiente de evaluación del autor.
+
+El autor aprobó La última luz. Pidió omitir la fase 7 y autorizó las fases 8 y 9 y su publicación oficial.
+
+## Fase 8 · Música, ambientación y memoria
+
+Rama fase8-ambientes desde 3540b1e. Se conserva Umbral para la entrada y la despedida. El paseo reutiliza las grabaciones locales acreditadas en /musica/ para la colección permanente, la sala lunar, Filosofando, las dos mitades de las escenas y el tríptico. El mismo reproductor baja el volumen antes del cambio y recupera la posición por pieza durante la sesión. El lector atenúa el sonido y el epitafio conserva su silencio. El navegador puede exigir un primer gesto para iniciar el audio.
+
+La placa de Hogar y su visor muestran la dedicatoria existente a Dora María. Se conservaron la pintura, el homenaje, los accesos ocultos y sus pistas. Compilación y 53 pruebas correctas en local. Inspección en WebKit móvil de la entrada y las salas.
+
+[Vista previa de la fase 8](https://82264ea8.museo-diego-2004.pages.dev/museo/sala/) · [Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52927977517) · 60faf02. Se comprobó el cambio de las siete grabaciones al recorrer las salas en WebKit, el silencio al llegar al epitafio y la salida exterior. La vista previa no admite siempre la descarga parcial de audio, lo que motivó la corrección de la fase 9.
+
+## Fase 9 · Auditoría integral
+
+Rama fase9-auditoria. Se revisaron las rutas internas, los versos, los folios, la navegación ilustrada, las imágenes y sus proporciones, los controles, los límites del paseo, el sonido, el recuerdo de lectura y las funciones de participación. Se probó el informe con una base temporal y se mantuvieron aislados los datos de visitantes.
+
+- El lector y el cuaderno reconocen el antiguo identificador de febrero. Se conservan los registros anteriores y se da prioridad a los nuevos. El informe de D1 agrupa las valoraciones del mismo lector sin escribir en la base. Los enlaces del informe apuntan al libro y distinguen el título 22 del número de folio.
+- La reanudación musical solo busca una posición si el servidor anuncia soporte para solicitudes parciales. WebKit llegó a pedir un intervalo incluso dentro de un tramo que indicaba como cargado. Si no está disponible, comienza la pista desde el principio. Hay reintento tras fallo de reproducción. Se comprobó en WebKit con un servidor que devuelve el archivo completo. Los avisos de envío tardíos ya no pasan a otro poema.
+- Las pinturas pueden usar su miniatura al fallar la carga grande. Si se pierde el contexto gráfico, se cierran los diálogos y se vuelve a la visita editorial. Chromium sin WebGL abrió los diez destinos alternativos.
+- WebKit móvil emulado a 375, 390, 400 y 430 px. Inicio, lector, búsqueda por fecha, avance, retroceso, Hogar, homenaje y cédula editorial sin desbordamiento horizontal. Se comprobó la recuperación de un marcador antiguo. Sin iPhone físico ni medición de rendimiento en hardware iOS.
+
+La [primera vista de auditoría](https://9d9b0b0c.museo-diego-2004.pages.dev/museo/sala/) permitió simular la pérdida del contexto 3D y errores de envío en WebKit. Se conservó el texto tras el fallo y se revirtió el voto fallido. Se corrigió la detección de solicitudes parciales antes de publicar.
+
+### Entrega autorizada
+
+La [vista previa final](https://4de960f2.museo-diego-2004.pages.dev/museo/sala/) corresponde al código 09be48f. [Compilación y 55 pruebas](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52928626265) correctas en local y GitHub. La sala, el motor, el libro, el folio 045 y los scripts de audio y compatibilidad coincidieron con los archivos locales. La API de exposiciones permaneció inactiva en la vista previa. En WebKit se verificaron las transiciones de audio, pausa y reanudación sin errores de solicitudes parciales y el acceso directo al libro en los cuatro anchos. Se entregan 44 capturas de las fases 8 y 9. La [integración 38](https://github.com/saddiegod/diegodominguez04-site/pull/38) reúne las fases 5, 6, 8 y 9 para [el dominio oficial](https://diegodominguez2004.com/). El [historial de producción](https://github.com/saddiegod/diegodominguez04-site/actions/workflows/pages.yml?query=branch%3Amain) registra el despliegue.
