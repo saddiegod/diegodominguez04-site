@@ -64,7 +64,7 @@ function paths(p){
     };
     paths[key]={label,index,position:i+1,total:ids.length,prev:side(-1),next:side(1)};
   }
-  include('libro',poems.map(item=>item.id),'Libro','/365/#poemas',id=>byId(id).url);
+  include('libro',poems.toSorted((a,b)=>a.fecha.localeCompare(b.fecha)).map(item=>item.id),'Libro','/365/#poemas',id=>byId(id).url);
   include('permanente',permanentIds,'Colección','/museo/coleccion/#'+p.id.slice(6),id=>tour(id,'permanente'));
   for(const c of collections){
     include('sala',c.piezas.map(w=>w.poema),'Sala '+c.numero,'/obra/colecciones/'+c.slug+'/',id=>byId(id).art.page);
@@ -215,7 +215,6 @@ export function bookMarkup(html,e){
     .replace('width="400" height="600">','width="400" height="600"></a>')
     .replace('26vw, (max-width: 760px) 160px, 256px','50vw, (max-width: 760px) 190px, 320px')
     .replace('<div class="reader-cover-actions">','<p data-mark hidden></p><div class="reader-cover-actions">')
-    .replace('data-exit>Salir','data-exit>Índice')
     .replace('<div class="reader-book">','<div class="reader-book"><progress aria-label="Posición en el libro" max="'+poems.length+'" value="0"></progress>')
     .replace(/<div class="palette-options"[\s\S]*?<\/div>/,'')
     .replaceAll('Buscar por título o fecha','Título, fecha, verso o número').replace('Buscar título o fecha','Título, verso, fecha o número')

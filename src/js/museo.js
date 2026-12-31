@@ -17,6 +17,7 @@
   async function show(i, update = true) {
     const request=++ticket;
     if(i<0)return document.dispatchEvent(new CustomEvent('work-turn',{detail:-1,cancelable:true}));
+    if (i >= links.length && window.frameElement) return document.dispatchEvent(new CustomEvent('work-turn',{detail:1}));
     if (i >= links.length) return location.assign(folio.dataset.end);
     const link = links[i];
     const last = i === links.length-1;
@@ -26,7 +27,7 @@
       try{await buffer.decode()}catch{return}
       if(ticket!==request)return;
     }
-    if (update) history.replaceState(null,'',link.hash);
+    if (update && !window.frameElement) history.replaceState(null,'',link.hash);
     save(key,link.hash);
     links[page]?.removeAttribute('aria-current');
     page = i;

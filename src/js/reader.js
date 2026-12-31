@@ -31,6 +31,75 @@
   const directory = document.querySelector("#poemas");
   const marker = document.querySelector("[data-mark]");
   const progress = book.querySelector("progress");
+  const calendar=poems.map((_,i)=>i).sort((a,b)=>dates[a].localeCompare(dates[b]));
+  const art=window.createLeaf(book,turn,()=>exitReading());
+  const jump=document.createElement('button');
+  jump.textContent='Índice';
+  jump.className='jump';
+  controls.append(jump);
+  const finder=document.createElement('dialog');
+  finder.className='finder';
+  finder.setAttribute('aria-label','Índice del libro');
+  finder.innerHTML=`<header><h2>Índice</h2><button class="shuffle">Al azar ↗</button><button class="close-index" aria-label="Cerrar índice">×</button></header>
+    <input type="search" placeholder="Título, fecha o número" aria-label="Título, fecha o número">
+    <div class="seasons"></div><div class="matches"></div>`;
+  book.append(finder);
+  const input=finder.querySelector('input');
+  const matches=finder.querySelector('.matches');
+  let chosen='';
+  function renderMatches(){
+    const term=fold(input.value);
+    const date=term.match(/^(\d{1,2})[./-](\d{1,2})$/);
+    const numeric=/^#?\d+$/.test(term);
+    matches.replaceChildren();
+    for(const i of calendar){
+      const title=poems[i].querySelector('h3').textContent;
+      const time=poems[i].querySelector('time').textContent;
+      const match=date?dates[i]===date[2].padStart(2,'0')+'-'+date[1].padStart(2,'0'):
+        numeric?Number(term.replace('#',''))===i+1||title===term:
+        fold(title).includes(term)||fold(time).replace(' de ',' ').includes(term.replace(' de ',' ').replace(/^0/,''));
+      if(!dates[i].startsWith(chosen)||!match)continue;
+      const row=document.createElement('button');
+      row.innerHTML='<small></small><span></span><small></small>';
+      row.firstChild.textContent=String(i+1).padStart(3,'0');
+      row.children[1].textContent=title+(poems[i].dataset.art?' ◇':'');
+      row.lastChild.textContent=links[i].querySelector('.reader-day').textContent;
+      if(i===active)row.setAttribute('aria-current','page');
+      row.onclick=()=>{finder.close();select(i)};
+      matches.append(row);
+    }
+    if(!matches.childElementCount)matches.textContent=chosen?'Sin poemas publicados este mes.':'Sin coincidencias.';
+    matches.scrollTop=0;
+    for(const b of finder.querySelectorAll('.seasons button'))b.setAttribute('aria-pressed',b.value===chosen);
+  }
+  for(const [i,label] of 'Ene Feb Mar Abr May Jun Jul Ago Sep Oct Nov Dic'.split(' ').entries()){
+    const b=document.createElement('button');
+    b.textContent=label;
+    b.value=String(i+1).padStart(2,'0');
+    b.onclick=()=>{input.value='';chosen=chosen===b.value?'':b.value;renderMatches()};
+    finder.querySelector('.seasons').append(b);
+  }
+  input.oninput=()=>{chosen='';renderMatches()};
+  input.onkeydown=e=>{if(e.key==='Enter'&&matches.childElementCount===1)matches.firstChild.click()};
+  finder.querySelector('.close-index').onclick=()=>finder.close();
+  finder.querySelector('.shuffle').onclick=()=>{finder.close();random.click()};
+  document.querySelector('[data-explore]').onclick=e=>{
+    e.preventDefault();
+    jump.click();
+  };
+  jump.onclick=()=>{
+    (reading?book:document.body).append(finder);
+    input.value='';
+    chosen=dates[active].slice(0,2);
+    renderMatches();
+    finder.showModal();
+    matches.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'});
+  };
+  let resuming;
+  const offsets=new Map();
+  function restoreOffset(){
+    if(reading && offsets.has(active))book.scrollTop=offsets.get(active);
+  }
   function showMarker(i){
     openBook.textContent = "Continuar leyendo";
     marker.textContent = "N.º " + (i+1) + "  ·  " + poems[i].querySelector("h3").textContent;
@@ -43,7 +112,7 @@
   function rememberPlace(){
     if(!reading || !epigraph.hidden)return;
     try{ if(localStorage.getItem(bookmark)!=="#"+poems[active].id)return; }catch{return}
-    const text=poems[active].querySelector(".reader-verses");
+    const text=poems[active].querySelector(".engraving-page,.reader-verses");
     const offset=controls.getBoundingClientRect().bottom-text.getBoundingClientRect().top;
     try {
       if(offset>0 && offset<text.offsetHeight){
@@ -52,6 +121,14 @@
     } catch {}
   }
   window.addEventListener("pagehide",rememberPlace);
+  function restoreBookmark(index){
+    if(!reading || index!==active || book.scrollTop>0)return;
+    let stored;
+    try { stored=JSON.parse(localStorage.getItem(placeKey)); } catch { return; }
+    if(stored?.id!==poems[index].id || !(stored.fraction>0 && stored.fraction<1))return;
+    const text=poems[index].querySelector(".engraving-page,.reader-verses");
+    book.scrollTop=text.getBoundingClientRect().top-controls.getBoundingClientRect().bottom+stored.fraction*text.offsetHeight;
+  }
   function enterReading() {
     reading = true;
     document.body.classList.add("reading-mode");
@@ -62,6 +139,8 @@
   function exitReading({ preserveHash = false } = {}) {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     rememberPlace();
+    offsets.set(active,book.scrollTop);
+    finder.close();
     reading = false;
     document.body.classList.remove("reading-mode");
     settings.hidden = true;
@@ -71,8 +150,9 @@
     if(mode==="favorites")renderIndex();
     showPoem(active);
     if (!preserveHash) {
-      history.replaceState(null, "", "#poemas");
-      openIndexFromLink();
+      history.replaceState(null, "", location.pathname+location.search);
+      window.scrollTo(0,0);
+      openBook.focus({preventScroll:true});
     }
   }
   settings.querySelector("[data-exit]").onclick = () => exitReading();
@@ -117,7 +197,7 @@
   book.addEventListener("touchcancel",()=>{touch=null});
   book.addEventListener("touchstart", event => { touch = event.touches.length === 1 ? event.changedTouches[0] : null; },{passive:true});
   book.addEventListener("touchend", event => {
-    if (window.visualViewport?.scale>1 || !epigraph.hidden || !reading || !touch || event.changedTouches.length !== 1 || !window.getSelection()?.isCollapsed || event.target.closest("button,select,a,input,textarea,.type-panel,audio")) return;
+    if (window.visualViewport?.scale>1 || !epigraph.hidden || !reading || finder.open || !touch || event.changedTouches.length !== 1 || !window.getSelection()?.isCollapsed || event.target.closest("button,select,a,input,textarea,.type-panel,audio")) return;
     const end = event.changedTouches[0];
     const dx = end.clientX - touch.clientX;
     if (Math.abs(dx)>65 && Math.abs(end.clientY-touch.clientY)<40) turn(dx<0?1:-1);
@@ -132,11 +212,10 @@
   }
 
   function showPoem(index, { navigate = false, focus = false, remember = false } = {}) {
-    if(focus && poems[index].dataset.art && !new URLSearchParams(location.search).has("texto")) {
-      if (!navigate) location.replace(poems[index].dataset.art);
-      else location.assign(poems[index].dataset.art);
-      return;
-    }
+    if(reading && epigraph.hidden)offsets.set(active,book.scrollTop);
+    resuming=undefined;
+    art.clear();
+    finder.close();
     poems[active].querySelectorAll("audio").forEach(player => player.pause());
     active = index;
     document.dispatchEvent(new CustomEvent("poem:changed",{detail:poems[index]}));
@@ -151,24 +230,33 @@
         link.removeAttribute("aria-current");
       }
     });
-    previous.disabled = index === 0;
-    next.disabled = index === poems.length - 1;
-    progress.value = index + 1;
-    position.textContent = (index + 1) + " / " + poems.length;
+    const page=calendar.indexOf(index);
+    const following=poems[calendar[page+1]];
+    previous.disabled = page === 0;
+    next.disabled = !following;
+    progress.value = page + 1;
+    position.textContent = "N.º " + String(index+1).padStart(3,"0");
+    position.title = "Posición cronológica " + (page+1) + " de " + poems.length;
     captureSelection = notes.attach(poems[index], updateReadingCount);
     // The same destination is reachable without a swipe at the end of a long poem.
     const more = document.createElement("button");
     more.className = "turn-leaf";
-    more.textContent = poems[index+1] ? "Siguiente poema  →" : "Volver al índice";
-    if(poems[index+1]){
+    more.textContent = following ? "Siguiente poema  →" : "Volver al índice";
+    if(following){
       const title=document.createElement("em");
-      title.textContent=poems[index+1].querySelector("h3").textContent;
+      title.textContent=following.querySelector("h3").textContent;
       more.append(title);
     }
-    more.onclick = () => poems[index+1] ? turn(1) : exitReading();
+    more.onclick = () => following ? turn(1) : jump.click();
     book.querySelector(".turn-leaf")?.remove();
     poems[index].querySelector(".reader-verses").after(more);
     notes.quietEnding(poems[index],more);
+    const end=poems[index].querySelector(".ending");
+    if(end)more.before(end);
+    if(focus)art.open(poems[index],()=>{
+      restoreOffset();
+      if(resuming===index)restoreBookmark(index);
+    });
     const anchor = readerHash(poems[index]);
     if (navigate && location.hash !== anchor) history.pushState(null, "", anchor);
     if (remember) {
@@ -181,7 +269,7 @@
     }
     if (focus) {
       poems[index].querySelector("h3").focus({ preventScroll: true });
-      controls.closest(".reader-book").scrollIntoView({ block: "start" });
+      restoreOffset();
     }
   }
 
@@ -225,12 +313,6 @@
   updateReadingCount();
   refreshToday();
   window.addEventListener("focus", refreshToday);
-  for(const poem of poems.filter(p=>p.dataset.art)){
-    const a=document.createElement('a');
-    a.href=poem.dataset.art;
-    a.textContent='Abrir versión ilustrada ↗';
-    poem.querySelector('.reader-poem-heading').append(a);
-  }
   const requested = resolveHash(location.hash);
   const saved = savedPoem();
   if (saved !== undefined) showMarker(saved);
@@ -242,15 +324,9 @@
     const last = savedPoem();
     if (last !== undefined) {
       select(last);
-      // Measure after the chosen poem is visible and the reading font has loaded.
-      poems[last].getBoundingClientRect();
+      resuming=last;
       document.fonts.ready.then(()=>requestAnimationFrame(()=>{
-        if(!reading || last!==active || book.scrollTop>0)return;
-        let saved;
-        try { saved=JSON.parse(localStorage.getItem(placeKey)); } catch { return; }
-        if(saved?.id!==poems[last].id || !(saved.fraction>0 && saved.fraction<1))return;
-        const text=poems[last].querySelector(".reader-verses");
-        book.scrollTop=text.getBoundingClientRect().top-controls.getBoundingClientRect().bottom+saved.fraction*text.offsetHeight;
+        if(resuming===last&&!poems[last].classList.contains('preparing'))restoreBookmark(last);
       }));
       return;
     }
@@ -266,20 +342,20 @@
   epigraph.querySelector("[data-start]").onclick = () => select(0);
   function turn(direction) {
     if(!epigraph.hidden){ if(direction>0)select(0); return; }
-    const target = active + direction;
+    const target = calendar[calendar.indexOf(active)+direction];
     if (!poems[target]) return;
     select(target);
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       poems[target].animate([
-        { opacity: .55, transform: "translateY(4px)" },
-        { opacity: 1, transform: "translateY(0)" }
-      ], { duration: 170, easing: "ease-out" });
+        { opacity:.45, transform:"perspective(1100px) translateX("+direction*12+"%) rotateY("+direction*14+"deg)",filter:"brightness(.87)" },
+        { opacity: 1, transform: "perspective(1100px) translateX(0) rotateY(0deg)" }
+      ], { duration: 340, easing: "ease-out" });
     }
   }
   previous.addEventListener("click", () => turn(-1));
   next.addEventListener("click", () => turn(1));
   document.addEventListener("keydown", event => {
-    if(event.target.closest("[role=radio]"))return;
+    if(finder.open||event.target.closest("[role=radio]"))return;
     if (event.key === "Escape" && reading) {
       const options=book.querySelector(".ending-options[open]");
       if(options){options.open=false;options.querySelector("summary").focus();return}

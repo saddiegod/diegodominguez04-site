@@ -108,7 +108,7 @@
     finally { submit.disabled = false; }
   });
   function attach(poem) {
-    if(poem?.id==='poema-mi-vida'){section.remove();return}
+    if(poem?.id==='poema-mi-vida'&&!poem.closest('.reader-book')){section.remove();return}
     if (!poem || section.parentNode === poem) return;
     sequence++; preview = 0; selected = selections.get(poem.id) || 0; paint();
     average.textContent='';
@@ -116,7 +116,7 @@
     const direct=section.querySelector('[data-mail]');
     direct.href='mailto:dominguezdiego2004@gmail.com?subject='+encodeURIComponent('Comentario · '+poem.querySelector('h1,h3').textContent);
     status.textContent = ''; form.reset(); form.querySelector('[role=status]').textContent = '';
-    section.querySelectorAll('details').forEach(d=>d.open=false); (poem.querySelector('.ending-options')||poem).append(section);
+    section.querySelectorAll('details').forEach(d=>d.open=false); if(poem.closest('.reader-book')&&poem.querySelector('.ending'))poem.querySelector('.ending').before(section);else (poem.querySelector('.ending-options')||poem).append(section);
   }
   document.addEventListener('poem:changed', event => attach(event.detail));
   attach(document.querySelector('[data-poem]:not([hidden])'));
