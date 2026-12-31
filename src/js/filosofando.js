@@ -135,7 +135,7 @@
     else url.searchParams.delete(param);
     if (full) url.searchParams.set("lectura", "completa");
     else url.searchParams.delete("lectura");
-    history.pushState(null, "", url);
+    if (!window.frameElement) history.pushState(null, "", url);
     state = { index, full };
     render(options);
   }

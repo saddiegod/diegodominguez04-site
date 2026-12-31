@@ -138,3 +138,65 @@ body :is(.reader-book,.sheet.edition) .reader-poem .turn-leaf{margin:1.3rem auto
 
 body.leaf-page .reader-poem a.turn-leaf{display:block;text-align:center;font:.82rem/1.4 var(--font-ui);color:var(--accent);text-decoration:none}
 body.leaf-page .reader-poem a.turn-leaf em{display:block;font:italic 1.5rem/1.25 var(--font-display);color:var(--text);margin-top:.4rem;text-wrap:balance}
+
+/* El pliego y su cantil. */
+body.reading-mode .reader-home .reader-book[data-palette]{
+  background:linear-gradient(90deg,#41230c10,transparent 4%,transparent 97%,#41230c0c),var(--page);
+  overflow-anchor:none;scroll-behavior:auto;
+}
+body.reading-mode .reader-home .reader-book .folio-bar{
+  grid-template-columns:1fr 44px auto 44px 1fr auto;
+  background:var(--page);position:sticky;top:0;z-index:12
+}
+body.reading-mode .reader-home .reader-book .folio-bar .jump{justify-self:end}
+.folio-bar .type-panel{margin-left:min(2vw,1rem)}
+.type-panel summary{justify-items:center}
+body.reading-mode .reader-home .reader-book .reader-poem.illustrated{max-width:72rem}
+.illustrated>.reader-poem-heading,.illustrated>.reader-verses{display:none!important}
+.engraving-page{display:block;border:0;width:100%;height:75svh;margin:1.2rem auto 2rem}
+.preparing .engraving-page{opacity:0}
+.preparing:before{content:'◇';position:absolute;left:49%;top:35vh;color:var(--accent)}
+.reader-book .reader-feedback{max-width:32rem;margin:2rem auto 1rem;color:var(--muted)}
+.reader-book .reader-feedback>details>summary{text-align:center;font:.86rem/1.6 var(--font-ui);cursor:pointer;padding:.75rem}
+.reader-book .ending{margin:0 auto 1.8rem}
+.finder{background:var(--page);color:var(--text);border:1px solid var(--rule);border-radius:12px;
+  width:min(94vw,36rem);max-width:none;height:min(87dvh,48rem);padding:0 clamp(1rem,4vw,2rem);margin:auto;overflow:hidden}
+.finder[open]{display:flex;flex-direction:column}
+.finder::backdrop{background:#18110bbc}
+.finder header,.seasons,.matches button{display:grid;align-items:center}
+.finder header{grid-template-columns:1fr auto auto;gap:1rem;padding:.8rem 0}
+.finder h2{font:italic 2rem var(--font-display);color:var(--text);margin:0}
+.finder button,.finder input{background:none;border:none;color:inherit;font:1rem var(--font-ui);min-height:44px;cursor:pointer;padding:0}
+.finder .close-index{font-size:1.7rem;width:44px}
+.finder input{border:1px solid var(--rule);border-radius:6px;padding:0 .8rem;cursor:text;width:100%}
+.seasons{grid-template-columns:repeat(6,1fr);margin:.6rem 0}
+.seasons button,.finder .shuffle{color:var(--accent);font-size:.92rem}
+.seasons button[aria-pressed=true]{background:var(--accent);color:var(--page);border-radius:4px}
+.matches{overflow:auto;overscroll-behavior:contain;padding-bottom:1rem;flex:1}
+.matches button{grid-template-columns:2.4rem 1fr auto;width:100%;gap:.4rem;min-height:54px;
+  text-align:left;border-top:1px solid var(--rule);font:1.14rem var(--font-body);padding:.5rem 0}
+.matches small{color:var(--accent);font:.81rem var(--font-ui)}
+.matches button:is([aria-current],:hover){background:color-mix(in srgb,var(--accent) 10%,transparent)}
+@media(max-width:760px){
+  .illustrated .engraving-page{width:100vw;margin:0 -6vw 2rem}
+  body.reading-mode .reader-home .reader-book .folio-bar{gap:0}
+}
+@media(max-height:490px){
+  .finder[open]{height:99dvh;max-height:99dvh}
+  .finder header{padding:0}
+  .seasons{display:flex;overflow:auto;margin:0}
+  .seasons button{min-width:46px}
+}
+body>.finder{--page:#faf6ee;--text:#322c25;--accent:#835631;--rule:#83563147;color-scheme:light}
+body .finder input[type=search],body .reader-book .type-tray select{background:var(--page);color:var(--text);color-scheme:light}
+body .reader-book[data-palette=oscuro] :is(.type-tray select,.finder input){color-scheme:dark}
+body.reading-mode .reader-home .reader-book .folio-bar{box-shadow:0 -1px 0 var(--page)}
+@media(min-width:1000px){
+  body.reading-mode .reader-home .reader-book[data-palette]:not(:has(.illustrated)){
+    --edge:calc(50% - 27rem);
+    background:linear-gradient(90deg,#192921 calc(var(--edge) - 7px),#c5ae84 calc(var(--edge) - 6px),
+      #6d5940 calc(var(--edge) - 4px),#d5c3a3 var(--edge),#59412625 var(--edge),transparent calc(var(--edge) + 2rem),
+      transparent calc(100% - var(--edge) - 2rem),#59412614 calc(100% - var(--edge)),#d5c3a3 calc(100% - var(--edge)),
+      #6d5940 calc(100% - var(--edge) + 4px),#192921 calc(100% - var(--edge) + 7px)),var(--page)
+  }
+}

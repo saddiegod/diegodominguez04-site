@@ -142,7 +142,7 @@
     const notes=poem.querySelector(".reading-notes");
     if(!notes)return;
     const existing=poem.querySelector(".ending");
-    const extra=poem.querySelectorAll(".literary-notes,.reader-feedback,.poem-resource");
+    const extra=poem.querySelectorAll(".literary-notes,.poem-resource");
     existing?.remove();
     const foot=document.createElement("footer");
     foot.className="ending";
@@ -153,6 +153,8 @@
     foot.append(notes.querySelector(".favorite"),options);
     options.append(summary,notes,...extra);
     more.after(foot);
+    if(poem.closest(".reader-book")&&poem.querySelector(".reader-feedback"))more.before(poem.querySelector(".reader-feedback"));
+    else if(poem.querySelector(".reader-feedback"))options.append(poem.querySelector(".reader-feedback"));
   }
 
   window.readingNotes = { quietEnding, entry, attach, saveEntries:()=>save(key,entries), preferences, savePreferences: () => save(preferenceKey, preferences) };

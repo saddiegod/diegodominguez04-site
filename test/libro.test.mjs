@@ -22,3 +22,19 @@ test('Índice del libro: cada folio lleva al poema original y muestra su fecha p
   assert.match(html,/href="\/cuaderno\/">Mi cuaderno/);
   assert.doesNotMatch(html,/class="mobile-index"/);
 });
+
+test('Calendario de lectura, folios recientes y láminas del lector',()=>{
+  assert.equal(new Set(poems.map(p=>p.fecha)).size,poems.length);
+  assert.deepEqual(poems.slice(188,192).map(p=>[p.titulo,p.fecha]),[
+    ['Cuando te vayas','02-17'],['sin sentido','04-17'],['ego','05-11'],['22','07-09']
+  ]);
+  assert.match(html,/data-exit>Salir</);
+  const entries=[...html.matchAll(/id="(poema-[^"]+)" data-art="([^"]+)"/g)];
+  const illustrated=JSON.parse(read('dist/data/lecturas.json')).poems.filter(p=>p.art);
+  assert.deepEqual(entries.map(([,id,url])=>[id,url]),illustrated.map(p=>[p.id,p.url]));
+  for(const p of illustrated){
+    const page=read('dist'+p.url+'index.html');
+    assert.match(page,/class="reader-verses"/);
+    assert.match(page,/<main\b/);
+  }
+});

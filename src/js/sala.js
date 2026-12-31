@@ -552,4 +552,9 @@ function openRoom(){
   route(true);
   if(window.ResizeObserver)new ResizeObserver(()=>{if(!room.hidden)resize()}).observe(view);
 }
-openRoom();
+// Named exhibition entrances join the continuous building. Keep historical
+// fragments (works, index and floor plan) in their original document.
+if(!document.querySelector('#atrio')&&!location.hash&&!location.search&&window.WebGL2RenderingContext){
+  const slug=location.pathname.split('/').filter(Boolean).at(-1);
+  location.replace('/museo/sala/?sala='+encodeURIComponent(slug));
+}else if(!document.querySelector('#atrio')||location.hash)openRoom();

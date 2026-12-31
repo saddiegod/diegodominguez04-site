@@ -1,0 +1,101 @@
+# Museo Diego Domínguez · Nueva etapa
+
+## Punto de partida
+
+Main 6e1ffb8 (PR 36), Pages museo-diego-2004, producción f6df0fb7. GitHub Actions publica main y permite ejecutar manualmente otras ramas. Verificados enlaces D1 distintos para producción y preview. Node 24 genera dist desde src, editorial y data. Pages Functions sirve la participación.
+
+Fase 1 en fase1-libro. El manuscrito de src/365/index.html y data/poemas.json contienen 192 folios, 28 con edición artística. El lector desviaba las ilustraciones a páginas independientes y convertía Salir en Índice al compilar. El paso de página seguía el orden de incorporación. Mantener los folios estables para enlaces y cuadernos, separando su número del orden por fecha.
+
+Historial 8e7df58 y 5103580. Cuando te vayas (17 febrero), sin sentido (17 abril), ego (11 mayo). Corrección autorizada de «22» del 12 de mayo al 9 de julio, libre. Sin fechas ni títulos repetidos. Septiembre no tiene entradas.
+
+Fases 2–9 sin iniciar. Esperar autorización expresa antes de avanzar, integrar o publicar en producción.
+
+## Fase 1 · El libro
+
+Barra persistente, índice modal desde portada y lector, búsqueda por número, título y fecha, meses, azar y navegación cronológica. Marfil, sepia y noche, cuerpo y espaciado ajustables. Cantos de papel, avance horizontal con perspectiva y movimiento reducido. La edición ilustrada se carga bajo demanda en srcdoc del mismo origen, con estilos propios y una lista acotada de scripts. Si falla recupera el texto. Se preserva ?texto. Mi vida muestra su epitafio en el libro sin activar el cierre del museo. Participación plegada tras los versos.
+
+Se conservan identificadores, pinturas y versos. El enlace histórico #poema-22 sigue siendo el folio 022. Para el título «22» usar #poema-titulo-22. Número visible de folio estable, progreso por fecha. El índice ampliado se conserva en #poemas.
+
+### Entrega para evaluación
+
+- Vista previa de [Fase 1](https://828a8e01.museo-diego-2004.pages.dev/365/) y [«22»](https://828a8e01.museo-diego-2004.pages.dev/365/#poema-titulo-22). Código d767b2c, [ejecución de Pages](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52873407621). Este registro posterior solo documenta la entrega.
+- npm ci, npm run build, npm test (34/34), git diff --check. Comparación del manuscrito con main sin cambios de versos. Pruebas de fechas, folios y vecinos de lectura. Las rutas de sala y museo conservan su orden.
+- Inspección visual de escritorio y móvil. Recorrido de 28 ediciones en Chromium. Se detectaron dos retornos a texto simple en :) y :( y se corrigieron y volvieron a probar en WebKit. En WebKit local a 375, 390, 400 y 430 px se comprobó apertura, ilustración, avance, posición al salir y retomar, salto a diciembre, búsqueda, ajustes y salida. Capturas entregadas en la conversación (390 y 1440 px).
+- En Pages, respuesta 200, flujo de escritorio en Chromium y gestos táctiles simulados de ida y vuelta entre los dos primeros poemas. Cloudflare confirmó preview en fase1-libro y producción en main f6df0fb7. API de exposiciones desactivada en preview. Sin escrituras de prueba en servicios en vivo.
+- Limitaciones pendientes de evaluación. Sin iPhone físico. El marcador depende del almacenamiento del navegador y del origen de la vista previa. Guarda poema y posición vertical, no cada estado interactivo de una escena. Si no carga una ilustración se ofrece el manuscrito. No se enviaron comentarios ni calificaciones reales.
+- **Pendiente de aprobación del autor.** Sin integración en main. No iniciar la fase 2 sin indicación.
+
+## Fase 2 · Motor gráfico y arquitectura virtual
+
+El autor aprobó la Fase 1 y autorizó continuar. Rama fase2-arquitectura creada desde 9a1a6f9 de fase1-libro. Main permanecía en 6e1ffb8. Se conserva el libro aprobado en esta vista previa.
+
+El motor anterior compone las galerías sobre planos WebGL con texturas pintadas en 2D. Se mantiene para las cinco salas existentes. El nuevo motor de entrada usa Three.js y esbuild, cargado bajo demanda solo en /museo/sala/ sin fragmento. El paso a #sala cierra el documento 3D antes de abrir la galería para evitar mantener dos motores en memoria. Los enlaces antiguos a cuadros, plano e índices se conservan.
+
+La referencia es ultima-luz.webp de Mi vida. Reinterpretación diurna de la cúpula, arquería triple, escalinata, rocas y pinos. Pórtico clásico de piedra, hojas de madera, latón y verde, rotonda con óculo, ventanas, bancos y taracea de mármol. Dimensiones en metros. Sombras precalculadas en la primera vista, geometrías fijas agrupadas por material, resolución limitada y renderizado al interactuar. Exterior y entrada guiada con botón, arrastre, flechas y movimiento reducido. Créditos de recursos CC0 y licencia de Three.js en src/img/atrio. La cubierta editorial procede del modelo nuevo. Los pinos se renderizaron en Blender a partir de un modelo CC0 para reducir la geometría móvil.
+
+Sin WebGL 2, ante pérdida del contexto o mediante ?editorial se ofrece una visita con composiciones, fragmentos y enlaces del catálogo. No se han cambiado versos, pinturas originales ni servidores de datos.
+
+Pruebas locales con npm ci, npm run build, npm test (36/36), git diff --check. Nuevas pruebas de geometría del recorrido, índices y recursos. Chromium de escritorio y WebKit móvil emulado a 390 px para el paso al vestíbulo y la sala. Edición editorial en WebKit a 375, 390, 400 y 430 px. Los diez accesos editoriales se verificaron en Chromium sin WebGL. Se corrigieron árboles que ocultaban el friso y cornisas que obstruían el óculo.
+
+Límites de la fase. La entrada sigue un eje guiado y permite girar la mirada. Las galerías conservan su arquitectura previa hasta la fase 3. La libre exploración corresponde a la fase 4. Sin mediciones de rendimiento en iPhone físico. No comenzar otra fase sin aprobación.
+
+### Fase 2 · Entrega para evaluación
+
+[Entrada en Pages](https://cfc37ebe.museo-diego-2004.pages.dev/museo/sala/) · [Edición editorial](https://cfc37ebe.museo-diego-2004.pages.dev/museo/sala/?editorial) · [Ejecución de Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52875454713). Código 3c9712a, registro posterior exclusivamente documental. Respuesta HTTP 200 y motor idéntico al compilado local. Entrada y paso a #sala comprobados en Chromium sobre la vista publicada. Capturas de escritorio y móvil entregadas en la conversación. Cloudflare confirmó entorno preview, D1 separada y producción f6df0fb7 en main. Sin cambios en los datos de visitantes.
+
+**Pendiente de evaluación del autor.** Fase 3 sin iniciar. La aprobación de la Fase 1 no incluye publicar en el dominio oficial.
+
+### Fase 2 · Segunda versión, paseo libre
+
+El autor aprobó el aspecto del edificio y pidió caminar a su ritmo, con animación de puertas. Autorizó expresamente continuar después con la Fase 3 sin una nueva consulta. Rama fase2-paseo desde 6cc4b32. Reemplazado el trayecto automático por movimiento local relativo a la cámara, palanca táctil independiente del giro, teclado, paso rápido, ligera oscilación opcional y centrado. Límites físicos en escalinata, columnas, bancas y paredes. Puertas de dos hojas con tiempo de apertura propio y separación entre umbral de apertura y cierre.
+
+Compilación y 36 pruebas correctas. Verificado en WebKit emulado a 390 px el avance desde el exterior hasta la rotonda y la continuidad a la sala anterior. Prueba de ida y vuelta con puerta cerrada y colisiones en Node. La conexión directa con las salas nuevas corresponde a la siguiente rama. No se ha autorizado producción.
+
+[Vista de paseo libre](https://8d67b094.museo-diego-2004.pages.dev/museo/sala/) · código 937fa3e · [Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52877106831). Despliegue preview verificado. Movimiento y giro comprobados en WebKit. Se continúa con la Fase 3 según instrucción del autor.
+
+## Fase 3 · Las salas
+
+El autor autorizó continuar tras el paseo libre. Rama fase3-salas desde 79cc78f. La versión anterior cambiaba de documento al entrar en la colección. La nueva secuencia atraviesa el muro de la rotonda con puertas correderas de dos hojas. En el mismo espacio se puede girar, detenerse, caminar de vuelta y tomar un acceso directo con Salas. Los accesos antiguos a cuadros, planos e índices mantienen la vista de lectura original.
+
+### Decisiones de montaje
+
+- Colección permanente con lucernarios, piedra, bancos y zócalos verdes. Hogar permanece aquí.
+- Las fases de la luna bajo una bóveda celeste con arcos, esferas y órbitas.
+- Filosofando con escaleras suspendidas, iluminación diagonal y perspectivas cruzadas.
+- :) y :( ocupa una galería de madera que cambia de tonos cálidos a fríos. Se conservan las 28 escenas ordenadas.
+- Dios ha muerto en una nave abovedada con vitrales, lámparas y tres actos, en su orden original.
+- Mi vida queda físicamente al final, en un espacio propio. Se conserva la pintura. La despedida interactiva de la fase 6 queda pendiente.
+
+El catálogo de scripts/sala.mjs alimenta ambas versiones. atrio/plano.mjs distribuye los 57 montajes y define los límites de paso. Las salas y sus recursos se preparan según la proximidad. Los lienzos distantes usan texturas ligeras y al acercarse aumenta la resolución. Se puede tocar la obra, abrir el texto original y volver exactamente al lugar desde el que se abrió. No se editaron pinturas, versos ni bases de datos.
+
+Controles de escritorio con WASD o flechas, Mayús para acelerar y arrastre para mirar. En pantalla táctil se usa el círculo izquierdo y se arrastra sobre el resto de la escena. La flecha vertical vuelve a orientar la mirada. Las puertas se abren por proximidad. El acceso Salas permite elegir destino. La visita editorial sigue disponible sin WebGL 2.
+
+### Fase 3 · Entrega para evaluación
+
+[Recorrido desde la entrada](https://d34382e5.museo-diego-2004.pages.dev/museo/sala/) · [Acceso a la sala lunar](https://d34382e5.museo-diego-2004.pages.dev/museo/sala/?sala=las-fases-de-la-luna) · [Compilación y despliegue](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52887013198). Código 7f0d6ce en fase3-salas. Este registro posterior solo documenta la entrega.
+
+- npm run build, npm test (39 de 39) y git diff --check correctos. Se probó el paso en ambos sentidos por el pórtico y las seis puertas, la presencia y el orden de las 57 piezas y los recursos de las obras distantes.
+- Inspección en WebKit a 1280 × 820 y 390 × 844 de las salas, el exterior y la lectura. Comprobación adicional del acceso directo a la sala lunar y del menú táctil a 375, 390, 400 y 430 px. En Chromium sin WebGL se verificaron los accesos editoriales. Se corrigieron la altura libre de los arcos, el contraste de las ilustraciones lunares y la carga de cuadros al fondo de las galerías.
+- Pages respondió con HTTP 200. Se verificaron el motor publicado contra el archivo compilado y los 57 identificadores de lectura en los cinco documentos de sala. Cloudflare confirmó el entorno de vista previa y la separación de D1. La API de participación está inactiva en esta vista. Producción sigue en f6df0fb7 y main en 6e1ffb8.
+- En la vista publicada se hizo una caminata continua con teclado en WebKit desde el exterior, cruzando la rotonda y las cinco salas hasta Mi vida, y se retrocedió hasta Dios ha muerto. La visita transcurrió sin recargar la página.
+
+La prueba móvil fue emulada. Queda por medir la fluidez en un iPhone físico. Los enlaces históricos a obras siguen abriendo su lector anterior. La despedida interactiva de Mi vida se reserva para la fase 6.
+
+**Pendiente de evaluación del autor.** Fase 4 sin iniciar. Sin integración en main ni publicación en el dominio oficial.
+
+## Fase 3 · Revisión de la visita y publicación autorizada
+
+El autor aprobó la Fase 3, pidió una revisión sobre esa base y posteriormente autorizó publicar el resultado en el sitio oficial para probarlo en su iPhone. Rama fase3-jardines desde 701036c. Esta integración incorpora también el libro y el pórtico aprobados. Antes de integrar, main estaba en 6e1ffb8 y el despliegue de producción era f6df0fb7-a727-45f0-825a-ecf193b09b5a. Se conservan el dominio, las funciones y las bases existentes. No se requieren migraciones.
+
+- Inicio da protagonismo al edificio. La fachada, Entrar al museo y los accesos Museo de ambos menús abren /museo/sala/. El índice y el visor de la obra anterior siguen accesibles.
+- Los 57 huecos de los marcos toman las dimensiones de la obra original. La moldura en inglete y la luz se construyen a medida. Las texturas de lejos y de cerca cubren el mismo plano. El circuito de la terraza comparte medidas y obstáculos con el control del paseo. Incorpora senderos, barandillas, bancas, parterres, un pabellón, un mirador y una fuente que refleja el panorama mediante un sombreador. Se conserva Three.js y se añade césped CC0 de Poly Haven. El movimiento decorativo respeta la preferencia de reducir animaciones.
+- Once fragmentos aparecen al acercarse y mirar los objetos. Los extrae la compilación del propio manuscrito y conservan el enlace al folio. Los detalles de la rotonda y de las galerías se basan también en las obras. Se mantienen el misterio del punto, la dedicatoria a Dora María y el orden de los tres actos. Mi vida sigue al final.
+- Umbral es una pieza instrumental original generada con Sound para el recorrido. La copia de distribución local dura 118,7 segundos. El reproductor comparte la preferencia de silencio, atenúa la música durante la lectura y la pausa al ocultar la pestaña. Si el navegador bloquea el inicio automático se activa con el primer gesto permitido. No se sustituyeron las demás grabaciones.
+
+### Entrega de la revisión
+
+[Vista previa verificada](https://da117aba.museo-diego-2004.pages.dev/) · [Acceso directo al paseo](https://da117aba.museo-diego-2004.pages.dev/museo/sala/) · [Pruebas en Pages](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52889962553). Código 021fcd0. Este registro posterior solo modifica documentación.
+
+- Compilación y 46 pruebas superadas localmente y en GitHub. Inspección de Inicio y recorrido en escritorio y WebKit móvil emulado. Verificación del menú y de la sala lunar a 375, 390, 400 y 430 px. En Chromium sin WebGL se comprobaron los diez accesos de la visita editorial.
+- Se caminó desde el exterior hasta Mi vida de forma continua y se retrocedió a Dios ha muerto. En la vista previa se comprobaron el paso desde Inicio al 3D, la música al interactuar, el silencio y la reanudación, el fragmento del pabellón, la lectura de Antesala de mi muerte y el acceso al epílogo. Las copias desplegadas de la fachada, el motor y la grabación coincidieron con los archivos locales.
+- **Aprobación y publicación oficial autorizadas.** La [integración 37](https://github.com/saddiegod/diegodominguez04-site/pull/37) lleva esta versión a [Inicio](https://diegodominguez2004.com/) y al [recorrido](https://diegodominguez2004.com/museo/sala/). El historial de [Cloudflare Pages en main](https://github.com/saddiegod/diegodominguez04-site/actions/workflows/pages.yml?query=branch%3Amain) identifica el despliegue de producción. Sin pruebas en un iPhone físico ni escrituras de prueba en datos reales. La Fase 4 sigue pendiente de autorización.

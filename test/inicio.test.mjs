@@ -17,3 +17,21 @@ test('Una lámina al día, con sus dos primeros versos y sin adelantar el final'
   assert.ok(verses.replace(/<[^>]+>/g,'').replace(/\s/g,'').startsWith(quote.replace('<br>','').replace(/\s/g,'')));
  }
 });
+
+test('Inicio lleva al paseo desde la fachada, el botón y ambos menús, con índice separado',()=>{
+ const home=read('dist/index.html');
+ const main=home.split('class="forecourt">')[1].split('<figure>')[0];
+ const visit='/museo/sala/';
+ for(const name of ['portico','admission']){
+  assert.ok(main.includes(`class="${name}" href="${visit}"`));
+ }
+ assert.match(main,/src="\/img\/atrio\/portico\.webp"[^>]*fetchpriority="high"/);
+ for(const name of ['Principal','Menú']){
+  const nav=home.split(`aria-label="${name}">`)[1].split('</nav>')[0];
+  assert.ok(nav.includes(`href="${visit}">Museo</a>`));
+  if(name==='Menú')assert.ok(nav.includes('href="/museo/">Índice del museo</a>'));
+ }
+ assert.ok(existsSync('dist/museo/index.html'));
+ assert.match(read('dist'+visit+'index.html'),/id="atrio" data-engine=/);
+ assert.doesNotMatch(home,/src="\/motor-/);
+});

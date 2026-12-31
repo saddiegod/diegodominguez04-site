@@ -1,0 +1,129 @@
+#atrio{position:fixed;inset:0;overflow:auto;z-index:5;background:#f6f1e7;color:#302517;overscroll-behavior:contain}
+body:has(:target) #atrio,body:has(#room:not([hidden])) #atrio{display:none}
+body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,header){display:none}
+#atrio a,#atrio button{font:400 15px Outfit,sans-serif}
+#atrio :is(button,a):focus-visible{outline:3px double #ce8b35}
+.portada{position:fixed;top:calc(18px + var(--top));left:4vw;right:4vw;display:flex;justify-content:space-between;z-index:1;pointer-events:none}
+.portada>*,#atrio [data-out]{pointer-events:auto;padding:0 1.25rem;border:1px solid #fff9;border-radius:30px;background:#fffbf0eb;box-shadow:0 2px 14px #391c0720;color:#432f1b}
+#atrio :is(button,a):hover{color:#875017}
+.paseo canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.paseo canvas:active{cursor:grabbing}
+.paseo{position:absolute;inset:0;overflow:hidden}
+.paso{position:absolute;inset:auto 0 0;text-align:center;padding:5rem 0 calc(22px + var(--bottom));background:linear-gradient(transparent,#1e150c97 60%,#180f09c2);pointer-events:none;color:#fffaf1}
+.paso p{margin:0 0 1rem;font:italic clamp(1.45rem,3.5vw,2.3rem) Fraunces,serif;text-shadow:0 1px 9px #180d06}
+#atrio [data-cross]{display:inline-flex;align-items:center;gap:1.3rem;background:#fff9eb;color:#332919;border-radius:40px;padding:0 1.6rem;min-height:50px;pointer-events:auto}
+#atrio [data-cross]:hover{background:#f3dba7}
+.paso span{font:1.3rem Georgia}
+.paso small{display:block;text-transform:none;letter-spacing:.04em;color:#fff9ea;margin-top:.8rem;font-size:13px}
+#atrio [data-out]{position:absolute;left:4vw;top:calc(72px + var(--top));font-size:13px}
+.frontispicio{background:linear-gradient(90deg,#0f100dd9,transparent 80%),url(/img/atrio/portico.webp) center 45%/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 8vw 4rem;color:#fff6db;min-height:56svh}
+.frontispicio h1{font-size:clamp(3rem,8vw,7.5rem);line-height:.93}
+.guia nav{max-width:70rem;margin:auto;padding:2rem 6vw 5rem}
+ .guia nav section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:4rem 0;border-bottom:1px solid #b6a990}
+.guia nav section:nth-child(even) .lamina{order:2}
+.guia nav img{width:100%;max-height:58svh;object-fit:contain;box-shadow:0 12px 28px #30251720}
+.guia nav small{color:#865834}
+.guia blockquote{font:italic 1.16rem/1.6 "Source Serif 4",Georgia,serif;margin:1.75rem 0 1rem}
+.guia nav div a{margin-right:1.5rem;border-bottom:1px solid #9e773e}
+@media(max-width:640px){
+  .guia nav section{display:block;padding:2rem 0}
+  .guia nav img{max-height:38svh}
+  .guia nav div{margin-top:1.25rem}
+  .guia blockquote{margin:1rem 0}
+  .frontispicio{padding-bottom:2rem;min-height:48svh}
+}
+@media(max-height:520px){.paso{padding:2rem 0 .8rem}.paso p,.paso small{display:none}.portada{top:8px}}
+.paseo{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.brujula,#atrio [data-north]{position:absolute;bottom:calc(30px + var(--bottom));border-radius:50%;background:#19181260;border:1px solid #fff9;color:#fff;box-shadow:0 2px 18px #150c0922;display:grid;place-items:center}
+.brujula{width:112px;height:112px;left:max(4vw,env(safe-area-inset-left));touch-action:none;cursor:move}
+.brujula:before{content:'⌃';position:absolute;top:4px;font:20px Georgia;color:#fff}
+.brujula span{pointer-events:none;width:43px;height:43px;border-radius:50%;background:#fff7e6db;box-shadow:0 2px 8px #21180560}
+#atrio [data-north]{right:max(4vw,env(safe-area-inset-right));font:24px Georgia}
+.walking .paso small{display:none}
+.walking .paso p{font-size:1.2rem}
+.walking .paso{background:linear-gradient(transparent,#160f0b80)}
+@media(max-width:740px){
+  .paso{padding:4rem 1rem calc(158px + var(--bottom))}
+  .paso p{margin-bottom:.4rem}
+  .walking .paso{padding-bottom:calc(144px + var(--bottom))}
+}
+@media(max-height:520px){.paso{padding:0 0 1rem}.brujula{width:100px;height:100px}}
+#atrio [data-map]{position:absolute;z-index:1;top:calc(18px + var(--top));left:50%;transform:translateX(-50%);border:1px solid #fff8;border-radius:40px;background:#172c26ed;color:#fff8e7;padding:0 1.35rem}
+#atrio dialog{margin:auto;height:fit-content;border:1px solid #ad8d53;border-radius:5px;background:#f6f1e5;color:#201c16;padding:0;overflow:auto;max-height:90dvh;overscroll-behavior:contain;user-select:text}
+#atrio dialog::backdrop{background:#0a1211bf}
+#atrio dialog form{position:sticky;top:0;height:0;z-index:2}
+#atrio dialog form button{background:#fff9e9;color:#433524;float:right;margin:10px;font-size:24px;border-radius:50%;box-shadow:0 2px 10px #19151230}
+#atrio .directory{width:min(90vw,390px)}
+#atrio .directory h2{font-size:2rem;margin:1.5rem}
+#atrio .directory nav{display:grid;margin:0 1.5rem 1.5rem}
+#atrio .directory nav button{text-align:left;display:flex;justify-content:space-between;border-top:1px solid #a992683f;font:1.12rem "Source Serif 4",serif}
+#atrio .directory nav button:after{content:'→';color:#9b6f32}
+#atrio .view-art{width:min(92vw,64rem)}
+.art-scroll{max-height:88dvh;overflow:auto;overscroll-behavior:contain;text-align:center;padding-bottom:1rem}
+#atrio .enlarge{width:100%;display:block;background:#171711}
+.enlarge img{display:block;max-height:60dvh;width:100%;object-fit:contain}
+#atrio .art-scroll h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:1rem 1rem .5rem}
+.art-part{margin:0;color:#81602c}
+.art-scroll summary{cursor:pointer;padding:.65rem}
+.art-scroll .verses{margin:1rem auto;width:fit-content;max-width:90%;text-align:left}
+#atrio .read-art{color:#724510}
+#atrio [data-cross]{max-width:65vw;line-height:1.2}
+@media(max-width:540px){
+ .portada>*{padding-inline:.85rem}
+ #atrio [data-map]{left:44%;padding:0 .95rem}
+ .walking .paso{padding:1rem .5rem calc(14px + var(--bottom)) 5.5rem}
+ #atrio [data-cross]{max-width:49vw;padding:.5rem .8rem;font-size:14px}
+ .walking .paso p{margin:0 15% .45rem;font-size:1rem}
+ .brujula{width:98px;height:98px}
+}
+#atrio .art-scroll summary{color:#75401c;list-style:none;font:1rem Outfit,sans-serif}
+#atrio .art-scroll summary::after{content:' ＋'}
+#atrio .art-scroll details[open] summary::after{content:' −'}
+#atrio .art-scroll summary::-webkit-details-marker{display:none}
+#atrio .art-scroll .verses{overflow-wrap:anywhere}
+#atrio .view-art form button{min-width:44px}
+#atrio[aria-busy=true] .frontispicio:after{content:'Preparando la visita 3D…';font:15px Outfit,sans-serif;color:#fff4dd;margin-top:.7rem}
+@media(max-width:390px){
+  #atrio .portada>*{font-size:13px;padding-inline:.73rem}
+  #atrio [data-map]{font-size:13px;padding-inline:.82rem;left:43%}
+}
+
+/* Keep the music control reachable with the right thumb. */
+.music-park{position:fixed;right:max(4vw,env(safe-area-inset-right));bottom:calc(86px + var(--bottom));display:flex;align-items:center;flex-direction:row-reverse;gap:.4rem;z-index:2}
+#atrio #sound{background:#1a251fbd;border:1px solid #fffc;border-radius:50%;font:21px Georgia;color:#fff}
+#atrio #sound[aria-pressed=true]{background:#173d32de;border-color:#eac67c;color:#ffe3ab}
+#atrio #sound[aria-pressed=true]::after{right:5px;top:6px;font-size:8px}
+#atrio .music-volume{position:static;background:#20251caf;border-radius:18px;padding:.4rem;width:108px}
+.music-park:not(:focus-within,:hover) .music-volume{display:none}
+#atrio:has(.paseo[hidden]) .music-park{bottom:calc(14px + var(--bottom))}
+#atrio .destinations{display:flex;gap:.35rem;margin:0 1.5rem 1rem}
+#atrio .destinations button{flex:1;border:1px solid #94774975;background:#ede3ce;border-radius:24px;font-size:14px}
+#atrio .directory nav button{width:100%}
+@media(max-width:540px){
+ #atrio .directory h2{margin:1rem 1.2rem}
+ #atrio .destinations{margin:0 .9rem .6rem}
+ #atrio .destinations button{font-size:13px}
+ .walking .paso{padding:1rem 4rem calc(20px + var(--bottom)) 7.3rem}
+ .walking .paso p{margin:0 0 .5rem}
+ #atrio [data-cross]{max-width:100%}
+}
+#atrio .letter{width:min(91vw,32rem);color:#382314;background:linear-gradient(100deg,#efe5cd,#fffcf1 9%,#f4eddb)}
+.letter section{padding:3.75rem 8% 2.15rem;margin:.52rem;border:1px solid #b6955b7d}
+.letter small{color:#775832}
+.letter h2{font-size:2.3rem;font-style:italic;margin:.75rem 0 1.75rem}
+.letter blockquote{font-size:clamp(1rem,3.6vw,1.2rem);line-height:1.53;margin:0 0 1.7rem}
+.letter a{color:#385449;border-bottom:1px solid #a88351}
+#atrio[aria-busy=true] .guia nav{display:none}
+#atrio[aria-busy=true] .frontispicio{
+  min-height:100dvh;align-items:center;padding:0 1rem calc(14vh + var(--bottom));
+  background:linear-gradient(transparent 40%,#151c16d9),url(/img/atrio/portico.webp) center/cover
+}
+#atrio[aria-busy=true] .frontispicio>:is(h1,small){display:none}
+#atrio[aria-busy=true] .frontispicio:before{
+  content:"";display:block;width:34px;height:34px;border-radius:50%;
+  border:1px solid #fff5;border-top-color:#ffe4a4
+}
+@media(prefers-reduced-motion:no-preference){
+ #atrio[aria-busy=true] .frontispicio:before{animation:brass-turn 1s linear infinite}
+ @keyframes brass-turn{to{transform:rotate(1turn)}}
+}

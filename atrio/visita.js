@@ -1,0 +1,61 @@
+import {galleries} from './alas.js';
+import {walk} from './paseo.js';
+import * as T from 'three';
+import {atelier} from './taller.js';
+import {palace} from './edificio.js';
+import {garden} from './jardin.js';
+
+export async function visit(root){
+  const canvas=root.querySelector('canvas');
+  const renderer=new T.WebGLRenderer({canvas,antialias:devicePixelRatio<1.6,powerPreference:'low-power'});
+  renderer.shadowMap.enabled=true;
+  renderer.shadowMap.type=T.PCFShadowMap;
+  renderer.shadowMap.autoUpdate=false;
+  const scene=new T.Scene();
+  const camera=new T.PerspectiveCamera(50,1,.055,110);
+  const compact=matchMedia('(pointer:coarse)').matches;
+
+  const t=await atelier(scene);
+  const building=new T.Group();
+  scene.add(building);
+  const open=palace(building,t);
+  t.finish(building);
+  const park=new T.Group();
+  building.add(park);
+  const breeze=garden(t,park);
+  const sun=new T.DirectionalLight(0xffe4bb,3.1);
+  sun.position.set(-16,27,29);
+  sun.target.position.set(0,0,9);scene.add(sun.target);
+  sun.castShadow=true;
+  sun.shadow.mapSize.setScalar(compact?1024:2048);
+  Object.assign(sun.shadow.camera,{left:-26,right:28,top:25,bottom:-21,near:.3,far:76});
+  sun.shadow.normalBias=.025;
+  sun.shadow.bias=-.00022;
+  const skylight=new T.PointLight(0xffedd4,81,19,1.7);
+  skylight.position.set(0,8,-6);
+  scene.add(sun,new T.HemisphereLight(0xfff9f3,0xf1d4b7,1.98),skylight);
+  renderer.shadowMap.needsUpdate=true;
+  let shadowsBaked=false;
+  const wake=walk(root,(p,eye,time)=>{
+    if(!shadowsBaked&&p.z> -7){
+      renderer.shadowMap.needsUpdate=true;
+      shadowsBaked=true;
+    }
+    breeze(time,p);
+    camera.position.set(p.x,eye,p.z);
+    camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
+    renderer.render(scene,camera);
+  },open,galleries(root,t,scene,camera,building));
+  function resize(){
+    const w=root.clientWidth,h=root.clientHeight;
+    if(!w||!h)return;
+    camera.aspect=w/h;
+    camera.fov=58+35*Math.max(0,1-camera.aspect);
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.6,Math.sqrt((compact?680000:1450000)/(w*h))));
+    renderer.setSize(w,h,false);
+    wake();
+  }
+  addEventListener('resize',resize);
+  return resize;
+}

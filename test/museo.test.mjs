@@ -210,10 +210,11 @@ test('El libro y cada recorrido tienen vecinos propios y destinos válidos',()=>
     .replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&amp;','&'));
   assert.deepEqual(routes.map(r=>r.name),['Museo · Recorrido completo']);
   const museum='museo';
+  const calendar=poems.toSorted((a,b)=>a.fecha.localeCompare(b.fecha));
   for(const [i,p] of poems.entries()){
     const list=paths(p);
-    assert.equal(list.libro.prev?.url,poems[i-1]?.url);
-    assert.equal(list.libro.next?.url,poems[i+1]?.url);
+    assert.equal(list.libro.prev?.url,calendar[calendar.indexOf(p)-1]?.url);
+    assert.equal(list.libro.next?.url,calendar[calendar.indexOf(p)+1]?.url);
     for(const path of Object.values(list)){
       for(const item of [path.prev,path.next].filter(Boolean)){
         const url=new URL(item.url,'https://diegodominguez2004.com');
@@ -248,7 +249,7 @@ test('Los tres poemas pasan al libro con versos íntegros y Mi vida cierra la co
   for(const [i,original] of originals.entries()){
     const p=poems[189+i];
     assert.equal(p.titulo,original.titulo);
-    assert.equal(p.fecha,['04-17','05-11','05-12'][i]);
+    assert.equal(p.fecha,['04-17','05-11','07-09'][i]);
     assert.ok(!routes[0].ids.includes(p.id));
     assert.ok(!deck.includes('data-work="'+p.id.slice(6)+'"'));
     const article=book.split('id="'+p.id+'"')[1].split('</article>')[0];

@@ -1,3 +1,4 @@
+import {build as bundle} from 'esbuild';
 import {edition} from './novelas.mjs';
 import {ensayos} from './ensayos.mjs';
 import {memoria} from './memoria.mjs';
@@ -31,6 +32,9 @@ const poemCount = JSON.parse(read('data/poemas.json')).length;
 const origin = 'https://diegodominguez2004.com';
 rmSync('dist', {recursive:true, force:true});
 mkdirSync('dist');
+const {outputFiles:[engine]}=await bundle({entryPoints:['atrio/visita.js'],bundle:true,format:'esm',minify:true,write:false,target:'es2020'});
+const enginePath='/motor-'+createHash('sha256').update(engine.contents).digest('hex').slice(0,12)+'.js';
+writeFileSync('dist'+enginePath,engine.contents);
 await fonts();
 function build(dir = '') {
   for (const item of readdirSync(join('src',dir),{withFileTypes:true})) {
@@ -57,7 +61,7 @@ function build(dir = '') {
   }
 }
 function writePage(url, destination, html, source) {
-  let page = html.replace(/<!-- (head|header|footer) -->/g,(_, key)=>{
+  let page = html.replace('id="atrio"','id="atrio" data-engine="'+enginePath+'"').replace(/<!-- (head|header|footer) -->/g,(_, key)=>{
     if(key === "footer") return parts.footer.replace('class="site-footer">',()=>'class="site-footer">'+memoria(url));
     if(key !== "header") return parts[key];
     return parts.header.replaceAll('href="'+url+'">','href="'+url+'" aria-current="page">');
@@ -93,7 +97,10 @@ function writePage(url, destination, html, source) {
   else page=page.replace('</head>',add.join('\n')+'<link rel="stylesheet" href="/css/nocturno.css"><link rel="stylesheet" href="/css/galeria.css">'+poetry+'<script defer src="/js/galeria.js"></script><script defer src="/js/ambiente.js"></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</head>','<link rel="stylesheet" href="/css/umbral.css"><script src="/js/umbral.js" defer></script></head>');
   if(page.includes('class="site-footer"'))page=page.replace('</body>','<script src="/js/comun.js" defer></script></body>');
-  if (url==='/') page=page.replace(/<a class="wordmark"[^>]*>[\s\S]*?<\/a>/,'<a class="wordmark" href="/" aria-label="Diego Domínguez · Inicio">dd.</a>');
+  if (url==='/') page=page
+    .replaceAll('<a href="/museo/">Museo</a>','<a href="/museo/sala/">Museo</a>')
+    .replace('<a href="/museo/sala/">Recorrer las salas</a>','<a href="/museo/">Índice del museo</a>')
+    .replace(/<a class="wordmark"[^>]*>[\s\S]*?<\/a>/,'<a class="wordmark" href="/" aria-label="Diego Domínguez · Inicio">dd.</a>');
   if (url!=='/conoceme/' && !url.startsWith('/museo/sala/')) {
     page=page.replace('</head>','<link rel="stylesheet" href="/css/salas.css"></head>');
   }

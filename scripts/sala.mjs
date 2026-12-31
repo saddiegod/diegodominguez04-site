@@ -1,3 +1,4 @@
+import {entrance} from './atrio.mjs';
 import {readFileSync} from 'node:fs';
 const notes=JSON.parse(readFileSync('editorial/cedulas.json','utf8'));
 const wings=['La doble mirada','Teatro de máscaras','Cámara de resonancia','La mesa y el altar','Última luz'];
@@ -81,8 +82,10 @@ function render(r,i,rooms,e){
 <title>${e(r.titulo)} | Museo Diego Domínguez</title>
 <link rel="icon" href="/img/favicon.svg">
 <link rel="stylesheet" href="/css/tipos.css"><link rel="stylesheet" href="/css/sala.css">
+${i?'':'<link rel="stylesheet" href="/css/atrio.css"><script defer src="/js/entrada.js"></script>'}
 <script src="/js/arquitectura.js" defer></script><script src="/js/ambiente.js" defer></script><script src="/js/sala.js" defer></script></head>
 <body data-hall="${i}">
+${i?'':entrance(rooms,e)}
 <header><a href="/museo/">← Salir</a><button hidden data-home>Centrar</button><button id="sound" hidden aria-label="Música">♫</button><a href="#plano">Plano</a><a href="#lista">Índice</a></header>
 <main>
 <section id="room" hidden aria-label="${e(label(i))}">

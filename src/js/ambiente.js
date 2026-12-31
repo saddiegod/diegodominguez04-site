@@ -11,6 +11,11 @@
     /las-fases|ediciones\/luna|img\/fases/.test(path)||document.querySelector('.fases-reader-art')?0:
     path.startsWith('/museo/')||document.querySelector('.painting,.visit:not(:has(.acts))')?4:6;
   let track=['luna','mente','sonrisa','tristeza','sala','novena','claro-de-luna'][index];
+  const atrium=!!button.closest('.music-park');
+  if(atrium){
+    index=tracks.push('Umbral · Nocturno del museo')-1;
+    track='umbral';
+  }
   button.title=tracks[index];
   button.setAttribute('aria-label','Música · '+tracks[index]);
   button.hidden=false;
@@ -26,7 +31,7 @@
   music.loop=true;
   let context,gain,timer,wanted=false,attempt=0;
   const room=document.body.hasAttribute('data-hall');
-  if(room){
+  if(room&&!atrium){
     document.addEventListener('score',event=>{
       const target=event.detail===3?'tristeza':'sonrisa';
       if(target===track)return;
@@ -108,7 +113,10 @@
         gain.gain.value=0;
         context.createMediaElementSource(music).connect(gain).connect(context.destination);
       }
-      if(context&&context.state!=='running')await context.resume();
+      // On iOS both calls need to happen inside the same gesture.
+      if(atrium&&context&&context.state!=='running'){
+        await Promise.all([context.resume(),music.play()]);
+      }else if(context&&context.state!=='running')await context.resume();
       if(request!==attempt||!wanted||context&&context.state!=='running')return;
       if(!gain)music.volume=Number(volume.value);
       await music.play();
@@ -118,6 +126,21 @@
       if(request!==attempt||!music.paused)return;
       state(false);
       button.title='Reintentar · '+tracks[index];
+    }
+  }
+  if(atrium){
+    // Follow the visitor when they open a folio in another tab.
+    document.addEventListener('visibilitychange',()=>{
+      if(document.hidden){
+        attempt++;
+        if(!music.paused)pause();
+        state(false);
+      }else if(wanted&&canStart())play();
+    });
+    const root=button.closest('#atrio');
+    const soften=()=>{if(wanted)fade(Number(volume.value)*(root.querySelector('.view-art[open],.letter[open]')?.5:1))};
+    for(const dialog of root.querySelectorAll('.view-art,.letter')){
+      new MutationObserver(soften).observe(dialog,{attributes:true,attributeFilter:['open']});
     }
   }
   if(room)window.addEventListener('museum-exit',()=>fade(0));
@@ -130,14 +153,14 @@
     timer=setTimeout(pause,550);
   };
   // El navegador decide si permite sonido. No reintentar tras una pausa voluntaria.
-  const canStart=()=>path!=='/conoceme/'&&!muted()&&(read('activa')==='1'||(home&&read('activa')!=='0'));
+  const canStart=()=>path!=='/conoceme/'&&!muted()&&(atrium||read('activa')==='1'||(home&&read('activa')!=='0'));
   window.addEventListener('pageshow',()=>{
     state(false);
     if(canStart())play();
   });
   function unlock(event){
     if(!event.isTrusted||event.repeat||event.target.closest?.('#sound,#sound-reading,.music-volume'))return;
-    if(wanted&&music.paused&&canStart())play();
+    if(wanted&&(music.paused||context?.state==='suspended')&&canStart())play();
     else if(wanted&&!music.paused&&!gain&&music.volume!==Number(volume.value))play();
   }
   for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlock,{passive:true});

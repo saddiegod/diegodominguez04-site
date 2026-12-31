@@ -1,0 +1,80 @@
+import {readFileSync} from 'node:fs';
+
+import {leaves} from '../atrio/huellas.mjs';
+
+function keepsakes(e){
+  const manuscript=readFileSync('src/365/index.html','utf8');
+  const entries=JSON.parse(readFileSync('data/poemas.json','utf8'));
+  return leaves.map(([key,start,count])=>{
+    const id='poema-'+key;
+    const n=entries.findIndex(d=>d.id===id);
+    const poem=manuscript.split('id="'+id+'"')[1].split('</article>')[0];
+    const lines=poem.split('class="reader-verses">')[1].split(/<br\s*\/?>|<\/p>/)
+      .map(line=>line.replace(/<[^>]*>/g,'').trim()).slice(start,start+count);
+    if(lines.length!==count||lines.some(line=>!line))throw Error('Fragmento incompleto en '+id);
+    return `<section hidden data-leaf="${key}"><small>365 días, 365 poemas · ${String(n+1).padStart(3,'0')}</small>
+      <h2>${e(entries[n].titulo)}</h2><blockquote>${lines.join('<br>')}</blockquote>
+      <a target="_blank" rel="noopener" href="/365/#${id}">Leer en el libro ↗</a></section>`;
+  }).join('');
+}
+
+// One catalogue supplies both the rotunda and the non-WebGL edition.
+export function entrance(rooms,e){
+  const collection=rooms.map((room,i)=>({
+    name:i?room.titulo:'Colección permanente',url:room.url,
+    works:room.items.map(({key,cover,alt,title,caption,page,dimensiones})=>{
+      // Keep the frame stable even while only a rounded thumbnail is available.
+      // Raster dimensions come from the catalogue. For SVGs, respect the full
+      // viewBox, including drawings with a non-zero origin.
+      const size=dimensiones??readFileSync('src'+cover,'utf8')
+        .match(/\bviewBox\s*=\s*["']([^"']+)["']/)?.[1].trim().split(/[\s,]+/).slice(2).map(Number);
+      if(size?.length!==2||!size.every(n=>Number.isFinite(n)&&n>0))throw Error('Dimensiones inválidas en '+cover);
+      return {key,cover,alt,title,caption,page,size};
+    })
+  }));
+  const links=rooms.map((room,i)=>{
+    const w=room.items[i===0?6:0];
+    const name=i?room.titulo:'Colección permanente';
+    const excerpt=w.body.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,'').trim().split(/\n+/).slice(0,2).join('<br>');
+    const path=i?room.url:'';
+    return `<section>
+      <a class="lamina" href="${path}#${w.key}"><img alt="${e(w.alt||w.title)}" loading="lazy" src="${w.cover}"></a>
+      <div><small>${['I','II','III','IV','V'][i]}</small><h2>${e(name)}</h2>
+      <blockquote>${excerpt}</blockquote>
+      <a href="${path}#${w.key}">Leer la obra ↗</a>
+      <a href="${path}#lista">Ver la sala →</a></div></section>`;
+  }).join('');
+  return `<section id="atrio" aria-label="Entrada al museo">
+    <div class="portada"><a href="/museo/">← Salir</a><button hidden data-edition>Visita editorial</button></div>
+    <div class="music-park"></div>
+    <div class="paseo" hidden data-gallery="${e(JSON.stringify(collection))}">
+      <button data-map>Salas</button>
+      <dialog class="directory" aria-label="Salas del museo">
+        <form method="dialog"><button aria-label="Cerrar salas">×</button></form>
+        <h2>Recorrido</h2><div class="destinations" aria-label="Jardines"></div><nav></nav>
+      </dialog>
+      <dialog class="letter" aria-label="Un fragmento del libro">
+        <form method="dialog"><button aria-label="Volver al paseo">×</button></form>
+        ${keepsakes(e)}
+      </dialog>
+      <dialog class="view-art" aria-labelledby="art-name">
+        <form method="dialog"><button aria-label="Volver al recorrido">×</button></form>
+        <div class="art-scroll"><a class="enlarge" target="_blank" rel="noopener"><img alt=""></a>
+          <h2 id="art-name"></h2><p class="art-part"></p>
+          <details><summary>Leer en la sala</summary><div class="art-body"></div></details>
+          <a class="read-art">Edición ilustrada ↗</a>
+        </div>
+      </dialog>
+      <canvas tabindex="0" aria-label="Jardines, vestíbulo y salas. Arrastra para mirar. Usa las flechas o el control circular para caminar."></canvas>
+      <div class="paso"><p aria-live="polite">Museo Diego Domínguez</p>
+      <button hidden data-cross>Explorar las salas <span>→</span></button>
+      <small>Arrastra para mirar</small></div>
+      <div class="brujula" aria-label="Control de movimiento" role="group"><span></span></div>
+      <button data-north aria-label="Mirar al frente" title="Mirar al frente">↑</button>
+    </div>
+    <section class="guia">
+      <div class="frontispicio"><small>Museo literario</small><h1>Diego<br><i>Domínguez</i></h1></div>
+      <nav aria-label="Visita editorial">${links}</nav>
+    </section>
+  </section>`;
+}
