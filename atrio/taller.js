@@ -28,14 +28,19 @@ export async function atelier(scene,compact){
       }
       map.colorSpace=T.SRGBColorSpace;
       map.wrapS=map.wrapT=T.RepeatWrapping;
-      map.anisotropy=2;
+      map.anisotropy=compact?1:2;
       return map;
     }));
   sky.mapping=T.EquirectangularReflectionMapping;
   scene.background=sky;
   scene.backgroundRotation.y=.65;
   scene.fog=new T.FogExp2(0xe4dac4,.009);
-  const material=(color,map=null,options={})=>new T.MeshStandardMaterial({color,map,...options});
+  // On small screens, reserve specular lighting for polished or metallic surfaces.
+  function material(color,map=null,options={}){
+    const matte=compact&&options.metalness==null&&options.roughness==null;
+    const Surface=matte?T.MeshLambertMaterial:T.MeshStandardMaterial;
+    return new Surface({color,map,...options});
+  }
   const stone=material(0xffefda,ashlar);
   const trim=material(0xffefd4,grain);
   const plaster=material(0xffefda);

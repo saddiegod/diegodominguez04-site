@@ -14,7 +14,7 @@ export async function visit(root){
   const quality=resolution(compact,modest);
   const renderer=new T.WebGLRenderer({canvas,antialias:!modest&&devicePixelRatio<1.6,powerPreference:'high-performance'});
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=T.PCFShadowMap;
+  renderer.shadowMap.type=modest?T.BasicShadowMap:T.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;
   const scene=new T.Scene();
   const camera=new T.PerspectiveCamera(50,1,.055,110);
@@ -45,9 +45,9 @@ export async function visit(root){
   const daylight=hemisphere.color.clone();
   const dawnFog=scene.fog.color.clone();
   const lantern=new T.PointLight(0xffc375,0,24,1.6);
-  lantern.position.set(0,4.2,5.78);scene.add(lantern);
+  lantern.visible=false;lantern.position.set(0,4.2,5.78);scene.add(lantern);
   let sunset=false,night=false,prior;
-  const wake=walk(root,(p,eye,time)=>{
+  const wake=walk(root,(p,eye,time,entrance)=>{
     if(!shadowsBaked&&p.z> -7){
       renderer.shadowMap.needsUpdate=true;
       shadowsBaked=true;
@@ -55,6 +55,7 @@ export async function visit(root){
     const blue=!!p.night&&!p.twilight&&p.z>=0;
     if(!!p.twilight!==sunset||blue!==night){
       night=blue;
+      lantern.visible=night;
       lantern.intensity=night?106:0;
       building.userData.windows.emissive.setHex(night?0xffb759:0x293736);
       sun.intensity=night?.79:3.1;
@@ -69,7 +70,7 @@ export async function visit(root){
     }
     if(building.visible)building.userData.relief(time);
     air(p,time,night);
-    breeze(time,p);
+    breeze(time,p,entrance);
     const moving=prior&&(prior.x!==p.x||prior.z!==p.z||prior.yaw!==p.yaw||prior.pitch!==p.pitch||!p.grounded);
     prior={x:p.x,z:p.z,yaw:p.yaw,pitch:p.pitch};
     if(quality.sample(performance.now(),moving))resize();

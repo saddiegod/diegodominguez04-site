@@ -60,7 +60,8 @@ export function lobby(x,z,door){
   }
   if(u>8.03||z< -10.08&&u>3.56&&u<7.58)return false;
   if(z< -11.35&&Math.abs(u-2.36)<.8)return false;
-  if(x>7.53&&Math.abs(z+5.9)<.76)return false;
+  // Full sweep of the rolling stone in the east relief, including its radius.
+  if(x>7.38&&Math.abs(z+6.5)<1.52)return false;
   return !pillars.some(([cx,cz])=>Math.hypot(x-cx,z-cz)<.93);
 }
 

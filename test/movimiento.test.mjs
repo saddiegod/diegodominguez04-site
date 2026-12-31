@@ -53,3 +53,17 @@ test('Se puede cruzar el pórtico y regresar corriendo sin quedar atrapado',()=>
     }
   }
 });
+
+test('La cámara no entra en la roca de Sísifo durante el salto',()=>{
+  const door=createDoor(0);
+  for(let i=0;i<=40;i++){
+    const z=-7.38+1.74*i/40;
+    const p={x:6.5,z};
+    assert.ok(lobby(p.x,p.z,door));
+    resetJump(p);takeoff(p);advanceJump(p,.32);
+    move(p,1.5,0,(x,z)=>lobby(x,z,door));
+    assert.ok(p.x>7.2&&p.x<=7.38);
+    move(p,-1,0,(x,z)=>lobby(x,z,door));
+    assert.ok(p.x<6.4);
+  }
+});

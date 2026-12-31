@@ -74,7 +74,7 @@ export function galleries(root,t,scene,camera,building){
         r.slide(ease(r.gate.progress));moving=true;
       }
     }
-    building.visible=p.z>rooms[0].start-7||rooms[0].gate.progress>0;
+    building.visible=p.z>rooms[0].start||rooms[0].gate.progress>0;
     const wind=p.z>0&&!p.twilight?Math.min(1,p.z/8):0;
     const water=wind*Math.max(0,1-Math.hypot(p.x+13,p.z-20)/14);
     const field=Math.round(wind*16)+'/'+Math.round(water*24);

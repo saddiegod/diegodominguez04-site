@@ -78,7 +78,7 @@ export function walk(root,render,open,wing){
     const name=wing.name||locationName(p);
     if(title.textContent!==name)title.textContent=name;
     root.classList.toggle('walking',!initial);
-    render(p,eyeHeight(p.z)+bob+p.jump-wing.drop,reduced.matches?0:now*.001);
+    render(p,eyeHeight(p.z)+bob+p.jump-wing.drop,reduced.matches?0:now*.001,door.progress);
     if(!p.grounded||moving||changing||amount||turn||lift||Math.abs(bob)>.001)wake();
     else {
       last=0;
