@@ -49,7 +49,7 @@ body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,
 }
 @media(max-height:520px){.paso{padding:0 0 1rem}.brujula{width:100px;height:100px}}
 #atrio [data-map]{position:absolute;z-index:1;top:calc(18px + var(--top));left:50%;transform:translateX(-50%);border:1px solid #fff8;border-radius:40px;background:#172c26ed;color:#fff8e7;padding:0 1.35rem}
-#atrio dialog{margin:auto;border:1px solid #ad8d53;border-radius:5px;background:#f6f1e5;color:#201c16;padding:0;overflow:auto;max-height:90dvh;overscroll-behavior:contain;user-select:text}
+#atrio dialog{margin:auto;height:fit-content;border:1px solid #ad8d53;border-radius:5px;background:#f6f1e5;color:#201c16;padding:0;overflow:auto;max-height:90dvh;overscroll-behavior:contain;user-select:text}
 #atrio dialog::backdrop{background:#0a1211bf}
 #atrio dialog form{position:sticky;top:0;height:0;z-index:2}
 #atrio dialog form button{background:#fff9e9;color:#433524;float:right;margin:10px;font-size:24px;border-radius:50%;box-shadow:0 2px 10px #19151230}
@@ -86,4 +86,44 @@ body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,
 @media(max-width:390px){
   #atrio .portada>*{font-size:13px;padding-inline:.73rem}
   #atrio [data-map]{font-size:13px;padding-inline:.82rem;left:43%}
+}
+
+/* Keep the music control reachable with the right thumb. */
+.music-park{position:fixed;right:max(4vw,env(safe-area-inset-right));bottom:calc(86px + var(--bottom));display:flex;align-items:center;flex-direction:row-reverse;gap:.4rem;z-index:2}
+#atrio #sound{background:#1a251fbd;border:1px solid #fffc;border-radius:50%;font:21px Georgia;color:#fff}
+#atrio #sound[aria-pressed=true]{background:#173d32de;border-color:#eac67c;color:#ffe3ab}
+#atrio #sound[aria-pressed=true]::after{right:5px;top:6px;font-size:8px}
+#atrio .music-volume{position:static;background:#20251caf;border-radius:18px;padding:.4rem;width:108px}
+.music-park:not(:focus-within,:hover) .music-volume{display:none}
+#atrio:has(.paseo[hidden]) .music-park{bottom:calc(14px + var(--bottom))}
+#atrio .destinations{display:flex;gap:.35rem;margin:0 1.5rem 1rem}
+#atrio .destinations button{flex:1;border:1px solid #94774975;background:#ede3ce;border-radius:24px;font-size:14px}
+#atrio .directory nav button{width:100%}
+@media(max-width:540px){
+ #atrio .directory h2{margin:1rem 1.2rem}
+ #atrio .destinations{margin:0 .9rem .6rem}
+ #atrio .destinations button{font-size:13px}
+ .walking .paso{padding:1rem 4rem calc(20px + var(--bottom)) 7.3rem}
+ .walking .paso p{margin:0 0 .5rem}
+ #atrio [data-cross]{max-width:100%}
+}
+#atrio .letter{width:min(91vw,32rem);color:#382314;background:linear-gradient(100deg,#efe5cd,#fffcf1 9%,#f4eddb)}
+.letter section{padding:3.75rem 8% 2.15rem;margin:.52rem;border:1px solid #b6955b7d}
+.letter small{color:#775832}
+.letter h2{font-size:2.3rem;font-style:italic;margin:.75rem 0 1.75rem}
+.letter blockquote{font-size:clamp(1rem,3.6vw,1.2rem);line-height:1.53;margin:0 0 1.7rem}
+.letter a{color:#385449;border-bottom:1px solid #a88351}
+#atrio[aria-busy=true] .guia nav{display:none}
+#atrio[aria-busy=true] .frontispicio{
+  min-height:100dvh;align-items:center;padding:0 1rem calc(14vh + var(--bottom));
+  background:linear-gradient(transparent 40%,#151c16d9),url(/img/atrio/portico.webp) center/cover
+}
+#atrio[aria-busy=true] .frontispicio>:is(h1,small){display:none}
+#atrio[aria-busy=true] .frontispicio:before{
+  content:"";display:block;width:34px;height:34px;border-radius:50%;
+  border:1px solid #fff5;border-top-color:#ffe4a4
+}
+@media(prefers-reduced-motion:no-preference){
+ #atrio[aria-busy=true] .frontispicio:before{animation:brass-turn 1s linear infinite}
+ @keyframes brass-turn{to{transform:rotate(1turn)}}
 }

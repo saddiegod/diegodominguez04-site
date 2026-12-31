@@ -1,38 +1,66 @@
 import * as T from 'three';
 import {canvasMap} from './taller.js';
+import {opening,moulding} from './marco.mjs';
+
+const lamp=new T.MeshBasicMaterial({color:0xffefc1});
+
+// One contact shadow shared by the whole collection, off the artwork itself.
+let shadow;
+function wallShadow(){
+  if(!shadow){
+    const map=canvasMap(192,144,(c,W,H)=>{
+      c.shadowColor='#180d05a6';c.shadowBlur=10;c.shadowOffsetY=4;
+      c.fillRect(15,13,W-30,H-26);
+    });
+    shadow=new T.MeshBasicMaterial({map,transparent:true,depthWrite:false});
+  }
+  return shadow;
+}
 
 // Use uncropped approved art at its own aspect ratio. Use small reproductions
 // in the distance and release maps when their gallery is culled.
 export function hang(t,room,w,index,group){
   const side=w.side,x=side*(room.half-.26);
-  const h=room.i===4?3.36:room.i===3?1.86:2.46;
-  const width=Math.min(room.bay-.94,room.i===4?2.65:3.47);
-  const y=room.i===4?3.86:3.45;
+  const frame=opening(room,w.size);
+  const {width,height:h,y,rim}=frame;
   const stand=new T.Group();
   stand.position.set(x,y,w.z);
   stand.rotation.y=-side*Math.PI/2;
   const mat=new T.MeshBasicMaterial({color:0x493d2c});
   const image=new T.Mesh(new T.PlaneGeometry(width,h),mat);
   stand.add(image);
-  const {box,bronze,brass,green}=t;
-  for(const [offset,band,m,depth] of [[.02,.047,brass,.08],[.083,.09,bronze,.14],[.153,.048,room.i===2?green:brass,.18]]){
-    for(const s of [-1,1]){
-      box(m,s*(width/2+offset),0,0,band,h+2*offset+band,depth);
-      box(m,0,s*(h/2+offset),0,width+2*offset,band,depth);
-    }
+  const {box,put,bronze,brass}=t;
+  moulding(t,room,frame);
+  const backdrop=room.i===5?.094:room.i===3?.158:.254;
+  put(new T.PlaneGeometry((width+2*rim)*1.18,(h+2*rim)*1.22),wallShadow(),0,0,-backdrop);
+
+  // Brass picture light with two return arms and an illuminated underside.
+  const top=h/2+rim,length=Math.min(width*.44,1.55);
+  for(const sign of [-1,1]){
+    box(bronze,sign*length*.27,top+.075,-.018,.026,.185,.032);
+    box(brass,sign*length*.27,top+.153,.115,.028,.024,.27);
+    box(brass,sign*length*.5,top+.145,.24,.025,.103,.118);
   }
-  box(bronze,0,0,-.087,width+.33,h+.33,.14);
-  box(bronze,0,h/2+.32,.12,1.29,.061,.32);
-  const lamp=new T.MeshBasicMaterial({color:0xffefc1});
-  box(lamp,0,h/2+.282,.17,1.2,.02,.2);
+  box(bronze,0,top+.15,.24,length,.081,.102);
+  box(brass,0,top+.144,.293,length,.054,.01);
+  box(lamp,0,top+.103,.245,length-.04,.017,.097);
+
+  const plateX=width/2+rim-.714,plateY=-top-.235;
+  box(bronze,plateX,plateY,-.038,1.43,.265,.091);
   t.finish(stand);
-  const label=canvasMap(512,96,(c,W,H)=>{
-    c.fillStyle='#f6edda';c.fillRect(0,0,W,H);
-    c.font='36px Georgia';c.fillStyle='#312315';c.textBaseline='middle';
-    c.fillText(String(index+1).padStart(2,'0')+'   '+(w.caption||w.title),16,H/2,W-32);
+  const label=canvasMap(640,112,(c,W,H)=>{
+    c.fillStyle='#f4e9d3';c.fillRect(0,0,W,H);
+    c.strokeStyle='#a68144';c.lineWidth=2;c.strokeRect(6,6,W-12,H-12);
+    c.textBaseline='middle';c.textAlign='center';
+    c.fillStyle='#795424';c.font='32px Georgia, serif';
+    c.fillText(room.i===3?w.caption:String(index+1).padStart(2,'0'),59,H/2);
+    c.fillRect(110,24,2,H-48);
+    c.fillStyle='#302113';c.font='40px Georgia, serif';
+    c.fillText(room.i===3?w.title:w.caption||w.title,370,H/2,W-160);
   });
-  const plaque=new T.Mesh(new T.PlaneGeometry(1.35,.253),new T.MeshBasicMaterial({map:label}));
-  plaque.position.set(width/2-.56,-h/2-.44,.025);stand.add(plaque);
+  label.anisotropy=4;
+  const plaque=new T.Mesh(new T.PlaneGeometry(1.4,.245),new T.MeshBasicMaterial({map:label}));
+  plaque.position.set(plateX,plateY,.012);stand.add(plaque);
   group.add(stand);
   let pending,loaded=0;
   function load(distance){
@@ -44,12 +72,12 @@ export function hang(t,room,w,index,group){
     art.onload=()=>{
       if(art!==pending)return;
       pending=null;loaded=quality;
-      const ratio=art.naturalWidth/art.naturalHeight;
-      const W=quality===1?256:room.i===3?640:896,H=Math.round(W*h/width);
+      const limit=quality===1?256:room.i===3?720:1024;
+      const W=Math.round(limit*Math.min(1,width/h)),H=Math.round(limit*Math.min(1,h/width));
       const map=canvasMap(W,H,c=>{
+        // Only transparent areas (e.g. the lunar drawings) reveal the ground.
         c.fillStyle=room.i===1?'#101930':room.i===2?'#1b1c22':'#f3e9d5';c.fillRect(0,0,W,H);
-        const a=Math.min(W,H*ratio),b=a/ratio;
-        c.drawImage(art,(W-a)/2,(H-b)/2,a,b);
+        c.drawImage(art,0,0,W,H);
       });
       map.anisotropy=4;
       mat.map?.dispose();

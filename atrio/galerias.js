@@ -86,6 +86,14 @@ export function buildRoom(t,r,m,group){
     }
     for(let j=-2;j<=2;j++)box(dark,x+j*.126,1.715,z,.117,.1,2.55);
   }
+  // Thirty coins in the second bay, opposite the second act.
+  if(i===4){
+    const seat=r.seats[0];
+    for(let n=0;n<30;n++){
+      const j=n%6,k=Math.floor(n/6);
+      t.disc(brass,seat.x+(j-2.5)*.083,1.777,seat.z+(k-2)*.092,.035,.018,.035,12);
+    }
+  }
   if(i===5){
     box(wall,0,5.1,end,2*w,8,.36);
     for(const s of [-1,1])t.column(s*2.45,end+.71,floor,5.14,.34);
@@ -107,6 +115,13 @@ export function buildRoom(t,r,m,group){
     }
   }
   if(i===2){
+    // «¿Y qué hay de las plantas?» connects Filosofando 1 and 2.
+    t.disc(dark,2.59,7.28,start-6,.14,.39,.24,12);
+    const leaf=material(0x3f7046);
+    for(let k=0;k<11;k++){
+      const g=new T.SphereGeometry(1,7,5).scale(.1,.033,.39).rotateX(-.15-k*.067).translate(0,.115,.276);
+      put(g,leaf,2.59,7.53,start-6,0,k*2.4);
+    }
     // Suspended opposing staircases above the clear pedestrian zone.
     for(let j=0;j<2;j++)for(let step=0;step<15;step++){
       const x=(step-7)*.43;
@@ -157,6 +172,14 @@ export function buildRoom(t,r,m,group){
       for(const d of [-1,1]){
         const g=new T.TorusGeometry(radius+.42,.024,5,56).rotateX(d*.96);
         put(g,m.glow,0,6.99,mid,0,.25);
+      }
+      if(b===count-1){
+        const star=new T.Group();
+        star.position.set(0,6.99,mid);
+        const light=new T.Mesh(new T.OctahedronGeometry(.118),m.glow);
+        light.position.x=radius+.41;
+        star.add(light);star.rotation.x=.96;group.add(star);
+        r.orbit=star;
       }
       put(new T.RingGeometry(1.58,1.63,64).rotateX(-pi/2),m.glow,0,floor+.016,mid);
     }else if(i===2){

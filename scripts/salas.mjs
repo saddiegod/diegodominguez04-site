@@ -20,14 +20,30 @@ export function home(c, collections, e, source) {
   }).join('');
   return `<main id="contenido" class="vestibule">
     <section class="proscenium">
-      <div class="inscription">
-        <h1><span>Museo</span> Diego<br> <em>Domínguez</em></h1>
-        <a class="admission" href="/museo/sala/">Entrar al museo <span aria-hidden="true">⟶</span></a>
+      <div class="forecourt">
+        <h1><span>Museo literario</span> Diego<br> <em>Domínguez</em></h1>
+        <a class="portico" href="/museo/sala/" aria-label="Entrar por el pórtico del museo">
+          <svg class="meridian" aria-hidden="true" viewBox="0 0 500 440" fill="none" stroke="currentColor">
+            <g stroke-width=".55" opacity=".55">
+              <ellipse cx="250" cy="211" rx="314" ry="132" transform="rotate(-32 250 211)"/>
+              <ellipse cx="250" cy="211" rx="314" ry="132" transform="rotate(32 250 211)" stroke-dasharray="1 5"/>
+            </g>
+            <g stroke-width="1.15">
+              <path d="M38 21q0 13-9 13 9 0 9 13 0-13 9-13-9 0-9-13Z M430-5q0 10-7 10 7 0 7 10 0-10 7-10-7 0-7-10Z"/>
+              <circle cx="10" cy="88" r="2"/><circle cx="398" cy="28" r="1"/><circle cx="467" cy="64" r="2"/>
+            </g>
+          </svg>
+          <div><img src="/img/atrio/portico.webp" width="1280" height="800" alt="" fetchpriority="high"></div>
+        </a>
+        <div class="invitation">
+          <a class="admission" href="/museo/sala/">Entrar al museo <span aria-hidden="true">⟶</span></a>
+          <small>Recorrido libre en 3D</small>
+        </div>
       </div>
       <figure>
         <div class="poster-art">
         <button data-study aria-label="Contemplar Naranja mecánica">
-          <img src="${w.cover}" srcset="${w.cover.replace('.webp','-mini.webp')} 600w, ${w.cover} 1672w" sizes="(max-width:800px) 90vw, 47vw" alt="${w.alt}" width="1672" height="941" fetchpriority="high">
+          <img src="${w.cover}" srcset="${w.cover.replace('.webp','-mini.webp')} 600w, ${w.cover} 1672w" sizes="(max-width:800px) 100px, 9vw" alt="${w.alt}" width="1672" height="941" loading="lazy">
         </button></div>
         <figcaption><a href="${w.page}" data-permanent>Naranja <em>mecánica</em> <span>Leer poema</span></a></figcaption>
       </figure>

@@ -22,7 +22,7 @@ test('El umbral permanece cerrado hasta que se abren las hojas y permite regresa
   step(0,16);
   assert.ok(p.z>7);
   step(100,0);
-  assert.ok(p.x<5.15);
+  assert.ok(p.x>5&&p.x<21);
   assert.equal(lobby(1.6,2.92,door),false);
   assert.equal(lobby(5.6,-10.7,door),false);
 });

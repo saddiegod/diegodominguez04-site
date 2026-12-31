@@ -1,3 +1,4 @@
+import {grounds} from './terreno.mjs';
 // Ground plan in metres. Camera angles use radians, facing -Z at rest.
 export const exterior=23;
 export const clamp=(x,min,max)=>Math.min(max,Math.max(min,x));
@@ -22,8 +23,8 @@ const pillars=Array.from({length:8},(_,i)=>{
 });
 export function lobby(x,z,door){
   const u=Math.abs(x);
-  if(z>26||z< -11.78)return false;
-  if(z>7.35)return u<5.14;
+  if(z< -11.78)return false;
+  if(z>7.35)return grounds(x,z);
   if(z>3.71)return u<5.03;
   if(z>.43){
     return u<4.41&&![1.6,4.8].some(cx=>Math.hypot(u-cx,z-2.92)<.78);
@@ -34,6 +35,7 @@ export function lobby(x,z,door){
     return u<1.13;
   }
   if(u>8.03||z< -10.08&&u>3.56&&u<7.58)return false;
+  if(x>7.53&&Math.abs(z+5.9)<.76)return false;
   return !pillars.some(([cx,cz])=>Math.hypot(x-cx,z-cz)<.93);
 }
 

@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {animateDoor,ease,exterior} from './recorrido.mjs';
+import {findLeaf} from './huellas.mjs';
 import {layout,gallerySpace} from './plano.mjs';
 import {buildRoom,threshold} from './galerias.js';
 import {motifs} from './motivos.js';
@@ -10,7 +11,13 @@ export function galleries(root,t,scene,camera,building){
   const rooms=layout(JSON.parse($('.paseo').dataset.gallery));
   const materials=motifs(),ray=new T.Raycaster();
   const lens=$('[data-cross]'),directory=$('.directory');
+  const letter=$('.letter');
   let active,near,show,player;
+  function readLeaf(item){
+    player.stop();
+    for(const page of letter.querySelectorAll('section'))page.hidden=page.dataset.leaf!==item.id;
+    letter.showModal();letter.scrollTop=0;
+  }
   const group=()=>{const g=new T.Group();scene.add(g);return g};
   // A gate belongs to both adjacent rooms, even when one room is culled.
   for(const r of rooms){
@@ -38,6 +45,7 @@ export function galleries(root,t,scene,camera,building){
       if(visible)prepare(r);
       if(!r.space)continue;
       r.space.visible=visible;
+      if(visible&&r.orbit)r.orbit.rotation.z=instant?0:performance.now()*.00038;
       for(const f of r.frames){
         const dz=p.z-f.work.z,dx=p.x-f.x;
         if(visible)f.load(Math.abs(dz));
@@ -48,9 +56,10 @@ export function galleries(root,t,scene,camera,building){
         if(d<7.5&&facing>.76&&d*(2-facing)<best){best=d*(2-facing);target=f}
       }
     }
+    if(!active)target=findLeaf(p);
     if(target!==near){
       near=target;lens.hidden=!near;
-      if(near)lens.textContent='Contemplar · '+(near.work.caption||near.work.title);
+      if(near)lens.textContent=near.id?'Leer fragmento':'Contemplar · '+(near.work.caption||near.work.title);
     }
     return moving;
   }
@@ -58,33 +67,40 @@ export function galleries(root,t,scene,camera,building){
     player=context;
     const {stop,wake,p}=context;
     show=viewer(root,stop);
-    lens.onclick=()=>{if(near)show(near)};
+    lens.onclick=()=>{if(near?.id)readLeaf(near);else if(near)show(near)};
+    letter.onclose=wake;
     $('[data-map]').onclick=()=>{stop();directory.showModal()};
     directory.onclose=wake;
     $('.view-art').onclose=wake;
     const requested=new URLSearchParams(location.search).get('sala');
-    const places=[{name:'Exterior',z:exterior},{name:'La rotonda',z:-3.4},...rooms];
+    const places=[{name:'Exterior',z:exterior},{name:'La rotonda',z:-3.4},...rooms,
+      {key:'estanque',name:'Estanque',x:-4.58,z:20,yaw:Math.PI/2,pitch:.022},
+      {key:'pabellon',name:'Pabellón',x:3.48,z:20,yaw:-Math.PI/2,pitch:.16},
+      {key:'mirador',name:'Mirador',x:0,z:30,yaw:Math.PI,pitch:.06}];
     for(const [i,target] of places.entries()){
       const slug=target.url?.split('/').at(-2);
-      const key=['exterior','rotonda','permanente'][i]||(target.i===5?'mi-vida':slug);
+      const key=target.key||['exterior','rotonda','permanente'][i]||(target.i===5?'mi-vida':slug);
       const link=document.createElement('button');
-      link.textContent=target.name;
+      link.textContent=target.name;link.dataset.place=key;
       const enter=()=>{
         if(directory.open)directory.close();
-        Object.assign(p,{x:0,z:target.z??target.start-1.62,yaw:0,pitch:i===0?.245:.11});
+        Object.assign(p,{x:target.x??0,z:target.z??target.start-1.62,yaw:target.yaw??0,pitch:target.pitch??(i===0?.245:.11)});
         context.started();wake();
       };
       link.onclick=enter;
-      directory.querySelector('nav').append(link);
+      directory.querySelector(target.key?'.destinations':'nav').append(link);
       if(key===requested)enter();
     }
   }
   function pick(e){
-    if(!active)return;
     const bounds=$('canvas').getBoundingClientRect();
     ray.setFromCamera({x:(e.clientX-bounds.left)/bounds.width*2-1,y:1-(e.clientY-bounds.top)/bounds.height*2},camera);
+    if(!active){
+      if(near&&ray.ray.distanceToPoint(new T.Vector3(near.x,near.y,near.z))<.93)readLeaf(near);
+      return;
+    }
     const hit=ray.intersectObjects(active.frames.map(f=>f.image),false)[0];
     if(hit)show(active.frames.find(f=>f.image===hit.object));
   }
-  return {get name(){return active?.name},connect,pick,update,allows:(x,z)=>gallerySpace(rooms,x,z)};
+  return {get alive(){return !!active?.orbit},get name(){return active?.name},connect,pick,update,allows:(x,z)=>gallerySpace(rooms,x,z)};
 }

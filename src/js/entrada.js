@@ -7,6 +7,7 @@
   });
   if(!entering)root.hidden=true;
   if(!entering)return;
+  root.querySelector('.music-park').append(document.getElementById('sound'));
   const walk=root.querySelector('.paseo'),guide=root.querySelector('.guia');
   const switcher=root.querySelector('[data-edition]');
   function mode(flat){
@@ -24,6 +25,9 @@
   canvas.addEventListener('webglcontextlost',fallback);
   if(new URLSearchParams(location.search).has('editorial')||!window.WebGL2RenderingContext)return;
   root.setAttribute('aria-busy','true');
+  // Let a slow connection opt out of WebGL without waiting for the panorama.
+  switcher.hidden=false;
+  switcher.onclick=()=>{root.dataset.flat='true';fallback()};
   import(root.dataset.engine).then(async({visit})=>{
     const redraw=await visit(root);
     root.removeAttribute('aria-busy');
@@ -32,7 +36,7 @@
       mode(guide.hidden);
       if(guide.hidden)redraw();
     };
-    mode(root.scrollTop>0);
+    mode(root.dataset.flat==='true'||root.scrollTop>0);
     redraw();
   }).catch(fallback);
 })();

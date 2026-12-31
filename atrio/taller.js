@@ -12,8 +12,8 @@ export function canvasMap(w,h,draw){
 
 export async function atelier(scene){
   const loader=new T.TextureLoader();
-  const [sky,ashlar,grain,paving,marble,turf,pine]=await Promise.all(
-    ['alps_field','sandstone_blocks_05','grey_plaster_02','stone_tiles_02','marble_01','rocky_terrain_02','pino'].map(async name=>{
+  const [sky,ashlar,grain,paving,marble,turf,pine,grass]=await Promise.all(
+    ['alps_field','sandstone_blocks_05','grey_plaster_02','stone_tiles_02','marble_01','rocky_terrain_02','pino','leafy_grass'].map(async name=>{
       const map=await loader.loadAsync('/img/atrio/'+name+'.webp');
       map.colorSpace=T.SRGBColorSpace;
       map.wrapS=map.wrapT=T.RepeatWrapping;
@@ -97,5 +97,5 @@ export async function atelier(scene){
     box(trim,x,cap-.1,z,3*r,.2,3*r);
   }
   return {box,put,disc,finish,material,stone,trim,plaster,bronze,brass,green,base,
-    label,arch,column,grain,paving,marble,turf,pine};
+    label,arch,column,grain,paving,marble,turf,pine,grass,sky};
 }

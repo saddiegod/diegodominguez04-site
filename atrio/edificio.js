@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {canvasMap} from './taller.js';
 
+import {rotunda} from './detalles.js';
+
 const pi=Math.PI;
 export function palace(scene,t){
   const {box,put,disc,material,stone,trim,plaster,bronze,brass,green,base,
@@ -219,5 +221,6 @@ export function palace(scene,t){
     for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)+p.getZ(i)*.41);
     put(g,patch,x+1.62,1.241,-8.46);
   }
+  rotunda(t);
   return openness=>doors.forEach((door,i)=>door.rotation.y=(i?-1:1)*openness*1.55);
 }

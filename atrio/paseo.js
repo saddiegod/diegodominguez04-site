@@ -1,5 +1,7 @@
 import {animateDoor,clamp,createDoor,ease,exterior,eyeHeight,lobby,move} from './recorrido.mjs';
 
+import {locationName} from './terreno.mjs';
+
 export function walk(root,render,open,wing){
   const $=s=>root.querySelector(s);
   const canvas=$('canvas'),stick=$('.brujula'),pad=stick.firstElementChild;
@@ -8,10 +10,11 @@ export function walk(root,render,open,wing){
   const keys=new Set();
   const p={x:0,z:exterior,yaw:0,pitch:.245};
   const door=createDoor(0);
-  let frame=0,last=0,drag,joystick,side=0,forward=0,bob=0,steps=0,initial=true,manualPitch=false;
+  let frame=0,idle=0,last=0,drag,joystick,side=0,forward=0,bob=0,steps=0,initial=true,manualPitch=false;
   const allowed=(x,z)=>wing.allows(x,z)??lobby(x,z,door);
   function wake(){
-    if(!frame)frame=requestAnimationFrame(tick);
+    clearTimeout(idle);
+    if(!frame&&!document.hidden)frame=requestAnimationFrame(tick);
   }
   function tick(now){
     frame=0;
@@ -40,12 +43,15 @@ export function walk(root,render,open,wing){
     const moving=animateDoor(door,p,dt,reduced.matches);
     open(ease(door.progress));
     const changing=wing.update(p,dt,reduced.matches);
-    const name=wing.name|| (p.z<0?'La rotonda':'Museo Diego Domínguez');
+    const name=wing.name||locationName(p);
     if(title.textContent!==name)title.textContent=name;
     root.classList.toggle('walking',!initial);
-    render(p,eyeHeight(p.z)+bob);
+    render(p,eyeHeight(p.z)+bob,reduced.matches?0:now*.001);
     if(moving||changing||amount||turn||lift||Math.abs(bob)>.001)wake();
-    else last=0;
+    else {
+      last=0;
+      if(!reduced.matches&&(p.z>0||wing.alive))idle=setTimeout(wake,68);
+    }
   }
   function release(){
     joystick=null;side=forward=0;
@@ -53,7 +59,7 @@ export function walk(root,render,open,wing){
   }
   function stop(){
     keys.clear();release();drag=null;last=0;
-    cancelAnimationFrame(frame);frame=0;
+    clearTimeout(idle);cancelAnimationFrame(frame);frame=0;
   }
   function steer(e){
     const rect=stick.getBoundingClientRect();
@@ -102,7 +108,7 @@ export function walk(root,render,open,wing){
   addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   addEventListener('blur',stop);
   addEventListener('focus',wake);
-  document.addEventListener('visibilitychange',stop);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():wake());
   $('[data-edition]').addEventListener('click',stop);
   $('[data-north]').onclick=()=>{p.yaw=0;p.pitch=.07;wake()};
   hint.textContent=matchMedia('(pointer:coarse)').matches?'Mueve el círculo para caminar · Arrastra para mirar':'WASD o flechas para caminar · Arrastra para mirar';

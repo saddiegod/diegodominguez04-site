@@ -82,3 +82,12 @@ Controles de escritorio con WASD o flechas, Mayús para acelerar y arrastre para
 La prueba móvil fue emulada. Queda por medir la fluidez en un iPhone físico. Los enlaces históricos a obras siguen abriendo su lector anterior. La despedida interactiva de Mi vida se reserva para la fase 6.
 
 **Pendiente de evaluación del autor.** Fase 4 sin iniciar. Sin integración en main ni publicación en el dominio oficial.
+
+## Fase 3 · Revisión de la visita y publicación autorizada
+
+El autor aprobó la Fase 3, pidió una revisión sobre esa base y posteriormente autorizó publicar el resultado en el sitio oficial para probarlo en su iPhone. Rama fase3-jardines desde 701036c. Esta integración incorpora también el libro y el pórtico aprobados. Antes de integrar, main estaba en 6e1ffb8 y el despliegue de producción era f6df0fb7-a727-45f0-825a-ecf193b09b5a. Se conservan el dominio, las funciones y las bases existentes. No se requieren migraciones.
+
+- Inicio da protagonismo al edificio. La fachada, Entrar al museo y los accesos Museo de ambos menús abren /museo/sala/. El índice y el visor de la obra anterior siguen accesibles.
+- Los 57 huecos de los marcos toman las dimensiones de la obra original. La moldura en inglete y la luz se construyen a medida. Las texturas de lejos y de cerca cubren el mismo plano. El circuito de la terraza comparte medidas y obstáculos con el control del paseo. Incorpora senderos, barandillas, bancas, parterres, un pabellón, un mirador y una fuente que refleja el panorama mediante un sombreador. Se conserva Three.js y se añade césped CC0 de Poly Haven. El movimiento decorativo respeta la preferencia de reducir animaciones.
+- Once fragmentos aparecen al acercarse y mirar los objetos. Los extrae la compilación del propio manuscrito y conservan el enlace al folio. Los detalles de la rotonda y de las galerías se basan también en las obras. Se mantienen el misterio del punto, la dedicatoria a Dora María y el orden de los tres actos. Mi vida sigue al final.
+- Umbral es una pieza instrumental original generada con Sound para el recorrido. La copia de distribución local dura 118,7 segundos. El reproductor comparte la preferencia de silencio, atenúa la música durante la lectura y la pausa al ocultar la pestaña. Si el navegador bloquea el inicio automático se activa con el primer gesto permitido. No se sustituyeron las demás grabaciones.

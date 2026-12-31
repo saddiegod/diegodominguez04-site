@@ -1,74 +1,115 @@
 body.portada{background:#131514;color:#faf1e2}
-.portada .site-header{position:absolute;inset:0 0 auto;background:#10100f;border:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.portada .site-header{position:absolute;inset:0 0 auto;background:#0e1f1d;border:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .portada .site-header .wrap{width:89%;max-width:none;padding:calc(1.35rem + env(safe-area-inset-top)) 0 1rem;border-bottom:1px solid #f4e6c231}
 .portada .site-header .wordmark{font:italic 2.3rem/1 var(--font-display);letter-spacing:-.1em;color:#f5e4c4}
 .portada .site-header .nav-desktop a{letter-spacing:.14em;font-size:.71rem;min-height:44px;display:flex;align-items:center}
 .portada .site-header .nav-desktop{gap:2.2vw}
+.portada .site-header .nav-desktop a[href="/museo/sala/"]{color:#e9c997}
 .portada .nav-desktop a[href="/obra/"],.portada .nav-desktop a[href="/conoceme/"],.portada .nav-desktop .nav-point{display:none}
 .portada .nav-toggle{display:grid;place-items:center;width:44px;height:44px;border:0}
 .portada .vestibule{width:100%;max-width:none}
-/* Cartel del museo. Las órbitas quedan detrás de la pintura, sin recortarla. */
+/* La portada abre el mismo pórtico que se cruza a pie. */
 .proscenium{
- --orange:#ff641d;--black:#10100f;--ivory:#fff4e1;
- position:relative;isolation:isolate;overflow:hidden;display:grid;
- grid-template-columns:47% 53%;grid-template-rows:1fr auto;align-items:center;
- min-height:100svh;padding-top:calc(5.25rem + env(safe-area-inset-top));
- text-align:left;background:var(--black);color:var(--ivory)
-}
-.proscenium:before{
- content:"";position:absolute;inset:calc(5.25rem + env(safe-area-inset-top)) 50% 0 0;z-index:-2;
- background:var(--orange) url(/img/grain.webp);background-blend-mode:soft-light
+ --ivory:#fff4df;--brass:#ebc78a;--rule:#ebc78a44;
+ background:url(/img/grain.webp),radial-gradient(ellipse at 73% 47%,#304d41 0%,#142e29 43%,#0e1f1d 82%);
+ background-blend-mode:soft-light;color:var(--ivory);text-align:left;
+ overflow:hidden;display:grid;grid-template-columns:35% 1fr;grid-template-rows:1fr auto;
+ min-height:100svh;padding-top:calc(5.25rem + env(safe-area-inset-top))
 }
 .proscenium a,.directory a{color:inherit;text-decoration:none}
-.inscription{padding:4rem 0 4rem 5.5vw;color:var(--black)}
-.proscenium h1{max-width:none;font:900 10.6vw/.83 Outfit,sans-serif;text-transform:uppercase;letter-spacing:-.049em;margin:0;color:var(--ivory)}
-.proscenium h1 em{display:block;color:var(--black);font:inherit;font-size:.566em;letter-spacing:-.047em;line-height:1.23}
-.proscenium h1 br{display:none}
-.proscenium h1 span,.proscenium figcaption span,.directory small{font:500 .74rem/1.4 var(--font-ui);letter-spacing:.17em;text-transform:uppercase}
-.proscenium h1 span{display:flex;align-items:center;gap:1rem;color:var(--black);letter-spacing:.32em;margin-bottom:2rem}
-.proscenium h1 span:before{content:"";width:2.55rem;height:.84rem;background:radial-gradient(circle,currentColor 55%,transparent 59%) left center/.85rem .85rem repeat-x}
+.forecourt{
+ isolation:isolate;grid-column:1/-1;display:grid;grid-template-columns:52% 48%;
+ grid-template-rows:1fr auto auto 1fr;align-content:center;align-items:center;
+ width:min(88%,100rem);margin:auto;padding:clamp(3rem,6.5svh,7rem) 0
+}
+.proscenium h1{
+ grid-area:2/1;margin:0;max-width:none;
+ font:400 clamp(3.5rem,7.85vw,9rem)/.97 var(--font-display);letter-spacing:-.067em;color:var(--ivory)
+}
+.proscenium h1 em{font-weight:400}
+.proscenium h1 span,.proscenium figcaption span,.directory small{
+ font:400 .76rem/1.4 var(--font-ui);letter-spacing:.17em;text-transform:uppercase
+}
+.proscenium h1 span{display:flex;align-items:center;gap:1rem;color:var(--brass);letter-spacing:.3em;margin:0 0 1.6rem .35em}
+.proscenium h1 span:before{content:"";width:3.2rem;height:1px;background:currentColor}
+.portico{
+ position:relative;grid-area:1/2/5/3;justify-self:center;
+ width:min(90%,68svh);aspect-ratio:1.14;border-radius:50% 50% 1px 1px / 57% 57% 1px 1px;
+ padding:.5rem;border:1px solid var(--brass);box-shadow:0 1.8rem 4rem #02090766;
+ background:#142821
+}
+.portico:before,.portico:after{content:"";position:absolute}
+.portico:before{inset:-1.1rem;border-radius:inherit;border:1px solid #ebc78a66}
+.portico:after{inset:-1.1rem auto auto 50%;width:1.1rem;height:1.1rem;transform:translate(-50%,-50%) rotate(45deg);background:var(--brass);border:4px solid #17342c;outline:1px solid var(--brass)}
+.portico>div{height:100%;overflow:hidden;border-radius:inherit}
+.portico img{width:100%;height:100%;object-fit:cover}
+.meridian{position:absolute;inset:0;width:100%;height:100%;overflow:visible;color:var(--brass);z-index:-1}
+@media(prefers-reduced-motion:no-preference){
+ .portico img{transition:transform 1.3s var(--ease)}
+ .forecourt:has(a:is(:hover,:focus-visible)) .portico img{transform:scale(1.05)}
+ .meridian g:last-child{animation:shine 5s alternate ease-in-out infinite}
+ @keyframes shine{from{opacity:.44}to{opacity:1}}
+}
+.invitation{grid-area:3/1;align-self:start;margin-top:clamp(1.6rem,5.5svh,4rem);width:max-content}
 .proscenium .admission{
- font:500 1.08rem var(--font-ui);display:inline-flex;align-items:center;justify-content:space-between;
- gap:2.7rem;border-radius:4rem;padding:.6rem 1.65rem;min-height:56px;
- background:var(--black);color:var(--ivory);margin-top:clamp(2rem,6svh,4rem)
+ display:flex;align-items:center;justify-content:space-between;gap:2.4rem;
+ padding:.65rem 1.5rem;min-height:56px;background:#f3d7a4;color:#11221d;
+ font:400 1.08rem var(--font-ui)
 }
-.admission span{color:var(--orange);font:1.65em Georgia,serif}
-.proscenium figure{margin:0 5.5vw 0 0;padding:4rem 0 3rem;min-width:0;position:relative}
-.poster-art{position:relative;isolation:isolate}
-.poster-art:before{
- content:"";position:absolute;z-index:-1;top:50%;left:50%;transform:translate(-50%,-50%);
- width:121%;aspect-ratio:1;border-radius:50%;
- background:repeating-radial-gradient(circle,var(--orange) 0 .32vw,var(--black) .36vw .89vw,var(--orange) .93vw);
- pointer-events:none
+.admission span{font:1.7rem Georgia,serif;line-height:1}
+.invitation small{display:block;font:400 .8rem/1.5 var(--font-ui);letter-spacing:.07em;margin-top:1rem;text-align:center;color:#e6dfcc}
+.proscenium .admission:is(:hover,:focus-visible){background:var(--ivory)}
+.proscenium figure,.proscenium nav{margin:0;padding-block:1.45rem;background:#101b18;border-block:1px solid var(--rule)}
+.proscenium figure{display:flex;align-items:center;gap:1.5vw;padding-left:6vw}
+.poster-art{width:min(9vw,9rem)}
+.poster-art button{display:block;width:100%;padding:0;border:none;background:none;cursor:zoom-in;outline:1px solid var(--rule);outline-offset:3px}
+.poster-art img{width:100%;height:auto}
+.proscenium figcaption a{display:block;color:var(--ivory);font:400 clamp(1.03rem,1.5vw,1.5rem)/1.15 var(--font-display);min-height:44px}
+.proscenium figcaption span{display:block;color:var(--brass);font-size:.66rem;margin-top:.55rem}
+.proscenium nav{display:grid;grid-template-columns:1fr 1.35fr 1.25fr;padding-right:6vw}
+.proscenium nav a{display:flex;gap:1vw;align-items:center;justify-content:center;border-left:1px solid var(--rule);min-height:44px;font:400 clamp(1rem,1.4vw,1.6rem) var(--font-display)}
+.proscenium nav i{font:400 .75rem var(--font-ui);letter-spacing:.1em;color:var(--brass)}
+.proscenium nav a:hover,.proscenium figcaption a:hover{color:var(--brass)}
+.proscenium a:focus-visible,.poster-art button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+@media(min-width:596px) and (max-width:980px){
+ .proscenium nav a{flex-direction:column;gap:.3rem;text-align:center;padding-inline:.65rem;text-wrap:balance;font-size:.94rem}
+ .proscenium figure{padding-inline:3vw 1.25vw}
+ .poster-art{min-width:78px}
+ .proscenium figcaption a{font-size:.95rem}
 }
-.poster-art button{display:block;width:100%;padding:0;border:none;background:var(--black);cursor:zoom-in;box-shadow:0 0 0 .54vw var(--black)}
-.poster-art img{display:block;width:100%;height:auto}
-.proscenium figcaption{position:relative;background:var(--black);color:var(--ivory);box-shadow:0 0 0 .54vw var(--black)}
-.proscenium figcaption a{display:flex;align-items:center;gap:.26em;min-height:54px;padding:0 .6rem;font:1.35rem var(--font-display)}
-.proscenium figcaption span{margin-left:auto;font-size:.68rem}
-.proscenium nav{position:relative;display:grid;grid-column:1/-1;grid-template-columns:repeat(3,1fr);background:var(--black);padding:0 5.5vw env(safe-area-inset-bottom);border-top:1px solid #fff3}
-.proscenium nav a{display:flex;gap:1rem;align-items:center;justify-content:center;min-height:clamp(78px,12svh,128px);font:400 clamp(1rem,1.55vw,1.7rem) var(--font-display)}
-.proscenium nav a+a{border-left:1px solid #fff3}
-.proscenium nav i{font:500 .78rem var(--font-ui);letter-spacing:.1em;color:var(--orange)}
-.proscenium nav a:hover,.proscenium figcaption a:hover{color:#ff955e}
-.proscenium a:focus-visible,.poster-art button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-@media(max-width:800px) and (orientation:portrait), (max-width:640px){
- .proscenium{display:flex;flex-direction:column;padding-top:calc(3.9rem + env(safe-area-inset-top));gap:0}
- .proscenium:before{inset:calc(3.9rem + env(safe-area-inset-top)) 0 50%}
- .inscription{display:contents}
- .proscenium h1{width:100%;padding:clamp(1.4rem,4svh,3rem) 0 1rem;text-align:center;font-size:min(20vw,10svh);margin:auto 0 0;position:relative;z-index:1}
- .proscenium h1 span{justify-content:center;margin-bottom:1rem;letter-spacing:.3em;font-size:.68rem}
- .proscenium h1 em{font-size:.675em}
- .proscenium figure{width:min(89vw,58svh);margin:0;padding:1.5rem 0 0}
- .poster-art:before{width:145%;top:50%;background:repeating-radial-gradient(circle,var(--orange) 0 .74vw,var(--black) .88vw 2vw,var(--orange) 2.12vw);clip-path:inset(25% 0 30%)}
- .poster-art button,.proscenium figcaption{box-shadow:0 0 0 1vw var(--black)}
- .proscenium figcaption a{font-size:1.02rem;padding:0;min-height:48px}
- .proscenium figcaption span{font-size:.6rem;letter-spacing:.09em}
- .proscenium .admission{order:2;background:var(--orange);color:var(--black);margin:1rem auto auto;min-height:50px;font-size:1rem}
- .admission span{color:inherit}
- .proscenium nav{order:3;width:100%;text-align:center;margin-top:1.8rem;padding-inline:0}
- .proscenium nav a{padding:1rem .35rem;flex-direction:column;justify-content:flex-start;gap:.5rem;font:400 clamp(.88rem,3.9vw,1.12rem)/1.14 var(--font-display);text-wrap:balance}
- .proscenium nav i{font-size:.68rem}
+@media(max-width:800px) and (orientation:portrait),(max-width:595px){
+ .proscenium{display:flex;flex-direction:column;padding-top:calc(3.9rem + env(safe-area-inset-top))}
+ .forecourt{display:flex;flex-direction:column;justify-content:center;width:100%;padding:2rem 0;min-height:calc(100svh - 3.9rem - env(safe-area-inset-top));text-align:center}
+ .proscenium h1{font-size:clamp(2.9rem,min(14vw,7.5svh),5rem)}
+ .proscenium h1 span{justify-content:center;margin:0 auto 1rem;letter-spacing:.23em;font-size:.68rem}
+ .proscenium h1 span:after{content:"";width:3.2rem;height:1px;background:currentColor}
+ .portico{width:min(77vw,43svh);margin:2.5rem 0 .4rem;border-radius:50% 50% 0 0/58% 58% 0 0;aspect-ratio:1.16;padding:.3rem}
+ .portico:before{inset:-.65rem}
+ .portico:after{top:-.65rem;width:.85rem;height:.85rem;border-width:3px}
+ .invitation{margin:2rem auto 0}
+ .proscenium .admission{min-height:52px;font-size:1rem}
+ .invitation small{margin-top:.6rem}
+ .proscenium figure{justify-content:center;gap:1.8rem;padding:1.4rem 0}
+ .poster-art{width:6.4rem}
+ .proscenium nav{padding:0 0 env(safe-area-inset-bottom);border-top:0;grid-template-columns:repeat(3,1fr)}
+ .proscenium nav a{padding:1.2rem .35rem;flex-direction:column;justify-content:flex-start;text-align:center;gap:.5rem;font:400 clamp(.88rem,3.9vw,1.12rem)/1.14 var(--font-display);text-wrap:balance}
+ .proscenium nav i{font-size:.66rem}
+}
+@media(max-height:680px) and (max-width:595px){
+ .forecourt{padding:1.2rem 0}
+ .proscenium h1 span{margin-bottom:.7rem}
+ .portico{margin-top:1.9rem}
+ .invitation{margin-top:1.6rem}
+}
+@media(min-width:596px) and (max-height:560px){
+ .portada .site-header .wrap{padding:calc(.25rem + env(safe-area-inset-top)) 0 .25rem}
+ .proscenium{padding-top:calc(3.5rem + env(safe-area-inset-top))}
+ .proscenium h1{font-size:6.6vw}
+ .forecourt{padding-block:2.4rem;min-height:calc(100svh - 3.5rem)}
+ .invitation{margin-top:1rem}
+ .proscenium .admission{min-height:44px}
+ .proscenium nav a{font-size:.92rem}
+ .proscenium nav,.proscenium figure{padding-block:.8rem}
 }
 /* Un único trazo para los enlaces, incluso si la fuente no incluye flechas. */
 .proscenium figcaption span:after,.directory>a b:after{
@@ -77,25 +118,6 @@ body.portada{background:#131514;color:#faf1e2}
  linear-gradient(currentColor 0 0) top right/1.5px 85%,
  linear-gradient(135deg,transparent 45%,currentColor 46% 54%,transparent 55%);
  background-repeat:no-repeat
-}
-@media(max-height:755px) and (max-width:640px){
- .proscenium h1{padding:1.1rem 0 .5rem}
- .proscenium h1 span{margin-bottom:.6rem}
- .proscenium .admission{margin-top:.4rem}
- .proscenium nav{margin-top:1rem}
- .proscenium nav a{padding:.75rem .3rem}
-}
-@media(min-width:641px) and (max-height:560px) and (orientation:landscape){
- .portada .site-header .wrap{padding:calc(.25rem + env(safe-area-inset-top)) 0 .25rem}
- .proscenium{padding-top:calc(3.5rem + env(safe-area-inset-top))}
- .proscenium:before{top:calc(3.5rem + env(safe-area-inset-top))}
- .proscenium figure{width:min(47vw,102svh);padding:.7rem 0 .35rem}
- .proscenium figcaption a{min-height:40px;font-size:.96rem}
- .proscenium figcaption span{font-size:.58rem}
- .inscription{padding-block:.7rem}
- .proscenium h1 span{margin-bottom:.85rem}
- .proscenium .admission{min-height:44px;margin-top:1rem;padding:.3rem 1.15rem;font-size:.95rem}
- .proscenium nav a{min-height:54px;gap:.6rem;font-size:.9rem}
 }
 .directory{scroll-margin-top:2rem;width:min(87vw,70rem);margin:12svh auto;text-align:left}
 .directory h2{font:400 clamp(2.25rem,5.5vw,6rem)/1.1 var(--font-display);letter-spacing:-.06em;margin-bottom:.6em}
@@ -340,9 +362,9 @@ body.estilo-terrestre .filo-room-cover{box-shadow:0 2rem 3rem #0006,0 0 0 8px #2
 body .chapel .nave .study-all{min-height:44px}
 @media(min-width:960px){
  main.filo-index{width:min(90vw,76rem)}
- .filo-index .filo-collection-hero{display:grid;grid-template-columns:38fr 56fr;column-gap:6%;grid-template-rows:1fr auto 1fr;text-align:left;align-items:center;min-height:66svh}
+ .filo-index .filo-collection-hero{display:grid;grid-template-columns:38fr 56fr;column-gap:6%;grid-template-rows:1fr auto auto 1fr;text-align:left;align-items:center;min-height:66svh}
  .filo-index .filo-collection-hero h1{font-size:min(5.9vw,5rem);margin:.3em 0;white-space:nowrap}
- .filo-index .filo-room-cover{grid-area:1/2/4/3;width:96%}
+ .filo-index .filo-room-cover{grid-area:1/2/5/3;width:96%}
  .filo-index .filo-collection-hero .fases-kicker{align-self:end}
  .filo-index .filo-collection-hero .fases-entry{justify-self:start;align-self:start;margin:1rem 0}
 }

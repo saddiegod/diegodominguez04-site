@@ -19,20 +19,29 @@ export async function visit(root){
   const building=new T.Group();
   scene.add(building);
   const open=palace(building,t);
-  garden(t);
   t.finish(building);
+  const park=new T.Group();
+  building.add(park);
+  const breeze=garden(t,park);
   const sun=new T.DirectionalLight(0xffe4bb,3.1);
-  sun.position.set(-12,18,14);
+  sun.position.set(-16,27,29);
+  sun.target.position.set(0,0,9);scene.add(sun.target);
   sun.castShadow=true;
   sun.shadow.mapSize.setScalar(compact?1024:2048);
-  Object.assign(sun.shadow.camera,{left:-17,right:17,top:16,bottom:-15,near:.3,far:55});
+  Object.assign(sun.shadow.camera,{left:-26,right:28,top:25,bottom:-21,near:.3,far:76});
   sun.shadow.normalBias=.025;
   sun.shadow.bias=-.00022;
   const skylight=new T.PointLight(0xffedd4,81,19,1.7);
   skylight.position.set(0,8,-6);
   scene.add(sun,new T.HemisphereLight(0xfff9f3,0xf1d4b7,1.98),skylight);
   renderer.shadowMap.needsUpdate=true;
-  const wake=walk(root,(p,eye)=>{
+  let shadowsBaked=false;
+  const wake=walk(root,(p,eye,time)=>{
+    if(!shadowsBaked&&p.z> -7){
+      renderer.shadowMap.needsUpdate=true;
+      shadowsBaked=true;
+    }
+    breeze(time,p);
     camera.position.set(p.x,eye,p.z);
     camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
     renderer.render(scene,camera);
