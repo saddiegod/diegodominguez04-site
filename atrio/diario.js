@@ -1,4 +1,4 @@
-import {clues,discoveries,total,condition} from './secretos.mjs';
+import {discoveries,total,condition} from './secretos.mjs';
 
 const effects=detail=>document.dispatchEvent(new CustomEvent('museum-effect',{detail}));
 const actions={
@@ -12,7 +12,7 @@ export function diary(root,player,storage,night){
   const find=s=>root.querySelector(s);
   const album=find('.album'),badge=find('[data-log]'),letter=find('.letter'),seal=find('.seal');
   const pages=new Map([...letter.querySelectorAll('section')].map(el=>[el.dataset.leaf,el]));
-  const log=discoveries(storage),entries=[];
+  const log=discoveries(storage);
   const reward=root.querySelectorAll('[data-night]');
   const keys=document.createElement('div'),audio=document.createElement('button');
   keys.className='ivories';keys.role='group';keys.setAttribute('aria-label','Piano');
@@ -40,18 +40,6 @@ export function diary(root,player,storage,night){
       button.hidden=!log.complete;
       button.textContent=player.p.night?'Regresar al jardín de día':'La hora azul · Visitar el jardín';
     }
-    for(const [id,row,label] of entries){
-      row.classList.toggle('found',log.found.has(id));
-      row.querySelector('summary').textContent=log.found.has(id)?'✦  '+pages.get(id).querySelector('h2').textContent:label;
-    }
-  }
-  for(const [index,[id,title,hint]] of clues.entries()){
-    const item=document.createElement('details');
-    item.innerHTML='<summary></summary><p></p>';
-    item.querySelector('p').textContent=hint;
-    const read=pages.get(id).querySelector('a').cloneNode(true);
-    item.append(read);find('.stamps').append(item);
-    entries.push([id,item,String(index+1).padStart(2,'0')+'   '+title]);
   }
   for(const button of reward)button.onclick=()=>{
     if(!log.complete)return;
@@ -75,7 +63,7 @@ export function diary(root,player,storage,night){
     }
     if(mode(item)==='cards'){
       badge.click();
-      const row=entries.find(([id])=>id===item.id)[1];row.open=true;row.scrollIntoView({block:'center'});
+      album.querySelector('p').textContent='La partida del Tenampa te dará la pista que falta.';
       return;
     }
     player.stop();

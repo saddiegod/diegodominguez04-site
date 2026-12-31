@@ -45,3 +45,14 @@ export function gallerySpace(rooms,x,z){
   }
   return false;
 }
+
+// An open threshold exposes its entire gallery *before* the camera crosses it.
+// Each room needs both end walls, irrespective of the length of its neighbour.
+export function sightlines(rooms,z){
+  for(const r of rooms){
+    const visible=(z<r.start+7||r.gate.progress>0)&&(z>r.end-7||rooms[r.i+1]?.gate.progress>0);
+    r.visible=visible;
+    r.preload=visible||z<r.start+19&&z>r.end-19;
+    r.entry.visible=visible||(r.i===0?z>r.start:rooms[r.i-1].visible);
+  }
+}

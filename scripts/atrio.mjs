@@ -45,21 +45,19 @@ export function entrance(rooms,e,notes){
       <a href="${path}#lista">Ver la sala →</a></div></section>`;
   }).join('');
   return `<section id="atrio" aria-label="Entrada al museo">
-    <div class="portada"><a href="/museo/">← Salir</a><button hidden data-edition>Visita editorial</button></div>
+    <div class="portada"><a href="/">← Salir</a><button hidden data-edition>Visita editorial</button></div>
     <div class="music-park"></div>
     <div class="paseo" hidden data-gallery="${e(JSON.stringify(collection))}">
       <button data-map>Salas</button>
       <button data-log aria-haspopup="dialog" aria-label="Secretos encontrados"><span aria-hidden="true">✦</span> <b></b></button>
-      <dialog class="album" aria-label="Secretos del museo">
+      <dialog class="album" aria-label="Cuaderno de visita">
         <form method="dialog"><button aria-label="Cerrar secretos">×</button></form>
-        <div class="album-top"><small>CUADERNO DE VISITA</small><h2>Secretos del museo</h2><p></p><progress aria-label="Secretos encontrados"></progress></div>
+        <div class="album-top"><small>MUSEO DIEGO DOMÍNGUEZ</small><h2>Cuaderno de visita</h2><p></p><progress aria-label="Secretos encontrados"></progress></div>
         <button data-night hidden>La hora azul · Visitar el jardín</button>
-        <div class="stamps"></div>
       </dialog>
       <dialog class="directory" aria-label="Salas del museo">
         <form method="dialog"><button aria-label="Cerrar salas">×</button></form>
         <h2>Recorrido</h2><div class="destinations" aria-label="Jardines"></div><nav></nav>
-        <h3>Salas laterales</h3><div class="annexes"></div>
       </dialog>
       <button data-rest hidden>Sentarse</button>
       <dialog class="epitaph" aria-labelledby="final-title">

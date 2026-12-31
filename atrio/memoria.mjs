@@ -3,7 +3,7 @@ export function memory(rooms,store){
   const key='museo:pasillos';
   const route=rooms.slice(0,-1);
   const stamp=r=>r.works.map(w=>w.key).join('/');
-  let visits=new Set(),entered;
+  let visits=new Set(),entered,recorded=false;
   try{visits=new Set(JSON.parse(store.getItem(key)||'[]'))}catch{}
   function update(z){
     const r=route.find(r=>z<=r.start&&z>r.end);
@@ -16,7 +16,10 @@ export function memory(rooms,store){
     }
   }
   function complete(){
-    if(route.every(r=>visits.has(stamp(r))))return true;
+    if(route.every(r=>visits.has(stamp(r)))){
+      if(!recorded)try{store?.setItem('museo:lectura-completa','1')}catch{}
+      recorded=true;return true;
+    }
     try{return store.getItem('museo:lectura-completa')==='1'}catch{return false}
   }
   return {update,complete};

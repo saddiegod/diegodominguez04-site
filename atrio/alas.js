@@ -7,7 +7,7 @@ import {farewell,ending} from './despedida.js';
 import * as T from 'three';
 import {animateDoor,ease,exterior} from './recorrido.mjs';
 import {findLeaf} from './huellas.mjs';
-import {layout,gallerySpace} from './plano.mjs';
+import {layout,sightlines,gallerySpace} from './plano.mjs';
 import {buildRoom,threshold} from './galerias.js';
 import {motifs} from './motivos.js';
 import {hang,viewer} from './obras.js';
@@ -90,10 +90,10 @@ export function galleries(root,t,scene,camera,building){
       document.dispatchEvent(new CustomEvent('museum-score',{detail:track}));
     }
     let target=null,best=Infinity;
+    sightlines(rooms,p.z);
     for(const r of rooms){
-      const visible=(p.z<r.start+7||r.gate.progress>0)&&(p.z>r.end-7||rooms[r.i+1]?.gate.progress>0);
-      r.entry.visible=Math.abs(p.z-r.start)<Math.max(42,r.length+8)||visible||r.i===active?.i+1;
-      if(visible)prepare(r);
+      const {visible,preload}=r;
+      if(preload)prepare(r);
       if(!r.space)continue;
       r.space.visible=visible;
       for(const a of r.annexes){
@@ -101,7 +101,7 @@ export function galleries(root,t,scene,camera,building){
         const distance=Math.abs(p.z-a.mid);
         const seen=visible&&distance<Math.max(10,(a.wall-p.x*a.side)*1.7+4);
         a.backing.visible=!seen;
-        if(seen&&!a.space)chamber(t,a,materials,r.space);
+        if(preload&&!a.space)chamber(t,a,materials,r.space);
         if(!a.space)continue;
         a.space.visible=seen;
         if(!seen)continue;
@@ -112,7 +112,7 @@ export function galleries(root,t,scene,camera,building){
       if(visible&&r.orbit)r.orbit.rotation.z=instant?0:performance.now()*.00038;
       for(const f of r.frames){
         const dz=p.z-f.work.z,dx=p.x-f.x;
-        if(visible)f.load(Math.abs(dz));
+        if(preload)f.load(Math.abs(dz));
         else f.unload();
         if(r!==active||side)continue;
         const d=Math.hypot(dx,dz);
@@ -173,7 +173,7 @@ export function galleries(root,t,scene,camera,building){
         context.started();wake();
       };
       link.onclick=enter;
-      directory.querySelector(target.annex?'.annexes':target.key?'.destinations':'nav').append(link);
+      if(!target.annex)directory.querySelector(target.key?'.destinations':'nav').append(link);
       if(key===requested)enter();
     }
   }
