@@ -25,7 +25,7 @@
     }
     add('h2','Por poema');
     const rows=add('ul','');
-    poems.forEach(p=>{const row=add('li','',rows); const link=add('a',p.titulo,row);link.href='/#'+p.id;
+    poems.forEach(p=>{const row=add('li','',rows); const link=add('a',p.titulo,row);link.href='/365/#'+(p.id==='poema-22'?'poema-titulo-22':p.id);
       row.append(document.createTextNode(stats.has(p.id)?' · '+Number(stats.get(p.id).avg).toFixed(2)+' ('+stats.get(p.id).count+' votos)':' · Sin votos'));
     });
   } catch { status.textContent='El reporte todavía no está disponible.'; }

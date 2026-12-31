@@ -135,3 +135,14 @@ El autor aprobó La última luz. Pidió omitir la fase 7 y autorizó las fases 8
 Rama fase8-ambientes desde 3540b1e. Se conserva Umbral para la entrada y la despedida. El paseo reutiliza las grabaciones locales acreditadas en /musica/ para la colección permanente, la sala lunar, Filosofando, las dos mitades de las escenas y el tríptico. El mismo reproductor baja el volumen antes del cambio y recupera la posición por pieza durante la sesión. El lector atenúa el sonido y el epitafio conserva su silencio. El navegador puede exigir un primer gesto para iniciar el audio.
 
 La placa de Hogar y su visor muestran la dedicatoria existente a Dora María. Se conservaron la pintura, el homenaje, los accesos ocultos y sus pistas. Compilación y 53 pruebas correctas en local. Inspección en WebKit móvil de la entrada y las salas.
+
+[Vista previa de la fase 8](https://82264ea8.museo-diego-2004.pages.dev/museo/sala/) · [Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52927977517) · 60faf02. Se comprobó el cambio de las siete grabaciones al recorrer las salas en WebKit, el silencio al llegar al epitafio y la salida exterior. La vista previa no admite siempre la descarga parcial de audio, lo que motivó la corrección de la fase 9.
+
+## Fase 9 · Auditoría integral
+
+Rama fase9-auditoria. Se revisaron las rutas internas, los versos, los folios, la navegación ilustrada, las imágenes y sus proporciones, los controles, los límites del paseo, el sonido, el recuerdo de lectura y las funciones de participación. Se probó el informe con una base temporal y se mantuvieron aislados los datos de visitantes.
+
+- El lector y el cuaderno reconocen el antiguo identificador de febrero. Se conservan los registros anteriores y se da prioridad a los nuevos. El informe de D1 agrupa las valoraciones del mismo lector sin escribir en la base. Los enlaces del informe apuntan al libro y distinguen el título 22 del número de folio.
+- La reanudación musical solo busca una posición ya cargada. Si no está disponible, comienza la pista desde el principio. Hay reintento tras fallo de reproducción. Se comprobó en WebKit con un servidor que devuelve el archivo completo. Los avisos de envío tardíos ya no pasan a otro poema.
+- Las pinturas pueden usar su miniatura al fallar la carga grande. Si se pierde el contexto gráfico, se cierran los diálogos y se vuelve a la visita editorial. Chromium sin WebGL abrió los diez destinos alternativos.
+- WebKit móvil emulado a 375, 390, 400 y 430 px. Inicio, lector, búsqueda por fecha, avance, retroceso, Hogar, homenaje y cédula editorial sin desbordamiento horizontal. Se comprobó la recuperación de un marcador antiguo. Sin iPhone físico ni medición de rendimiento en hardware iOS.

@@ -66,17 +66,19 @@ export function hang(t,room,w,index,group){
   const plaque=new T.Mesh(new T.PlaneGeometry(1.4,.245),new T.MeshBasicMaterial({map:label}));
   plaque.position.set(plateX,plateY,.012);stand.add(plaque);
   group.add(stand);
-  let pending,loaded=0;
+  let pending,loaded=0,retryAfter=0;
   function load(distance){
     const quality=distance<13?2:1;
-    if(pending||loaded===quality||(loaded===2&&distance<18))return;
+    if(retryAfter>Date.now()||pending||loaded===quality||(loaded===2&&distance<18))return;
     const art=pending=new Image();
     art.decoding='async';
     art.fetchPriority=quality===1?'low':'auto';
     art.onload=()=>{
       if(art!==pending)return;
-      pending=null;loaded=quality;
-      const limit=quality===1?256:room.i===3?720:1024;
+      pending=null;
+      loaded=art.src.endsWith('-mini.webp')?1:quality;
+      if(loaded<quality)retryAfter=Date.now()+15000;
+      const limit=loaded===1?256:room.i===3?720:1024;
       const W=Math.round(limit*Math.min(1,width/h)),H=Math.round(limit*Math.min(1,h/width));
       const map=canvasMap(W,H,c=>{
         // Only transparent areas (e.g. the lunar drawings) reveal the ground.
@@ -89,8 +91,14 @@ export function hang(t,room,w,index,group){
       room.redraw();
     };
     art.onerror=()=>{
-      if(art.src.endsWith('-mini.webp')){art.src=w.cover;return}
-      pending=null;loaded=quality;
+      if(art!==pending)return;
+      if(!art.dataset.retry){
+        art.dataset.retry='1';
+        if(art.src.endsWith('-mini.webp')){art.src=w.cover;return}
+        if(!loaded&&w.cover.endsWith('.webp')){art.src=w.cover.replace('.webp','-mini.webp');return}
+      }
+      pending=null;
+      retryAfter=Date.now()+15000;
     };
     art.src=quality===1?w.cover.replace('.webp','-mini.webp'):w.cover;
   }

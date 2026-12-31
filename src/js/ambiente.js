@@ -108,16 +108,30 @@
   }
   // WebKit puede empezar a reproducir durante una búsqueda de posición.
   music.addEventListener('playing',playing);
+  music.addEventListener('error',()=>{
+    if(!wanted||changing)return;
+    state(false);
+    button.title='Reintentar · '+tracks[index];
+  });
   async function play(){
     const request=++attempt;
     clearTimeout(timer);
     changing=false;
     wanted=true;
-    if(!music.src||!music.src.endsWith("/"+track+".mp3")){
+    if(music.error||!music.src||!music.src.endsWith("/"+track+".mp3")){
       music.src='/audio/'+track+'.mp3';
-      music.onloadedmetadata=()=>{
+      music.oncanplay=()=>{
+        music.oncanplay=null;
+        // Some preview servers ignore Range requests. Never seek beyond the buffer.
         const point=Number(read('tiempo-'+track));
-        if(point>0&&point<music.duration)music.currentTime=point;
+        if(point>0&&point<music.duration){
+          for(let i=0;i<music.buffered.length;i++){
+            if(music.buffered.start(i)<=point&&point<music.buffered.end(i)){
+              music.currentTime=point;
+              break;
+            }
+          }
+        }
       };
     }
     try{
@@ -163,7 +177,7 @@
   }
   if(room)window.addEventListener('museum-exit',()=>fade(0));
   button.onclick=()=>{
-    if(music.paused||!wanted){preference(false);return play()}
+    if(music.error||music.paused||!wanted){preference(false);return play()}
     clearTimeout(timer);changing=false;
     wanted=false;
     state(false);
