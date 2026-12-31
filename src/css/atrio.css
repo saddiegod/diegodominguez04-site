@@ -1,0 +1,35 @@
+#atrio{position:fixed;inset:0;overflow:auto;z-index:5;background:#f6f1e7;color:#302517;overscroll-behavior:contain}
+body:has(:target) #atrio,body:has(#room:not([hidden])) #atrio{display:none}
+body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,header){display:none}
+#atrio a,#atrio button{font:400 15px Outfit,sans-serif}
+#atrio :is(button,a):focus-visible{outline:3px double #ce8b35}
+.portada{position:fixed;top:calc(18px + var(--top));left:4vw;right:4vw;display:flex;justify-content:space-between;z-index:1;pointer-events:none}
+.portada>*,#atrio [data-out]{pointer-events:auto;padding:0 1.25rem;border:1px solid #fff9;border-radius:30px;background:#fffbf0eb;box-shadow:0 2px 14px #391c0720;color:#432f1b}
+#atrio :is(button,a):hover{color:#875017}
+.paseo canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.paseo canvas:active{cursor:grabbing}
+.paseo{position:absolute;inset:0;overflow:hidden}
+.paso{position:absolute;inset:auto 0 0;text-align:center;padding:5rem 0 calc(22px + var(--bottom));background:linear-gradient(transparent,#1e150c97 60%,#180f09c2);pointer-events:none;color:#fffaf1}
+.paso p{margin:0 0 1rem;font:italic clamp(1.45rem,3.5vw,2.3rem) Fraunces,serif;text-shadow:0 1px 9px #180d06}
+#atrio [data-cross]{display:inline-flex;align-items:center;gap:1.3rem;background:#fff9eb;color:#332919;border-radius:40px;padding:0 1.6rem;min-height:50px;pointer-events:auto}
+#atrio [data-cross]:hover{background:#f3dba7}
+.paso span{font:1.3rem Georgia}
+.paso small{display:block;text-transform:none;letter-spacing:.04em;color:#fff9ea;margin-top:.8rem;font-size:13px}
+#atrio [data-out]{position:absolute;left:4vw;top:calc(72px + var(--top));font-size:13px}
+.frontispicio{background:linear-gradient(90deg,#0f100dd9,transparent 80%),url(/img/atrio/portico.webp) center 45%/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:8rem 8vw 4rem;color:#fff6db;min-height:56svh}
+.frontispicio h1{font-size:clamp(3rem,8vw,7.5rem);line-height:.93}
+.guia nav{max-width:70rem;margin:auto;padding:2rem 6vw 5rem}
+ .guia nav section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding:4rem 0;border-bottom:1px solid #b6a990}
+.guia nav section:nth-child(even) .lamina{order:2}
+.guia nav img{width:100%;max-height:58svh;object-fit:contain;box-shadow:0 12px 28px #30251720}
+.guia nav small{color:#865834}
+.guia blockquote{font:italic 1.16rem/1.6 "Source Serif 4",Georgia,serif;margin:1.75rem 0 1rem}
+.guia nav div a{margin-right:1.5rem;border-bottom:1px solid #9e773e}
+@media(max-width:640px){
+  .guia nav section{display:block;padding:2rem 0}
+  .guia nav img{max-height:38svh}
+  .guia nav div{margin-top:1.25rem}
+  .guia blockquote{margin:1rem 0}
+  .frontispicio{padding-bottom:2rem;min-height:48svh}
+}
+@media(max-height:520px){.paso{padding:2rem 0 .8rem}.paso p,.paso small{display:none}.portada{top:8px}}

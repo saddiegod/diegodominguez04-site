@@ -552,4 +552,4 @@ function openRoom(){
   route(true);
   if(window.ResizeObserver)new ResizeObserver(()=>{if(!room.hidden)resize()}).observe(view);
 }
-openRoom();
+if(!document.querySelector('#atrio')||location.hash)openRoom();

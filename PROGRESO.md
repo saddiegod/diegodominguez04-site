@@ -24,3 +24,17 @@ Se conservan identificadores, pinturas y versos. El enlace histórico #poema-22 
 - En Pages, respuesta 200, flujo de escritorio en Chromium y gestos táctiles simulados de ida y vuelta entre los dos primeros poemas. Cloudflare confirmó preview en fase1-libro y producción en main f6df0fb7. API de exposiciones desactivada en preview. Sin escrituras de prueba en servicios en vivo.
 - Limitaciones pendientes de evaluación. Sin iPhone físico. El marcador depende del almacenamiento del navegador y del origen de la vista previa. Guarda poema y posición vertical, no cada estado interactivo de una escena. Si no carga una ilustración se ofrece el manuscrito. No se enviaron comentarios ni calificaciones reales.
 - **Pendiente de aprobación del autor.** Sin integración en main. No iniciar la fase 2 sin indicación.
+
+## Fase 2 · Motor gráfico y arquitectura virtual
+
+El autor aprobó la Fase 1 y autorizó continuar. Rama fase2-arquitectura creada desde 9a1a6f9 de fase1-libro. Main permanecía en 6e1ffb8. Se conserva el libro aprobado en esta vista previa.
+
+El motor anterior compone las galerías sobre planos WebGL con texturas pintadas en 2D. Se mantiene para las cinco salas existentes. El nuevo motor de entrada usa Three.js y esbuild, cargado bajo demanda solo en /museo/sala/ sin fragmento. El paso a #sala cierra el documento 3D antes de abrir la galería para evitar mantener dos motores en memoria. Los enlaces antiguos a cuadros, plano e índices se conservan.
+
+La referencia es ultima-luz.webp de Mi vida. Reinterpretación diurna de la cúpula, arquería triple, escalinata, rocas y pinos. Pórtico clásico de piedra, hojas de madera, latón y verde, rotonda con óculo, ventanas, bancos y taracea de mármol. Dimensiones en metros. Sombras precalculadas en la primera vista, geometrías fijas agrupadas por material, resolución limitada y renderizado al interactuar. Exterior y entrada guiada con botón, arrastre, flechas y movimiento reducido. Créditos de recursos CC0 y licencia de Three.js en src/img/atrio. La cubierta editorial procede del modelo nuevo. Los pinos se renderizaron en Blender a partir de un modelo CC0 para reducir la geometría móvil.
+
+Sin WebGL 2, ante pérdida del contexto o mediante ?editorial se ofrece una visita con composiciones, fragmentos y enlaces del catálogo. No se han cambiado versos, pinturas originales ni servidores de datos.
+
+Pruebas locales con npm ci, npm run build, npm test (36/36), git diff --check. Nuevas pruebas de geometría del recorrido, índices y recursos. Chromium de escritorio y WebKit móvil emulado a 390 px para el paso al vestíbulo y la sala. Edición editorial en WebKit a 375, 390, 400 y 430 px. Los diez accesos editoriales se verificaron en Chromium sin WebGL. Se corrigieron árboles que ocultaban el friso y cornisas que obstruían el óculo.
+
+Límites de la fase. La entrada sigue un eje guiado y permite girar la mirada. Las galerías conservan su arquitectura previa hasta la fase 3. La libre exploración corresponde a la fase 4. Sin mediciones de rendimiento en iPhone físico. No comenzar otra fase sin aprobación.
