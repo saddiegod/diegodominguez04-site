@@ -1,0 +1,24 @@
+#atrio [data-jump]{
+  display:none;position:absolute;bottom:calc(24px + var(--bottom));right:max(3.2vw,env(safe-area-inset-right));
+  width:56px;height:56px;border-radius:50%;padding:0;align-content:center;justify-items:center;gap:1px;
+  font:500 11px Outfit,sans-serif;letter-spacing:.02em;color:#ffebbc;
+  border:1px solid #f9d696cc;background:#15382de3;box-shadow:0 3px 14px #19120736;
+  touch-action:none;-webkit-touch-callout:none;
+}
+#atrio [data-jump]:is(:hover,.airborne){color:#fff4df;background:#795527f5}
+#atrio .brujula.sprinting{border-color:#ffe8a8;background:#103328b5;box-shadow:0 0 0 3px #f4cb8070}
+#atrio .brujula.sprinting span{background:#ffe6b0}
+#atrio .brujula.sprinting:before{content:'⌃';text-shadow:0 -5px currentColor}
+@media (any-pointer:coarse),(max-width:740px){
+  #atrio:not(.seated) [data-jump]{display:grid}
+  #atrio [data-north]{bottom:calc(90px + var(--bottom));width:44px;height:44px}
+  #atrio:not(:has(.paseo[hidden])) .music-park{bottom:calc(144px + var(--bottom))}
+  #atrio [data-jump]{right:max(calc(4vw - 6px),env(safe-area-inset-right))}
+  #atrio .paso small{margin-inline:auto;max-width:75%;text-wrap:balance;line-height:1.4}
+}
+@media(max-width:540px){
+  #atrio.walking .paso{padding-inline:calc(4vw + 104px) calc(4vw + 56px)}
+}
+@media(max-height:520px){
+  #atrio:not(.walking) .paso small{display:block;margin:0 auto;max-width:50%;text-wrap:balance}
+}

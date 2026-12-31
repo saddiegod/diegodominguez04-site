@@ -82,7 +82,7 @@ function render(r,i,rooms,e){
 <title>${e(r.titulo)} | Museo Diego Domínguez</title>
 <link rel="icon" href="/img/favicon.svg">
 <link rel="stylesheet" href="/css/tipos.css"><link rel="stylesheet" href="/css/sala.css">
-${i?'':'<link rel="stylesheet" href="/css/atrio.css"><script defer src="/js/entrada.js"></script>'}
+${i?'':'<link rel="stylesheet" href="/css/atrio.css"><link rel="stylesheet" href="/css/salto.css"><script defer src="/js/entrada.js"></script>'}
 <script src="/js/arquitectura.js" defer></script><script src="/js/ambiente.js" defer></script><script src="/js/sala.js" defer></script></head>
 <body data-hall="${i}">
 ${i?'':entrance(rooms,e,notes)}
