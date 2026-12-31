@@ -38,3 +38,9 @@ Sin WebGL 2, ante pérdida del contexto o mediante ?editorial se ofrece una visi
 Pruebas locales con npm ci, npm run build, npm test (36/36), git diff --check. Nuevas pruebas de geometría del recorrido, índices y recursos. Chromium de escritorio y WebKit móvil emulado a 390 px para el paso al vestíbulo y la sala. Edición editorial en WebKit a 375, 390, 400 y 430 px. Los diez accesos editoriales se verificaron en Chromium sin WebGL. Se corrigieron árboles que ocultaban el friso y cornisas que obstruían el óculo.
 
 Límites de la fase. La entrada sigue un eje guiado y permite girar la mirada. Las galerías conservan su arquitectura previa hasta la fase 3. La libre exploración corresponde a la fase 4. Sin mediciones de rendimiento en iPhone físico. No comenzar otra fase sin aprobación.
+
+### Fase 2 · Entrega para evaluación
+
+[Entrada en Pages](https://cfc37ebe.museo-diego-2004.pages.dev/museo/sala/) · [Edición editorial](https://cfc37ebe.museo-diego-2004.pages.dev/museo/sala/?editorial) · [Ejecución de Actions](https://github.com/saddiegod/diegodominguez04-site/actions/runs/52875454713). Código 3c9712a, registro posterior exclusivamente documental. Respuesta HTTP 200 y motor idéntico al compilado local. Entrada y paso a #sala comprobados en Chromium sobre la vista publicada. Capturas de escritorio y móvil entregadas en la conversación. Cloudflare confirmó entorno preview, D1 separada y producción f6df0fb7 en main. Sin cambios en los datos de visitantes.
+
+**Pendiente de evaluación del autor.** Fase 3 sin iniciar. La aprobación de la Fase 1 no incluye publicar en el dominio oficial.
