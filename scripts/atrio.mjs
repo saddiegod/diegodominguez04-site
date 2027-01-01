@@ -9,11 +9,13 @@ function keepsakes(e){
     const id='poema-'+key;
     const n=entries.findIndex(d=>d.id===id);
     const poem=manuscript.split('id="'+id+'"')[1].split('</article>')[0];
-    const lines=poem.split('class="reader-verses">')[1].split(/<br\s*\/?>|<\/p>/)
-      .map(line=>line.replace(/<[^>]*>/g,'').trim()).slice(start,start+count);
+    const full=poem.split('class="reader-verses">')[1].split(/<br\s*\/?>|<\/p>/)
+      .map(line=>line.replace(/<[^>]*>/g,'').trim());
+    const lines=full.slice(start,start+count);
+    const doors=key==='temazcal'?[[17,3],[38,5],[62,3]].map(([n,k])=>'<blockquote hidden>'+full.slice(n,n+k).join('<br>')+'</blockquote>').join(''):'';
     if(lines.length!==count||lines.some(line=>!line))throw Error('Fragmento incompleto en '+id);
     return `<section hidden data-leaf="${key}"><small>365 días, 365 poemas · ${String(entries[n].folio??n+1).padStart(3,'0')}</small>
-      <h2>${e(entries[n].titulo)}</h2><blockquote>${lines.join('<br>')}</blockquote>
+      <h2>${e(entries[n].titulo)}</h2><blockquote>${lines.join('<br>')}</blockquote>${doors}
       <a target="_blank" rel="noopener" href="/365/#${id}">Leer en el libro ↗</a></section>`;
   }).join('');
 }
@@ -22,14 +24,14 @@ function keepsakes(e){
 export function entrance(rooms,e,notes){
   const collection=rooms.map((room,i)=>({
     name:i?room.titulo:'Colección permanente',url:room.url,
-    works:room.items.map(({key,cover,alt,title,caption,page,dimensiones})=>{
+    works:room.items.map(({key,cover,alt,title,caption,page,dimensiones,verse})=>{
       // Keep the frame stable even while only a rounded thumbnail is available.
       // Raster dimensions come from the catalogue. For SVGs, respect the full
       // viewBox, including drawings with a non-zero origin.
       const size=dimensiones??readFileSync('src'+cover,'utf8')
         .match(/\bviewBox\s*=\s*["']([^"']+)["']/)?.[1].trim().split(/[\s,]+/).slice(2).map(Number);
       if(size?.length!==2||!size.every(n=>Number.isFinite(n)&&n>0))throw Error('Dimensiones inválidas en '+cover);
-      return {key,cover,alt,title,caption,page,size,critique:notes[key]};
+      return {key,cover,alt,title,caption,verse,page,size,critique:notes[key]};
     })
   }));
   const links=rooms.map((room,i)=>{

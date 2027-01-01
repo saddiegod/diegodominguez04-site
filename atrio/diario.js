@@ -5,8 +5,14 @@ const actions={
   'antesala-de-mi-muerte':'Encender la tele','hogar':'Saludar al golden','mirarte':'Abrir la carta',
   tenampa:'Examinar la guitarra','introduccion-al-poker':'Voltear las cartas',piano:'Tocar el piano',
   'funcion-de-circo':'Abrir el telón','mascaras-de-vitalidad':'Mirar las máscaras',
-  'dia-de-pago':'Girar la moneda','gato-egipcio':'Acercarse al gato',temazcal:'Observar el vapor',
-  tutankamon:'Mirar el oro'
+  'dia-de-pago':'Girar la moneda','gato-egipcio':'Acercarse al gato',temazcal:'Verter agua en las piedras',
+  tutankamon:'Mirar el oro',purgar:'Avivar el fuego',esencias:'Abrir la vasija',andromeda:'Mirar la luna',
+  'mi-huella':'Observar las flores','zona-de-paz':'Seguir al pez','altar-al-amar':'Encender las velas',
+  mama:'Destapar la olla',familia:'Acercarse a la mesa',sabios:'Abrir el libro',javier:'Tomar café',
+  '2074':'Leer el papel',sabina:'Brindar',cancionero:'Abrir la caja',tahur:'Girar el comodín',
+  'meliflua-melopea-musitando':'Probar el mezcal',fondo:'Acercarse a la barra',
+  'extra-extra':'Leer el periódico','artimanas-liricales':'Mirar las ruedas',
+  'loco-enjaulado':'Explorar la jaula','tragicomedia-griega':'Tomar el laurel','eternas-bellas-artes':'Examinar el atril'
 };
 export function diary(root,player,storage,night){
   const find=s=>root.querySelector(s);
@@ -37,12 +43,12 @@ export function diary(root,player,storage,night){
     const progress=album.querySelector('progress');
     progress.max=total;progress.value=count;
     for(const button of reward){
-      button.hidden=!log.complete;
+      button.hidden=!(log.complete||log.legacy);
       button.textContent=player.p.night?'Regresar al jardín de día':'La hora azul · Visitar el jardín';
     }
   }
   for(const button of reward)button.onclick=()=>{
-    if(!log.complete)return;
+    if(!log.complete&&!log.legacy)return;
     if(album.open)album.close();if(letter.open)letter.close();
     night();refresh();
   };
@@ -54,8 +60,9 @@ export function diary(root,player,storage,night){
   const label=item=>{
     if(mode(item)==='jump')return 'Salta para descubrir';
     if(mode(item)==='cards')return 'Pista de la moneda';
-    return log.found.has(item.id)&&item.id!=='piano'?'Volver a leer':actions[item.id]||'Leer fragmento';
+    return log.found.has(item.id)&&!['piano','temazcal'].includes(item.id)?'Volver a leer':actions[item.id]||'Leer fragmento';
   };
+  let round=0;
   function open(item,leaping=false){
     if(!leaping&&mode(item)==='jump'){
       if(player.p.grounded)find('[data-jump]').click();
@@ -71,6 +78,12 @@ export function diary(root,player,storage,night){
     if(fresh)effects('secret');
     for(const [id,page] of pages)page.hidden=id!==item.id;
     seal.textContent=(fresh?'✦  Descubierto':'✦  Encontrado')+'  ·  '+log.found.size+' / '+total;
+    if(item.id==='temazcal'){
+      const verses=pages.get('temazcal').querySelectorAll('blockquote');
+      verses.forEach((q,i)=>q.hidden=i!==round);
+      seal.textContent='Puerta '+(round+1)+' de 4 · '+log.found.size+' / '+total;
+      round=(round+1)%verses.length;
+    }
     refresh();letter.showModal();letter.scrollTop=0;
   }
   return {open,label,mode,openAfterJump:item=>open(item,true)};

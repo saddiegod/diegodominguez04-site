@@ -22,7 +22,7 @@ export function galleries(root,t,scene,camera,building){
   let active,side,near,show,player,finale,sound,volume=-1,storage,book,air='';
   const seating=benches(rooms);
   const wings=rooms.flatMap(r=>r.annexes);
-  const lamp=new T.PointLight(0xffdf96,0,8,1.8);
+  const lamp=new T.PointLight(0xffdf96,0,13,1.8);
   scene.add(lamp);
   try{storage=localStorage}catch{}
   const history=memory(rooms,storage),last=rooms.at(-1),read={};
@@ -56,6 +56,19 @@ export function galleries(root,t,scene,camera,building){
     r.frames=r.works.map((w,i)=>hang(t,r,w,i,r.space));
     r.redraw=player.wake;
   }
+  function warm(a,r){
+    if(a.queued||a.space)return;
+    // Stagger the two interiors instead of building every prop in the door frame.
+    a.queued=true;
+    const load=()=>{
+      a.queued=false;
+      if(a.space||!r.preload)return;
+      chamber(t,a,materials,r.space);a.space.visible=false;
+      player.wake();
+    };
+    if(window.requestIdleCallback)requestIdleCallback(load,{timeout:800});
+    else setTimeout(load,a.side>0?420:90);
+  }
   function update(p,dt,instant){
     history.update(p.z);unlock();
     const depth=last.start-p.z;
@@ -85,7 +98,9 @@ export function galleries(root,t,scene,camera,building){
       document.dispatchEvent(new CustomEvent('museum-air',{detail:{wind,water}}));
     }
     active=rooms.find(r=>p.z<r.start&&p.z>=r.end);
+    const was=side;
     side=active?.annexes.find(a=>inWing(a,p));
+    if(side!==was&&side)side.began=performance.now()*.001;
     const track=p.night&&p.z>0&&!p.twilight?'luna':side?.score||score(active,p.z);
     if(sound!==track){
       sound=track;
@@ -99,17 +114,31 @@ export function galleries(root,t,scene,camera,building){
       if(!r.space)continue;
       r.space.visible=visible;
       for(const a of r.annexes){
-        // Populate before the line of sight through the near jamb opens.
-        const distance=Math.abs(p.z-a.mid);
-        const seen=visible&&distance<Math.max(10,(a.wall-p.x*a.side)*1.7+4);
-        a.backing.visible=!seen;
-        if(preload&&!a.space)chamber(t,a,materials,r.space);
+        // Door movement, collision and room visibility use the same aperture.
+        const across=p.z-a.mid,depth=p.x*a.side-a.wall;
+        if(a.gate){
+          const prior=a.gate.opening;
+          if(animateDoor(a.gate,{x:across,z:depth},dt,instant)){
+            a.slide(ease(a.gate.progress));moving=true;
+            if(!prior&&a.gate.opening&&!instant)document.dispatchEvent(new CustomEvent('museum-effect',{detail:'door'}));
+          }
+        }
+        const toward=depth*a.side*Math.sin(p.yaw)+across*Math.cos(p.yaw);
+        const seen=visible&&(side===a||(toward> -2.4&&(!a.gate||a.gate.progress>0)));
+        if(preload&&!a.space){
+          if(seen)chamber(t,a,materials,r.space);
+          else warm(a,r);
+        }
+        a.backing.visible=!seen&&!a.gate;
         if(!a.space)continue;
         a.space.visible=seen;
         if(!seen)continue;
         const time=instant?0:performance.now()*.001;
-        a.animate(time,a.trigger,instant||a.since==null?Infinity:time-a.since);
-        if(a.since!=null&&(instant||time-a.since>3))a.trigger=a.since=null;
+        const seconds=Math.max(0,time-(a.began??time));
+        const beat=instant?0:a.key==='circo'?(root.musicTime?.('circo')??seconds)%90*2:
+          a.key==='tenampa'?(root.musicBeat?.()??time*2):time*2;
+        a.animate(time,a.trigger,instant||a.since==null?Infinity:time-a.since,beat);
+        if(a.since!=null&&(instant||time-a.since>4))a.trigger=a.since=null;
       }
       if(visible&&r.orbit){
         const time=instant?0:performance.now()*.001;
@@ -128,9 +157,12 @@ export function galleries(root,t,scene,camera,building){
     }
     lamp.visible=!!side;
     if(side){
-      lamp.intensity=side.key==='temazcal'?14:22;
-      lamp.color.setHex(({hogar:0xffedbf,tenampa:0xffbc69,circo:0xff9670,temazcal:0x70cfee})[side.key]);
-      lamp.position.set(side.side*(side.wall+4.7),4.8,side.mid);
+      const fire=side.key==='temazcal',inside=fire&&p.x*side.side>side.wall+8.3;
+      const [d,y,u,color,intensity]=fire?(inside?[14.5,2.9,0,0xff7232,29]:[4.8,1.56,-3.2,0xff8532,41]):
+        side.key==='circo'?[9.8,5.9,0,0xffd19c,49]:side.key==='tenampa'?[11.7,4,0,0xffc68b,31]:[7,4.8,0,0xffedbf,28];
+      lamp.intensity=intensity+(fire&&!instant?2.9*Math.sin(performance.now()*.011):0);
+      lamp.color.setHex(color);
+      lamp.position.set(side.side*(side.wall+d),1.23+y,side.mid+side.side*u);
       target=findLeaf(p,side.points);
     }
     if(!active)target=findLeaf(p);
@@ -187,10 +219,10 @@ export function galleries(root,t,scene,camera,building){
     const bounds=$('canvas').getBoundingClientRect();
     ray.setFromCamera({x:(e.clientX-bounds.left)/bounds.width*2-1,y:1-(e.clientY-bounds.top)/bounds.height*2},camera);
     if(side){
-      const hit=side.points.filter(q=>Math.hypot(q.x-player.p.x,q.z-player.p.z)<q.r&&q.id!=='pretemazcal')
+      const hit=side.points.filter(q=>Math.hypot(q.x-player.p.x,q.z-player.p.z)<q.r&&q.id!=='pretemazcal'&&q.id!=='viaje-al-centro')
         .map(q=>[q,ray.ray.distanceToPoint(new T.Vector3(q.x,q.y,q.z))]).sort((a,b)=>a[1]-b[1])[0];
-      if(hit?.[1]<1.28)readLeaf(hit[0]);
-      else if(near?.id==='pretemazcal')readLeaf(near);
+      if(hit?.[1]<.98)readLeaf(hit[0]);
+      else if(near?.id&&book.mode(near)==='jump')readLeaf(near);
       return;
     }
     if(!active){
@@ -201,7 +233,8 @@ export function galleries(root,t,scene,camera,building){
     const hit=ray.intersectObjects(active.frames.map(f=>f.image),false)[0];
     if(hit)show(active.frames.find(f=>f.image===hit.object));
   }
-  return {get alive(){return !!(active?.orbit||side||active?.i===0||player.p.z>-13)},get name(){return side?side.title:player.p.twilight?'La última luz':player.p.night&&player.p.z>0?'La hora azul':active?.final?(finale.openDoor?'Camina hacia la luz':last.start-player.p.z>=17?'El epitafio':'Mi vida'):active?.name},
+  return {get performing(){return side?.key==='tenampa'||side?.key==='circo'},
+    get alive(){return !!(active?.orbit||side||active?.i===0||player.p.z>-13)},get name(){return side?side.title:player.p.twilight?'La última luz':player.p.night&&player.p.z>0?'La hora azul':active?.final?(finale.openDoor?'Camina hacia la luz':last.start-player.p.z>=17?'El epitafio':'Mi vida'):active?.name},
     get drop(){return finale.drop},support:p=>finale.seated?0:support(seating,p.x,p.z),connect,pick,update,allows:(x,z)=>{
       if(finale.seated)return false;
       if(last.final&&last.start-z>=1.2)return finalSpace(x,last.start-z,finale.openDoor,player.p.jump);

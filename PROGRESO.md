@@ -167,3 +167,11 @@ Rama `museo-exploracion` desde cab7e76. El autor pidió probar las etapas y publ
 En la [primera vista previa](https://24d8026a.museo-diego-2004.pages.dev/museo/sala/) se recorrieron desde la fachada las cinco galerías, el epitafio y La última luz con WebKit móvil emulado. Se comprobó el silencio y la reanudación del paseo. Se visitaron los cuatro arcos desde el directorio y se abrieron las fichas del póker y la pista del circo en ambos tamaños. La vista previa devolvió la consulta de exposiciones deshabilitada.
 
 La segunda revisión reserva la iluminación especular para los materiales pulidos en equipos modestos, oculta la luz nocturna de día, y retira los escenarios tras el cierre de las puertas. Se amplió el margen de colisión junto al relieve de Sísifo. La compilación y las 64 pruebas locales pasaron, incluida la comprobación del recorrido de la roca en 41 posiciones.
+
+## Museo 3D · navegación, luz y nuevas salas
+
+El punto de retorno anterior es `7fe2592`. «Museo» lleva a /museo/sala/ y «Salir» vuelve a la portada. La visita editorial y la página de Colección siguen disponibles. Las antiguas rutas del índice y Recorrido completo tienen redirecciones. Se conservaron el archivo y la protección de acceso.
+
+En las galerías largas se podía ver el paisaje porque el muro de fondo pertenecía al siguiente tramo y su visibilidad dependía de la posición del visitante. Cada galería visible mantiene ahora ambos extremos y la precarga se adelanta a la apertura de puertas. Las pruebas reproducen la aproximación desde el tramo anterior. El agua combina láminas, gotas y ondas animadas para limitar el coste en móvil. Se revisaron los acabados de los extremos, los vitrales, los aros y la vegetación. Las bancas permiten sentarse, saltar y subirse.
+
+Se amplían las cuatro salas laterales con materiales generados localmente, animaciones y sonido. Los créditos se incluyen en /musica/. El cuaderno conserva el progreso local y la recompensa sin exponer un índice de hallazgos. Las placas del díptico usan la edición ilustrada publicada. Las comprobaciones de navegador usan WebKit en escritorio y con entrada táctil emulada. El rendimiento en teléfonos físicos debe medirse por separado.

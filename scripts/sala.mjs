@@ -53,7 +53,7 @@ export function roomPages(byId,collections,e){
         });
       }else{
         for(const page of preparePages(p,poem.article,c.slug)){
-          add(3,p.poema,{key:'escena-'+page.id,caption:page.id,cover:page.src,alt:page.alt,
+          add(3,p.poema,{key:'escena-'+page.id,caption:page.id,verse:page.verse,cover:page.src,alt:page.alt,
             body:'<p>'+e(page.verse).replaceAll('\n','<br>')+'</p>',page:poem.art.page+'#'+page.id});
         }
       }

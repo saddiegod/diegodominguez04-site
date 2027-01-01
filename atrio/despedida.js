@@ -112,7 +112,7 @@ export function ending(root,player,seating){
       const k=ease(seat);
       p.x=place.x+(selected.x-place.x)*k;
       p.z=place.z+(selected.z-place.z)*k;
-      p.pitch=place.pitch*(1-k)+.079*k;
+      p.pitch=place.pitch*(1-k)+(selected.annex==='circo'?.19:.079)*k;
       const a=selected.yaw-place.yaw;
       p.yaw=place.yaw+Math.atan2(Math.sin(a),Math.cos(a))*k;
     }

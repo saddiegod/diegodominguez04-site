@@ -45,10 +45,12 @@ export function hang(t,room,w,index,group){
   box(brass,0,top+.144,.293,length,.054,.01);
   box(lamp,0,top+.103,.245,length-.04,.017,.097);
 
-  const plateX=width/2+rim-.714,plateY=-top-.235;
-  box(bronze,plateX,plateY,-.038,1.43,.265,.091);
+  const lines=room.i===3?w.verse.split('\n'):[];
+  const pw=lines.length?2.56:1.4,ph=lines.length?.33+.11*(lines.length-1):.245;
+  const plateX=width/2+rim-pw/2-.014,plateY=-top-.105-ph/2;
+  box(bronze,plateX,plateY,-.038,pw+.03,ph+.02,.091);
   t.finish(stand);
-  const label=canvasMap(640,112,(c,W,H)=>{
+  const label=canvasMap(lines.length?1024:640,lines.length?Math.round(ph*400):112,(c,W,H)=>{
     c.fillStyle='#f4e9d3';c.fillRect(0,0,W,H);
     c.strokeStyle='#a68144';c.lineWidth=2;c.strokeRect(6,6,W-12,H-12);
     c.textBaseline='middle';c.textAlign='center';
@@ -56,14 +58,17 @@ export function hang(t,room,w,index,group){
     c.fillText(room.i===3?w.caption:String(index+1).padStart(2,'0'),59,H/2);
     c.fillRect(110,24,2,H-48);
     c.fillStyle='#302113';c.font='40px Georgia, serif';
-    if(w.key==='hogar'){
+    if(lines.length){
+      c.font='italic 43px Georgia, serif';
+      lines.forEach((text,i)=>c.fillText(text,565,H/2+44*(i-(lines.length-1)/2),854));
+    }else if(w.key==='hogar'){
       c.fillText(w.title,370,37);
       c.font='italic 28px Georgia, serif';
       c.fillText('En memoria de mi abuelita Dora María',370,80,W-160);
     }else c.fillText(room.i===3?w.title:w.caption||w.title,370,H/2,W-160);
   });
   label.anisotropy=4;
-  const plaque=new T.Mesh(new T.PlaneGeometry(1.4,.245),new T.MeshBasicMaterial({map:label}));
+  const plaque=new T.Mesh(new T.PlaneGeometry(pw,ph),new T.MeshBasicMaterial({map:label}));
   plaque.position.set(plateX,plateY,.012);stand.add(plaque);
   group.add(stand);
   let pending,loaded=0,retryAfter=0;
