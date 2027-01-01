@@ -137,6 +137,8 @@ function moonlight(){
   });
 }
 function workshop(t){
+  const {compact}=t;
+  const cut=(n,r)=>compact&&n>5?Math.max(5,Math.round(n*(r<.15?.43:r<.34?.62:.82))):n;
   const paint=t.material(0xffffff,null,{vertexColors:true,side:T.DoubleSide});
   const shine=t.material(0xffffff,null,{vertexColors:true,roughness:.3,metalness:.28,side:T.DoubleSide});
   const put=(geometry,color,x=0,y=0,z=0)=>{
@@ -148,16 +150,19 @@ function workshop(t){
     t.put(geometry,color===gold||color===light?shine:paint,x,y,z);
   };
   const box=(color,x,y,z,a,b,d,yaw=0)=>put(new T.BoxGeometry(a,b,d).rotateY(yaw),color,x,y,z);
-  const orb=(color,x,y,z,a,b=a,d=a,n=10)=>put(new T.SphereGeometry(1,n,Math.max(4,n/2|0)).scale(a,b,d),color,x,y,z);
-  const disc=(color,x,y,z,r,h,rt=r,n=22)=>put(new T.CylinderGeometry(rt,r,h,n),color,x,y,z);
-  const ring=(color,x,y,z,r,b,n=40)=>put(new T.TorusGeometry(r,b,5,n).rotateX(pi/2),color,x,y,z);
+  function orb(color,x,y,z,a,b=a,d=a,n=10){
+    const segments=compact?Math.max(5,Math.round(n*(a<.11?.6:.8))):n;
+    put(new T.SphereGeometry(1,segments,Math.max(compact?3:4,segments/2|0)).scale(a,b,d),color,x,y,z);
+  }
+  const disc=(color,x,y,z,r,h,rt=r,n=22)=>put(new T.CylinderGeometry(rt,r,h,cut(n,Math.max(r,rt))),color,x,y,z);
+  const ring=(color,x,y,z,r,b,n=40)=>put(new T.TorusGeometry(r,b,compact?4:5,cut(n,r)).rotateX(pi/2),color,x,y,z);
   const rod=(color,a,b,r,rt=r,n=7)=>{
     const p=v(...a),q=v(...b),axis=q.clone().sub(p);
-    const mesh=new T.CylinderGeometry(rt,r,axis.length(),n).applyQuaternion(
+    const mesh=new T.CylinderGeometry(rt,r,axis.length(),compact?Math.min(n,5):n).applyQuaternion(
       new T.Quaternion().setFromUnitVectors(v(0,1,0),axis.normalize()));
     put(mesh,color,...p.lerp(q,.5).toArray());
   };
-  const rope=(color,pts,r,n=20)=>put(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>v(...p))),n,r,5),color);
+  const rope=(color,pts,r,n=20)=>put(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>v(...p))),n,r,compact?4:5),color);
   const crest=(color,x,y,z,r,k=5,depth=.02,yaw=0)=>{
     const s=new T.Shape();
     for(let j=0;j<k*2;j++){
@@ -167,17 +172,19 @@ function workshop(t){
     s.closePath();
     put(new T.ExtrudeGeometry(s,{depth,bevelEnabled:false}).rotateY(yaw),color,x,y,z);
   };
-  return {put,box,orb,disc,ring,rod,rope,crest,bake:g=>t.finish(g)};
+  return {put,box,orb,disc,ring,rod,rope,crest,compact,bake:g=>t.finish(g)};
 }
 
-function hall(t,g,b){
+function* hall(t,g,b){
   const {box,put,rod,orb,disc,ring,rope,crest}=b;
-  const fabric=t.material(0xffffff,drape(),{side:T.DoubleSide});
-  const deck=t.material(0xffebd6,boards(),{roughness:.59});
+  const fabric=t.material(0xffffff,t.baked.drape||drape(),{side:T.DoubleSide});
+  yield;
+  const deck=t.material(0xffebd6,t.baked.boards||boards(),{roughness:.59});
   put(new T.PlaneGeometry(16.1,18.1).rotateX(-pi/2),deck,0,-.002,-9);
   box(navy,0,6.03,-.075,16,3.46,.15);
   const bulbs=[];
   const amber=new T.MeshBasicMaterial({color:0xffeeac});
+  yield;
   // Scallops alternate along both sides. The front wall leaves the gallery arch clear.
   for(const s of sides){
     box(navy,s*4.85,2.15,-.08,6.3,4.3,.16);
@@ -187,9 +194,11 @@ function hall(t,g,b){
       put(new T.PlaneGeometry(3.63,7.05).rotateY(-s*pi/2),fabric,s*7.99,3.52,z);
       const mid=s*7.83;
       for(let k=0;k<2;k++)box(k?gold:navy,mid,k?.65:.31,z,.28,k?.04:.6,3.63);
+      // Neighbouring curtain panels share the same brass upright.
       for(const sign of sides){
+        if(j>0&&sign===1)continue;
         const rodX=s*7.71;
-        const side=z+1.79*sign;
+        const side=z+1.8*sign;
         rod(gold,[rodX,0,side],[rodX,7.12,side],.053);
         for(const h of [.11,.67,4.72,6.85])disc(gold,rodX,h,side,.123,.099);
       }
@@ -208,6 +217,7 @@ function hall(t,g,b){
     for(const x of [s*2,s*6])put(new T.PlaneGeometry(4.03,7.12),fabric,x,3.55,-17.99);
   }
   box(gold,0,4.36,-.21,3.61,.124,.11);
+  yield;
   // Each radial strip of the tent has a real dip between the tensioned seams.
   const cloth=[t.material(0x9f1439,t.grain,{side:T.DoubleSide}),t.material(0xf7cc8f,t.grain,{side:T.DoubleSide})];
   const peak=10.48;
@@ -236,6 +246,7 @@ function hall(t,g,b){
       }
     }
   });
+  yield;
   // Two strings of lamps arc down under the striped canopy.
   for(let j=0;j<12;j++){
     const at=f=>{
@@ -245,8 +256,9 @@ function hall(t,g,b){
     rope(ink,Array.from({length:7},(_,i)=>at(i/6)),.022,7);
     for(let n=0;n<9;n++)bulbs.push(at(n/9));
   }
+  yield;
   // Astronomical backdrop behind the three acts.
-  put(new T.PlaneGeometry(6.6,6.6),new T.MeshBasicMaterial({map:moonlight()}),0,3.38,-17.72);
+  put(new T.PlaneGeometry(6.6,6.6),new T.MeshBasicMaterial({map:t.baked.moonlight||moonlight()}),0,3.38,-17.72);
   for(const s of sides){
     box(gold,s*3.36,3.4,-17.68,.12,6.7,.18);
     for(let j=0;j<29;j++)bulbs.push([s*3.36,.24+j*.226,-17.54]);
@@ -263,12 +275,13 @@ function hall(t,g,b){
     }
   }
   for(const y of [.19,6.67])box(gold,0,y,-17.65,6.8,.085,.08);
+  yield;
   // Stepped drum, brass star studs, lacquered benches.
   disc(navy,0,.21,Z,R,.42,R,72);
   for(const h of [.07,.41])ring(gold,0,h,Z,R,.044,80);
   disc(blood,0,.476,Z,R+.036,.109,R+.04,80);
   put(new T.PlaneGeometry(2*R,2*R).rotateX(-pi/2),new T.MeshBasicMaterial({
-    map:carpet(),alphaMap:canvasMap(256,256,c=>circle(c,128,128,128,'white')),alphaTest:.5
+    map:t.baked.carpet||carpet(),alphaMap:canvasMap(256,256,c=>circle(c,128,128,128,'white')),alphaTest:.5
   }),0,.533,Z);
   for(let j=0;j<52;j++){
     const a=tau*j/52;
@@ -287,7 +300,7 @@ function hall(t,g,b){
     }
     for(let j=0;j<7;j++)orb(light,x+(w>d?j-3:0)*.32,.54,z+(d>w?j-3:0)*.36,.016,.006,.016,6);
   }
-  const lights=new T.InstancedMesh(new T.IcosahedronGeometry(.065),amber,bulbs.length);
+  const lights=new T.InstancedMesh(t.compact?new T.OctahedronGeometry(.071):new T.IcosahedronGeometry(.065),amber,bulbs.length);
   const matrix=new T.Matrix4();
   bulbs.forEach((p,i)=>lights.setMatrixAt(i,matrix.makeTranslation(...p)));
   g.add(lights);
@@ -312,7 +325,7 @@ function hall(t,g,b){
   return beat=>{shine.opacity=.7+.27*sin(pi*beat)**2};
 }
 
-function exhibits(g,b){
+function* exhibits(g,b){
   const {put,box,disc,orb,ring,rod,rope,crest,bake}=b;
   function pedestal(x,z){
     for(const [y,r,h,c] of [[.069,.65,.136,ink],[.17,.586,.08,gold],[.534,.511,.69,navy],[.901,.64,.103,gold],[.99,.66,.084,blood]]){
@@ -350,6 +363,7 @@ function exhibits(g,b){
     rope(ink,[[x-.107,y-.11+s*.036,z+.123],[x,y-.133-s*.031,z+.147],[x+.107,y-.11+s*.036,z+.123]],.014,8);
     if(s<0)orb(teal,x-.102,y-.024,z+.149,.017,.032,.009);
   }
+  yield;
   // Rolled coins and a cup with a lifted coin.
   for(let k=0;k<7;k++){
     const a=tau*k/7;
@@ -386,6 +400,7 @@ function exhibits(g,b){
   }
   orb(ink,7.19,1.847,-5.48,.17,.071,.21);
   rod(gold,[6.79,1.98,-5.096],[7.59,1.98,-5.096],.034);
+  yield;
   // The cage is empty, its little door swings out. The only bird is on the finial.
   const [cx,cz]=[6.35,-15.47];
   disc(teal,cx,1.099,cz,.43,.128);
@@ -415,6 +430,7 @@ function exhibits(g,b){
   }
   box(light,x,1.692,z,.56,.065,.066);
   for(let n=-2;n<=2;n++)rod(light,[x+.067*n,1.16+.047*Math.abs(n),z],[x+.067*n,1.712,z],.009,.009,4);
+  yield;
   // An illuminated book. Only the initials are stamped on the binding.
   pedestal(0,-17.04);
   for(const s of sides){
@@ -438,18 +454,26 @@ function exhibits(g,b){
 
 // Segment lengths and end-points are in metres. The two-link limbs meet
 // the props, the wire and the trapeze instead of sliding past them.
-function troupe(g,b){
+function* troupe(g,b){
   const {orb,disc,rod,crest,ring,rope,bake}=b;
-  const unit=new T.CylinderGeometry(.84,1,1,9);
+  const unit=new T.CylinderGeometry(.84,1,1,b.compact?6:9);
   const limbs=new T.InstancedMesh(unit,new T.MeshLambertMaterial(),36);
-  g.add(limbs);limbs.frustumCulled=false;
+  g.add(limbs);
+  limbs.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  limbs.boundingSphere=new T.Sphere(v(0,4,Z),6.45);
   const shape=new T.Matrix4(),axis=v(0,1,0),rotation=new T.Quaternion(),tint=new T.Color();
-  let count=0;
+  // Keep the joint solver allocation-free. Compose each instance directly
+  // in room space and upload the fixed costume colours only once.
+  const step=v(),midpoint=v(),size=v(),space=new T.Matrix4();
+  let count=0,dressed=false;
   function segment(c,a,d,r){
-    const step=d.clone().sub(a),distance=step.length();
+    step.subVectors(d,a);
+    size.set(r,step.length(),r);
     rotation.setFromUnitVectors(axis,step.normalize());
-    shape.compose(a.clone().lerp(d,.5),rotation,v(r,distance,r));
-    limbs.setMatrixAt(count,shape);limbs.setColorAt(count++,tint.set(c));
+    shape.compose(midpoint.lerpVectors(a,d,.5),rotation,size).premultiply(space);
+    limbs.setMatrixAt(count,shape);
+    if(!dressed)limbs.setColorAt(count,tint.set(c));
+    count++;
   }
   function doll(parent,type){
     const suit=[blood,0x0c7685,0x96285f][type];
@@ -510,22 +534,24 @@ function troupe(g,b){
       orb(type?cream:red,0,.024,.136,.07,.045,.062);
       bake(foot);feet.push(foot);
     }
+    const start=v(),delta=v(),mid=v(),elbow=v(),cuff=v();
     function joint(arm,s,end,bend){
-      const start=body.position.clone().add(v(s*(arm?.212:.098),arm?.37:0,0));
-      const delta=end.clone().sub(start),mid=start.clone().lerp(end,.5);
+      start.set(s*(arm?.212:.098),arm?.37:0,0).add(body.position);
+      delta.subVectors(end,start);mid.lerpVectors(start,end,.5);
       const span=arm?.361:.449;
       const offset=Math.sqrt(Math.max(.0001,span*span-.25*delta.lengthSq()));
       bend.addScaledVector(delta,-delta.dot(bend)/Math.max(.00001,delta.lengthSq())).normalize();
       mid.addScaledVector(bend,offset);
       const i=s<0?0:1;
       (arm?hands:feet)[i].position.copy(end);
-      const elbow=mid.clone().lerp(end,.043);
+      elbow.lerpVectors(mid,end,.043);
       segment(arm?suit:type===1?navy:cream,start,elbow,arm?.078:.098);
-      segment(arm&&type?skin:type===1?teal:suit,mid.clone().lerp(start,.047),end,arm?.063:.082);
-      segment(gold,mid.clone().lerp(end,.76),mid.clone().lerp(end,.91),arm?.069:.082);
+      segment(arm&&type?skin:type===1?teal:suit,elbow.lerpVectors(mid,start,.047),end,arm?.063:.082);
+      segment(gold,elbow.lerpVectors(mid,end,.76),cuff.lerpVectors(mid,end,.91),arm?.069:.082);
     }
     return {body,joint};
   }
+  yield;
   // One throw per beat. Each ball spends 2.4 beats aloft, then rests
   // in its receiving hand for .6 beats. Successive throws alternate sides.
   const clown=group(g,0,.54,Z+1.16),juggler=doll(clown,0);
@@ -537,6 +563,7 @@ function troupe(g,b){
   const pole=group(cross);
   rod(gold,[-1.49,0,0],[1.49,0,0],.021);
   for(const s of sides)orb(red,1.49*s,0,0,.066);bake(pole);
+  yield;
   // Both towers are inside the circuit. Their platforms receive the walker.
   for(const s of sides){
     const x=2.89*s;
@@ -562,8 +589,16 @@ function troupe(g,b){
     const mesh=new T.Mesh(new T.PlaneGeometry(1.6+i*.41,.79+i*.31).rotateX(-pi/2),shade);
     g.add(mesh);return mesh;
   });
-  const world=v(),inv=new T.Matrix4();
-  const footPosition=(i,x,z)=>v(x,i,z);
+  const end=v(),bend=v(),world=v();
+  function beginActor(root,index){
+    root.updateMatrix();
+    if(root===bar){
+      pivot.updateMatrix();line.updateMatrix();
+      space.multiplyMatrices(pivot.matrix,line.matrix).multiply(bar.matrix);
+    }else space.copy(root.matrix);
+    world.setFromMatrixPosition(space);
+    cast[index].position.set(world.x,.538,world.z);
+  }
   return beat=>{
     count=0;
     const t=beat/2,phase=beat*pi;
@@ -571,17 +606,18 @@ function troupe(g,b){
     const rest=smooth(t,27.7,30.6)*(1-smooth(t,86.7,89.86));
     clown.position.set(rest*2.42,.54,Z+1.16+rest*.14);
     clown.rotation.y=-rest*.82+.16*sin(t*pi/4);
+    beginActor(clown,0);
     juggler.body.position.set(.041*sin(phase),.918+.032*cos(phase*2),0);
     function palm(s){
       const f=(beat+2-(s===1?1:0))%2;
       const carry=f>=1.4;
       const u=carry?(f-1.4)/.6:f/1.4;
-      return v(s*(carry?.54-.31*u:.23+.31*smooth(u,0,1)),1.359-(carry?.21:.084)*sin(pi*u),.339);
+      return end.set(s*(carry?.54-.31*u:.23+.31*smooth(u,0,1)),1.359-(carry?.21:.084)*sin(pi*u),.339);
     }
     for(const s of sides){
-      juggler.joint(true,s,palm(s).lerp(v(s*.19,.995,.33),rest),v(s,-1,-.2));
+      juggler.joint(true,s,palm(s).lerp(bend.set(s*.19,.995,.33),rest),bend.set(s,-1,-.2));
       const step=4*rest*(1-rest)*Math.max(0,s*sin(phase));
-      juggler.joint(false,s,footPosition(.063+.145*step,.168*s+.02*sin(phase),s*.059),v(s*.35,0,1));
+      juggler.joint(false,s,end.set(.168*s+.02*sin(phase),.063+.145*step,s*.059),bend.set(s*.35,0,1));
     }
     for(let i=0;i<3;i++){
       const age=(beat+3-i)%3,side=Math.round(beat-age)%2===0?-1:1;
@@ -589,8 +625,8 @@ function troupe(g,b){
       if(age<2.4){
         const f=age/2.4;
         p.position.set(side*(.23-.77*f),1.483+7.0632*f*(1-f),.338+.12*sin(pi*f));
-      }else p.position.copy(palm(-side)).add(v(0,.124,0));
-      p.position.lerp(v((i-1)*.151,i===1?1.272:1.116,.34),rest);
+      }else p.position.copy(palm(-side)).add(bend.set(0,.124,0));
+      p.position.lerp(end.set((i-1)*.151,i===1?1.272:1.116,.34),rest);
       p.rotation.z=beat*3+i;
     }
     // Every other heel lands on a beat. During contact its world x is fixed.
@@ -599,6 +635,7 @@ function troupe(g,b){
     const walking=q>0&&q<56;
     cross.position.x=place(q);
     cross.rotation.y=(smooth(q,0,2)-2*smooth(q,27,29)+smooth(q,54,56))*pi/2;
+    beginActor(cross,1);
     walker.body.position.set(.036*sin(phase/2),.922+.018*cos(phase*2),0);
     pole.position.set(0,1.27,.31);pole.rotation.z=.125*sin(phase/2);
     for(const s of sides){
@@ -606,8 +643,8 @@ function troupe(g,b){
       const x=walking?0:s*.11;
       const lift=u<1?.097*sin(pi*u):0;
       const stride=u<1?.107-.213*cos(pi*u)-.213*u:.1065-.213*(u-1);
-      walker.joint(false,s,v(x,.063+lift,walking?stride:0),v(.085*s,0,1));
-      walker.joint(true,s,v(.58*s,1.27+s*.58*sin(pole.rotation.z),.31),v(.4*s,-1,-.25));
+      walker.joint(false,s,end.set(x,.063+lift,walking?stride:0),bend.set(.085*s,0,1));
+      walker.joint(true,s,end.set(.58*s,1.27+s*.58*sin(pole.rotation.z),.31),bend.set(.4*s,-1,-.25));
     }
     // The trapeze descends from the crown. Hands stay on its moving bar.
     const active=smooth(t,57.8,63)*(1-smooth(t,86,90));
@@ -615,34 +652,31 @@ function troupe(g,b){
     suspension.scale.y=-bar.position.y/4.85;
     line.rotation.x=.695*active*sin((t-60)*pi/2);
     const split=active*(.5-.5*cos((t-60)*pi/4));
+    beginActor(bar,2);
     flyer.body.position.set(0,-1.056,.11*sin(phase/4));
     for(const s of sides){
-      flyer.joint(true,s,v(.342*s,0,0),v(s*.6,.1,-1));
+      flyer.joint(true,s,end.set(.342*s,0,0),bend.set(s*.6,.1,-1));
       const a=.083+1.39*split;
-      flyer.joint(false,s,flyer.body.position.clone().add(v(s*(.097+.84*sin(a)),-.84*cos(a),0)),v(0,0,1));
+      flyer.joint(false,s,end.set(s*(.097+.84*sin(a)),-.84*cos(a),0).add(flyer.body.position),bend.set(0,0,1));
     }
-    limbs.count=count;limbs.instanceMatrix.needsUpdate=true;limbs.instanceColor.needsUpdate=true;
-    // All actors share the same live cylinder batch, expressed in room space.
-    inv.identity();
-    for(const node of [clown,cross,pivot,line,bar])node.updateMatrix();
-    for(const [i,root] of [clown,cross,bar].entries()){
-      const mx=i===2?inv.multiplyMatrices(pivot.matrix,line.matrix).multiply(root.matrix):root.matrix;
-      for(let k=i*12;k<(i+1)*12;k++){
-        limbs.getMatrixAt(k,shape);shape.premultiply(mx);limbs.setMatrixAt(k,shape);
-      }
-      world.setFromMatrixPosition(mx);
-      cast[i].position.set(world.x,.538,world.z);
-    }
+    limbs.count=count;
+    limbs.instanceMatrix.needsUpdate=true;
+    dressed=true;
   };
 }
 
-export function circo(t,g,a){
-  const b=workshop(t),shine=hall(t,g,b);
-  const props=exhibits(g,b),show=troupe(g,b);
+export function* circo(t,g,a){
+  const b=workshop(t),shine=yield* hall(t,g,b);
+  const props=yield* exhibits(g,b);
+  yield;
+  const show=yield* troupe(g,b);
   t.finish(g);
+  let previous;
   const animate=(time,trigger,elapsed,beat)=>{
     const phase=time?(beat??time*2)%180:8.27;
-    shine(phase);props(time,trigger,elapsed);show(phase);
+    props(time,trigger,elapsed);
+    if(phase===previous)return;
+    shine(phase);show(phase);previous=phase;
   };
   animate(0,null,Infinity,0);
   return animate;

@@ -46,8 +46,8 @@ export async function visit(root){
   const dawnFog=scene.fog.color.clone();
   const lantern=new T.PointLight(0xffc375,0,24,1.6);
   lantern.visible=false;lantern.position.set(0,4.2,5.78);scene.add(lantern);
-  let sunset=false,night=false,prior;
-  const wake=walk(root,(p,eye,time,entrance)=>{
+  let sunset=false,night=false;
+  const wake=walk(root,(p,eye,time,entrance,moving)=>{
     if(!shadowsBaked&&p.z> -7){
       renderer.shadowMap.needsUpdate=true;
       shadowsBaked=true;
@@ -71,8 +71,6 @@ export async function visit(root){
     if(building.visible)building.userData.relief(time);
     air(p,time,night);
     breeze(time,p,entrance);
-    const moving=prior&&(prior.x!==p.x||prior.z!==p.z||prior.yaw!==p.yaw||prior.pitch!==p.pitch||!p.grounded);
-    prior={x:p.x,z:p.z,yaw:p.yaw,pitch:p.pitch};
     if(quality.sample(performance.now(),moving))resize();
     camera.position.set(p.x,eye,p.z);
     camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
@@ -84,8 +82,8 @@ export async function visit(root){
     camera.aspect=w/h;
     camera.fov=58+35*Math.max(0,1-camera.aspect);
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(quality.scale*Math.min(devicePixelRatio,1.6,Math.sqrt((compact?680000:1450000)/(w*h))));
-    renderer.setSize(w,h,false);
+    renderer.setDrawingBufferSize(w,h,quality.scale*Math.min(devicePixelRatio,1.6,Math.sqrt((compact?680000:1450000)/(w*h))));
+
     wake();
   }
   addEventListener('resize',resize);

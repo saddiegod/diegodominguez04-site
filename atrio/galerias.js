@@ -33,6 +33,9 @@ export function threshold(t,r,front,back,glassMap){
     }
     box(panel,0,(height+4.9)/2,face,3.4,height-4.9,.027,1.27);
   }
+  // Fixed panels have their own batch. Otherwise the first sliding leaf
+  // picks up both walls and drags their finish sideways whenever it opens.
+  t.finish(front);
   const leaves=[];
   for(const side of [-1,1]){
     const piece=new T.Group();
@@ -194,7 +197,7 @@ export function buildRoom(t,r,m,group){
       const radius=.9+b*.14;
       t.disc(brass,0,8.86,mid,.018,4);
       // Each sphere has a different terminator, fixed in world coordinates.
-      const globe=new T.SphereGeometry(radius,64,40);
+      const globe=new T.SphereGeometry(radius,t.compact?36:64,t.compact?24:40);
       const normals=globe.attributes.normal;
       const colors=[],phase=(b-1)*1.86;
       for(let j=0;j<normals.count;j++){

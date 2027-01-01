@@ -5,7 +5,6 @@ import {centre as Z,vaporPlan} from './vapor-plano.mjs';
 import {exhibits} from './vitrinas.js';
 const {PI:pi,sin,cos}=Math;
 const light=color=>new T.MeshBasicMaterial({color});
-const ring=(r,s=.022)=>new T.TorusGeometry(r,s,6,54).rotateX(pi/2);
 function twilight(){
   return canvasMap(1536,768,(c,w,h)=>{
     const sky=c.createLinearGradient(0,0,0,h);
@@ -19,8 +18,9 @@ function twilight(){
     }
   });
 }
-export function vapor(t,g,a){
-  const {box,put,disc,material,brass,bronze,grain}=t;
+export function* vapor(t,g,a){
+  const {box,put,disc,material,brass,bronze,grain,compact}=t;
+  const ring=(r,s=.022)=>new T.TorusGeometry(r,s,compact?4:6,compact&&r<1.5?32:54).rotateX(pi/2);
   const clay=material(0x9e4430,grain),stone=material(0x5b4746,t.turf),terrace=material(0xa57152,t.paving),
     wood=material(0x783517,grain),charcoal=material(0x31212c,t.turf),sage=material(0x549685,grain),
     blue=material(0x1b6685),turquoise=light(0x49f4e3),gold=light(0xffc060),amber=light(0xff7822),white=light(0xffefaa);
@@ -32,7 +32,10 @@ export function vapor(t,g,a){
   const warm=halo(0xff6b15,.64),cool=halo(0x47ffd2,.43);
   const shade=new T.MeshBasicMaterial({map:lamp,color:0x120618,transparent:true,opacity:.84,depthWrite:false});
   const patch=(m,x,z,w,d=w,y=.022)=>put(new T.PlaneGeometry(w,d).rotateX(-pi/2),m,x,y,z);
-  const ball=(m,x,y,z,r,h=r,d=r)=>put(new T.SphereGeometry(1,12,8).scale(r,h,d),m,x,y,z);
+  function ball(m,x,y,z,r,h=r,d=r){
+    const n=compact?(r<.1?6:r<.15?8:10):12;
+    put(new T.SphereGeometry(1,n,compact?n/2:8).scale(r,h,d),m,x,y,z);
+  }
   const sky=new T.MeshBasicMaterial({map:twilight(),side:T.DoubleSide});
   box(terrace,0,-.115,-11,18.2,.23,22.03,3.5);
   put(new T.PlaneGeometry(18.5,16),sky,0,8,-22.14);
@@ -62,7 +65,9 @@ export function vapor(t,g,a){
   }
   box(clay,0,6.13,-.11,3.45,3.7,.22);
   box(clay,0,11.86,-.025,18,7.85,.16);
+  yield;
   dome(t,g);
+  yield;
   disc(charcoal,0,.042,Z,6.2,.084,6.2,78);
   for(let i=0;i<6;i++)put(ring(1.57+.71*i,.015),i%2?brass:bronze,0,.091,Z);
   for(const s of vaporPlan.seats){
@@ -99,6 +104,7 @@ export function vapor(t,g,a){
   put(new T.CircleGeometry(.75,48),white,0,2.55,-20.15);
   put(new T.CircleGeometry(.71,48),light(0x4a2640),.19,2.65,-20.12);
   put(new T.PlaneGeometry(3.48,3.48),warm,0,2.56,-20.19);
+  yield;
   // Acequia and fish.
   const water=material(0x248f94,t.marble,{roughness:.19,metalness:.13,emissive:0x103c44});
   box(blue,7.96,.33,-3.91,1.92,.67,4.13);
@@ -108,10 +114,11 @@ export function vapor(t,g,a){
   t.finish(g);
   ball(amber,0,0,0,.105,.063,.24);put(new T.ConeGeometry(.123,.18,6).rotateX(pi/2),gold,0,0,-.27);
   t.finish(fish);
+  yield;
   // Woven tray of flowers, agaves, wash basins and three glass flasks.
   for(let j=0;j<6;j++){
     const x=j<4?-7.82:j===4?7.62:5.8,z=j<4?-2-j*1.45:-9;
-    disc(clay,x,.42,z,.38,.81,.62);disc(bronze,x,.78,z,.65,.056,.65,20);
+    disc(clay,x,.42,z,.38,.81,.62,compact?18:48);disc(bronze,x,.78,z,.65,.056,.65,20);
     for(let i=0;i<17;i++){
       const theta=i*2.4,l=.7+i%5*.18;
       put(new T.SphereGeometry(1,5,5).scale(.11,l*.57,.048).translate(0,l*.53,0).rotateX(i*.065),i%2?sage:greenLeaf(),x,.78,z,0,theta);
@@ -119,7 +126,7 @@ export function vapor(t,g,a){
   }
   function greenLeaf(){return t.green}
   patch(shade,-6.58,-8.64,2.9);
-  disc(clay,-6.58,.45,-8.64,.49,.89,.78);
+  disc(clay,-6.58,.45,-8.64,.49,.89,.78,compact?20:48);
   for(let i=0;i<46;i++)ball(i%3?amber:gold,-6.58+.61*sin(7*i),1+.091*cos(i*5),-8.64+.48*cos(i*9),.124,.096,.123);
   box(wood,4.27,.46,-6.82,1.84,.92,1.12);box(brass,4.27,.89,-6.82,1.89,.056,1.17);
   for(let j=-1;j<2;j++){
@@ -128,6 +135,7 @@ export function vapor(t,g,a){
     disc(brass,x,1.47,-6.82,.102,.155,.115,12);
     for(let k=-2;k<=2;k++)put(new T.SphereGeometry(1,7,4).scale(.043,.22,.051).rotateZ(k*.43),sage,x+k*.064,1.69,-6.82);
   }
+  yield;
   // A campfire in front of the red entrance. Fourteen separate flame tips
   // bend with different phases and drift sparks rise over the stacked logs.
   const X=-3.2,F=-4.83;
@@ -142,26 +150,36 @@ export function vapor(t,g,a){
   const flames=new T.InstancedMesh(new T.ConeGeometry(1,1,7).translate(0,.5,0),light(0xffffff),28);
   for(let j=0;j<28;j++)flames.setColorAt(j,new T.Color(j%2?0xffec8c:0xff6b12));
   const tr=new T.Object3D();
+  const tips=Array.from({length:flames.count},(_,j)=>{
+    const angle=j*2.4,r=.08+j%8*.083;
+    return {angle,x:X+r*sin(angle),z:F+r*cos(angle),height:1.73-r*1.3};
+  });
+  flames.instanceMatrix.setUsage(T.DynamicDrawUsage);
   const embers=new T.Points(new T.BufferGeometry(),new T.PointsMaterial({color:0xffb140,size:.065}));
-  const pos=new T.BufferAttribute(new Float32Array(64*3),3);
-  embers.geometry.setAttribute('position',pos);embers.frustumCulled=flames.frustumCulled=false;g.add(flames,embers);
+  const pos=new T.BufferAttribute(new Float32Array((compact?36:64)*3),3).setUsage(T.DynamicDrawUsage);
+  // Allow Three to skip the fire when facing the altar. Bounds cover the full cycle.
+  flames.boundingSphere=new T.Sphere(new T.Vector3(X,1.32,F),1.9);
+  embers.geometry.setAttribute('position',pos);
+  embers.geometry.boundingSphere=new T.Sphere(new T.Vector3(X,1.9,F),1.58);
+  g.add(flames,embers);
   const aura=new T.Sprite(new T.SpriteMaterial({map:lamp,color:0xff7528,transparent:true,opacity:.65,depthWrite:false,blending:T.AdditiveBlending}));
   aura.position.set(X,1.2,F);aura.scale.set(4,4,1);g.add(aura);
   t.finish(g);
+  yield;
   const shrine=new T.Group();shrine.position.set(0,.092,Z+6);g.add(shrine);
   const update=exhibits(t,shrine);
   return (time,trigger,elapsed)=>{
     update(time,trigger,elapsed);
     fish.position.set(7.89+.5*sin(time),.765,-3.9+1.33*cos(time));fish.rotation.y=time+pi/2;
-    for(let j=0;j<28;j++){
-      const angle=j*2.4,r=.08+j%8*.083;
+    for(let j=0;j<tips.length;j++){
+      const {angle,x,z,height}=tips[j];
       const size=.3+.13*sin(4*time+angle);
-      tr.position.set(X+r*sin(angle),.49,F+r*cos(angle));
-      tr.scale.set(size,(1.73-r*1.3)*(.81+.21*sin(time*10+angle)),size);
+      tr.position.set(x,.49,z);
+      tr.scale.set(size,height*(.81+.21*sin(time*10+angle)),size);
       tr.rotation.z=.23*sin(time*7+j);tr.updateMatrix();flames.setMatrixAt(j,tr.matrix);
     }
     flames.instanceMatrix.needsUpdate=true;
-    for(let j=0;j<64;j++){
+    for(let j=0;j<pos.count;j++){
       const f=(time*.54+j*.618)%1;
       pos.setXYZ(j,X+sin(j*36+f*5)*.49,.66+f*2.45,F+.47*cos(j*5+3*f));
     }

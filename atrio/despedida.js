@@ -70,6 +70,8 @@ export function farewell(t,room,rooms,m){
 export function ending(root,player,seating){
   const bench=root.querySelector('[data-rest]'),poem=root.querySelector('.epitaph');
   const {p,wake,stop}=player;
+  const sunset=root.querySelector('.last-view');
+  sunset.onclose=wake;
   let selected;
   let sitting=false,read=false,progress=0,place,stage='',seat=0;
   const hide=()=>{bench.hidden=true;root.classList.remove('last-room','seated')};
@@ -78,9 +80,9 @@ export function ending(root,player,seating){
     sitting=false;seat=0;hide();wake();
   }
   bench.onclick=()=>{
-    if(stage==='outside'){root.querySelector('.last-view').showModal();return}
+    if(stage==='outside'){stop();sunset.showModal();return}
     if(sitting){stand();return}
-    if(!selected)return;
+    if(!selected||!p.grounded)return;
     stop();place={x:p.x,z:p.z,yaw:p.yaw,pitch:p.pitch,jump:p.jump};p.jump=0;sitting=true;
     root.classList.add('seated');wake();
   };

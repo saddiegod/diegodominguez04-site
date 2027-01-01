@@ -44,14 +44,20 @@
   }
   const main=player();
   let music=main,stage,singlePlayer=false,restart=false;
+  function connectStage(){
+    try{context.createMediaElementSource(stage).connect(gain)}
+    catch{singlePlayer=true}
+  }
   function choosePlayer(){
-    if(!singlePlayer&&atrium&&(track==='tenampa'||track==='circo')){
-      if(!stage){
-        stage=player();
-        if(gain)context.createMediaElementSource(stage).connect(gain);
-      }
-      music=stage;
-    }else music=main;
+    const performance=atrium&&(track==='tenampa'||track==='circo');
+    if(performance&&!singlePlayer&&!stage){
+      stage=player();
+      if(gain)connectStage();
+    }
+    const next=performance&&!singlePlayer?stage:main;
+    // An immediate unmute can cancel the pending pause during a room change.
+    if(next!==music&&!music.paused)pause();
+    music=next;
   }
   let context,gain,timer,wanted=false,attempt=0;
   const room=document.body.hasAttribute('data-hall');
@@ -288,9 +294,12 @@
         gain=context.createGain();
         gain.gain.value=0;
         gain.connect(context.destination);
-        for(const element of [main,stage].filter(Boolean)){
-          element.volume=1;
-          context.createMediaElementSource(element).connect(gain);
+        main.volume=1;
+        context.createMediaElementSource(main).connect(gain);
+        if(stage&&!singlePlayer){
+          stage.volume=1;
+          connectStage();
+          if(singlePlayer&&music===stage)return play();
         }
       }
       // On iOS both calls need to happen inside the same gesture.
@@ -325,6 +334,7 @@
     const root=button.closest('#atrio');
     root.musicTime=name=>{
       if(name!==track||!wanted||changing||!activeAudio||music.paused||music.muted||
+        (context&&context.state!=='running')||
         !Number(volume.value)||document.hidden||!music.src.endsWith('/'+name+'.mp3'))return null;
       return music.currentTime;
     };
@@ -375,7 +385,7 @@
   });
   function unlock(event){
     if((changing&&!music.paused)||!event.isTrusted||event.repeat||event.target.closest?.('#sound,#sound-reading,.music-volume'))return;
-    if(wanted&&(music.paused||context?.state==='suspended')&&canStart())play();
+    if(wanted&&(music.paused||context?.state==='suspended'||context?.state==='interrupted')&&canStart())play();
     else if(wanted&&!music.paused&&!gain&&window.AudioContext&&navigator.userActivation?.isActive)play();
   }
   for(const type of ['click','keydown','touchend'])document.addEventListener(type,unlock,{passive:true});

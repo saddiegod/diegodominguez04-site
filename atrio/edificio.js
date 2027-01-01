@@ -165,17 +165,17 @@ export function palace(scene,t){
   const steps=24;
   for(let i=0;i<steps;i++){
     const a=(i+.5)*pi*2/steps;
-    const rib=new T.TorusGeometry(5.27,.062,6,32,pi*.5);
+    const rib=new T.TorusGeometry(5.27,.062,6,t.compact?16:32,pi*.5);
     rib.scale(1,.79,1);
-    const innerRib=new T.TorusGeometry(5.13,.055,5,24,1.305);
+    const innerRib=new T.TorusGeometry(5.13,.055,5,t.compact?14:24,1.305);
     put(innerRib.scale(1,.79,1),brass,0,10.38,zc,0,a);
     put(rib,brass,0,10.38,zc,0,a);
     box(trim,5.35*Math.sin(a),9.74,zc+5.35*Math.cos(a),.43,.8,.28,2,a);
     if(i%3===1)column(5.67*Math.sin(a),zc+5.67*Math.cos(a),1.2,7.63,.42);
   }
-  const dome=new T.SphereGeometry(5.26,72,24,0,2*pi,.26,pi/2-.26).scale(1,.79,1);
-  put(dome,copper,0,10.38,zc,3);
+  const dome=new T.SphereGeometry(5.26,t.compact?48:72,t.compact?16:24,0,2*pi,.26,pi/2-.26).scale(1,.79,1);
   const inner=dome.clone().scale(.986,.986,.986);
+  put(dome,copper,0,10.38,zc,3);
   plaster.side=T.DoubleSide;
   const vault=material(0x9eac9d,null,{side:T.DoubleSide});
   put(inner,vault,0,10.38,zc,3);
