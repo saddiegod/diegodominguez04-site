@@ -10,11 +10,12 @@
     /filosofando/.test(path)?1:
     /las-fases|ediciones\/luna|img\/fases/.test(path)||document.querySelector('.fases-reader-art')?0:
     path.startsWith('/museo/')||document.querySelector('.painting,.visit:not(:has(.acts))')?4:6;
-  const files=['luna','mente','sonrisa','tristeza','sala','novena','claro-de-luna','umbral'];
+  const files=['luna','mente','sonrisa','tristeza','sala','novena','claro-de-luna','umbral','tenampa','circo'];
   let track=files[index];
   const atrium=!!button.closest('.music-park');
   if(atrium){
     index=tracks.push('Umbral · Nocturno del museo')-1;
+    tracks.push('El Tenampa · Mariachi','La pista del circo · Función');
     track='umbral';
   }
   button.title=tracks[index];
@@ -27,9 +28,31 @@
     twin.onclick=()=>button.click();
     bar.append(twin);
   }
-  const music=new Audio();
-  music.preload='none';
-  music.loop=true;
+  // Leave the main recording paused in its own player while a performance
+  // plays. Returning from the cantina requires neither a seek nor HTTP ranges.
+  function player(){
+    const audio=new Audio();
+    audio.preload='none';
+    audio.loop=true;
+    audio.addEventListener('playing',()=>{if(audio===music)playing()});
+    audio.addEventListener('error',()=>{
+      if(audio!==music||!wanted||changing)return;
+      state(false);
+      button.title='Reintentar · '+tracks[index];
+    });
+    return audio;
+  }
+  const main=player();
+  let music=main,stage,singlePlayer=false,restart=false;
+  function choosePlayer(){
+    if(!singlePlayer&&atrium&&(track==='tenampa'||track==='circo')){
+      if(!stage){
+        stage=player();
+        if(gain)context.createMediaElementSource(stage).connect(gain);
+      }
+      music=stage;
+    }else music=main;
+  }
   let context,gain,timer,wanted=false,attempt=0;
   const room=document.body.hasAttribute('data-hall');
   let changing=false,reading=false;
@@ -47,6 +70,7 @@
     changing=true;
     if(audible)fade(0);
     track=target;
+    restart=target==='circo';
     index=files.indexOf(track);
     button.setAttribute('aria-label','Música · '+tracks[index]);
     button.title=tracks[index];
@@ -234,13 +258,6 @@
     state(true);
     save('activa','1');
   }
-  // WebKit puede empezar a reproducir durante una búsqueda de posición.
-  music.addEventListener('playing',playing);
-  music.addEventListener('error',()=>{
-    if(!wanted||changing)return;
-    state(false);
-    button.title='Reintentar · '+tracks[index];
-  });
   async function play(){
     const request=++attempt;
     clearTimeout(timer);
@@ -248,13 +265,18 @@
     wanted=true;
     // A background tab can receive pageshow before its first visibilitychange.
     if(atrium&&document.hidden)return;
-    if(music.error||!music.src||!music.src.endsWith("/"+track+".mp3")){
+    choosePlayer();
+    if(restart||music.error||!music.src||!music.src.endsWith("/"+track+".mp3")){
+      // A fresh visit to the ring begins a fresh act. Pausing or hiding the
+      // tab during the act keeps the same player and position.
+      restart=false;
       music.src='/audio/'+track+'.mp3';
       // Safari can issue a second Range request even inside a buffered segment.
-      const point=Number(read('tiempo-'+track)),source=music.src;
+      const element=music,source=element.src;
+      const point=track==='circo'?0:Number(read('tiempo-'+track));
       const resume=point>0&&canResume(source);
       music.onloadedmetadata=async()=>{
-        if(await resume&&music.src===source&&wanted&&!changing&&music.currentTime<1&&point<music.duration){
+        if(await resume&&music===element&&music.src===source&&wanted&&!changing&&music.currentTime<1&&point<music.duration){
           music.currentTime=point;
         }
       };
@@ -265,7 +287,11 @@
         context=new AudioContext();
         gain=context.createGain();
         gain.gain.value=0;
-        context.createMediaElementSource(music).connect(gain).connect(context.destination);
+        gain.connect(context.destination);
+        for(const element of [main,stage].filter(Boolean)){
+          element.volume=1;
+          context.createMediaElementSource(element).connect(gain);
+        }
       }
       // On iOS both calls need to happen inside the same gesture.
       if(atrium&&context&&context.state!=='running'){
@@ -276,8 +302,13 @@
       await music.play();
       if(request!==attempt||!wanted)return;
       playing();
-    }catch{
+    }catch(error){
       if(request!==attempt||!music.paused)return;
+      // Some WebKit versions unlock just the first media element.
+      if(music===stage&&!singlePlayer&&error?.name==='NotAllowedError'){
+        singlePlayer=true;
+        return play();
+      }
       state(false);
       button.title='Reintentar · '+tracks[index];
     }
@@ -292,6 +323,32 @@
       }else if(wanted&&canStart())play();
     });
     const root=button.closest('#atrio');
+    root.musicTime=name=>{
+      if(name!==track||!wanted||changing||!activeAudio||music.paused||music.muted||
+        !Number(volume.value)||document.hidden||!music.src.endsWith('/'+name+'.mp3'))return null;
+      return music.currentTime;
+    };
+    // Local spectral-flux maxima in the mariachi master, in milliseconds
+    // relative to the 120 BPM grid. 185 ms bridges a rest with no clear onset.
+    const attack=[
+      200,195,185,175,175,190,210,190,220,195,160,195,175,200,200,200,
+      185,205,195,195,185,195,190,205,220,220,220,200,215,220,205,205,
+      200,195,175,180,170,175,175,190,215,200,155,205,190,185,195,195,
+      185,205,185,175,190,200,200,200,200,185,185,195,175,195,175,195,
+      170,185,180,175,185,185,175,165,170,185,175,160,150,185,200,185,
+      195,185,190,190,165,185,200,185,155,185,185,170,170,185,180,150,
+      170,185,180,170,185,185,175,170,170,185,175,185,190,185,205,210,
+      195,185,190,190,165,185,190,170,160,185,200,190,170,185,195,180
+    ];
+    function onset(n){return n*500+attack[(n+attack.length)%attack.length]}
+    root.musicBeat=()=>{
+      const time=root.musicTime('tenampa');
+      if(time===null)return null;
+      const ms=time*1000;
+      let n=Math.floor(ms/500);
+      if(ms<onset(n))n--;
+      return n+1+(ms-onset(n))/(onset(n+1)-onset(n));
+    };
     const soften=()=>{
       reading=!!root.querySelector('.view-art[open],.letter[open]');
       if(wanted)fade(Number(volume.value));

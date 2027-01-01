@@ -20,6 +20,7 @@ test('Los atajos no completan las salas. Una pausa no borra el paseo',()=>{
   assert.equal(resumed.complete(),false);
   walk(resumed,rooms[4]);
   assert.ok(resumed.complete());
+  assert.equal(data.get("museo:lectura-completa"),"1");
   assert.ok(memory(rooms,store).complete());
 });
 

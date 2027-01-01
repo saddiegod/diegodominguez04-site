@@ -7,7 +7,12 @@ export const leaves=[
   ['hogar',11,3],['antesala-de-mi-muerte',0,4],['tenampa',0,4],
   ['introduccion-al-poker',0,4],['funcion-de-circo',0,4],['gato-egipcio',15,4],
   ['tutankamon',8,2],['pretemazcal',3,4],['temazcal',2,4],['mirarte',4,4],
-  ['mascaras-de-vitalidad',4,2],['dia-de-pago',0,4]
+  ['mascaras-de-vitalidad',4,2],['dia-de-pago',0,4],
+  ['mama',15,4],['familia',0,3],['sabios',0,4],['javier',0,4],['2074',7,3],
+  ['sabina',7,2],['cancionero',4,4],['tahur',0,4],['meliflua-melopea-musitando',16,4],['fondo',4,3],
+  ['extra-extra',13,5],['artimanas-liricales',0,4],['loco-enjaulado',0,3],['tragicomedia-griega',5,5],
+  ['eternas-bellas-artes',3,4],['purgar',0,3],['esencias',0,5],['andromeda',0,3],
+  ['mi-huella',0,3],['viaje-al-centro',0,3],['zona-de-paz',3,3],['altar-al-amar',0,3]
 ];
 
 // Two flower beds share a folio. The same applies to the piano and the chessboard.

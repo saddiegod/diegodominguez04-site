@@ -7,7 +7,7 @@ body .site-header{background:#101112f5;border-bottom:1px solid #bd9c6730}
 .site-header .wrap{gap:1.25rem}
 .nav-desktop{margin-left:auto}
 .site-header .nav-desktop a{font-size:.73rem;letter-spacing:.14em}
-.site-header .nav-desktop a[href="/museo/"]{color:#e9c997}
+.site-header .nav-desktop a[href="/museo/sala/"]{color:#e9c997}
 #sound{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#c9bba7;padding:0;flex:none}
 #sound[aria-pressed=true]{color:#ffcc7c}
 #sound[aria-pressed=true] ellipse{fill:currentColor}

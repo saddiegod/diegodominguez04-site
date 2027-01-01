@@ -5,10 +5,11 @@ body:not(.fases-home) .site-header .nav-desktop{display:none}
 body:not(.fases-home) .nav-toggle{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;color:inherit}
 body:not(.fases-home) .nav-collection-mobile{display:flex;font: .73rem var(--font-ui);letter-spacing:.04em;align-items:center}
 body:not(.fases-home) .wm-family{font-size:1.28rem}
-body .nav-overlay{background:radial-gradient(ellipse at 20% 0,#302a25,#111113 64%);padding:3vh 7vw;overflow:auto}
-body .nav-overlay nav{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;align-items:center;gap:1vh 3vw;margin:auto 0}
-body .nav-overlay nav a{color:#f7ebd5;font:400 clamp(1.15rem,2vw,2.1rem)/1.2 var(--font-display);text-decoration:none;min-height:44px;padding:.35em 0;letter-spacing:-.02em}
-body .nav-overlay nav a:nth-child(-n+6){font-size:clamp(1.9rem,min(4.6vw,7vh),5rem)}
+body .nav-overlay{background:radial-gradient(ellipse at 20% 0,#302a25,#111113 64%);padding:max(3vh,env(safe-area-inset-top)) 7vw max(3vh,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+body .nav-overlay-top{flex:none;margin-bottom:clamp(1rem,4vh,3rem)}
+body .nav-overlay nav{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;align-items:stretch;gap:0 7vw;margin:auto 0;flex:none}
+body .nav-overlay nav a{display:flex;align-items:center;color:#f7ebd5;font:400 clamp(1.15rem,2vw,2.1rem)/1.15 var(--font-display);text-decoration:none;min-height:44px;padding:.32em 0;letter-spacing:-.02em;border-top:1px solid #ffe6bd21;overflow-wrap:anywhere}
+body .nav-overlay nav a:nth-child(-n+5){font-size:clamp(1.5rem,min(4.35vw,6.8vh),5rem)}
 body .nav-overlay nav a:nth-child(2){font-style:italic;color:#e5be87}
 body .nav-overlay nav a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 body:has(.atrium){background:#101011;color:#f3e7d3}
@@ -65,9 +66,6 @@ body .lens-bar{flex-wrap:wrap}
  ::view-transition-group(root){animation-duration:.28s}
 }
 @media(max-width:760px){
- body .nav-overlay nav{grid-template-columns:1fr 1fr;grid-template-rows:repeat(9,auto);gap:.25rem 1rem}
- body .nav-overlay nav a:nth-child(-n+6){font-size:clamp(1.4rem,6vw,2rem)}
- body .nav-overlay-top{margin-bottom:1rem}
  body:not(.fases-home) .site-header .wrap{gap:.25rem}
  .museum .atrium{display:flex;flex-direction:column;padding:3vh 6vw 6vh;justify-content:center;gap:1.6rem}
  .atrium header{display:contents}
@@ -208,8 +206,8 @@ body .permanent details a:focus-visible,body .permanent a:focus-visible{outline:
 
 /* El directorio ocupa dos columnas en el teléfono, con acceso directo a las salas. */
 @media(max-width:760px){
- body #nav-overlay nav{align-items:stretch;grid-template-columns:1.12fr 1fr;gap:.15rem 1rem}
- body #nav-overlay nav a{display:flex;align-items:center;font-size:clamp(1rem,4.5vw,1.24rem);border-top:1px solid #ffe6bd21;line-height:1.13}
- body #nav-overlay nav a:nth-child(-n+5){font-size:clamp(1.2rem,5.4vw,1.6rem)}
+ body #nav-overlay nav{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 1rem}
+ body #nav-overlay nav a{font-size:clamp(1rem,4.5vw,1.24rem);padding-block:.55em}
+ body #nav-overlay nav a:nth-child(-n+5){font-size:clamp(1.05rem,5.2vw,1.6rem)}
  body #nav-overlay nav a:nth-child(3){color:#efcb90}
 }

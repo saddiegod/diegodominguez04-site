@@ -53,7 +53,7 @@ export function roomPages(byId,collections,e){
         });
       }else{
         for(const page of preparePages(p,poem.article,c.slug)){
-          add(3,p.poema,{key:'escena-'+page.id,caption:page.id,cover:page.src,alt:page.alt,
+          add(3,p.poema,{key:'escena-'+page.id,caption:page.id,verse:page.verse,cover:page.src,alt:page.alt,
             body:'<p>'+e(page.verse).replaceAll('\n','<br>')+'</p>',page:poem.art.page+'#'+page.id});
         }
       }
@@ -86,7 +86,7 @@ ${i?'':'<link rel="stylesheet" href="/css/atrio.css"><link rel="stylesheet" href
 <script src="/js/arquitectura.js" defer></script><script src="/js/ambiente.js" defer></script><script src="/js/sala.js" defer></script></head>
 <body data-hall="${i}">
 ${i?'':entrance(rooms,e,notes)}
-<header><a href="/museo/">← Salir</a><button hidden data-home>Centrar</button><button id="sound" hidden aria-label="Música">♫</button><a href="#plano">Plano</a><a href="#lista">Índice</a></header>
+<header><a href="/">← Salir</a><button hidden data-home>Centrar</button><button id="sound" hidden aria-label="Música">♫</button><a href="#plano">Plano</a><a href="#lista">Índice</a></header>
 <main>
 <section id="room" hidden aria-label="${e(label(i))}">
   <div id="viewport" aria-hidden="true"></div>

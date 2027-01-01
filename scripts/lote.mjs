@@ -14,7 +14,6 @@ export const additions=new Map(inventory.map(([key,style,alt,...dimensiones],i)=
 }]));
 const acts=[...additions.values()].filter(w=>w.act);
 export const entrance=`<article class="fases-archive-entry"><a href="${fourth.url}"><img loading="lazy" src="${fourth.portada}" alt="Tríptico en una iglesia de piedra"></a><div><p class="fases-kicker">Exposición 004</p><h2>Dios ha muerto</h2><p>3 actos</p><a href="${fourth.url}">Explorar colección</a></div></article>`;
-export const room=`<section class="room" id="exposicion-004"><p class="plate">Exposición 004</p><h2><a href="${fourth.url}">Dios ha muerto</a></h2><a class="orbit" href="${fourth.url}"><img loading="lazy" src="${fourth.portada}" alt="Tríptico en una iglesia de piedra">Abrir colección →</a></section>`;
 function picture(w){
  const [width,height]=w.dimensiones;
  return `<img class="mini cover" width="${width}" height="${height}" src="${w.cover}" srcset="${w.cover.replace('.webp','-mini.webp')} 600w, ${w.cover} ${width}w" sizes="(max-width:650px) 96vw, ${w.act?'340px':'48vw'}" alt="${w.alt}">`;
@@ -24,7 +23,7 @@ export function triptych(byId){
  const path=n=>n?'#acto-'+n:'#portada';
  const rom=['','I','II','III'];
  return `<div class="chapel">
- <nav class="transom" aria-label="Colección 004"><a href="/museo/#exposicion-004">← Museo</a>
+ <nav class="transom" aria-label="Colección 004"><a href="/museo/sala/">← Museo</a>
  <a href="#portada">004 <span>· ${title}</span></a>
  <div>${acts.map(w=>`<a aria-label="Acto ${rom[w.act]}" href="${path(w.act)}">${rom[w.act]}</a>`).join('')}</div></nav>
  <section id="portada" class="nave" tabindex="-1">
@@ -79,7 +78,7 @@ function interior(p,w,date){
 }
 const light=`<a class="farewell-link" hidden href="/museo/sala/?sala=mi-vida">Caminar por el último pasillo →</a><button class="last-light" hidden aria-haspopup="dialog">Contemplar la última luz →</button>
  <dialog class="sunset" aria-label="La última luz"><img src="/img/piezas/ultima-luz.webp" fetchpriority="low" alt="La cúpula del Museo entre árboles al atardecer">
- <nav><button>← Mi vida</button><a download href="/img/piezas/ultima-luz.png">Descargar</a><a href="/museo/">Volver al Museo</a></nav></dialog>`;
+ <nav><button>← Mi vida</button><a download href="/img/piezas/ultima-luz.png">Descargar</a><a href="/museo/sala/">Volver al Museo</a></nav></dialog>`;
 const bench=`<a class="bench" href="/museo/coleccion/#mi-vida" aria-label="Banca dedicada a la abuelita de Diego · Ir al epílogo"><svg width="144" height="46" viewBox="0 0 144 46" aria-hidden="true"><ellipse cx="72" cy="39" rx="71" ry="5" fill="#372412" opacity=".3"/><path fill="#87613f" d="M22 18h100l12 7H10z"/><path fill="#bc986b" d="M10 25h124v4H10zM21 29h5v10h-5zM118 29h5v10h-5z"/><path stroke="#ecc27c" d="M64 27h16"/></svg>En memoria de Dora María · Mi vida →</a>`;
 export function visit(p,w){
  const date=p.article.match(/<time.*?<\/time>/)[0];

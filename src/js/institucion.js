@@ -1,31 +1,9 @@
 document.addEventListener('DOMContentLoaded',()=>{
  const one=s=>document.querySelector(s);
- const get=k=>{try{return localStorage.getItem('museo:'+k)}catch{}};
  const put=(k,v)=>{try{localStorage.setItem('museo:'+k,v)}catch{}};
- const path=location.pathname;
- const room=path.match(/^\/obra\/colecciones\/([^/]+)\/$/);
- if(room)put('sala',room[1]);
- for(const link of document.querySelectorAll('[data-permanent],.permanent figure a[href^="/365/"],.reserve a[href^="/365/"]')){
+ for(const link of document.querySelectorAll('[data-permanent],.permanent figure a[href^="/365/"]')){
    link.search='?ruta=permanente';
    if(link.closest('[data-work="mi-vida"]'))link.hash='epitafio';
- }
- const foyer=one('.atrium');
- if(foyer){
-   if(location.hash==='#pinturas')one('.reserve').open=true;
-   const resume=one('[data-return]');
-   const key=get('pintura');
-   const work=[...document.querySelectorAll('.reserve a')].find(a=>a.pathname==='/365/'+key+'/');
-   if(work){
-     resume.href='/museo/coleccion/#'+key;
-     resume.textContent='Retomar · '+work.textContent;
-     resume.hidden=false;
-   }
-   const last=[...document.querySelectorAll('.room h2 a')].find(a=>a.pathname==='/obra/colecciones/'+get('sala')+'/');
-   if(last){
-     const link=last.cloneNode(true);
-     link.textContent='Última sala · '+link.textContent;
-     resume.after(link);
-   }
  }
  const stage=one('.permanent');
  if(stage){

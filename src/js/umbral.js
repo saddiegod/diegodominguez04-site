@@ -38,16 +38,6 @@
  expand.hidden=false;
  expand.onclick=()=>find('.retablo button').click();
  const pages=[...room.querySelectorAll('section')];
- const touring=[room.dataset.tour,'6'].includes(new URLSearchParams(location.search).get('ruta'));
- if(touring){
-   const forward=find('#acto-3 nav a:last-child');
-   forward.href=room.dataset.next;
-   forward.textContent='Colección permanente →';
-   const back=document.createElement('a');
-   back.href=room.dataset.prev;
-   back.textContent='← Sala 003';
-   find('.nave').append(back);
- }
  let current=0,scale=0;
  try{scale=Number(localStorage.getItem('004:size'))||0}catch{}
  function size(delta){
@@ -68,10 +58,6 @@
      pages[current].focus({preventScroll:true});
      window.scrollTo({top:0,behavior:'instant'});
    }
-   if(touring&&current)try{
-     const n=Number(room.dataset.firstAct)+current-1;
-     if(Number(localStorage.getItem('museo:lectura'))===n-1)localStorage.setItem('museo:lectura',String(n));
-   }catch{}
    if(current)try{localStorage.setItem('365-ultimo-poema','#poema-dios-ha-muerto-parte-'+current)}catch{}
    const next=pages[current+1]?.querySelector('img');
    if(next&&!navigator.connection?.saveData){next.fetchPriority='low';next.loading='eager'}
@@ -80,10 +66,7 @@
  addEventListener('hashchange',()=>show(true));
  const move=d=>{
    if(find('dialog[open],.nav-open')||!getSelection().isCollapsed)return;
-   if(!pages[current+d]){
-     if(touring)location.assign(d>0?room.dataset.next:room.dataset.prev);
-     return;
-   }
+   if(!pages[current+d])return;
    location.hash=pages[current+d].id;
  };
  addEventListener('keydown',e=>{

@@ -59,3 +59,31 @@ test('Enlaces, imágenes, recursos y fragmentos apuntan a destinos internos vál
   }
   assert.deepEqual([...missing],[]);
 });
+test('El museo abre la sala 3D y los índices retirados redirigen a ella',()=>{
+  const redirects=readFileSync('dist/_redirects','utf8').split('\n');
+  const sitemap=readFileSync('dist/sitemap.xml','utf8');
+  for(const from of ['/museo/','/museo/recorrido/']){
+    assert.ok(!pages.has(from));
+    assert.ok(!sitemap.includes(origin+from+'</loc>'));
+    for(const url of [from,from.slice(0,-1),from+'index.html'])assert.ok(redirects.includes(url+' /museo/sala/ 301'),url);
+  }
+  for(const [path,html] of pages){
+    assert.doesNotMatch(html,/Recorrido completo|ruta=museo|href="\/museo\/(?:recorrido\/)?[#"]/i,path);
+    if(html.includes('id="nav-overlay"')){
+      const menu=html.split('aria-label="Menú">')[1].split('</nav>')[0];
+      const footer=html.split('aria-label="Enlaces secundarios">')[1].split('</nav>')[0];
+      assert.ok(menu.includes('href="/museo/sala/"'),path);
+      assert.ok(menu.includes('href="/museo/coleccion/"'),path);
+      assert.ok(menu.includes('href="/punto/"'),path);
+      for(const route of ['glosario','correspondencia','musica']){
+        const link='href="/'+route+'/"';
+        assert.ok(!menu.includes(link)&&footer.includes(link),path+' · '+route);
+      }
+    }
+  }
+  for(const path of ['/obra/','/punto/','/ediciones/naranja/']){
+    const main=pages.get(path).split('<main')[1].split('</main>')[0];
+    assert.match(main,/href="\/museo\/sala\/">[← ]*Museo</,path);
+  }
+  assert.match(pages.get('/museo/sala/'),/href="\/">← Salir/);
+});

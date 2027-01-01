@@ -6,7 +6,7 @@ export const eyeHeight=z=>1.66+1.23*clamp((7.15-z)/3.36,0,1);
 export const ease=x=>x*x*(3-2*x);
 
 // Ballistic motion relative to the local floor, including the approach stairs.
-// Horizontal collision never depends on height: jumping cannot bypass scenery.
+// Only designated bench surfaces can be crossed at height.
 export const walkSpeed=4.4,runSpeed=7.6;
 const gravity=16.2;
 export function resetJump(p){
@@ -17,12 +17,13 @@ export function takeoff(p){
   p.grounded=false;p.vertical=5.4;
   return true;
 }
-export function advanceJump(p,dt){
-  if(p.grounded)return false;
+export function advanceJump(p,dt,top=0){
+  if(p.grounded&&p.jump<=top+.001)return false;
+  p.grounded=false;
   p.jump+=(p.vertical-gravity*dt/2)*dt;
   p.vertical-=gravity*dt;
-  if(p.vertical<0&&p.jump<1e-6){
-    resetJump(p);
+  if(p.vertical<0&&p.jump<top+1e-6){
+    resetJump(p);p.jump=top;
     return true;
   }
   return false;
@@ -43,10 +44,10 @@ const pillars=Array.from({length:8},(_,i)=>{
   const a=(1.5+i*3)*Math.PI/12;
   return [5.67*Math.sin(a),-6.45+5.67*Math.cos(a)];
 });
-export function lobby(x,z,door){
+export function lobby(x,z,door,height=0){
   const u=Math.abs(x);
   if(z< -11.78)return false;
-  if(z>7.35)return grounds(x,z);
+  if(z>7.35)return grounds(x,z,height);
   if(z>3.8)return u<5.03;
   if(z>.53){
     // The square plinths extend slightly beyond the round column shafts.

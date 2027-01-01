@@ -3,7 +3,7 @@ export function memory(rooms,store){
   const key='museo:pasillos';
   const route=rooms.slice(0,-1);
   const stamp=r=>r.works.map(w=>w.key).join('/');
-  let visits=new Set(),entered;
+  let visits=new Set(),entered,recorded=false;
   try{visits=new Set(JSON.parse(store.getItem(key)||'[]'))}catch{}
   function update(z){
     const r=route.find(r=>z<=r.start&&z>r.end);
@@ -16,18 +16,21 @@ export function memory(rooms,store){
     }
   }
   function complete(){
-    if(route.every(r=>visits.has(stamp(r))))return true;
+    if(route.every(r=>visits.has(stamp(r)))){
+      if(!recorded)try{store?.setItem('museo:lectura-completa','1')}catch{}
+      recorded=true;return true;
+    }
     try{return store.getItem('museo:lectura-completa')==='1'}catch{return false}
   }
   return {update,complete};
 }
 
-export function finalSpace(x,d,open){
+export function finalSpace(x,d,open,height=0){
   const u=Math.abs(x);
   if(d<1.2)return undefined;
   if(d>29.65)return false;
   if(d>28.35)return open&&u<1.22;
   if(Math.abs(d-17)<.73)return u<1.21;
   if(d<17)return u<3.1;
-  return u<3.53&&!(Math.abs(x+1.9)<1.57&&Math.abs(d-23.6)<.7);
+  return u<3.53&&(height>=.601||!(Math.abs(x+1.9)<1.57&&Math.abs(d-23.6)<.7));
 }

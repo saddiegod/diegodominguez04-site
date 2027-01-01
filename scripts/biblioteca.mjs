@@ -36,19 +36,8 @@ if (poems.length!==articles.length || new Set(poems.map(p=>p.url)).size!==articl
 export const dates=new Set(poems.map(p=>p.fecha));
 const fragmentIds='perfecta-contradiccion absoluto-amor-absurdo absurdo filosofando-4 el-mito-de-sisifo manifiesto-del-absurdo a-mi-yo-del-pasado round-1 round-2 round-3 demonios-internos interno-al-demonio silencio eterno-resplandor fondo sonrisa tristeza pasado renacimiento olvido-y-lamento bye depresion-el-tiempo-locura-todo a-dios filosofando-1 el-superhombre-jugando-a-ser-dios dios-ha-muerto-parte-1 dios-ha-muerto-parte-2 dios-ha-muerto-parte-3 amor-desde-la-razon mirarte belleza-inmarcesible lenguaje-del-amor altar-al-amar'.split(' ').map(key=>'poema-'+key);
 const permanentIds=permanentOrder.map(key=>'poema-'+key);
-const museumRoute='museo';
-const museum={name:'Museo · Recorrido completo',ids:[
- ...collections.flatMap(c=>c.piezas.map(w=>w.poema)),...[...additions].filter(([,w])=>w.act).map(([id])=>id),...permanentIds
-]};
 const byId=id=>poems.find(p=>p.id===id);
 // Sólo se serializan las dos páginas vecinas de cada itinerario disponible.
-
-const tour=(id,key)=>{
-  const p=byId(id);
-  const act=additions.get(id)?.act;
-  if(act && key===museumRoute) return fourth.url+'?ruta='+key+'#acto-'+act;
-  return p.url+'?ruta='+key;
-};
 
 function paths(p){
   const paths={};
@@ -65,27 +54,11 @@ function paths(p){
     paths[key]={label,index,position:i+1,total:ids.length,prev:side(-1),next:side(1)};
   }
   include('libro',poems.toSorted((a,b)=>a.fecha.localeCompare(b.fecha)).map(item=>item.id),'Libro','/365/#poemas',id=>byId(id).url);
-  include('permanente',permanentIds,'Colección','/museo/coleccion/#'+p.id.slice(6),id=>tour(id,'permanente'));
+  include('permanente',permanentIds,'Colección','/museo/coleccion/#'+p.id.slice(6),id=>byId(id).url+'?ruta=permanente');
   for(const c of collections){
     include('sala',c.piezas.map(w=>w.poema),'Sala '+c.numero,'/obra/colecciones/'+c.slug+'/',id=>byId(id).art.page);
   }
-  include(museumRoute,museum.ids,'Museo','/museo/recorrido/',id=>tour(id,museumRoute));
   return paths;
-}
-function itinerary(e){
-  const stops=museum.ids.filter(id=>!(additions.get(id)?.act>1));
-  return `<section id="museo" class="museum-tour">
-    <a href="/museo/">← Museo</a><h1>Recorrido completo</h1>
-    <a href="/museo/sala/">Caminar por las salas →</a>
-    <a class="begin-route" href="${tour(stops[0],museumRoute)}">Comenzar recorrido →</a>
-    ${[...collections,fourth,{titulo:'Colección permanente'}].map(c=>{
-      const ids=stops.filter(id=>byId(id).art?.collection===c.numero);
-      return `<section><h2>${c.numero?c.numero+' · ':''}${e(c.titulo)}</h2>
-        <ol>${ids.map(id=>{
-          const chapel=additions.get(id)?.act;
-          return `<li><a href="${chapel?fourth.url+'?ruta=museo':tour(id,museumRoute)}">${chapel?'Dios ha muerto · I – III':e(byId(id).titulo)}</a></li>`;
-        }).join('')}</ol></section>`;
-    }).join('')}</section>`;
 }
 const monthNames='Enero Febrero Marzo Abril Mayo Junio Julio Agosto Septiembre Octubre Noviembre Diciembre'.split(' ');
 const pad=n=>String(n).padStart(2,'0');
@@ -103,7 +76,7 @@ export function library(pages,e){
   }
   const link=(p,label)=>p ? `<a href="${p.url}">${e(label||p.titulo)}</a>`:'';
   const illustrated=poems.filter(p=>p.art);
-  page(fourth.url,fourth.titulo,triptych(byId).replace('class="chapel"',`class="chapel" data-tour="${museumRoute}" data-first-act="${museum.ids.indexOf('poema-dios-ha-muerto-parte-1')+1}" data-prev="${tour(museum.ids[collections.flatMap(c=>c.piezas).length-1],museumRoute)}" data-next="${tour(permanentIds[0],museumRoute)}"`),script('reading-notes'));
+  page(fourth.url,fourth.titulo,triptych(byId),script('reading-notes'));
   images.set(fourth.url,fourth.portada);
   const sections=[['Obras individuales',undefined],...collections.map(c=>[c.titulo,c.numero])];
   page('/museo/coleccion/','Colección completa',`${permanent(poems,e)}<div id="series" class="promenade wrap">
@@ -130,7 +103,6 @@ export function library(pages,e){
     <a data-resume hidden>Continuar leyendo</a><div data-notes></div>
     <button data-export>Exportar cuaderno</button> <label>Importar cuaderno <input type="file" accept=".json" data-import></label>
     <p role="status"></p></div>`,script('cuaderno'));
-  page('/museo/recorrido/','Recorrido completo',itinerary(e),'','Museo Diego Domínguez · Recorrido completo');
   page('/obra/como-veo-la-vida/','Cómo veo la vida a los 17 años',`<div class="editorial-text wrap"><a href="/obra/">Obra</a><h1>Cómo veo la vida a los 17 años</h1>
     <p>2022 · 184 páginas</p><img width="300" src="/img/como.webp" alt="Portada de Cómo veo la vida a los 17 años">
     <p>El inicio de mi arte. Primer libro de la colección. Pensamientos de la adolescencia, antes de que 365 se tomara el calendario.</p></div>`);
@@ -170,7 +142,7 @@ export function library(pages,e){
     works:c.piezas.reduce((n,p)=>n+(p.paginas?.length || (p.escenas?.length||1)+1+(c.estilo==='lunar'?2+Number(!!p.detalle):0)),0)
   }));
   exhibits.push({number:'004',poems:3,works:4});
-  writeFileSync('dist/data/lecturas.json',JSON.stringify({exhibits,routes:[museum],texts:[],poems:poems.map(({article,lines,...p})=>p)}));
+  writeFileSync('dist/data/lecturas.json',JSON.stringify({exhibits,routes:[],texts:[],poems:poems.map(({article,lines,...p})=>p)}));
 }
 
 function feelings(e){
@@ -193,7 +165,7 @@ export function bookMarkup(html,e){
     const p=byId(id);
     return `<a href="${p.url}">${e(p.titulo)}</a>`;
   }).join(' · ')+'</details>':'';
-  const links=choice+'<details class="book-links"><summary>Explorar</summary><nav><a href="/calendario/">Calendario</a><a href="/museo/recorrido/">Recorrido completo</a></nav></details>';
+  const links=choice+'<details class="book-links"><summary>Explorar</summary><nav><a href="/calendario/">Calendario</a></nav></details>';
   const months=monthNames.map((month,i)=>{
     const entries=poems.filter(p=>p.fecha.startsWith(pad(i+1)+'-')).sort((a,b)=>a.fecha.localeCompare(b.fecha));
     if(!entries.length)return '';
@@ -223,7 +195,12 @@ export function bookMarkup(html,e){
 }
 
 export function fragments(){
-  return `<section class="fragment-picker" aria-label="Versos"><div aria-live="polite">${[...fragmentIds,...museum.ids.filter(id=>byId(id).art)].map((id,i)=>{
+  const illustrated=[
+    ...collections.flatMap(c=>c.piezas.map(w=>w.poema)),
+    ...[...additions].filter(([,w])=>w.act).map(([id])=>id),
+    ...permanentIds
+  ];
+  return `<section class="fragment-picker" aria-label="Versos"><div aria-live="polite">${[...fragmentIds,...illustrated].map((id,i)=>{
     const p=byId(id);
     const quote=p.lines.slice(0,2).join('\n');
     return `<div data-quote="${id}" ${i?'hidden':''}><blockquote>${quote}</blockquote><a href="${p.url}">${p.titulo} ↗</a></div>`;

@@ -66,7 +66,7 @@ body.portada{background:#131514;color:#faf1e2}
 .poster-art img{width:100%;height:auto}
 .proscenium figcaption a{display:block;color:var(--ivory);font:400 clamp(1.03rem,1.5vw,1.5rem)/1.15 var(--font-display);min-height:44px}
 .proscenium figcaption span{display:block;color:var(--brass);font-size:.66rem;margin-top:.55rem}
-.proscenium nav{display:grid;grid-template-columns:1fr 1.35fr 1.25fr;padding-right:6vw}
+.proscenium nav{display:grid;grid-template-columns:1fr 1.35fr;padding-right:6vw}
 .proscenium nav a{display:flex;gap:1vw;align-items:center;justify-content:center;border-left:1px solid var(--rule);min-height:44px;font:400 clamp(1rem,1.4vw,1.6rem) var(--font-display)}
 .proscenium nav i{font:400 .75rem var(--font-ui);letter-spacing:.1em;color:var(--brass)}
 .proscenium nav a:hover,.proscenium figcaption a:hover{color:var(--brass)}
@@ -91,7 +91,7 @@ body.portada{background:#131514;color:#faf1e2}
  .invitation small{margin-top:.6rem}
  .proscenium figure{justify-content:center;gap:1.8rem;padding:1.4rem 0}
  .poster-art{width:6.4rem}
- .proscenium nav{padding:0 0 env(safe-area-inset-bottom);border-top:0;grid-template-columns:repeat(3,1fr)}
+ .proscenium nav{padding:0 0 env(safe-area-inset-bottom);border-top:0;grid-template-columns:repeat(2,1fr)}
  .proscenium nav a{padding:1.2rem .35rem;flex-direction:column;justify-content:flex-start;text-align:center;gap:.5rem;font:400 clamp(.88rem,3.9vw,1.12rem)/1.14 var(--font-display);text-wrap:balance}
  .proscenium nav i{font-size:.66rem}
 }

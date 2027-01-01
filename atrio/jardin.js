@@ -1,3 +1,4 @@
+import {grove} from './alameda.js';
 import * as T from 'three';
 import {canvasMap} from './taller.js';
 import {terrace,beds,seats} from './terreno.mjs';
@@ -93,11 +94,11 @@ export function garden(t,group){
     }
   }
   for(const s of [-1,1]){
-    for(let i=0;i<28;i++)pine(s*(24+random()*10),i*2.24-17,9+random()*12);
+    for(let i=0;i<17;i++)pine(s*(24+random()*10),i*2.24-17,9+random()*12);
     for(let i=0;i<12;i++)pine(s*(10+random()*11),random()*13-10,10+random()*10);
     pine(s*8,3.4,13);
   }
-  for(let i=0;i<14;i++)pine((i%2?-1:1)*(11+random()*19),38+random()*9,9+random()*11);
+  grove(group,clock);
   // Thin shadows at ground contact, even outside the sun's shadow map.
   const shade=new T.MeshBasicMaterial({map:canvasMap(64,64,c=>{
     const g=c.createRadialGradient(32,32,2,32,32,32);

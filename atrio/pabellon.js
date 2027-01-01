@@ -85,7 +85,10 @@ export function fountain(t,parent){
         float a=floor(atan(p.y,p.x)*1.909859+.5)*.52359878;
         vec2 off=p-2.4*vec2(cos(a),sin(a));
         float radius=length(off);
-        float rings=sin(54.*radius-11.*seconds+3.*a+.18*small.y)*exp(-5.5*radius);
+        float rings=sin(48.*radius-10.*seconds+3.*a+.18*small.y)*exp(-3.8*radius);
+        float wash=sin(31.*(d-1.)-5.*seconds+small.x*.33);
+        slope+=.033*p/(d+.02)*wash;
+        float crest=max(0.,cos(45.*(3.64-d)-seconds*6.+small.y*.39))*smoothstep(3.18,3.59,d);
         slope+=off/(.015+radius)*rings*.34;
         vec3 n=normalize(vec3(slope.x,1.,slope.y));
         vec3 eye=normalize(pos-cameraPosition);
@@ -93,10 +96,13 @@ export function fountain(t,parent){
         vec2 st=vec2(.5+atan(ref.z,ref.x)/6.283185+.103, .5+asin(ref.y)/3.14159);
         vec3 light=texture2D(sky,st).rgb;
         float caustics=1.-smoothstep(.02,.4,abs(crossed.x-crossed.y+.17*small.x));
-        vec3 bed=mix(vec3(.018,.105,.11),vec3(.09,.36,.29),.26+.34*caustics+.07*small.y);
+        vec3 bed=mix(vec3(.006,.058,.071),vec3(.045,.38,.32),.22+.31*caustics+.07*small.y+.08*wash);
         vec3 color=mix(bed,light,.16+.59*pow(1.-abs(eye.y),3.));
         float glint=pow(max(dot(ref,normalize(vec3(-.51,.72,.56))),0.),340.);
-        float foam=.74*exp(-19.*radius)+max(0.,rings)*.48;
+        float flicker=.68+.32*sin(seconds*25.+small.x*4.+p.y*6.);
+        float foam=(.99*exp(-10.*radius)+max(0.,rings)*.64)*flicker+.26*crest;
+        color*=smoothstep(.61,1.27,d)*.51+.49;
+        color*=.87+.13*smoothstep(0.,.36,3.63-d);
         gl_FragColor=vec4(mix(color,vec3(.78,.96,1.),foam)+glint*1.85,1.);
         #include <colorspace_fragment>
       }`
@@ -123,6 +129,27 @@ export function fountain(t,parent){
         #include <colorspace_fragment>
       }`
   });
+  // Thin, overlapping sheets of water spill over the stone lip. UVs follow
+  // the trajectory of a particle falling under constant acceleration.
+  const veil=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{seconds},
+    vertexShader:`varying vec2 st;
+      void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform float seconds;varying vec2 st;
+      void main(){
+        float v=st.y*10.+seconds*7.,u=st.x*251.327;
+        float pour=.5+.5*sin(u+.29*cos(v+u*.3));
+        float ripple=sin(v+u*3.0)*.14+sin(v*1.4+u*4.1)*.18;
+        float opacity=pow(pour,2.6)*(.29+.43*st.y+ripple);
+        gl_FragColor=vec4(.46+.39*pour,.8,.92,opacity);
+        #include <colorspace_fragment>
+      }`});
+  const curtain=new T.PlaneGeometry(1,1,160,10);
+  const {position,uv}=curtain.attributes;
+  for(let k=0;k<position.count;k++){
+    const a=uv.getX(k)*2*pi,d=1-uv.getY(k),R=1.17+.43*d;
+    position.setXYZ(k,R*Math.sin(a),2.225-1.72*d*d,R*Math.cos(a));
+  }
+  put(curtain,veil,x,0,z);
   const spray=[];
   const drops=matchMedia('(pointer:coarse)').matches?13:24;
   for(let i=0;i<12;i++){
