@@ -98,3 +98,41 @@ test('Las bancas del temazcal solo están disponibles desde su lado del muro',()
   assert.equal(gallerySpace(rooms,p.x,p.z),true);
   assert.equal(nearestSeat(seats,p),s);
 });
+
+import {ending} from '../atrio/despedida.js';
+test('Ambas bancas bajo las ventanas permiten sentarse, levantarse y saltar sin bloquear la entrada',()=>{
+  const seats=benches([{seats:[],annexes:[],start:-250}]);
+  const bench={},dialog={querySelector:()=>({})};
+  const root={querySelector:s=>s==='[data-rest]'?bench:dialog,classList:{toggle(){},remove(){},add(){}}};
+  const door=createDoor(0);
+  for(const sign of [-1,1]){
+    const p={x:sign*6.3,z:-9.84,yaw:0,pitch:.05};
+    resetJump(p);
+    const route=ending(root,{p,stop(){},wake(){}},seats);
+    const allowed=(x,z)=>lobby(x,z,door,p.jump);
+    assert.ok(allowed(p.x,p.z));
+    move(p,0,-1,allowed);
+    const origin={...p};
+    assert.ok(p.z> -10.14);
+    route.update(null,-150,0,false);
+    assert.equal(bench.hidden,false);
+    bench.onclick();
+    for(let i=0;i<72;i++)route.update(null,-150,1/60,false);
+    assert.ok(route.seated);
+    assert.equal(p.x,sign*5.64);
+    assert.equal(p.z,-10.72);
+    assert.equal(bench.textContent,'Levantarse');
+    bench.onclick();
+    assert.ok(!route.seated);
+    assert.deepEqual(p,origin);
+    assert.ok(takeoff(p));advanceJump(p,.3);
+    move(p,0,-.6,allowed);
+    advanceJump(p,.4,support(seats,p.x,p.z));
+    assert.ok(p.grounded);
+    assert.equal(p.jump,.545);
+    move(p,0,.93,allowed);
+    advanceJump(p,.4,support(seats,p.x,p.z));
+    assert.equal(p.jump,0);
+  }
+  assert.equal(nearestSeat(seats,{x:0,z:-10.72,grounded:true}),undefined);
+});

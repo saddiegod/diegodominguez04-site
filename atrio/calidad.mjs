@@ -10,7 +10,7 @@ export function resolution(compact,modest){
     slow=dt>target*1.27?slow+1:Math.max(0,slow-1);
     fast=dt<=target*1.07?fast+1:0;
     const before=scale;
-    if(slow>=15){
+    if(slow>=15||slow>=6&&dt>target*2){
       scale=Math.max(.58,scale*.83);slow=fast=0;
     }else if(fast>=180){
       scale=Math.min(modest?.88:1,scale+.065);slow=fast=0;

@@ -133,6 +133,31 @@ export function walk(root,render,open,wing){
   stick.onlostpointercapture=stick.onpointercancel=stick.onpointerup=e=>{
     if(e.pointerId===joystick)release();
   };
+  // Some touch browsers send no click for a second thumb while the first
+  // holds the stick. Accept its release on the same control exactly once.
+  for(const control of [action,$('[data-rest]'),$('[data-north]')]){
+    let tap,handled=0;
+    control.addEventListener('pointerdown',e=>{
+      handled=0;
+      if(joystick!=null&&e.pointerType==='touch'&&!e.isPrimary)tap=e.pointerId;
+    });
+    control.addEventListener('pointercancel',()=>{tap=null});
+    control.addEventListener('pointerup',e=>{
+      if(tap!==e.pointerId)return;
+      tap=null;
+      if(joystick==null||control.hidden||paused())return;
+      const r=control.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+      control.click();
+      handled=e.timeStamp;
+    });
+    control.addEventListener('click',e=>{
+      if(handled&&e.isTrusted&&e.detail&&e.timeStamp-handled<500){
+        e.stopImmediatePropagation();e.preventDefault();
+      }
+      handled=0;
+    },true);
+  }
   canvas.onpointerdown=e=>{
     if(drag||e.button!==0)return;
     canvas.setPointerCapture(e.pointerId);

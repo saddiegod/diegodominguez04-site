@@ -29,3 +29,20 @@ export function inView(p,dx,dz,camera,radius=1.91){
   const slope=camera.aspect*v/near;
   return forward>=-radius&&across<=forward*slope+radius*Math.hypot(1,slope);
 }
+
+// A lateral doorway seen from the previous gallery must also be visible
+// through the actual gap between sliding leaves. Project the four corners
+// of its footprint onto the separating wall, with clearance at both jambs.
+export function throughGate(p,gate,a){
+  if(!gate)return true;
+  const delta=gate.start-p.z;
+  if(Math.abs(delta)<.46)return true;
+  const gap=gate.gate.progress*1.72+.18;
+  let left=Infinity,right=-Infinity;
+  for(const offset of [-1.8,1.8]){
+    const k=delta/(a.mid+offset-p.z);
+    const x=p.x+(a.wall*a.side-p.x)*k;
+    left=Math.min(left,x-.42*k);right=Math.max(right,x+.42*k);
+  }
+  return left<=gap&&right>=-gap;
+}

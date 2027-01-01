@@ -1,4 +1,5 @@
 import * as T from 'three';
+import previews from './miniaturas.json' with {type:'json'};
 import {joinCuts} from './lotes.mjs';
 
 export function canvasMap(w,h,draw){
@@ -12,6 +13,9 @@ export function canvasMap(w,h,draw){
 
 export async function atelier(scene,compact){
   const loader=new T.TextureLoader();
+  // The complete set of distant paintings fits on one texture. Load in
+  // parallel with the stone and sky so a shortcut never shows a blank frame.
+  const sheet=loader.loadAsync('/img/atrio/miniaturas.webp?v='+previews.version).catch(()=>null);
   const [sky,ashlar,grain,paving,marble,turf,pine,grass]=await Promise.all(
     ['alps_field','sandstone_blocks_05','grey_plaster_02','stone_tiles_02','marble_01','rocky_terrain_02','pino','leafy_grass'].map(async name=>{
       const url='/img/atrio/'+name+'.webp';
@@ -22,6 +26,11 @@ export async function atelier(scene,compact){
       map.anisotropy=compact?1:2;
       return map;
     }));
+  const atlas=await sheet;
+  if(atlas){
+    atlas.colorSpace=T.SRGBColorSpace;
+    atlas.anisotropy=compact?1:2;
+  }
   sky.mapping=T.EquirectangularReflectionMapping;
   scene.background=sky;
   scene.backgroundRotation.y=.65;
@@ -68,6 +77,8 @@ export async function atelier(scene,compact){
       for(const [m,cuts] of batches){
         const mesh=new T.Mesh(cuts.length===1?cuts[0]:joinCuts(cuts),m);
         mesh.castShadow=mesh.receiveShadow=!m.isMeshBasicMaterial;
+        // Baked cuts are fixed relative to their parent (including door hinges).
+        mesh.matrixAutoUpdate=false;
         target.add(mesh);
       }
       batches.clear();
@@ -106,7 +117,7 @@ export async function atelier(scene,compact){
       disc(base,x,cap-.225,z,r*1.35,.045);
       box(trim,x,cap-.1,z,3*r,.2,3*r);
     }
-    return {fork,compact,box,put,disc,finish,material,stone,trim,plaster,bronze,brass,green,base,
+    return {fork,compact,atlas,box,put,disc,finish,material,stone,trim,plaster,bronze,brass,green,base,
       label,arch,column,grain,paving,marble,turf,pine,grass,sky};
   }
   return fork();

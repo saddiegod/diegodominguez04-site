@@ -14,9 +14,12 @@ export async function visit(root){
   const quality=resolution(compact,modest);
   const renderer=new T.WebGLRenderer({canvas,antialias:!modest&&devicePixelRatio<1.6,powerPreference:'high-performance'});
   renderer.shadowMap.enabled=true;
-  renderer.shadowMap.type=modest?T.BasicShadowMap:T.PCFShadowMap;
+  renderer.shadowMap.type=modest||compact?T.BasicShadowMap:T.PCFShadowMap;
   renderer.shadowMap.autoUpdate=false;
   const scene=new T.Scene();
+  // The scene root is fixed at the origin. Three otherwise walks every
+  // previously visited room each frame, even when the door is fully shut.
+  scene.matrixWorldAutoUpdate=false;
   const camera=new T.PerspectiveCamera(50,1,.055,110);
   const air=atmosphere(scene,compact||modest);
 
@@ -24,7 +27,7 @@ export async function visit(root){
   const building=new T.Group();
   scene.add(building);
   const open=palace(building,t);
-  t.finish(building);
+
   const park=new T.Group();
   building.add(park);
   const breeze=garden(t,park);
@@ -41,12 +44,17 @@ export async function visit(root){
   scene.add(sun,new T.HemisphereLight(0xfff9f3,0xf1d4b7,1.98),skylight);
   renderer.shadowMap.needsUpdate=true;
   let shadowsBaked=false;
+  canvas.addEventListener('webglcontextrestored',()=>{
+    shadowsBaked=false;
+    renderer.shadowMap.needsUpdate=true;
+  });
   const hemisphere=scene.children.find(o=>o.isHemisphereLight);
   const daylight=hemisphere.color.clone();
   const dawnFog=scene.fog.color.clone();
   const lantern=new T.PointLight(0xffc375,0,24,1.6);
   lantern.visible=false;lantern.position.set(0,4.2,5.78);scene.add(lantern);
   let sunset=false,night=false;
+  const wing=galleries(root,t,scene,camera,building,skylight,renderer);
   const wake=walk(root,(p,eye,time,entrance,moving)=>{
     if(!shadowsBaked&&p.z> -7){
       renderer.shadowMap.needsUpdate=true;
@@ -68,21 +76,26 @@ export async function visit(root){
       sun.position.set(...(sunset?[-24,8,26]:[-16,27,29]));
       renderer.shadowMap.needsUpdate=true;
     }
-    if(building.visible)building.userData.relief(time);
+    const interior=building.userData.interior;
+    interior.visible=p.z<=0||entrance>0;
+    if(building.visible&&interior.visible)building.userData.relief(time);
     air(p,time,night);
     breeze(time,p,entrance);
-    if(quality.sample(performance.now(),moving))resize();
+    if(quality.sample(performance.now(),moving||wing.performing))resize();
     camera.position.set(p.x,eye,p.z);
     camera.rotation.set(p.pitch,p.yaw,0,'YXZ');
+    for(const child of scene.children)if(child.visible)child.updateMatrixWorld();
     renderer.render(scene,camera);
-  },open,galleries(root,t,scene,camera,building));
+  },open,wing);
   function resize(){
     const w=root.clientWidth,h=root.clientHeight;
     if(!w||!h)return;
     camera.aspect=w/h;
     camera.fov=58+35*Math.max(0,1-camera.aspect);
     camera.updateProjectionMatrix();
-    renderer.setDrawingBufferSize(w,h,quality.scale*Math.min(devicePixelRatio,1.6,Math.sqrt((compact?680000:1450000)/(w*h))));
+    const ratio=quality.scale*Math.min(devicePixelRatio,1.6,Math.sqrt((compact?680000:1450000)/(w*h)));
+    if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))
+      renderer.setDrawingBufferSize(w,h,ratio);
 
     wake();
   }

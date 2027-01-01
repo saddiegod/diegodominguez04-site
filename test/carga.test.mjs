@@ -31,3 +31,31 @@ test('El lote mixto conserva las caras y los vértices compartidos',()=>{
   assert.equal(mesh.attributes.position.count,30);
   assert.deepEqual(Array.from(mesh.index.array.slice(-6)),[24,25,26,27,28,29]);
 });
+
+test('La galería anterior solo revela el anexo cuando se abre suficiente espacio entre las hojas',async()=>{
+  const {throughGate}=await import('../atrio/carga.mjs');
+  const a={mid:-31.88,wall:5.3,side:-1};
+  const gate={start:-12.88,gate:{progress:.03}};
+  const p={x:0,z:-7.4};
+  assert.equal(throughGate(p,gate,a),false);
+  gate.gate.progress=.9;
+  assert.equal(throughGate(p,gate,a),true);
+  assert.equal(throughGate({...p,z:-12.6},gate,a),true);
+  assert.equal(throughGate({...p,z:-14},null,a),true);
+});
+
+test('Cada obra tiene una reproducción local con su proporción original en la textura compartida',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {createHash}=await import('node:crypto');
+  const {version,width,height,images}=JSON.parse(readFileSync('atrio/miniaturas.json'));
+  const page=readFileSync('dist/museo/sala/index.html','utf8');
+  const rooms=JSON.parse(page.match(/data-gallery="([^"]+)"/)[1].replaceAll('&quot;','"'));
+  const bytes=readFileSync('dist/img/atrio/miniaturas.webp');
+  assert.equal(createHash('sha256').update(bytes).digest('hex').slice(0,12),version);
+  for(const {cover,size:[w,h]} of rooms.flatMap(r=>r.works)){
+    assert.ok(images[cover],cover);
+    const [x,y,W,H]=images[cover];
+    assert.ok(x>=0&&y>=0&&x+W<=width&&y+H<=height);
+    assert.ok(Math.abs(W*h-H*w)<=Math.max(w,h),cover);
+  }
+});

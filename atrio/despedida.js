@@ -74,7 +74,14 @@ export function ending(root,player,seating){
   sunset.onclose=wake;
   let selected;
   let sitting=false,read=false,progress=0,place,stage='',seat=0;
-  const hide=()=>{bench.hidden=true;root.classList.remove('last-room','seated')};
+  function button(text){
+    if(bench.textContent!==text)bench.textContent=text;
+    if(bench.hidden!==false)bench.hidden=false;
+  }
+  function hide(){
+    if(bench.hidden&&!stage)return;
+    bench.hidden=true;stage='';root.classList.remove('last-room','seated');
+  }
   function stand(){
     if(sitting)Object.assign(p,place);
     sitting=false;seat=0;hide();wake();
@@ -94,12 +101,12 @@ export function ending(root,player,seating){
   }
   function reset(){
     if(sitting)stand();
-    p.twilight=false;stage='';hide();root.classList.remove('twilight');
+    p.twilight=false;hide();root.classList.remove('twilight');
   }
   function update(room,d,dt,instant){
     if(p.twilight&&p.z<0)reset();
     if(p.twilight){
-      stage='outside';bench.hidden=false;bench.textContent='Contemplar la última luz';
+      stage='outside';button('Contemplar la última luz');
       return false;
     }
     const final=!!room&&d>=17;
@@ -107,8 +114,8 @@ export function ending(root,player,seating){
     if(!selected&&!final){hide();return false}
     root.classList.toggle('last-room',final);
     stage='room';
-    bench.hidden=!selected;
-    bench.textContent=sitting?'Levantarse':'Sentarse';
+    if(selected)button(sitting?'Levantarse':'Sentarse');
+    else if(!bench.hidden)bench.hidden=true;
     if(sitting&&seat<1){
       seat=instant?1:clamp(seat+dt/1.1,0,1);
       const k=ease(seat);

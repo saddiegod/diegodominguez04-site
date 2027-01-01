@@ -69,11 +69,9 @@ export function palace(scene,t){
     const hinge=new T.Group();
     hinge.position.set(s*1.8,1.2,0);
     scene.add(hinge);doors.push(hinge);
+    const joinery=t.fork();
     function cut(m,u,y,w,h,d){
-      const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),m);
-      mesh.position.set(-s*u,y,0);
-      mesh.receiveShadow=true;
-      hinge.add(mesh);
+      joinery.box(m,-s*u,y,0,w,h,d);
     }
     cut(honey,.9,2.27,1.8,4.54,.16);
     for(const y of [.82,2.27,3.72]){
@@ -83,6 +81,9 @@ export function palace(scene,t){
       cut(honey,.9,y,1.15,.96,.29);
     }
     cut(brass,1.63,1.43,.067,.88,.48);
+    joinery.finish(hinge);
+    // Only the masonry contributes to the baked shadow of this opening.
+    for(const mesh of hinge.children)mesh.castShadow=false;
   }
   for(const x of [-4.8,-1.6,1.6,4.8])column(x,2.92,1.2,4.47,.328);
   for(const x of [-3.2,0,3.2]){
@@ -107,6 +108,9 @@ export function palace(scene,t){
       box(trim,0,y,-6.54+sign*(depth-.54)/2,w+6,h,.54);
     }
   }
+  t.finish(scene);
+  const interior=new T.Group();
+  scene.add(interior);
   // The portal owns its masonry so it survives rotunda culling.
   for(const s of [-1,1]){
     const x=s*5.64;
@@ -145,6 +149,7 @@ export function palace(scene,t){
     for(const x of [1.98,1.82])box(bronze,side*x,3.6,-12.2,.08,4.78,.1);
     box(green,side*1.91,3.08,-12.43,.42,3.82,.31);
   }
+  t.finish(interior);
   const zc=-6.45;
   const roof=new T.Shape();
   roof.moveTo(-9.3,-6.56);roof.lineTo(9.3,-6.56);roof.lineTo(9.3,6.56);roof.lineTo(-9.3,6.56);
@@ -189,6 +194,8 @@ export function palace(scene,t){
   disc(bronze,0,14.61,zc,1.48,.17,1.06);
   disc(brass,0,14.98,zc,.125,.79,.023);
   put(new T.SphereGeometry(.16,12,10),brass,0,15.36,zc);
+  // The roof silhouette is visible from the garden even with closed doors.
+  t.finish(scene);
   const tile=material(0xfff3de,marble,{roughness:.38});
   box(tile,0,1.21,zc,17.84,.032,12.79,4);
   const inlay=canvasMap(1024,1024,(c,w)=>{
@@ -219,7 +226,9 @@ export function palace(scene,t){
     for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)+p.getZ(i)*.41);
     put(g,patch,x+1.62,1.241,-8.46);
   }
-  scene.userData.relief=rotunda(t,scene);
+  scene.userData.relief=rotunda(t,interior);
+  t.finish(interior);
+  scene.userData.interior=interior;
   scene.userData.windows=windowPane;
   return openness=>doors.forEach((door,i)=>door.rotation.y=(i?-1:1)*openness*1.55);
 }
