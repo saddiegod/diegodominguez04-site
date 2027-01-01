@@ -39,6 +39,7 @@
     lost=true;
     for(const dialog of walk.querySelectorAll('dialog[open]'))dialog.close();
     fallback();
+    document.dispatchEvent(new CustomEvent('museum-air',{detail:{wind:0,water:0}}));
     document.dispatchEvent(new CustomEvent('museum-volume',{detail:1}));
     document.dispatchEvent(new CustomEvent('museum-score',{detail:'umbral'}));
     guide.querySelector('a')?.focus({preventScroll:true});
@@ -64,6 +65,11 @@
       if(guide.hidden){
         root.dispatchEvent(new Event('museum-resume'));
         redraw();
+        // WebKit may discard the first composite after a hidden canvas
+        // regains its context. Redraw once after layout even with reduced motion.
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          if(!lost&&guide.hidden)redraw();
+        }));
       }else{
         document.dispatchEvent(new CustomEvent('museum-volume',{detail:1}));
         document.dispatchEvent(new CustomEvent('museum-score',{detail:'umbral'}));
