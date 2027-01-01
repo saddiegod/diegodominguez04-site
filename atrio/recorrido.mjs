@@ -9,6 +9,11 @@ export const ease=x=>x*x*(3-2*x);
 // Only designated bench surfaces can be crossed at height.
 export const walkSpeed=4.4,runSpeed=7.6;
 const gravity=16.2;
+export function frameSeconds(last,now){
+  // First frame after idling or a suspended main thread is a fresh input.
+  const elapsed=(now-last)*.001;
+  return !last||elapsed>.25?1/60:clamp(elapsed,0,1/15);
+}
 export function resetJump(p){
   p.jump=0;p.vertical=0;p.grounded=true;
 }

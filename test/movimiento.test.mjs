@@ -67,3 +67,34 @@ test('La cámara no entra en la roca de Sísifo durante el salto',()=>{
     assert.ok(p.x<6.4);
   }
 });
+
+import {frameSeconds} from '../atrio/recorrido.mjs';
+import {benches,support,nearestSeat} from '../atrio/bancas.mjs';
+import {gallerySpace,layout} from '../atrio/plano.mjs';
+import {readFileSync} from 'node:fs';
+test('La reanudación no aplica el tiempo inactivo a los controles',()=>{
+  assert.equal(frameSeconds(0,2300),1/60);
+  assert.equal(frameSeconds(750,3000),1/60);
+  assert.equal(frameSeconds(100,220),1/15);
+  assert.equal(frameSeconds(100,110),.01);
+});
+test('El aterrizaje cubre todo el borde que impide avanzar a pie',()=>{
+  const list=benches([{seats:[],annexes:[],start:-250}]);
+  const garden=list[0],last=list.at(-1);
+  assert.equal(support(list,garden.x,garden.z+.71),garden.h);
+  assert.equal(support(list,garden.x,garden.z+.73),0);
+  assert.equal(support(list,last.x,last.z-.69),last.h);
+  assert.equal(support(list,last.x,last.z-.71),0);
+});
+test('Las bancas del temazcal solo están disponibles desde su lado del muro',()=>{
+  const page=readFileSync('dist/museo/sala/index.html','utf8');
+  const rooms=layout(JSON.parse(page.match(/data-gallery="([^"]+)"/)[1].replaceAll('&quot;','"')));
+  const seats=benches(rooms);
+  const s=seats.find(s=>s.annex==='temazcal'&&s.d<1&&s.w>2);
+  const p={x:s.x-1,z:s.z-2,grounded:true};
+  assert.equal(gallerySpace(rooms,p.x,p.z),true);
+  assert.equal(nearestSeat(seats,p),undefined);
+  p.z=s.z+.85;
+  assert.equal(gallerySpace(rooms,p.x,p.z),true);
+  assert.equal(nearestSeat(seats,p),s);
+});

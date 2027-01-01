@@ -70,8 +70,38 @@ export function portal(t,a,parent){
   parent.add(g);
 }
 
-export function chamber(t,a,m,parent){
+// The pre-rendered maps are generated from the same local painting functions.
+// For a deep link or a failed download the procedural drawing still works.
+const surfaces={hogar:['cantera'],tenampa:['tileMap','signMap'],
+  circo:['boards','drape','moonlight','carpet'],temazcal:['mural','lining']};
+export function preloadMaps(a){
+  if(a.baked||a.space)return;
+  a.baked={};
+  for(const name of surfaces[a.key]){
+    const img=new Image();
+    img.decoding='async';img.fetchPriority='low';
+    img.onload=async()=>{
+      try{await img.decode()}catch{return}
+      if(a.space)return;
+      const texture=new T.Texture(img);
+      texture.colorSpace=T.SRGBColorSpace;texture.needsUpdate=true;
+      a.baked[name]=texture;
+    };
+    img.src='/img/atrio/interiores/'+name+'.webp';
+  }
+}
+export function chamber(t,a,parent){
   const g=position(a);
-  a.animate=({hogar:cocina,tenampa:cantina,circo,temazcal:vapor})[a.key](t,g,a);
-  parent.add(g);a.space=g;
+  const kit=t.fork();
+  kit.baked=a.baked;
+  const builder=({hogar:cocina,tenampa:cantina,circo,temazcal:vapor})[a.key](kit,g,a);
+  return ()=>{
+    const part=builder.next();
+    if(!part.done)return true;
+    a.animate=part.value;
+    g.visible=false;
+    parent.add(g);a.space=g;a.build=null;
+    a.baked=null;
+    return false;
+  };
 }

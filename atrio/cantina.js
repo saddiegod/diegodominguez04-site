@@ -6,12 +6,8 @@ const pi=Math.PI,tau=2*pi,{sin,cos}=Math;
 const brass=0xe4aa50,honey=0xf4ca80,brown=0x512417,ink=0x1c1420,teal=0x163c39;
 const paper=0xffeacf,shoe=0x211627,blood=0xb82432;
 const V=(...v)=>new T.Vector3(...v);
-const cylinder=(r,h,rt=r,n=16)=>new T.CylinderGeometry(rt,r,h,n);
-const ball=(x,y=x,z=x,n=x<.03?6:x<.091?8:10)=>new T.SphereGeometry(1,n,Math.max(3,n/2|0)).scale(x,y,z);
 const block=(x,y,z)=>new T.BoxGeometry(x,y,z);
 const face=(w,h)=>new T.PlaneGeometry(w,h);
-const hoop=(r,w,n=32,angle=tau)=>new T.TorusGeometry(r,w,5,n,angle);
-const disc=(r,w,n)=>hoop(r,w,n).rotateX(pi/2);
 function tube(path,r,n=10){
   return new T.TubeGeometry(new T.CatmullRomCurve3(path.map(p=>V(...p))),n,r,5);
 }
@@ -190,6 +186,15 @@ function cards(value,suit){
 // Each articulated part has one coloured mesh. Repeated fixtures use one
 // instanced draw per geometry. Wall and prop trim is combined by finish.
 function workshop(g,t){
+  const {compact}=t;
+  const cut=(n,r)=>compact&&n>5?Math.max(5,Math.round(n*(r<.12?.58:.77))):n;
+  const cylinder=(r,h,rt=r,n=16)=>new T.CylinderGeometry(rt,r,h,cut(n,Math.max(r,rt)));
+  function ball(x,y=x,z=x,n=x<.03?6:x<.091?8:10){
+    const sides=compact?Math.max(5,n-2):n;
+    return new T.SphereGeometry(1,sides,Math.max(3,sides/2|0)).scale(x,y,z);
+  }
+  const hoop=(r,w,n=32,angle=tau)=>new T.TorusGeometry(r,w,compact?4:5,cut(n,r),angle);
+  const disc=(r,w,n)=>hoop(r,w,n).rotateX(pi/2);
   const paint=t.material(0xffffff,null,{vertexColors:true});
   const metal=t.material(0xffffff,null,{vertexColors:true,roughness:.36,metalness:.24});
   const light=new T.MeshBasicMaterial({vertexColors:true});
@@ -249,23 +254,24 @@ function workshop(g,t){
       }
       cuts.clear();
     }
-    return {put,rod,pose,finish,
+    return {put,rod,pose,finish,hoop,
       box:(col,x,y,z,w,h,d,m)=>put(block(w,h,d),col,x,y,z,m),
       cyl:(col,x,y,z,r,h,rt=r,n=r<.06?8:12,m)=>put(cylinder(r,h,rt,n),col,x,y,z,m),
       orb:(col,x,y,z,w,h=w,d=w,m)=>put(ball(w,h,d),col,x,y,z,m)};
   }
-  const glowQuad=face(1,1),bulb=ball(1,1,1,6),lamp=new T.MeshBasicMaterial();
+  const glowQuad=face(1,1),bulb=compact?new T.OctahedronGeometry(1):ball(1,1,1,6),lamp=new T.MeshBasicMaterial();
   function bulbAt(x,y,z,d=.17,col=0xffebb5,yaw=0){
     place(bulb,lamp,x,y,z,d,d,d,col);
     place(glowQuad,glow,x,y,z,12*d,12*d,1,0xffddaa,yaw);
   }
-  return {bake,place,flush,bulbAt,light,metal};
+  return {bake,place,flush,bulbAt,light,metal,cylinder,disc,hoop,ball,compact};
 }
 
-function room(t,g,b,kit){
-  const {put,pose,box,cyl}=b,{light,metal,bulbAt}=kit;
-  const floor=t.material(0xffffff,tileMap(),{roughness:.45});
+function* room(t,g,b,kit){
+  const {put,pose,box,cyl}=b,{light,metal,bulbAt,cylinder,hoop}=kit;
+  const floor=t.material(0xffffff,t.baked.tileMap||tileMap(),{roughness:.45});
   t.put(face(16,18).rotateX(-pi/2),floor,0,.001,-9);
+  yield;
   // Split the entrance on both sides of the existing threshold.
   const stucco=t.material(0xa9572a,t.grain),oak=t.material(0x582519,t.grain);
   t.box(oak,0,7.12,-9,16.2,.24,18.2);
@@ -297,6 +303,7 @@ function room(t,g,b,kit){
     box(0x382027,0,6.57,z,16,.41,.36);
     box(brass,0,6.44,z,16,.039,.385);
   }
+  yield;
   // A row of arched windows opening towards the violet cityscape.
   const city=new T.MeshBasicMaterial({map:skyline()});
   t.put(face(15.2,3.8).rotateY(pi/2),city,-7.98,3.18,-9);
@@ -320,6 +327,7 @@ function room(t,g,b,kit){
     cyl(brass,0,2.92,.3,.116,.08,.092);
   }
   pose();
+  yield;
   // Bowed cables with real cutouts, providing several planes of depth.
   const flags=new T.MeshBasicMaterial({map:papel(),side:T.DoubleSide,alphaTest:.48,vertexColors:true});
   const colors=[0xc44938,0xffba48,0x2fa593,0xeb678f,0x76b1cd,0xf6e5b6];
@@ -362,6 +370,7 @@ function room(t,g,b,kit){
     }
   }
   pose();
+  yield;
   // The proscenium, with a gilded shell, pleated velvet and a backlit sign.
   t.box(oak,0,.29,-15.45,9.96,.58,5.1);
   box(teal,0,.29,-12.886,9.94,.38,.07);
@@ -390,7 +399,7 @@ function room(t,g,b,kit){
     bulbAt(x,y-.17,-14,.114);
     put(face(2.36,y-.67).translate(0,-(y-.67)/2,0).rotateZ(-s*.089),0xffffff,x,y-.154,-13.39,shafts);
   }
-  const panel=new T.MeshBasicMaterial({map:signMap()});
+  const panel=new T.MeshBasicMaterial({map:t.baked.signMap||signMap()});
   put(face(4.72,1.18),0xffffff,0,4.22,-17.03,panel);
   box(0x301522,0,4.22,-17.15,4.86,1.33,.19);
   for(const s of [-1,1]){
@@ -414,6 +423,7 @@ function room(t,g,b,kit){
   }
   for(let j=-3;j<=3;j++)box(0x522821,j*1.08,5.98-.071*j*j,-15.25,.087,.14,3.6);
 
+  yield;
   // Agaves planted inside painted clay pots.
   for(const s of [-1,1])for(const [x,z,r] of [[6.45,-15.89,.97],[7,-1.02,.56]]){
     pose(s*x,0,z);
@@ -431,7 +441,7 @@ function room(t,g,b,kit){
 // The carved neck and the curved soundboard are shared by the vihuela,
 // guitarrón, violin and the unplayed guitar in front of the proscenium.
 function strings(b,x,y,z,angle,scale,violin=false){
-  const {put}=b;
+  const {put,hoop}=b;
   function part(geo,color,u=0,v=0,w=0){
     put(geo.translate(u,v,w).scale(scale,scale,scale).rotateZ(angle),color,x,y,z);
   }
@@ -460,11 +470,17 @@ function strings(b,x,y,z,angle,scale,violin=false){
   }
 }
 
-function furniture(t,g,b,kit,anim){
-  const {box,put,orb,rod,cyl,pose}=b,{light,metal,place,bulbAt}=kit;
+function* furniture(t,g,b,kit,anim){
+  const {box,put,orb,rod,cyl,pose}=b,{light,metal,place,bulbAt,cylinder,disc,hoop}=kit;
   const enamel=new T.MeshLambertMaterial(),label=new T.MeshBasicMaterial();
-  const bottle=new T.LatheGeometry([[.058,0],[.065,.02],[.065,.22],[.045,.244],[.027,.262],[.024,.36],[.028,.37]].map(v=>new T.Vector2(...v)),8);
-  const wrap=cylinder(.067,.094,.067,8),cork=cylinder(.026,.033,.027,8);
+  // The band around each bottle never needs top and bottom caps. Keep
+  // the same radial divisions as the bottle to avoid clipping its label.
+  const sides=t.compact?6:8;
+  const profile=t.compact?[[.065,0],[.065,.22],[.027,.262],[.028,.37]]
+    :[[.058,0],[.065,.02],[.065,.22],[.045,.244],[.027,.262],[.024,.36],[.028,.37]];
+  const bottle=new T.LatheGeometry(profile.map(v=>new T.Vector2(...v)),sides);
+  const wrap=new T.CylinderGeometry(.067,.067,.094,sides,1,true);
+  const cork=new T.CylinderGeometry(.027,.026,.033,sides);
   const glass=[0xb55924,0x29655b,0x5c3f30,0x982b2a,0x225350,0x9c711e,0x467068];
   function drink(x,y,z,s,i=0){
     place(bottle,enamel,x,y,z,s,s,s,glass[i%glass.length]);
@@ -520,6 +536,7 @@ function furniture(t,g,b,kit,anim){
     orb(0xb8c649,5.36,1.35,z,.051,.056,.021);
   }
 
+  yield;
   // Two tables and their carved chairs leave a clear path down the centre.
   for(const [x,z,r] of [[-3.67,-4.38,1.08],[-4.24,-8.7,.888]]){
     cyl(brown,x,.474,z,.187,.864,.134);
@@ -561,6 +578,7 @@ function furniture(t,g,b,kit,anim){
   }
   drink(-4.24,.941,-8.97,1.48,1);
 
+  yield;
   // Keepsakes in the darker corners by the entry.
   box(brown,-4.58,.428,-.62,2.42,.856,.927);
   for(const s of [-1,1]){
@@ -630,7 +648,8 @@ function trumpet(b){
   put(new T.CircleGeometry(.094,22),0xc78325,.092,1.62,.807);
   put(new T.CircleGeometry(.058,22),brown,.092,1.62,.809);
 }
-function band(g,b,kit,anim){
+function* band(g,b,kit,anim){
+  const {cylinder,disc,hoop,ball,compact}=kit;
   const shadow=new T.MeshBasicMaterial({map:canvasMap(64,64,c=>{pool(c,32,32,32,'#1b0c1bf0')}),transparent:true,depthWrite:false});
   // One local rig for all performers. The elbow and wrist move independently
   // of the torso. One beat comes from the playing audio, not a frame counter.
@@ -705,7 +724,7 @@ function band(g,b,kit,anim){
     }
     if(!guest){
       const shape=[[.002,0],[.276,-.031],[.381,.003],[.431,.061],[.436,.09],[.409,.084],[.365,.046],[.213,.026],[.151,.186],[.117,.208],[.002,.22]];
-      body.put(new T.LatheGeometry(shape.map(q=>new T.Vector2(...q)),28),suit,0,1.773,0);
+      body.put(new T.LatheGeometry(shape.map(q=>new T.Vector2(...q)),compact?20:28),suit,0,1.773,0);
       for(const [r,y] of [[.427,1.831],[.437,1.854],[.337,1.77],[.202,1.827],[.19,1.857]])body.put(disc(r,.009,30),trim,0,y,0);
       body.cyl(blood,0,1.84,0,.205,.05,.184,24);
     }
@@ -765,18 +784,24 @@ function band(g,b,kit,anim){
   }
   function putShadow(x,y,z,w,h){b.put(face(w,h).rotateX(-pi/2),0xffffff,x,y,z,shadow)}
   player(0,-2.89,-14.58,.723,'trumpet');
+  yield;
   player(1,-1.047,-14.03,.062,'bass');
+  yield;
   player(2,1,-14.02,-.051,'guitar');
+  yield;
   player(3,2.89,-14.58,-.523,'violin');
+  yield;
   player(4,4.46,-8.36,.337,'glass');
+  yield;
   player(5,4.46,-6.38,2.5,'glass');
 }
 
-export function cantina(t,g,a){
+export function* cantina(t,g,a){
   const kit=workshop(g,t),b=kit.bake(),anim=[];
-  room(t,g,b,kit);
-  furniture(t,g,b,kit,anim);
-  band(g,b,kit,anim);
+  yield* room(t,g,b,kit);
+  yield* furniture(t,g,b,kit,anim);
+  yield* band(g,b,kit,anim);
+  yield;
   b.finish();kit.flush();t.finish(g);
   return (time,trigger,elapsed,beat)=>{
     for(const update of anim)update(time,trigger,elapsed,time?(beat??time*2):0);

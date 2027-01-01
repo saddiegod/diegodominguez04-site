@@ -5,14 +5,7 @@ import {canvasMap} from './taller.js';
 import {kitchenTV,kitchenCoffee,kitchenDog} from './cocina-plano.mjs';
 const PI=Math.PI,TAU=2*PI;
 const vec=(...v)=>new T.Vector3(...v);
-const sphere=(w,h,d,n=10)=>new T.SphereGeometry(1,n,Math.max(5,n*.66|0)).scale(w,h,d);
-const cylinder=(r,h,top=r,n=12)=>new T.CylinderGeometry(top,r,h,n);
-const turn=(profile,n=16)=>new T.LatheGeometry(profile.map(v=>new T.Vector2(...v)),n);
-const torus=(r,s,n=r<.13?12:18)=>new T.TorusGeometry(r,s,4,n);
 const plane=(w,h)=>new T.PlaneGeometry(w,h);
-function pipe(points,r,n=10){
-  return new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>vec(...v))),n,r,5);
-}
 function noise(c,w,h,rand,depth=21){
   const data=c.getImageData(0,0,w,h);
   for(let k=0;k<data.data.length;k+=4){
@@ -80,8 +73,21 @@ function cantera(rand){
   });
 }
 
-export function cocina(t,g,a){
-  const {material,box,put,grain}=t;
+export function* cocina(t,g,a){
+  const {material,box,put,grain,compact}=t;
+  // Preserve the angular cuts of the hood and the profiles of the animals.
+  // Small kitchenware only needs a few facets around its circumference.
+  const round=(n,r)=>compact&&n>6?Math.max(6,Math.round(n*(r<.13?.55:r<.43?.71:.88))):n;
+  function sphere(w,h,d,n=10){
+    const sides=compact?Math.min(n,Math.max(6,Math.round(n*(Math.max(w,h,d)<.12?.61:.79)))):n;
+    return new T.SphereGeometry(1,sides,Math.max(compact?3:5,sides*.66|0)).scale(w,h,d);
+  }
+  const cylinder=(r,h,top=r,n=12)=>new T.CylinderGeometry(top,r,h,round(n,Math.max(r,top)));
+  const turn=(profile,n=16)=>new T.LatheGeometry(profile.map(v=>new T.Vector2(...v)),round(n,.23));
+  const torus=(r,s,n=r<.13?12:18)=>new T.TorusGeometry(r,s,4,round(n,r));
+  function pipe(points,r,n=10){
+    return new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>vec(...v))),n,r,compact?4:5);
+  }
   let seed=12;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
   const wall=material(0xffbc45,grain,{emissive:0x744407}),plaster=material(0xffdfad,grain,{emissive:0x705846});
@@ -147,11 +153,13 @@ export function cocina(t,g,a){
   function assembly(parent,x,y,z,yaw=0){
     const o=new T.Group();o.position.set(x,y,z);o.rotation.y=yaw;parent.add(o);return o;
   }
-  const floorMat=material(0xffedd7,cantera(rand),{roughness:.47});
+  yield;
+  const floorMat=material(0xffedd7,t.baked.cantera||cantera(rand),{roughness:.47});
   put(plane(16.1,18.1).rotateX(-PI/2),floorMat,0,0,-9);
   box(madera,0,7.12,-9,16,.24,18);
   box(plaster,0,3.5,-18.1,16,7,.23);
   box(wall,0,5.65,0,16,2.7,.18);
+  yield;
   for(let k=0;k<8;k++){
     const z=-.82-1.62*k;
     box(madera,0,6.79,z,16,.46,.31);
@@ -209,6 +217,7 @@ export function cocina(t,g,a){
     box(tile,-7.75,1.52,z,.45,.23,3.68,.35);
     for(let j=-1;j<=1;j++)put(plane(2.2,.71).rotateX(-PI/2),glow,-6.66,.025,z+j*.8);
   }
+  yield;
   // Dark walnut cupboards flank the door, with a display rail of plates.
   for(const s of [-1,1]){
     box(madera,5*s,1.54,-.41,4.74,3.08,.68);
@@ -254,6 +263,7 @@ export function cocina(t,g,a){
         wood,x+u*(w*.5-.16),0,z+v*(d*.5-.16));
     }
   }
+  yield;
   function service(x,y,z,s=.25){
     contact(x,y,z,2.75*s,2.75*s);
     disc(cream,x,y+.03,z,s*.68,.06,s);
@@ -310,6 +320,7 @@ export function cocina(t,g,a){
   flowers(tx,1.37,tz,.57);
   service(tx,.956,tz+.96,.29);
   for(let i=0;i<7;i++)disc(i%2?0xffe1a2:0xf3ce87,tx,1.03+.017*i,tz+.96,.206+.01*rand(),.015);
+  yield;
   // Iron chandelier with candle pools under the beams.
   disc(iron,tx,5.59,tz,.025,2.71);
   disc(iron,tx,4.16,tz,.24,.37,.114);
@@ -363,6 +374,7 @@ export function cocina(t,g,a){
     for(let j=0;j<6;j++)egg(j%2?0xb5bf4a:0xf99617,6.91+rand()*.42,1.36+.037*j,zz+(rand()-.5)*.355,.122,.124,.121);
     disc(wood,7.11,1.311,zz,.249,.21,.46);
   }
+  yield;
   // Steaming pozole with hominy, radishes and chopped greens.
   const px=7.09,pz=-8.23;
   cube(iron,px,1.26,pz,1.04,.126,1.47);
@@ -387,6 +399,7 @@ export function cocina(t,g,a){
       mesh.scale.setScalar(Math.sin(PI*f)*(id==='mama'&&age<4?1.97:1.05));
     });
   }
+  yield;
   // A small internal patio with a wall of flowering bougainvillea. Leaves
   // and bracts share a single instanced mesh, even at opposite ends.
   const frond=new T.BufferGeometry();
@@ -446,6 +459,7 @@ export function cocina(t,g,a){
   ripples.position.set(fx,.394,fz);g.add(ripples);
   anim.push(time=>ripples.scale.setScalar(1.75+.153*Math.sin(time*5)));
 
+  yield;
   // Books, notes and a turntable echo the objects in the painting Hogar.
   benchTop(-5.62,-11.94,3.38,.92);
   benchTop(5.01,-11.94,2.82,.92);
@@ -478,6 +492,7 @@ export function cocina(t,g,a){
     }
     put(plane(3.3,2.6),glow,x,2.21,-12.08);
   }
+  yield;
   finish(g);
   function sideboard(p,width){
     const root=assembly(g,p.x,0,p.z,p.yaw);
@@ -531,6 +546,7 @@ export function cocina(t,g,a){
     paint(pipe([[1.121+s*.464,1.607,.097],[1.121,1.28,.097]],.005,2),0x976339);
   }
   paint(cylinder(.085,.047,.084).rotateX(PI/2),0xbd3327,1.121,1.283,.107);
+  yield;
   finish(tv);
   const coffee=sideboard(kitchenCoffee,2.86);
   vase(-.843,.898,-.02,.229,.537,cobalt);flowers(-.843,1.41,0,.531);
@@ -549,6 +565,7 @@ export function cocina(t,g,a){
   put(new T.CircleGeometry(.29,24),clock,.892,1.28,.065);
   for(const s of [-1,1])egg(copper,.892+s*.22,1.556,.011,.129,.06,.114,0,-s*.81);
   for(const s of [-1,1])disc(iron,.892+s*.199,.984,.001,.03,.183);
+  yield;
   finish(coffee);
   // Continuous elliptical sections give the retriever a full chest, a
   // tapered stop, folded ears, and a feathered tail. All lengths are metres.
@@ -634,6 +651,7 @@ export function cocina(t,g,a){
   egg(0x211c1b,0,-.002,.312,.071,.044,.043,-.213,0,17);
   for(const sign of [-1,1])egg(0x070909,.036*sign,.001,.347,.015,.012,.008);
   egg(0x75645b,-.012,.027,.338,.023,.005,.005);
+  yield;
   finish(head);
   anim.push((time,id,age)=>{
     const happy=id==='hogar'&&age<3&&time;

@@ -1,6 +1,7 @@
 import {benches,support} from './bancas.mjs';
 import {diary} from './diario.js';
-import {portal,chamber} from './camaras.js';
+import {loadingQueue,inView} from './carga.mjs';
+import {portal,chamber,preloadMaps} from './camaras.js';
 import {inWing} from './anexos.mjs';
 import {score} from './sonido.mjs';
 import {memory,finalSpace} from './memoria.mjs';
@@ -56,18 +57,17 @@ export function galleries(root,t,scene,camera,building){
     r.frames=r.works.map((w,i)=>hang(t,r,w,i,r.space));
     r.redraw=player.wake;
   }
-  function warm(a,r){
-    if(a.queued||a.space)return;
-    // Stagger the two interiors instead of building every prop in the door frame.
-    a.queued=true;
-    const load=()=>{
-      a.queued=false;
-      if(a.space||!r.preload)return;
-      chamber(t,a,materials,r.space);a.space.visible=false;
-      player.wake();
-    };
-    if(window.requestIdleCallback)requestIdleCallback(load,{timeout:800});
-    else setTimeout(load,a.side>0?420:90);
+  const queue=loadingQueue(run=>requestAnimationFrame(()=>setTimeout(run,0)));
+  function warm(a,r,required){
+    if(a.space)return;
+    if(!a.build){
+      a.build=chamber(t,a,r.space);
+      a.step=()=>!!(r.preload&&a.build&&a.build());
+    }
+    if(required){
+      // A shortcut can skip the entire approach. Never show an unfinished room.
+      while(a.build)a.build();
+    }else queue(a.step);
   }
   function update(p,dt,instant){
     history.update(p.z);unlock();
@@ -110,9 +110,16 @@ export function galleries(root,t,scene,camera,building){
     sightlines(rooms,p.z);
     for(const r of rooms){
       const {visible,preload}=r;
+      if(r.annexes.length&&p.z<r.start+35&&p.z>r.end-35)
+        for(const a of r.annexes)preloadMaps(a);
       if(preload)prepare(r);
       if(!r.space)continue;
-      r.space.visible=visible;
+      const next=rooms[r.i+1];
+      // Keep both stationary end walls in the scene. The room behind the
+      // moving panels only submits draws while its opening can be seen.
+      const through=p.z>r.start?r:p.z<r.end?next:null;
+      const exposed=visible&&(!through||through.gate.progress>0&&inView(p,p.x,p.z-through.start,camera));
+      r.space.visible=exposed;
       for(const a of r.annexes){
         // Door movement, collision and room visibility use the same aperture.
         const across=p.z-a.mid,depth=p.x*a.side-a.wall;
@@ -123,12 +130,9 @@ export function galleries(root,t,scene,camera,building){
             if(!prior&&a.gate.opening&&!instant)document.dispatchEvent(new CustomEvent('museum-effect',{detail:'door'}));
           }
         }
-        const toward=depth*a.side*Math.sin(p.yaw)+across*Math.cos(p.yaw);
-        const seen=visible&&(side===a||(toward> -2.4&&(!a.gate||a.gate.progress>0)));
-        if(preload&&!a.space){
-          if(seen)chamber(t,a,materials,r.space);
-          else warm(a,r);
-        }
+        const seen=exposed&&(side===a||((!a.gate||a.gate.progress>0)&&
+          inView(p,depth*a.side,across,camera)&&Math.abs(across)<2+4.6*Math.abs(depth)));
+        if(preload&&!a.space)warm(a,r,seen);
         a.backing.visible=!seen&&!a.gate;
         if(!a.space)continue;
         a.space.visible=seen;

@@ -56,13 +56,18 @@ function mural(){
     line('#eca755',4,[[0,537],[300,525,660,551,1024,537],[1350,525,1730,551,2048,537]]);
   });
 }
-function shell(shrink){
-  const vertices=[],uv=[],index=[],rows=60,n=72;
+function shell(shrink,compact){
+  const vertices=[],uv=[],index=[];
+  // Retain exact rows at the arch spring, crown and dome apex in both meshes.
+  const [base,curve,cap,n]=compact?[6,11,15,38]:[14,18,28,72];
+  const rows=base+curve+cap;
   // Each horizontal ring stops exactly on the arched opening. No invisible walls.
   for(let s of [-1,1]){
     const offset=vertices.length/3;
     for(let j=0;j<=rows;j++){
-      const y=j<=14?spring*j/14:j<=32?spring+arch*Math.sin((j-14)*pi/36):spring+arch+(H-spring-arch)*Math.sin((j-32)*pi/56);
+      const y=j<=base?spring*j/base
+        :j<=base+curve?spring+arch*Math.sin((j-base)*pi/(2*curve))
+        :spring+arch+(H-spring-arch)*Math.sin((j-base-curve)*pi/(2*cap));
       const r=span(y),limit=Math.asin(width(y)/r);
       for(let i=0;i<=n;i++){
         const a=s*(limit+(pi-limit)*i/n),R=r*(1-shrink);
@@ -103,9 +108,9 @@ function lining(){
   });
 }
 export function dome(t,g){
-  const clay=t.material(0xffffff,mural(),{roughness:.85,emissive:0x310703});
-  const inner=new T.MeshBasicMaterial({map:lining()});
-  g.add(new T.Mesh(shell(0),clay),new T.Mesh(shell(.031),inner));
+  const clay=t.material(0xffffff,t.baked.mural||mural(),{roughness:.85,emissive:0x310703});
+  const inner=new T.MeshBasicMaterial({map:t.baked.lining||lining()});
+  g.add(new T.Mesh(shell(0,t.compact),clay),new T.Mesh(shell(.031,t.compact),inner));
   for(const [i,color] of [0x64212d,0xeba427,0xf6e0b8,0x229fa9,0x1a427d,0xe95032].entries()){
     const stones=[];
     const p=(x,y)=>new T.Vector3(x,y,centre+Math.sqrt(span(y)**2-x*x)+(i===0?-.055:.052));
@@ -113,7 +118,7 @@ export function dome(t,g){
     for(let j=0;j<9;j++)stones.push(p(-rr,spring*j/9));
     for(let j=0;j<=28;j++)stones.push(p(-rr*Math.cos(pi*j/28),spring+rr*Math.sin(pi*j/28)));
     for(let j=8;j>=0;j--)stones.push(p(rr,spring*j/9));
-    const band=new T.TubeGeometry(new T.CatmullRomCurve3(stones),56,i===0?.176:.065,9);
+    const band=new T.TubeGeometry(new T.CatmullRomCurve3(stones),t.compact?36:56,i===0?.176:.065,t.compact?6:9);
     t.put(band,t.material(color,t.grain,{roughness:.36}),0,0,0,.74);
   }
 }

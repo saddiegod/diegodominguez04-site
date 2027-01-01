@@ -1,4 +1,4 @@
-import {advanceJump,animateDoor,clamp,createDoor,ease,exterior,eyeHeight,lobby,move,resetJump,runSpeed,takeoff,walkSpeed} from './recorrido.mjs';
+import {advanceJump,animateDoor,clamp,createDoor,ease,exterior,eyeHeight,frameSeconds,lobby,move,resetJump,runSpeed,takeoff,walkSpeed} from './recorrido.mjs';
 
 import {locationName} from './terreno.mjs';
 
@@ -8,7 +8,8 @@ export function walk(root,render,open,wing){
   const title=$('.paso p'),hint=$('.paso small'),action=$('[data-cross]');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const keys=new Set();
-  const p={x:0,z:exterior,yaw:0,pitch:.245,running:false};
+  const p={x:0,z:exterior,yaw:0,pitch:.245,running:false,moving:false};
+  const previous={x:p.x,z:p.z,yaw:p.yaw,pitch:p.pitch,jump:0,drop:0};
   resetJump(p);
   const jump=document.createElement('button');
   jump.type='button';
@@ -32,6 +33,7 @@ export function walk(root,render,open,wing){
   jump.onclick=e=>{if(!e.detail)leap()};
   const door=createDoor(0);
   let frame=0,idle=0,last=0,drag,joystick,side=0,forward=0,bob=0,steps=0,initial=true,manualPitch=false;
+  const paused=()=>$('.paseo').hidden||root.querySelector('dialog[open]');
   const allowed=(x,z)=>wing.allows(x,z)??lobby(x,z,door,p.jump);
   function wake(){
     clearTimeout(idle);
@@ -39,8 +41,8 @@ export function walk(root,render,open,wing){
   }
   function tick(now){
     frame=0;
-    if($('.paseo').hidden||root.querySelector('dialog[open]'))return;
-    const dt=last?clamp((now-last)/1000,0,.12):.016;
+    if(paused()){stop();return}
+    const dt=frameSeconds(last,now);
     last=now;
     const down=(...codes)=>Number(codes.some(key=>keys.has(key)));
     const strafe=side+down('d')-down('a');
@@ -52,15 +54,23 @@ export function walk(root,render,open,wing){
     const amount=Math.hypot(strafe,along);
     const speed=(sprint||down('shift'))?runSpeed:walkSpeed;
     const stride=speed*dt/Math.max(1,amount);
-    if(!root.classList.contains("seated")&&advanceJump(p,dt,wing.support(p))){
-      jump.classList.remove('airborne');
-      effect('land');footfall=0;
-    }
     const sin=Math.sin(p.yaw),cos=Math.cos(p.yaw);
     const {x,z}=p;
-    move(p,(strafe*cos-along*sin)*stride,(-along*cos-strafe*sin)*stride,allowed);
+    // Advance height together with horizontal travel, even on slow frames.
+    if(!root.classList.contains('seated')){
+      const n=Math.max(1,Math.ceil(dt*60));
+      for(let i=0;i<n;i++){
+        if(!p.grounded&&advanceJump(p,dt/n,wing.support(p))){
+          jump.classList.remove('airborne');
+          effect('land');footfall=0;
+        }
+        if(amount){
+          move(p,(strafe*cos-along*sin)*stride/n,(-along*cos-strafe*sin)*stride/n,allowed);
+          if(p.grounded&&p.jump>0&&p.jump>wing.support(p)+.001)p.grounded=false;
+        }
+      }
+    }
     const distance=Math.hypot(x-p.x,z-p.z);
-    if(distance&&p.grounded&&p.jump>wing.support(p)+.001)p.grounded=false;
     p.running=distance>0&&speed===runSpeed;
     if(distance){
       initial=false;
@@ -79,11 +89,17 @@ export function walk(root,render,open,wing){
     const name=wing.name||locationName(p);
     if(title.textContent!==name)title.textContent=name;
     root.classList.toggle('walking',!initial);
-    render(p,eyeHeight(p.z)+bob+p.jump-wing.drop,reduced.matches?0:now*.001,door.progress);
-    if((wing.performing&&!reduced.matches)||!p.grounded||moving||changing||amount||turn||lift||Math.abs(bob)>.001)wake();
+    const drop=wing.drop;
+    p.moving=!p.grounded||p.x!==previous.x||p.z!==previous.z||p.jump!==previous.jump||
+      p.yaw!==previous.yaw||p.pitch!==previous.pitch||drop!==previous.drop;
+    previous.x=p.x;previous.z=p.z;previous.yaw=p.yaw;previous.pitch=p.pitch;
+    previous.jump=p.jump;previous.drop=drop;
+    render(p,eyeHeight(p.z)+bob+p.jump-drop,reduced.matches?0:now*.001,door.progress,p.moving);
+    if(p.moving||moving||changing||amount||turn||lift||Math.abs(bob)>.001)wake();
     else {
       last=0;
-      if(!reduced.matches&&(p.z>0||wing.alive))idle=setTimeout(wake,68);
+      if(wing.performing&&!reduced.matches)wake();
+      else if(!reduced.matches&&(p.z>0||wing.alive))idle=setTimeout(wake,68);
     }
   }
   function release(){
@@ -93,7 +109,7 @@ export function walk(root,render,open,wing){
   }
   function stop(){
     keys.clear();release();drag=null;last=0;
-    resetJump(p);p.jump=wing.support(p);p.running=false;footfall=bob=0;
+    resetJump(p);p.jump=wing.support(p);p.running=p.moving=false;footfall=bob=0;
     jump.classList.remove('airborne');
     clearTimeout(idle);cancelAnimationFrame(frame);frame=0;
   }
@@ -110,7 +126,7 @@ export function walk(root,render,open,wing){
     wake();
   }
   stick.onpointerdown=e=>{
-    if(joystick!=null)return;
+    if(joystick!=null||e.button!==0)return;
     joystick=e.pointerId;stick.setPointerCapture(joystick);steer(e);
   };
   stick.onpointermove=e=>{if(e.pointerId===joystick)steer(e)};
@@ -124,6 +140,8 @@ export function walk(root,render,open,wing){
   };
   canvas.onpointermove=e=>{
     if(e.pointerId!==drag?.id)return;
+    if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
+    drag.moved=true;
     const scale=3/Math.max(470,Math.min(950,canvas.clientWidth));
     p.yaw=drag.yaw+(e.clientX-drag.x)*scale;
     manualPitch=true;
@@ -132,13 +150,13 @@ export function walk(root,render,open,wing){
   };
   canvas.onpointerup=e=>{
     if(e.pointerId!==drag?.id)return;
-    if(Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<7)wing.pick(e);
+    if(!drag.moved&&Math.hypot(drag.x-e.clientX,drag.y-e.clientY)<7)wing.pick(e);
     drag=null;
   };
   canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
   const controls=['w','s','a','d','arrowleft','arrowright','arrowup','arrowdown','shift','pageup','pagedown'];
   addEventListener('keydown',e=>{
-    if($('.paseo').hidden||root.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey)return;
+    if(paused()||e.altKey||e.ctrlKey||e.metaKey)return;
     const key=e.key.toLowerCase();
     if(e.target.closest?.('input,textarea,select,[contenteditable]'))return;
     if(key===' '){
@@ -149,12 +167,16 @@ export function walk(root,render,open,wing){
     }
     if(key==='e'&&!action.hidden&&!e.repeat)action.click();
     if(!controls.includes(key))return;
+    if(root.classList.contains('seated')&&['w','a','s','d','arrowup','arrowdown','shift'].includes(key))return;
     e.preventDefault();keys.add(key);
     if(key!=='shift'&&document.activeElement!==canvas)canvas.focus({preventScroll:true});
     wake();
   });
   addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   addEventListener('blur',stop);
+  addEventListener('pagehide',stop);
+  addEventListener('pageshow',wake);
+  addEventListener('resize',()=>{release();drag=null;last=0;wake()});
   addEventListener('focus',wake);
   document.addEventListener('visibilitychange',()=>document.hidden?stop():wake());
   $('[data-edition]').addEventListener('click',stop);
