@@ -143,7 +143,7 @@ export function fountain(t,parent){
         gl_FragColor=vec4(.46+.39*pour,.8,.92,opacity);
         #include <colorspace_fragment>
       }`});
-  const curtain=new T.PlaneGeometry(1,1,160,10);
+  const curtain=new T.PlaneGeometry(1,1,t.compact?80:160,t.compact?6:10);
   const {position,uv}=curtain.attributes;
   for(let k=0;k<position.count;k++){
     const a=uv.getX(k)*2*pi,d=1-uv.getY(k),R=1.17+.43*d;
@@ -158,7 +158,7 @@ export function fountain(t,parent){
       const u=j/17;
       return new T.Vector3(.92+1.48*u,2.21+.8*u-2.49*u*u,0);
     });
-    put(new T.TubeGeometry(new T.CatmullRomCurve3(path),30,.032,6),aqua,x,0,z,0,a);
+    put(new T.TubeGeometry(new T.CatmullRomCurve3(path),t.compact?15:30,.032,t.compact?4:6),aqua,x,0,z,0,a);
     const X=x+2.4*Math.cos(a),Z=z-2.4*Math.sin(a);
     for(let j=0;j<drops;j++)spray.push(X,j+i*drops,Z);
   }

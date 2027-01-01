@@ -1,0 +1,349 @@
+{
+  "version": "fb4aaa2dddc0",
+  "width": 1824,
+  "height": 1824,
+  "images": {
+    "/img/piezas/antesala-de-mi-muerte.webp": [
+      6,
+      53,
+      216,
+      122
+    ],
+    "/img/piezas/soliloquio.webp": [
+      234,
+      42,
+      216,
+      144
+    ],
+    "/img/piezas/psicopata-americano.webp": [
+      462,
+      53,
+      216,
+      122
+    ],
+    "/img/piezas/perfido-lucido-ludico.webp": [
+      690,
+      53,
+      216,
+      122
+    ],
+    "/img/piezas/funcion-de-circo.webp": [
+      918,
+      42,
+      216,
+      144
+    ],
+    "/img/piezas/absurdo.webp": [
+      1146,
+      33,
+      216,
+      162
+    ],
+    "/img/piezas/introspeccion.webp": [
+      1374,
+      42,
+      216,
+      144
+    ],
+    "/img/piezas/piano.webp": [
+      1602,
+      42,
+      216,
+      144
+    ],
+    "/img/piezas/meliflua-melopea-musitando.webp": [
+      6,
+      281,
+      216,
+      122
+    ],
+    "/img/piezas/a-dios.webp": [
+      234,
+      261,
+      216,
+      162
+    ],
+    "/img/piezas/amour-fou.webp": [
+      462,
+      281,
+      216,
+      122
+    ],
+    "/img/piezas/volver-volver-volver.webp": [
+      690,
+      270,
+      216,
+      144
+    ],
+    "/img/piezas/hogar.webp": [
+      918,
+      270,
+      216,
+      144
+    ],
+    "/img/piezas/mi-vida.webp": [
+      1146,
+      281,
+      216,
+      122
+    ],
+    "/img/fases/anoxia-cielo.svg": [
+      1374,
+      290,
+      216,
+      105
+    ],
+    "/img/fases/eclipse-cielo.svg": [
+      1602,
+      291,
+      216,
+      103
+    ],
+    "/img/fases/entropia-cielo.svg": [
+      6,
+      519,
+      216,
+      103
+    ],
+    "/img/fases/alquimia-cielo.svg": [
+      234,
+      506,
+      216,
+      129
+    ],
+    "/img/fases/orbita-cielo.svg": [
+      462,
+      525,
+      216,
+      91
+    ],
+    "/img/filosofando/techo-cielo.svg": [
+      690,
+      513,
+      216,
+      114
+    ],
+    "/img/filosofando/npc-cielo.svg": [
+      918,
+      511,
+      216,
+      118
+    ],
+    "/img/filosofando/museo-cielo.svg": [
+      1146,
+      514,
+      216,
+      113
+    ],
+    "/img/filosofando/marco-1.svg": [
+      1374,
+      503,
+      216,
+      135
+    ],
+    "/img/filosofando/marco-2.svg": [
+      1602,
+      503,
+      216,
+      135
+    ],
+    "/img/filosofando/marco-3.svg": [
+      6,
+      731,
+      216,
+      135
+    ],
+    "/img/filosofando/marco-4.svg": [
+      234,
+      739,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/001_bosque_virgen.svg": [
+      462,
+      739,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/002_lago_de_cisnes.svg": [
+      690,
+      739,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/003_arido_desierto.svg": [
+      918,
+      739,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/004_vivido_recuerdo.svg": [
+      1146,
+      739,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/005_taciturno_y_frio.svg": [
+      1374,
+      739,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/006_bailarina_y_lirismo.svg": [
+      1602,
+      739,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/007_inerme_y_perdido.svg": [
+      6,
+      967,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/008_vividor_con_sentido.svg": [
+      234,
+      967,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/009_distintos_lugares_y_paisajes.svg": [
+      462,
+      967,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/010_instintos_animales_liricales.svg": [
+      690,
+      967,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/011_describe_y_percibe.svg": [
+      918,
+      967,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/012_inspira_mi_epifania.svg": [
+      1146,
+      967,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/013_anhelo_un_conticinio.svg": [
+      1374,
+      967,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/014_adquiero_corazon_frio.svg": [
+      1602,
+      967,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/015_ilustra_mi_poesia.svg": [
+      6,
+      1195,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/016_noches_desoladas.svg": [
+      234,
+      1195,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/017_miradas_que_salvan.svg": [
+      462,
+      1195,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/018_noble_corazon_y_belleza.svg": [
+      690,
+      1195,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/019_tristeza_cual_bosque_en_otono.svg": [
+      918,
+      1195,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/020_belleza_cual_flor_de_loto.svg": [
+      1146,
+      1195,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/021_lagrimas_derramas.svg": [
+      1374,
+      1195,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/022_alma_bohemia_y_divaga_el_amor.svg": [
+      1602,
+      1195,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/024_encuentra_a_su_amor_de_ensueno.svg": [
+      6,
+      1423,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/025_le_llora_a_su_yo_de_pequeno.svg": [
+      234,
+      1423,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/026_imposibles_amores_amando.svg": [
+      462,
+      1423,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/027_valiente_paciente_esperando.svg": [
+      690,
+      1423,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/028_un_dia_de_pronto_aparezca.svg": [
+      918,
+      1423,
+      216,
+      118
+    ],
+    "/img/sonrisa-y-tristeza/029_la_razon_de_su_existencia.svg": [
+      1146,
+      1423,
+      216,
+      118
+    ],
+    "/img/piezas/dios-ha-muerto-parte-1.webp": [
+      1410,
+      1374,
+      144,
+      216
+    ],
+    "/img/piezas/dios-ha-muerto-parte-2.webp": [
+      1638,
+      1374,
+      144,
+      216
+    ],
+    "/img/piezas/dios-ha-muerto-parte-3.webp": [
+      42,
+      1602,
+      144,
+      216
+    ]
+  }
+}

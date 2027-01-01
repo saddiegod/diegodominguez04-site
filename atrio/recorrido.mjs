@@ -45,6 +45,12 @@ export function animateDoor(door,visitor,dt,instant=false){
   return old!==door.progress;
 }
 
+// The oak seats under the rotunda windows use five 10 cm slats, 11 cm
+// apart. Keep the 32 cm visitor clearance for both blocking and landing.
+export const rotundaSeats=[-5.64,5.64].map(x=>({
+  x,z:-10.72,w:3.2,d:.54,h:.545,rx:1.92,rz:.59,
+  yaw:Math.atan2(x,-10.72+6.45),annex:'rotonda'
+}));
 const pillars=Array.from({length:8},(_,i)=>{
   const a=(1.5+i*3)*Math.PI/12;
   return [5.67*Math.sin(a),-6.45+5.67*Math.cos(a)];
@@ -64,7 +70,8 @@ export function lobby(x,z,door,height=0){
     // Keep clear of the sweep and handles of the two open leaves.
     return u<1.13;
   }
-  if(u>8.03||z< -10.08&&u>3.56&&u<7.58)return false;
+  if(u>8.03)return false;
+  if(z< -10&&rotundaSeats.some(s=>height<s.h&&Math.abs(x-s.x)<s.rx&&Math.abs(z-s.z)<s.rz))return false;
   if(z< -11.35&&Math.abs(u-2.36)<.8)return false;
   // Full sweep of the rolling stone in the east relief, including its radius.
   if(x>7.38&&Math.abs(z+6.5)<1.52)return false;

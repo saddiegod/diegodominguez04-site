@@ -2,9 +2,16 @@
 export function memory(rooms,store){
   const key='museo:pasillos';
   const route=rooms.slice(0,-1);
-  const stamp=r=>r.works.map(w=>w.key).join('/');
+  const stamps=new Map(route.map(r=>[r,r.works.map(w=>w.key).join('/')]));
+  const stamp=r=>stamps.get(r);
   let visits=new Set(),entered,recorded=false;
   try{visits=new Set(JSON.parse(store.getItem(key)||'[]'))}catch{}
+  // localStorage is synchronous in WebKit. Only revisit the completion flag
+  // on a storage event, not on every frame of the walk.
+  function refresh(){
+    try{recorded=recorded||store.getItem('museo:lectura-completa')==='1'}catch{}
+  }
+  refresh();
   function update(z){
     const r=route.find(r=>z<=r.start&&z>r.end);
     if(entered!==r)entered=null;
@@ -16,13 +23,14 @@ export function memory(rooms,store){
     }
   }
   function complete(){
+    if(recorded)return true;
     if(route.every(r=>visits.has(stamp(r)))){
       if(!recorded)try{store?.setItem('museo:lectura-completa','1')}catch{}
       recorded=true;return true;
     }
-    try{return store.getItem('museo:lectura-completa')==='1'}catch{return false}
+    return false;
   }
-  return {update,complete};
+  return {update,complete,refresh};
 }
 
 export function finalSpace(x,d,open,height=0){

@@ -1,11 +1,14 @@
 import {seats as garden,grounds} from './terreno.mjs';
 import {gallerySpace} from './plano.mjs';
+import {createDoor,lobby,rotundaSeats} from './recorrido.mjs';
 
 // The bench tops are the only elevated walking surfaces. The jambs, railings,
 // columns and display cases retain their collision volumes even in mid-air.
 export function benches(rooms){
+  const entry=createDoor(0);
   const list=[
     ...garden.map(s=>({...s,w:3.22,d:.65,h:.55,yaw:Math.PI})),
+    ...rotundaSeats.map(s=>({...s,clear:(x,z,h)=>lobby(x,z,entry,h)})),
     ...rooms.flatMap(r=>r.seats.map(s=>{
       const art=r.works.filter(w=>w.side===Math.sign(s.x)||r.i===4)
         .sort((a,b)=>Math.abs(a.z-s.z)-Math.abs(b.z-s.z))[0];
@@ -18,6 +21,7 @@ export function benches(rooms){
   // Match each existing horizontal collider exactly, including the clearance
   // for the visitor. A smaller landing zone would trap feet at the edges.
   for(const s of list){
+    if(s.clear)continue;
     if(s.final){s.rx=1.57;s.rz=.7}
     else if(s.z>0){s.rx=1.94;s.rz=.72}
     else if(s.annex){s.rx=s.w/2+.32;s.rz=s.d/2+.32}

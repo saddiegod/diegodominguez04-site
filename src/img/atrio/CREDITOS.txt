@@ -13,3 +13,4 @@ Charlotte Baglioni — https://polyhaven.com/a/leafy_grass (CC0, jardín)
 movil/ contiene versiones reducidas de las mismas texturas CC0.
 interiores/ contiene texturas propias generadas con los dibujos en código del museo
 (atrio/cantina.js, cocina.js, circo.js y cupula.js), sin recursos de terceros.
+miniaturas.webp agrupa reproducciones pequeñas de las obras del catálogo. Los originales y sus créditos se conservan en las ediciones ilustradas.

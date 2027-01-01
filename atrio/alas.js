@@ -1,6 +1,6 @@
 import {benches,support} from './bancas.mjs';
 import {diary} from './diario.js';
-import {loadingQueue,inView} from './carga.mjs';
+import {loadingQueue,inView,throughGate} from './carga.mjs';
 import {portal,chamber,preloadMaps} from './camaras.js';
 import {inWing} from './anexos.mjs';
 import {score} from './sonido.mjs';
@@ -12,9 +12,9 @@ import {findLeaf} from './huellas.mjs';
 import {layout,sightlines,gallerySpace} from './plano.mjs';
 import {buildRoom,threshold} from './galerias.js';
 import {motifs} from './motivos.js';
-import {hang,viewer} from './obras.js';
+import {frames,viewer} from './obras.js';
 
-export function galleries(root,t,scene,camera,building){
+export function galleries(root,t,scene,camera,building,lamp,renderer){
   const $=s=>root.querySelector(s);
   const rooms=layout(JSON.parse($('.paseo').dataset.gallery));
   const materials=motifs(),ray=new T.Raycaster();
@@ -23,8 +23,18 @@ export function galleries(root,t,scene,camera,building){
   let active,side,near,show,player,finale,sound,volume=-1,storage,book,air='';
   const seating=benches(rooms);
   const wings=rooms.flatMap(r=>r.annexes);
-  const lamp=new T.PointLight(0xffdf96,0,13,1.8);
-  scene.add(lamp);
+  t.paint=loadingQueue(run=>requestAnimationFrame(()=>setTimeout(run,0)));
+  t.upload=map=>renderer.initTexture(map);
+  const initialized=new WeakSet();
+  if(t.atlas)t.paint(()=>{renderer.initTexture(t.atlas)});
+  function warmMaps(group){
+    group.traverse(node=>{
+      const map=node.material?.map;
+      if(!map||map.mapping!==T.UVMapping||initialized.has(map))return;
+      initialized.add(map);
+      t.paint(()=>{renderer.initTexture(map)});
+    });
+  }
   try{storage=localStorage}catch{}
   const history=memory(rooms,storage),last=rooms.at(-1),read={};
   function unlock(){
@@ -54,7 +64,8 @@ export function galleries(root,t,scene,camera,building){
     }
     buildRoom(t,r,materials,r.space);
     for(const a of r.annexes)portal(t,a,r.space);
-    r.frames=r.works.map((w,i)=>hang(t,r,w,i,r.space));
+    warmMaps(r.space);
+    r.frames=frames(t,r);
     r.redraw=player.wake;
   }
   const queue=loadingQueue(run=>requestAnimationFrame(()=>setTimeout(run,0)));
@@ -62,7 +73,12 @@ export function galleries(root,t,scene,camera,building){
     if(a.space)return;
     if(!a.build){
       a.build=chamber(t,a,r.space);
-      a.step=()=>!!(r.preload&&a.build&&a.build());
+      a.step=()=>{
+        if(!r.preload||!a.build)return false;
+        if(a.build())return true;
+        warmMaps(a.space);
+        return false;
+      };
     }
     if(required){
       // A shortcut can skip the entire approach. Never show an unfinished room.
@@ -70,7 +86,7 @@ export function galleries(root,t,scene,camera,building){
     }else queue(a.step);
   }
   function update(p,dt,instant){
-    history.update(p.z);unlock();
+    if(!last.final){history.update(p.z);unlock()}
     const depth=last.start-p.z;
     const level=p.twilight?0:last.final?Math.min(1,Math.max(0,1-depth/17)):1;
     if(level!==volume){
@@ -131,7 +147,7 @@ export function galleries(root,t,scene,camera,building){
           }
         }
         const seen=exposed&&(side===a||((!a.gate||a.gate.progress>0)&&
-          inView(p,depth*a.side,across,camera)&&Math.abs(across)<2+4.6*Math.abs(depth)));
+          inView(p,depth*a.side,across,camera)&&throughGate(p,through,a)&&Math.abs(across)<2+4.6*Math.abs(depth)));
         if(preload&&!a.space)warm(a,r,seen);
         a.backing.visible=!seen&&!a.gate;
         if(!a.space)continue;
@@ -149,6 +165,8 @@ export function galleries(root,t,scene,camera,building){
         r.orbit.rotation.z=time*.14;
         r.rings.forEach((h,j)=>h.rotation.y=.25+time*(j%2?-.046:.038));
       }
+      if(!preload&&!r.resident)continue;
+      r.resident=preload;
       for(const f of r.frames){
         const dz=p.z-f.work.z,dx=p.x-f.x;
         if(preload)f.load(Math.abs(dz));
@@ -159,7 +177,12 @@ export function galleries(root,t,scene,camera,building){
         if(d<7.5&&facing>.76&&d*(2-facing)<best){best=d*(2-facing);target=f}
       }
     }
-    lamp.visible=!!side;
+    // Keep the same light count when crossing a side door: changing it forces
+    // WebGL to compile a second variant of every lit material at the threshold.
+    if(side!==was){
+      lamp.distance=side?13:19;lamp.decay=side?1.8:1.7;
+      if(!side){lamp.color.setHex(0xffedd4);lamp.intensity=81;lamp.position.set(0,8,-6)}
+    }
     if(side){
       const fire=side.key==='temazcal',inside=fire&&p.x*side.side>side.wall+8.3;
       const [d,y,u,color,intensity]=fire?(inside?[14.5,2.9,0,0xff7232,29]:[4.8,1.56,-3.2,0xff8532,41]):
@@ -183,6 +206,10 @@ export function galleries(root,t,scene,camera,building){
   }
   function connect(context){
     player=context;finale=ending(root,player,seating);
+    addEventListener('storage',event=>{
+      if(event.key==='museo:lectura-completa'){history.refresh();player.wake()}
+    });
+    root.addEventListener('museum-resume',()=>{sound=air='';volume=-1;player.wake()});
     const {stop,wake,p}=context;
     show=viewer(root,stop);
     lens.onclick=()=>{if(near===read)finale.open();else if(near?.id)readLeaf(near);else if(near)show(near)};

@@ -33,12 +33,21 @@
     switcher.hidden=true;
   }
   const canvas=walk.querySelector('canvas');
-  canvas.addEventListener('webglcontextlost',()=>{
+  let lost=false,ready=false;
+  canvas.addEventListener('webglcontextlost',event=>{
+    event.preventDefault();
+    lost=true;
     for(const dialog of walk.querySelectorAll('dialog[open]'))dialog.close();
     fallback();
     document.dispatchEvent(new CustomEvent('museum-volume',{detail:1}));
     document.dispatchEvent(new CustomEvent('museum-score',{detail:'umbral'}));
     guide.querySelector('a')?.focus({preventScroll:true});
+  });
+  // iOS can reclaim a background tab's graphics context. Three restores
+  // it in place. Keep the editorial page open and let the reader return.
+  canvas.addEventListener('webglcontextrestored',()=>{
+    lost=false;
+    if(ready)switcher.hidden=false;
   });
   if(new URLSearchParams(location.search).has('editorial')||!window.WebGL2RenderingContext)return;
   root.setAttribute('aria-busy','true');
@@ -48,12 +57,20 @@
   import(root.dataset.engine).then(async({visit})=>{
     const redraw=await visit(root);
     root.removeAttribute('aria-busy');
-    switcher.hidden=false;
+    ready=true;
+    switcher.hidden=lost;
     switcher.onclick=()=>{
       mode(guide.hidden);
-      if(guide.hidden)redraw();
+      if(guide.hidden){
+        root.dispatchEvent(new Event('museum-resume'));
+        redraw();
+      }else{
+        document.dispatchEvent(new CustomEvent('museum-volume',{detail:1}));
+        document.dispatchEvent(new CustomEvent('museum-score',{detail:'umbral'}));
+        document.dispatchEvent(new CustomEvent('museum-air',{detail:{wind:0,water:0}}));
+      }
     };
-    mode(root.dataset.flat==='true'||root.scrollTop>0);
+    mode(lost||root.dataset.flat==='true'||root.scrollTop>0);
     redraw();
   }).catch(fallback);
 })();

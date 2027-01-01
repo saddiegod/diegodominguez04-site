@@ -107,8 +107,15 @@ export function garden(t,group){
   }),transparent:true,depthWrite:false});
   for(const {x,z} of seats)put(new T.PlaneGeometry(5.5,1.7).rotateX(-Math.PI/2),shade,x,.018,z);
   souvenirs(t);
+  // Keep the two heavy groups apart. Combining them gives even the chess
+  // pieces a bounding sphere as wide as the garden.
+  t.finish(group);
+  const east=new T.Group(),west=new T.Group();
+  group.add(east,west);
   belvedere(t);
-  const water=fountain(t,group);
+  t.finish(east);
+  const water=fountain(t,west);
+  t.finish(west);
   const flight=swallows(group);
   const breeze=botanics(t,group,random,clock);
   t.finish(group);

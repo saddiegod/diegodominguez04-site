@@ -50,3 +50,16 @@ test('El calendario conserva los folios históricos y el título del 14 de febre
   assert.equal(poems[folios.indexOf(176)].id,'poema-dias');
   assert.equal(folios.at(-1),192);
 });
+
+test('El recorrido no consulta localStorage en cada cuadro y recoge el avance de otra pestaña',()=>{
+  let calls=0,flag=null;
+  const history=memory(rooms,{getItem(k){calls++;return k==='museo:lectura-completa'?flag:null}});
+  const initial=calls;
+  for(let frame=0;frame<900;frame++){
+    history.update(-22);
+    assert.equal(history.complete(),false);
+  }
+  assert.equal(calls,initial);
+  flag='1';history.refresh();
+  assert.equal(history.complete(),true);
+});
