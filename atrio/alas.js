@@ -1,3 +1,6 @@
+import {locationName} from './terreno.mjs';
+import {floorplan} from './plano-visual.js';
+import {encounter} from './encuentro.js';
 import {benches,support} from './bancas.mjs';
 import {diary} from './diario.js';
 import {loadingQueue,inView,throughGate} from './carga.mjs';
@@ -37,6 +40,8 @@ export function galleries(root,t,scene,camera,building,lamp,renderer){
   }
   try{storage=localStorage}catch{}
   const history=memory(rooms,storage),last=rooms.at(-1),read={};
+  const guest={};
+  let meeting,plan;
   function unlock(){
     if(last.final||!history.complete())return;
     if(last.space){
@@ -116,7 +121,8 @@ export function galleries(root,t,scene,camera,building,lamp,renderer){
     active=rooms.find(r=>p.z<r.start&&p.z>=r.end);
     const was=side;
     side=active?.annexes.find(a=>inWing(a,p));
-    if(side!==was&&side)side.began=performance.now()*.001;
+    if(side!==was&&side){side.began=performance.now()*.001;plan.reveal(side)}
+    const chat=meeting.update(side,p);
     const track=p.night&&p.z>0&&!p.twilight?'luna':side?.score||score(active,p.z);
     if(sound!==track){
       sound=track;
@@ -191,6 +197,7 @@ export function galleries(root,t,scene,camera,building,lamp,renderer){
       lamp.color.setHex(color);
       lamp.position.set(side.side*(side.wall+d),1.23+y,side.mid+side.side*u);
       target=findLeaf(p,side.points);
+      if(chat&&(!target||Math.hypot(p.x-target.x,p.z-target.z)>side.guestDistance))target=guest;
     }
     if(!active)target=findLeaf(p);
     if(target?.id&&book.mode(target)==='jump'&&!p.grounded&&p.jump>.48){
@@ -200,7 +207,7 @@ export function galleries(root,t,scene,camera,building,lamp,renderer){
     if(active?.final&&depth>=17)target=!finale.openDoor&&(depth>21||finale.seated)?read:null;
     if(target!==near){
       near=target;lens.hidden=!near;
-      if(near)lens.textContent=near===read?'Leer el epitafio':near.id?book.label(near):'Contemplar · '+(near.work.caption||near.work.title);
+      if(near)lens.textContent=near===guest?'Hablar con la clienta':near===read?'Leer el epitafio':near.id?book.label(near):'Contemplar · '+(near.work.caption||near.work.title);
     }
     return moving;
   }
@@ -211,13 +218,14 @@ export function galleries(root,t,scene,camera,building,lamp,renderer){
     });
     root.addEventListener('museum-resume',()=>{sound=air='';volume=-1;player.wake()});
     const {stop,wake,p}=context;
+    plan=floorplan(directory,rooms,p,storage);meeting=encounter(root,player,storage);
     show=viewer(root,stop);
-    lens.onclick=()=>{if(near===read)finale.open();else if(near?.id)readLeaf(near);else if(near)show(near)};
+    lens.onclick=()=>{if(near===guest)meeting.talk(side);else if(near===read)finale.open();else if(near?.id)readLeaf(near);else if(near)show(near)};
     letter.onclose=()=>{
       if(side&&side.trigger)side.since=performance.now()*.001;
       near=undefined;wake();
     };
-    $('[data-map]').onclick=()=>{stop();directory.showModal()};
+    $('[data-map]').onclick=()=>{stop();plan.draw(side?.title||active?.name||locationName(p));directory.showModal();directory.scrollTop=0};
     directory.onclose=wake;
     $('.view-art').onclose=wake;
     book=diary(root,player,storage,()=>{
@@ -249,6 +257,7 @@ export function galleries(root,t,scene,camera,building,lamp,renderer){
   function pick(e){
     const bounds=$('canvas').getBoundingClientRect();
     ray.setFromCamera({x:(e.clientX-bounds.left)/bounds.width*2-1,y:1-(e.clientY-bounds.top)/bounds.height*2},camera);
+    if(near===guest){meeting.talk(side);return}
     if(side){
       const hit=side.points.filter(q=>Math.hypot(q.x-player.p.x,q.z-player.p.z)<q.r&&q.id!=='pretemazcal'&&q.id!=='viaje-al-centro')
         .map(q=>[q,ray.ray.distanceToPoint(new T.Vector3(q.x,q.y,q.z))]).sort((a,b)=>a[1]-b[1])[0];

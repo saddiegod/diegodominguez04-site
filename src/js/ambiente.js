@@ -143,6 +143,7 @@
     }
     let previousVolume=0;
     function mix(volume){
+      if(!volume)clearKeys();
       // Movement can change the fountain level every frame, independently of the master.
       if(previousVolume!==volume){
         previousVolume=volume;
@@ -168,6 +169,15 @@
       voice.start(ctx.currentTime,Math.random()*.65);
       voice.stop(ctx.currentTime+duration);
     }
+    const strings=new Map();
+    function damp(note){
+      const voice=strings.get(note);
+      if(!voice)return;
+      strings.delete(note);
+      voice.level.gain.setTargetAtTime(0,ctx.currentTime,.045);
+      for(const osc of voice.oscillators)osc.stop(ctx.currentTime+.2);
+    }
+    function clearKeys(){for(const note of strings.keys())damp(note)}
     function playEffect(kind){
       switch(kind){
         case 'step':
@@ -185,18 +195,28 @@
           break;
         case 'secret':rustle(1800,5600,.093,.04,.44);break;
         default:{
-          if(!/^key:[0-7]$/.test(kind))return;
-          // A single manual keystroke. The hammer dies before the strings.
-          const semitones=[0,2,4,5,7,9,11,12][Number(kind[4])];
-          const hz=261.6256*2**(semitones/12);
-          rustle(3100,640,.066,.003,.052);
-          for(const [partial,amplitude,decay] of [[1,.26,1.94],[2.002,.135,1.16],[3.006,.069,.78],[5.027,.045,.35]]){
+          if(kind==='keys-off')return clearKeys();
+          const match=/^(key|release):(\d+)$/.exec(kind);
+          if(!match)return;
+          const note=Number(match[2]);
+          if(note<21||note>108)return;
+          damp(note);
+          if(match[1]==='release')return;
+          if(strings.size>=12)damp(strings.keys().next().value);
+          const hz=440*2**((note-69)/12);
+          const voice={level:ctx.createGain(),oscillators:[]};
+          voice.level.connect(master);
+          strings.set(note,voice);
+          rustle(3100,640,.04,.003,.052);
+          for(const [partial,amplitude,decay] of [[1,.25,5],[2.002,.115,2.1],[3.006,.064,1.28],[5.027,.034,.5]]){
+            if(hz*partial>=ctx.sampleRate*.46)continue;
             const string=ctx.createOscillator(),level=ctx.createGain();
             string.frequency.value=hz*partial;
-            envelope(level,amplitude,.005,decay);
-            string.connect(level).connect(master);
-            string.start();
-            string.stop(ctx.currentTime+decay);
+            const duration=decay*Math.min(1.6,Math.sqrt(400/hz));
+            envelope(level,amplitude,.005,duration);
+            string.connect(level).connect(voice.level);
+            voice.oscillators.push(string);string.start();string.stop(ctx.currentTime+duration);
+            if(partial===1)string.onended=()=>{if(strings.get(note)===voice)strings.delete(note)};
           }
         }
       }
@@ -212,12 +232,13 @@
       effects?.mix(effectLevel());
     });
     document.addEventListener('museum-effect',event=>{
+      if(event.detail==='keys-off'||String(event.detail).startsWith('release:'))return effects?.playEffect(event.detail);
       if(effects&&effectLevel()>0&&context.state==='running')effects.playEffect(event.detail);
     });
   }
   function fade(level){
     effects?.mix(effectLevel());
-    level=changing?0:level*distance*(reading?.42:1);
+    level=changing||atrium&&document.querySelector('.concert[open]')?0:level*distance*(reading?.42:1);
     if(atrium)music.muted=distance===0;
     if(!gain){music.volume=level;return}
     gain.gain.setTargetAtTime(level,context.currentTime,atrium?.19:.13);

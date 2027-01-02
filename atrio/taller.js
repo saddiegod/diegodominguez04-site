@@ -16,8 +16,8 @@ export async function atelier(scene,compact){
   // The complete set of distant paintings fits on one texture. Load in
   // parallel with the stone and sky so a shortcut never shows a blank frame.
   const sheet=loader.loadAsync('/img/atrio/miniaturas.webp?v='+previews.version).catch(()=>null);
-  const [sky,ashlar,grain,paving,marble,turf,pine,grass]=await Promise.all(
-    ['alps_field','sandstone_blocks_05','grey_plaster_02','stone_tiles_02','marble_01','rocky_terrain_02','pino','leafy_grass'].map(async name=>{
+  const [sky,ashlar,grain,paving,marble,turf,grass]=await Promise.all(
+    ['alps_field','sandstone_blocks_05','grey_plaster_02','stone_tiles_02','marble_01','rocky_terrain_02','leafy_grass'].map(async name=>{
       const url='/img/atrio/'+name+'.webp';
       const map=await loader.loadAsync(compact?'/img/atrio/movil/'+name+'.webp':url)
         .catch(e=>{if(compact)return loader.loadAsync(url);throw e});
@@ -118,7 +118,7 @@ export async function atelier(scene,compact){
       box(trim,x,cap-.1,z,3*r,.2,3*r);
     }
     return {fork,compact,atlas,box,put,disc,finish,material,stone,trim,plaster,bronze,brass,green,base,
-      label,arch,column,grain,paving,marble,turf,pine,grass,sky};
+      label,arch,column,grain,paving,marble,turf,grass,sky};
   }
   return fork();
 }

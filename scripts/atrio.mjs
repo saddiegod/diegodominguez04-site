@@ -50,7 +50,7 @@ export function entrance(rooms,e,notes){
     <div class="portada"><a href="/">← Salir</a><button hidden data-edition>Visita editorial</button></div>
     <div class="music-park"></div>
     <div class="paseo" hidden data-gallery="${e(JSON.stringify(collection))}">
-      <button data-map>Salas</button>
+      <button data-map>Plano</button>
       <button data-log aria-haspopup="dialog" aria-label="Secretos encontrados"><span aria-hidden="true">✦</span> <b></b></button>
       <dialog class="album" aria-label="Cuaderno de visita">
         <form method="dialog"><button aria-label="Cerrar secretos">×</button></form>
@@ -59,7 +59,7 @@ export function entrance(rooms,e,notes){
       </dialog>
       <dialog class="directory" aria-label="Salas del museo">
         <form method="dialog"><button aria-label="Cerrar salas">×</button></form>
-        <h2>Recorrido</h2><div class="destinations" aria-label="Jardines"></div><nav></nav>
+        <h2>Plano del museo</h2><div class="destinations" aria-label="Jardines"></div><nav></nav>
       </dialog>
       <button data-rest hidden>Sentarse</button>
       <dialog class="epitaph" aria-labelledby="final-title">

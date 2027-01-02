@@ -175,11 +175,53 @@ body:has(#atrio:not([hidden])):not(:has(:target,#room:not([hidden])))> :is(main,
 #atrio .seal{padding:1.45rem 3.5rem .45rem 1.4rem;color:#755020;text-transform:uppercase}
 #atrio .letter section{padding-top:1.7rem}
 #atrio [data-night],#atrio .enable-keys{display:block;background:#183345;color:#fff3c8;margin:1rem auto;border-radius:30px;padding:.45rem 1.3rem}
-#atrio .ivories{display:flex;background:#292321;border-radius:5px;padding:6px 4px 4px;gap:2px;margin-bottom:1rem}
-#atrio .ivories button{position:relative;min-width:0;flex:1;height:94px;display:grid;align-items:end;padding:0 0 .5rem;font-size:13px;background:linear-gradient(#dfd2b9,#fffbec);color:#5b4133;border-radius:0 0 4px 4px;border-bottom:5px solid #b9a484}
-#atrio .ivories button:not(:nth-child(3)):not(:nth-child(n+7)):after{content:'';position:absolute;right:-23%;width:46%;height:58%;top:0;z-index:1;background:linear-gradient(to right,#1c1917,#423632,#201e1e);border-radius:0 0 3px 3px;pointer-events:none}
-#atrio .ivories button:active{background:#f4cb7c;border-bottom-width:1px}
 @media(max-height:520px){#atrio [data-log]{top:calc(59px + var(--top))}}
 #atrio .album-top h2,#atrio .album-top p{color:#fff3d2}
 #atrio [data-log] span{font:18px Georgia;display:inline}
 #atrio .album [data-night]:hover,#atrio .letter [data-night]:hover{background:#263d67;color:#fff}
+#atrio .directory{width:min(95vw,690px)}
+#atrio .directory[open]{display:grid;grid-template-columns:44% 56%;grid-template-rows:auto auto auto 1fr;padding:0 0 1rem}
+.directory form{grid-column:1/-1}
+#atrio .directory h2{grid-column:1/-1;text-align:center;font:italic 1.8rem Fraunces,serif;color:#22463b;margin:1.15rem 2.6rem}
+.map-paper{grid-column:1;grid-row:3/5;align-self:center;margin-left:.7rem}
+.map-paper svg{display:block;max-height:54vh;width:100%;background:#f3ead3;border:1px solid #c7af7f}
+.map-paper text{stroke:none;font:12px Georgia,serif}
+.map-paper p{text-align:center;margin:.6rem 0 0;color:#9c4024;font:14px Outfit,sans-serif}
+#atrio .directory nav{margin:0 .9rem}
+#atrio .directory nav button{min-height:40px;padding:.36rem 0;line-height:1.15}
+#atrio .directory .destinations{flex-wrap:wrap;margin:0 .9rem .6rem}
+#atrio .guest{width:min(90vw,25rem);padding:2rem;background:#18382f;color:#fff5d9}
+.guest form{margin:-2rem -2rem 2rem}
+.guest small{letter-spacing:.15em;color:#e3bd7c;font:12px Outfit,sans-serif}
+.guest p{font:italic 1.4rem/1.42 Fraunces,serif;margin:1.2rem 0}
+.guest div button{border-top:1px solid #bc995a77;width:100%;text-align:left;padding:.8rem 0;font:16px Outfit,sans-serif}
+#atrio .letter.concert{width:min(96vw,1080px)}
+#atrio .concert section{padding:1rem 2%}
+.concert h2{margin:.3rem 0}
+.concert blockquote{margin-bottom:1rem}
+.instrument{background:linear-gradient(110deg,#442820,#261c1b 60%,#42251c);border:2px solid #ad8749;padding:.65rem;border-radius:10px;margin:.4rem auto 1rem;color:#ffedbe;user-select:none;box-shadow:0 5px 9px #52371d40}
+.pcontrols,.register{display:flex;gap:.5rem;align-items:center;justify-content:center}
+.pcontrols{margin-bottom:.65rem}
+.instrument :is(.pcontrols,.register) button{padding:.45rem .66rem;border:1px solid #b79964;border-radius:6px;font:14px Outfit,sans-serif;min-height:36px}
+.instrument button[aria-pressed=true]{background:#f2ca82;color:#291616}
+.register{margin:.55rem 0}
+.register input{flex:1;min-width:0;accent-color:#e4bd76}
+.manual{overflow:hidden;border-top:4px solid #882c29}
+.ivories{height:clamp(116px,30vh,230px);position:relative;touch-action:none}
+#atrio .ivories button{min-width:0;min-height:0;position:absolute;top:0;display:flex;align-items:flex-end;justify-content:center;padding:0 0 .55rem;border-radius:0 0 4px 4px;touch-action:none;cursor:pointer;font:12px Outfit,sans-serif}
+#atrio .ivory{background:linear-gradient(#cfbaa0,#fffdf1 18%,#fff9e9);box-shadow:inset 0 -5px #c1ab8b,inset 0 0 0 1px #826f59;color:#674f35;width:calc(100% / 52);height:100%}
+#atrio .ebony{background:linear-gradient(90deg,#151214,#494345 54%,#131113);box-shadow:inset 0 -6px #161414,2px 4px 4px #26181355;width:calc(62% / 52);height:62%;z-index:1}
+#atrio .ivories button.down{background:#d39b46;box-shadow:inset 0 2px 6px #694715}
+#atrio .instrument small{color:#ead0a3;font:12px Outfit,sans-serif;display:block;text-align:center}
+#atrio .instrument:has(.register[hidden]) .ivory{font-size:0}
+@media(max-width:540px){
+ #atrio .directory[open]{display:block}
+ .map-paper{margin:0 .8rem .8rem}
+ .map-paper svg{height:43vh;height:43dvh;min-height:310px}
+ #atrio .directory nav{display:grid;grid-template-columns:1fr 1fr;column-gap:1rem}
+ #atrio .directory nav button{font-size:.94rem;text-align:left}
+ #atrio .directory h2{font-size:1.4rem}
+ .pcontrols{gap:4px}
+ .instrument .pcontrols button{font-size:12px!important;padding:.35rem!important}
+}
+@media(max-height:540px){.map-paper svg{max-height:400px}.concert blockquote{font-size:14px}}
