@@ -35,6 +35,7 @@ function museum(){
     sessionStorage:storage,localStorage:storage,
     setTimeout:fn=>{timers.add(fn);return fn},clearTimeout:fn=>timers.delete(fn)});
   return {players,context,root,window,
+    effect:detail=>document.dispatchEvent(new CustomEvent("museum-effect",{detail})),
     press:()=>sound.onclick(),
     score:detail=>document.dispatchEvent(new CustomEvent('museum-score',{detail})),
     hide:hidden=>{document.hidden=hidden;document.dispatchEvent(new Event('visibilitychange'))},
@@ -90,4 +91,22 @@ test('Si WebKit rechaza la segunda fuente, el concierto usa el canal ya habilita
   m.score('circo');m.finish();
   assert.equal(m.root.musicTime('circo'),0);
   assert.ok(m.players[0].src.endsWith('/circo.mp3'));
+});
+
+test('El piano afina las 88 teclas y apaga las voces al cerrar',async()=>{
+  const m=museum(),voices=[];
+  const param=()=>({setValueAtTime(){},setTargetAtTime(){},cancelScheduledValues(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}});
+  const node=()=>({connect(next){return next},start(){},stop(t){this.end=t},gain:param(),frequency:param(),Q:{}});
+  Object.assign(m.context,{sampleRate:48000,createGain:node,createBufferSource:node,createBiquadFilter:node,
+    createOscillator(){const osc=node();voices.push(osc);return osc}});
+  await m.press();
+  for(let n=21;n<=108;n++){
+    m.effect('key:'+n);
+    assert.ok(Math.abs(voices.at(-4).frequency.value-27.5*2**((n-21)/12))<1e-6);
+  }
+  assert.equal(voices.filter((v,i)=>i%4===0&&v.end>.2).length,12);
+  m.effect('release:108');
+  assert.equal(voices.at(-1).end,.2);
+  m.effect('keys-off');
+  assert.ok(voices.every(v=>v.end===.2));
 });

@@ -648,7 +648,7 @@ function trumpet(b){
   put(new T.CircleGeometry(.094,22),0xc78325,.092,1.62,.807);
   put(new T.CircleGeometry(.058,22),brown,.092,1.62,.809);
 }
-function* band(g,b,kit,anim){
+function* band(g,b,kit,anim,a){
   const {cylinder,disc,hoop,ball,compact}=kit;
   const shadow=new T.MeshBasicMaterial({map:canvasMap(64,64,c=>{pool(c,32,32,32,'#1b0c1bf0')}),transparent:true,depthWrite:false});
   // One local rig for all performers. The elbow and wrist move independently
@@ -749,7 +749,7 @@ function* band(g,b,kit,anim){
       arm(-1,[-.275,1.065,.084],[-.188,1.036,.302]);
       arm(1,[.292,1.21,.124],[.17,1.291,.425],(joint,time,beat)=>{
         const k=(beat+n*7)%19;
-        const f=k<5?sin(k*pi/5)**2:0;
+        const f=n===5&&a.awake?0:k<5?sin(k*pi/5)**2:0;
         joint.rotation.x=-.976*f;joint.rotation.z=.316*f;
       },(hand,[a,h,d])=>{
         hand.cyl(0xb05b24,a,h,d,.054,.168,.061);
@@ -777,6 +777,10 @@ function* band(g,b,kit,anim){
     }
     body.finish();
     anim.push((time,id,age,beat)=>{
+      if(n===5){
+        const goal=a.facing??yaw;
+        musician.rotation.y+=Math.atan2(sin(goal-musician.rotation.y),cos(goal-musician.rotation.y))*.12;
+      }
       pivot.rotation.z=.03*sin(beat*pi+n*.158);
       pivot.rotation.y=.071*sin(beat*pi/2+n*2.6);
       pivot.position.y=.923+.015*cos(beat*tau+n*.3);
@@ -800,7 +804,7 @@ export function* cantina(t,g,a){
   const kit=workshop(g,t),b=kit.bake(),anim=[];
   yield* room(t,g,b,kit);
   yield* furniture(t,g,b,kit,anim);
-  yield* band(g,b,kit,anim);
+  yield* band(g,b,kit,anim,a);
   yield;
   b.finish();kit.flush();t.finish(g);
   return (time,trigger,elapsed,beat)=>{

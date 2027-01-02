@@ -4,7 +4,7 @@ import {canvasMap} from './taller.js';
 import {terrace,beds,seats} from './terreno.mjs';
 import {fountain,belvedere} from './pabellon.js';
 import {souvenirs} from './detalles.js';
-import {botanics,inWind} from './flores.js';
+import {botanics} from './flores.js';
 import {swallows} from './golondrinas.js';
 
 export function garden(t,group){
@@ -83,22 +83,8 @@ export function garden(t,group){
     box(brass,x,.937,back-.085,.152,.168,.1);
     box(bronze,x,.93,back-.14,.022,.049,.018);
   }
-  const foliage=new T.MeshLambertMaterial({map:t.pine,side:T.DoubleSide,alphaTest:.36});
   const clock={value:0};
-  inWind(foliage,clock,.34);
-  function pine(x,z,h){
-    for(const a of [0,Math.PI/2]){
-      const g=new T.PlaneGeometry(h*900/1536,h,1,4);
-      if(random()>.5)g.scale(-1,1,1);
-      put(g,foliage,x,h*.47,z,0,a+random()*.28);
-    }
-  }
-  for(const s of [-1,1]){
-    for(let i=0;i<17;i++)pine(s*(24+random()*10),i*2.24-17,9+random()*12);
-    for(let i=0;i<12;i++)pine(s*(10+random()*11),random()*13-10,10+random()*10);
-    pine(s*8,3.4,13);
-  }
-  grove(group,clock);
+  grove(group,clock,t.compact);
   // Thin shadows at ground contact, even outside the sun's shadow map.
   const shade=new T.MeshBasicMaterial({map:canvasMap(64,64,c=>{
     const g=c.createRadialGradient(32,32,2,32,32,32);

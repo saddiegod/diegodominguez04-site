@@ -1,3 +1,4 @@
+import {instrument} from './piano.js';
 import {discoveries,total,condition} from './secretos.mjs';
 
 const effects=detail=>document.dispatchEvent(new CustomEvent('museum-effect',{detail}));
@@ -20,21 +21,8 @@ export function diary(root,player,storage,night){
   const pages=new Map([...letter.querySelectorAll('section')].map(el=>[el.dataset.leaf,el]));
   const log=discoveries(storage);
   const reward=root.querySelectorAll('[data-night]');
-  const keys=document.createElement('div'),audio=document.createElement('button');
-  keys.className='ivories';keys.role='group';keys.setAttribute('aria-label','Piano');
-  const sound=find('#sound');
-  function syncAudio(){audio.hidden=sound.getAttribute('aria-pressed')==='true'}
-  audio.className='enable-keys';audio.textContent='Activar sonido';audio.onclick=()=>sound.click();
-  new MutationObserver(syncAudio).observe(sound,{attributes:true,attributeFilter:['aria-pressed']});
-  syncAudio();
-  for(const [n,key] of ['Do','Re','Mi','Fa','Sol','La','Si','Do'].entries()){
-    const button=document.createElement('button');
-    button.textContent=key;
-    button.setAttribute('aria-label',key+(n===7?' agudo':''));
-    button.onclick=()=>effects('key:'+n);
-    keys.append(button);
-  }
-  pages.get('piano').querySelector('a').before(audio,keys);
+  let piano;
+  letter.addEventListener('close',()=>piano?.close());
   function refresh(){
     const count=log.found.size;
     badge.querySelector('b').textContent=count+' / '+total;
@@ -84,7 +72,11 @@ export function diary(root,player,storage,night){
       seal.textContent='Puerta '+(round+1)+' de 4 · '+log.found.size+' / '+total;
       round=(round+1)%verses.length;
     }
+    const playing=item.id==='piano';
+    letter.classList.toggle('concert',playing);
+    if(playing)piano??=instrument(pages.get('piano'),find('#sound'),effects);
     refresh();letter.showModal();letter.scrollTop=0;
+    if(playing)piano.open();
   }
   return {open,label,mode,openAfterJump:item=>open(item,true)};
 }

@@ -3,7 +3,7 @@ import {canvasMap} from './taller.js';
 
 // Small clusters of lanceolate leaves give the cypresses a broken silhouette.
 // The same crown is instanced with different scales and wind phases.
-export function grove(group,clock){
+export function grove(group,clock,compact){
   let seed=6207;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
   const map=canvasMap(384,1024,(c,w,h)=>{
@@ -32,15 +32,19 @@ export function grove(group,clock){
   const points=[];
   for(const s of [-1,1]){
     for(let j=0;j<6;j++)points.push([s*(7.15+j*3.94),37+rand()*3,4.4+rand()*4.75]);
-    for(let j=0;j<7;j++)points.push([s*(23+rand()*2),35-j*3.2,8+rand()*5]);
+    for(let j=0;j<13;j++)points.push([s*(23+rand()*3),35-j*3.75,6.8+rand()*6]);
+    for(let j=0;j<6;j++)points.push([s*(10.9+j*2.25),-1-rand()*8,8+rand()*6]);
+    points.push([s*10.7,2.2,9.5],[s*12.8,1.6,7.2]);
+
   }
-  const cypresses=new T.InstancedMesh(new T.PlaneGeometry(1,1,1,7),mat,points.length*3);
+  const planes=compact?2:3;
+  const cypresses=new T.InstancedMesh(new T.PlaneGeometry(1,1,1,7),mat,points.length*planes);
   const tr=new T.Object3D();
   points.forEach(([x,z,h],i)=>{
     tr.position.set(x,h/2-.32,z);tr.scale.set(h*(.265+.062*Math.sin(i*4)),h,1);
-    for(let j=0;j<3;j++){
-      tr.rotation.y=i*.7+j*Math.PI/3;tr.updateMatrix();
-      cypresses.setMatrixAt(i*3+j,tr.matrix);
+    for(let j=0;j<planes;j++){
+      tr.rotation.y=i*.7+j*Math.PI/planes;tr.updateMatrix();
+      cypresses.setMatrixAt(i*planes+j,tr.matrix);
     }
   });
   cypresses.castShadow=true;group.add(cypresses);
